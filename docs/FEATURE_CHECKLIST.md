@@ -15,7 +15,7 @@ Status reflects the live `master` branch only; draft PRs are not counted. `Done`
 | 9 | Login and saved designs | Done | Credential sessions and owner-scoped project APIs |
 | 10 | Admin panel, offers, and coupons | Pending | No admin UI, offers, or coupons |
 | 11 | Mobile-friendly Bangla and English | Done | Responsive UI and persisted language toggle |
-| 12 | Facebook, WhatsApp, and Telegram sharing | Pending | No share integrations |
+| 12 | Facebook, WhatsApp, and Telegram sharing | Done | Canonical template URL sharing with encoded bilingual text, safe external links and query/private-ID stripping tests |
 | 13 | Abhi design style | Pending | Original implementation only; no third-party code copying |
 | 14 | Creative funny poster | Partial | Funny templates exist; collection and workflows can expand |
 | 15 | Reproduce a shown design exactly | Pending | Requires a supplied reference and asset/license review |

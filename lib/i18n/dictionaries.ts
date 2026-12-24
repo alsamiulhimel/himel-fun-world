@@ -209,6 +209,8 @@ export const dictionaries = {
     invalidCurrencyAmount: "Enter an amount above 0 and no more than 1 billion",
     invalidCurrency: "Choose supported currencies",
     ratesUnavailable: "Currency rates are unavailable right now. Please try again shortly.",
+    shareTemplate: "Share this template",
+    shareTemplateNote: "Shares the canonical editor link. Downloaded images are not uploaded.",
   },
   bn: {
     brand: "হিমেল ফান ওয়ার্ল্ড",
@@ -417,6 +419,8 @@ export const dictionaries = {
     invalidCurrencyAmount: "০-এর বেশি এবং ১০০ কোটির মধ্যে বৈধ পরিমাণ দিন",
     invalidCurrency: "সমর্থিত মুদ্রা বাছুন",
     ratesUnavailable: "এই মুহূর্তে মুদ্রার রেট পাওয়া যাচ্ছে না। একটু পরে আবার চেষ্টা করুন।",
+    shareTemplate: "এই টেমপ্লেট শেয়ার করুন",
+    shareTemplateNote: "এডিটরের ক্যানোনিকাল লিংক শেয়ার হবে। ডাউনলোড করা ছবি আপলোড হয় না।",
   },
 } as const;
 

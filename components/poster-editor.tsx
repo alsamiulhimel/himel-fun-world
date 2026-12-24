@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useMemo, useState, type ChangeEvent } from "react";
 import { Poster } from "@/components/poster";
+import { ShareButtons } from "@/components/share-buttons";
 import { useLanguage } from "@/components/language-provider";
 import { createTextElement, moveElement, removeElement, updateElement, type PosterDesign, type PosterTemplate } from "@/lib/design";
 import { downloadBlob, renderPoster } from "@/lib/export-poster";
@@ -165,6 +166,7 @@ export function PosterEditor({ template, initialProjectId }: { template: PosterT
           <button className="button button-secondary button-full" type="button" disabled={pending} onClick={() => download("png")}>{t("downloadPng")}</button>
           <button className="button button-secondary button-full" type="button" disabled={pending} onClick={() => download("jpg")}>{t("downloadJpg")}</button>
           <button className="button button-ghost button-full" type="button" onClick={toggleFavorite}>{favorite ? "★" : "☆"} {favorite ? t("unfavorite") : t("favorite")}</button>
+          <ShareButtons path={`/editor/${template.id}`} title={template.title[language]} />
           {message && <div className="editor-message" role="status">{message}{message === t("authRequired") && <Link href="/login">{t("login")} →</Link>}</div>}
         </aside>
       </div>
