@@ -1,0 +1,48 @@
+import type { PosterDesign } from "@/lib/design";
+import { MEME_COLORS } from "@/lib/meme";
+
+export const SOCIAL_PRESETS = [
+  { id: "facebook-profile", width: 1080, height: 1080, name: { en: "Facebook profile · 1080×1080", bn: "ফেসবুক প্রোফাইল · 1080×1080" } },
+  { id: "facebook-cover", width: 1640, height: 624, name: { en: "Facebook cover · 1640×624", bn: "ফেসবুক কভার · 1640×624" } },
+  { id: "youtube-profile", width: 1080, height: 1080, name: { en: "YouTube profile · 1080×1080", bn: "ইউটিউব প্রোফাইল · 1080×1080" } },
+  { id: "youtube-cover", width: 2560, height: 1440, name: { en: "YouTube cover · 2560×1440", bn: "ইউটিউব কভার · 2560×1440" } },
+] as const;
+export const SOCIAL_EMOJIS = ["😎", "🎨", "💼", "🚀", "😂", "🌟"] as const;
+
+export type SocialPresetId = (typeof SOCIAL_PRESETS)[number]["id"];
+export type SocialCardInput = { title: string; tagline: string; presetId: string; emoji: string; colorId: string };
+
+function normalizedText(value: string, maximum: number, required: boolean): string {
+  const text = value.trim().replace(/[ \t]+/g, " ");
+  if ((required && !text) || Array.from(text).length > maximum) throw new Error(required ? "invalid_social_title" : "invalid_social_tagline");
+  return text;
+}
+
+export function createSocialCardDesign(input: SocialCardInput): PosterDesign {
+  const title = normalizedText(input.title, 60, true);
+  const tagline = normalizedText(input.tagline, 100, false);
+  const preset = SOCIAL_PRESETS.find((item) => item.id === input.presetId);
+  if (!preset) throw new Error("invalid_social_preset");
+  if (!SOCIAL_EMOJIS.includes(input.emoji as (typeof SOCIAL_EMOJIS)[number])) throw new Error("invalid_social_emoji");
+  const color = MEME_COLORS.find((item) => item.id === input.colorId);
+  if (!color) throw new Error("invalid_social_color");
+  const { width, height } = preset;
+  const minimum = Math.min(width, height);
+  const landscape = width > height;
+  const haloSize = minimum * (landscape ? 0.72 : 0.46);
+  const textWidth = width * (landscape ? 0.58 : 0.84);
+  const titleSize = Math.max(36, Math.min(100, minimum * (landscape ? 0.11 : 0.09))) * (Array.from(title).length > 40 ? 0.75 : 1);
+  const taglineSize = Math.max(22, Math.min(46, minimum * 0.045)) * (Array.from(tagline).length > 70 ? 0.8 : 1);
+  const titleY = height * (landscape ? 0.38 : 0.67);
+  return {
+    width,
+    height,
+    background: { from: color.from, to: color.to, angle: 135 },
+    elements: [
+      { id: "social-halo", type: "shape", x: width * (landscape ? 0.8 : 0.74), y: height * (landscape ? 0.5 : 0.32), width: haloSize, height: haloSize, rotation: 0, backgroundColor: color.accent, borderRadius: haloSize / 2, opacity: 0.96 },
+      { id: "social-emoji", type: "emoji", x: width * (landscape ? 0.8 : 0.74), y: height * (landscape ? 0.5 : 0.32), width: haloSize * 0.7, height: haloSize * 0.7, rotation: -5, text: input.emoji, fontSize: haloSize * 0.55 },
+      { id: "social-title", type: "text", x: width * 0.07 + textWidth / 2, y: titleY, width: textWidth, height: titleSize * 2.2, rotation: 0, text: title, fontSize: titleSize, fontFamily: "Arial, 'Hind Siliguri', sans-serif", fontWeight: 900, color: color.accent, align: "left" },
+      { id: "social-tagline", type: "text", x: width * 0.07 + textWidth / 2, y: titleY + Math.max(50, minimum * 0.16), width: textWidth, height: taglineSize * 2.2, rotation: 0, text: tagline, fontSize: taglineSize, fontFamily: "Arial, 'Hind Siliguri', sans-serif", fontWeight: 600, color: "#ffffff", align: "left" },
+    ],
+  };
+}

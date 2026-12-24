@@ -1,0 +1,115 @@
+"use client";
+
+import { useState, type FormEvent } from "react";
+import { Poster } from "@/components/poster";
+import { useLanguage } from "@/components/language-provider";
+import type { PosterDesign } from "@/lib/design";
+import { downloadBlob, renderPoster } from "@/lib/export-poster";
+import { MEME_COLORS, type MemeColorId } from "@/lib/meme";
+import { createSocialCardDesign, SOCIAL_EMOJIS, SOCIAL_PRESETS, type SocialPresetId } from "@/lib/social-card";
+
+const initialInput = { title: "HIMEL", tagline: "প্রফেশনাল ফান ক্রিয়েটর", presetId: "facebook-profile" as SocialPresetId, emoji: "😎", colorId: "midnight" as MemeColorId };
+
+export function SocialCardMaker() {
+  const { t, language } = useLanguage();
+  const [title, setTitle] = useState(initialInput.title);
+  const [tagline, setTagline] = useState(initialInput.tagline);
+  const [presetId, setPresetId] = useState<SocialPresetId>(initialInput.presetId);
+  const [emoji, setEmoji] = useState(initialInput.emoji);
+  const [colorId, setColorId] = useState<MemeColorId>(initialInput.colorId);
+  const [design, setDesign] = useState<PosterDesign>(() => createSocialCardDesign(initialInput));
+  const [dirty, setDirty] = useState(false);
+  const [pending, setPending] = useState(false);
+  const [message, setMessage] = useState("");
+  const [error, setError] = useState("");
+
+  function edit() {
+    setDirty(true);
+    setMessage("");
+    setError("");
+  }
+
+  function generate(event: FormEvent) {
+    event.preventDefault();
+    try {
+      const next = createSocialCardDesign({ title, tagline, presetId, emoji, colorId });
+      setTitle(next.elements.find((element) => element.id === "social-title")?.text ?? "");
+      setTagline(next.elements.find((element) => element.id === "social-tagline")?.text ?? "");
+      setDesign(next);
+      setDirty(false);
+      setMessage(t("socialCardReady"));
+      setError("");
+    } catch (cause) {
+      const code = cause instanceof Error ? cause.message : "";
+      const key = code === "invalid_social_tagline" ? "invalidSocialTagline"
+        : code === "invalid_social_preset" ? "invalidSocialPreset"
+          : code === "invalid_social_emoji" ? "invalidSocialEmoji"
+            : code === "invalid_social_color" ? "invalidSocialColor" : "invalidSocialTitle";
+      setDirty(true);
+      setMessage("");
+      setError(t(key));
+    }
+  }
+
+  async function download(format: "png" | "jpg") {
+    if (dirty) return;
+    setPending(true);
+    setError("");
+    try {
+      const blob = await renderPoster(design, format);
+      downloadBlob(blob, `himel-${presetId}.${format}`);
+      setMessage(t("socialCardDownloaded"));
+    } catch {
+      setMessage("");
+      setError(t("socialCardExportFailed"));
+    } finally {
+      setPending(false);
+    }
+  }
+
+  return (
+    <main className="simple-page tool-page meme-page social-card-page">
+      <div className="page-heading"><div><span className="eyebrow">{t("freeTools")}</span><h1>{t("profileCoverMaker")}</h1><p>{t("profileCoverMakerDescription")}</p></div></div>
+      <div className="meme-builder">
+        <section className="tool-card meme-controls">
+          <form className="meme-form" onSubmit={generate} noValidate>
+            <label className="field-label" htmlFor="social-preset">{t("socialPreset")}
+              <select id="social-preset" aria-label={t("socialPreset")} value={presetId} onChange={(event) => { setPresetId(event.target.value as SocialPresetId); edit(); }}>
+                {SOCIAL_PRESETS.map((preset) => <option key={preset.id} value={preset.id}>{preset.name[language]}</option>)}
+              </select>
+            </label>
+            <label className="field-label" htmlFor="social-title">{t("socialTitle")}
+              <input id="social-title" maxLength={60} value={title} onChange={(event) => { setTitle(event.target.value); edit(); }} required />
+            </label>
+            <label className="field-label" htmlFor="social-tagline">{t("socialTagline")}
+              <textarea id="social-tagline" rows={3} maxLength={100} value={tagline} onChange={(event) => { setTagline(event.target.value); edit(); }} />
+            </label>
+            <label className="field-label" htmlFor="social-emoji">{t("memeEmoji")}
+              <select id="social-emoji" aria-label={t("memeEmoji")} value={emoji} onChange={(event) => { setEmoji(event.target.value); edit(); }}>
+                {SOCIAL_EMOJIS.map((value) => <option key={value} value={value}>{value}</option>)}
+              </select>
+            </label>
+            <label className="field-label" htmlFor="social-color">{t("memeColor")}
+              <select id="social-color" aria-label={t("memeColor")} value={colorId} onChange={(event) => { setColorId(event.target.value as MemeColorId); edit(); }}>
+                {MEME_COLORS.map((color) => <option key={color.id} value={color.id}>{color.name[language]}</option>)}
+              </select>
+            </label>
+            <button className="button button-full" type="submit" disabled={pending}>{t("createSocialCard")}</button>
+          </form>
+          {error && <p className="form-error" role="alert">{error}</p>}
+          {message && <p className="meme-message" role="status">{message}</p>}
+          <p className="tool-note">{t("socialCardLocalNote")}</p>
+        </section>
+        <section className="tool-card meme-preview-card social-preview" aria-label={t("socialCardPreview")}>
+          <h2>{t("socialCardPreview")}</h2>
+          <Poster design={design} />
+          {dirty && <p className="meme-dirty" role="status">{t("memeDirty")}</p>}
+          <div className="meme-downloads">
+            <button className="button" type="button" disabled={dirty || pending} onClick={() => download("png")}>{t("downloadPng")}</button>
+            <button className="button button-secondary" type="button" disabled={dirty || pending} onClick={() => download("jpg")}>{t("downloadJpg")}</button>
+          </div>
+        </section>
+      </div>
+    </main>
+  );
+}

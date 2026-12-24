@@ -11,7 +11,7 @@ Status reflects the live `master` branch only; draft PRs are not counted. `Done`
 | 5 | Bangla caption and hashtag generator | Done | Three local captions per tone, independent Bangla/English output, Unicode hashtags, platform options and copy tests |
 | 6 | Daily auto poster and one-click Facebook posting | Pending | No scheduler or Facebook integration |
 | 7 | Meme maker | Done | Dedicated bilingual top/bottom text, emoji and color workflow with dirty-preview protection and PNG/JPG tests |
-| 8 | Profile and cover maker | Partial | Templates exist; dedicated sizes and workflow are pending |
+| 8 | Profile and cover maker | Done | Exact Facebook/YouTube profile and cover presets with custom content, responsive previews and PNG/JPG tests |
 | 9 | Login and saved designs | Done | Credential sessions and owner-scoped project APIs |
 | 10 | Admin panel, offers, and coupons | Pending | No admin UI, offers, or coupons |
 | 11 | Mobile-friendly Bangla and English | Done | Responsive UI and persisted language toggle |
