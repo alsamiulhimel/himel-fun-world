@@ -456,6 +456,7 @@ img { max-width: 100%; }
 .slide-tab[aria-pressed="true"] { border-color: var(--button-to); background: var(--button-to); color: #ffffff; }
 .slide-duplicate { margin-left: auto; color: var(--red-dark); }
 .slide-delete { color: #b42318; }
+.slide-move { flex: 1 1 110px; }
 .meme-form { display: grid; gap: 16px; }
 .meme-form select { width: 100%; border: 1px solid var(--field-border); border-radius: 10px; padding: 12px; background: var(--surface-soft); color: var(--ink); }
 .meme-controls > .form-error { margin-top: 16px; }
