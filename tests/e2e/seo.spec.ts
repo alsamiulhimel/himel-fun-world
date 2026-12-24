@@ -18,6 +18,7 @@ test("serves a public sitemap and restrictive robots file", async ({ request }) 
   expect(sitemap).toContain("<loc>http://127.0.0.1:3000/tools/event-reminders</loc>");
   expect(sitemap).toContain("<loc>http://127.0.0.1:3000/editor/funny-face</loc>");
   expect(sitemap).not.toContain("/dashboard");
+  expect(sitemap).not.toContain("/offline");
   expect(sitemap).not.toContain("/api/");
   const robotsResponse = await request.get("/robots.txt");
   expect(robotsResponse.ok()).toBe(true);

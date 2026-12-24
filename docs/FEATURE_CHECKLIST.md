@@ -26,7 +26,7 @@ Status reflects the live `master` branch only; draft PRs are not counted. `Done`
 | 20 | Free and premium tiers, watermark, and HD | Partial | Labels and export exist; entitlement, watermark, and HD rules are pending |
 | 21 | Referral system | Pending | No referral module |
 | 22 | Trending, search, likes, and comments | Partial | Popular templates and search exist; likes/comments are pending |
-| 23 | PWA | Partial | Install foundation with a Chromium-valid manifest, standalone display, app scope and original 192/512/maskable/Apple PNG icons; service-worker caching, offline fallback and install/update UX remain pending |
+| 23 | PWA | Partial | Chromium-valid manifest, standalone display, original icons and a public-only service worker with offline fallback; install/update UX and advanced caching strategies remain pending |
 | 24 | Push notifications | Pending | No push infrastructure |
 | 25 | AI chat assistant | Pending | No chat assistant on master |
 | 26 | Video and animated posters | Pending | No video/animation export |
@@ -103,5 +103,5 @@ Status reflects the live `master` branch only; draft PRs are not counted. `Done`
 | 97 | Profile analytics | Pending | No profile analytics |
 | 98 | Badges and achievements | Done | Five local badges track quiz completion/perfect scores, tic-tac-toe wins and meme exports, with persistent progress, bilingual UI and browser tests |
 | 99 | Bangla, English, Hindi, and Arabic | Partial | Bangla and English exist; Hindi and Arabic are pending |
-| 100 | Offline mode | Pending | No offline data/service-worker support |
+| 100 | Offline mode | Partial | Public-only network-first service worker with a precached bilingual offline fallback and verified dashboard/API cache exclusion; offline editing, persistent offline data and background sync remain pending |
 | 101 | Windows exe desktop app, installer, auto-update, and sync | Pending | Tauri app, signed installer, updater, and sync are pending |

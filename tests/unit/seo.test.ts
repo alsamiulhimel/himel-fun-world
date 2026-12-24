@@ -37,7 +37,7 @@ describe("site origin and public routes", () => {
     expect(paths).toContain("/tools/eid-card");
     expect(paths).toContain("/tools/ramadan-card");
     expect(paths).toContain(`/editor/${templates[0].id}`);
-    expect(paths.some((path) => path.startsWith("/api/") || path === "/dashboard" || path === "/developers/keys" || path === "/login" || path === "/register")).toBe(false);
+    expect(paths.some((path) => path.startsWith("/api/") || path === "/dashboard" || path === "/developers/keys" || path === "/offline" || path === "/login" || path === "/register")).toBe(false);
   });
 });
 

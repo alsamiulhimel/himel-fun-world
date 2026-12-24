@@ -425,6 +425,9 @@ export const dictionaries = {
     streamOverlayMakerDescription: "Design a custom 1920×1080 stream overlay with editable text, emoji and colors.",
     certificateMaker: "Certificate maker",
     certificateMakerDescription: "Design a custom A4-landscape certificate with editable text, emoji and colors.",
+    offlineTitle: "You are offline",
+    offlineDescription: "This page has not been saved for offline use. Reconnect to continue, or return to a page you recently visited.",
+    offlineRetry: "Try again",
   },
   bn: {
     brand: "হিমেল ফান ওয়ার্ল্ড",
@@ -849,6 +852,9 @@ export const dictionaries = {
     streamOverlayMakerDescription: "লেখা, ইমোজি ও রঙ সম্পাদনা করে নিজস্ব 1920×1080 লাইভ স্ট্রিম ওভারলে ডিজাইন করুন।",
     certificateMaker: "সার্টিফিকেট মেকার",
     certificateMakerDescription: "লেখা, ইমোজি ও রঙ সম্পাদনা করে নিজস্ব A4 ল্যান্ডস্কেপ সার্টিফিকেট ডিজাইন করুন।",
+    offlineTitle: "আপনি এখন অফলাইনে",
+    offlineDescription: "এই পৃষ্ঠাটি অফলাইনের জন্য সংরক্ষিত নেই। চালিয়ে যেতে ইন্টারনেট সংযোগ ফিরিয়ে আনুন অথবা সম্প্রতি দেখা কোনো পৃষ্ঠায় ফিরে যান।",
+    offlineRetry: "আবার চেষ্টা করুন",
   },
 } as const;
 

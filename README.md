@@ -6,7 +6,7 @@ Free tools currently include a dedicated meme maker at `/tools/meme-maker`, an o
 
 ## PWA foundation
 
-`/manifest.webmanifest` provides standalone app metadata, an app scope and original 192×192, 512×512, maskable and 180×180 Apple PNG icons. Chromium manifest parsing and the served PNG dimensions are tested. No service worker is registered yet: offline fallback/caching (point 100), background sync, push and install/update UX remain pending, so point 23 is Partial.
+`/manifest.webmanifest` provides standalone app metadata, an app scope and original 192×192, 512×512, maskable and 180×180 Apple PNG icons. `/sw.js` registers a public-only, network-first worker with a precached bilingual `/offline` fallback. Dashboard, authentication, key-management and API responses are not cached. Offline editing/sync, background push and install/update UX remain pending, so points 23 and 100 are Partial.
 
 ## Developer API
 
