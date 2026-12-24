@@ -6,13 +6,20 @@ Free tools currently include a dedicated meme maker at `/tools/meme-maker`, exac
 
 ## Read-only developer API
 
-Bilingual endpoint documentation is available at `/developers`. API v1 currently exposes public template data without authentication:
+Bilingual endpoint documentation is available at `/developers`.
+
+Public template endpoints need no authentication:
 
 - `GET /api/v1/templates` — metadata and dimensions for the full catalog; optional `?category=eid` filtering.
 - `GET /api/v1/templates/:templateId` — one template's metadata and original design JSON.
-- Errors use `invalid_category` (400) and `template_not_found` (404); write methods return 405.
 
-Authenticated and write scopes are not implemented yet. Private projects, assets, favorites and user data are not exposed by these endpoints.
+Developer-key endpoints:
+
+- `GET/POST /api/developer-keys` — session-protected key metadata list and creation. Plaintext is returned only by creation; only a SHA-256 hash and prefix are persisted.
+- `DELETE /api/developer-keys/:id` — session-protected, ownership-checked revocation.
+- `GET/POST /api/v1/projects` — project list/creation authenticated only by `Authorization: Bearer hfw_sk_…`; account sessions are not accepted for these API routes.
+
+The Prisma migration is in `prisma/migrations/0001_add_developer_keys/migration.sql`. Tests use mocks and do not apply it; deployment requires an approved database migration.
 
 ## Run locally
 

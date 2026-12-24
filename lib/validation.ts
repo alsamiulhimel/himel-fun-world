@@ -44,6 +44,13 @@ export function validateTemplateId(templateId: unknown): ValidationResult {
   return { success: true };
 }
 
+export function validateDeveloperKeyName(name: unknown): ValidationResult {
+  if (typeof name !== "string" || name.trim().length < 1 || name.trim().length > 80) {
+    return { success: false, error: "invalid_developer_key_name" };
+  }
+  return { success: true };
+}
+
 export function validateDownloadFormat(format: unknown): ValidationResult {
   if (format !== "png" && format !== "jpg") {
     return { success: false, error: "invalid_format" };

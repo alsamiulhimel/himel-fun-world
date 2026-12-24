@@ -35,14 +35,14 @@ test("serves design JSON only from the detail endpoint and rejects writes", asyn
   expect(write.status()).toBe(405);
 });
 
-test("documents the read-only API in Bangla and English without mobile overflow", async ({ page }) => {
+test("documents public and developer-key APIs in Bangla and English without mobile overflow", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/developers");
   await expect(page.getByRole("heading", { name: "ডেভেলপার API", exact: true })).toBeVisible();
-  await expect(page.locator(".developer-endpoint")).toHaveCount(5);
-  await expect(page.locator(".developer-readonly-note")).toContainText("API key");
+  await expect(page.locator(".developer-endpoint")).toHaveCount(6);
+  await expect(page.locator(".developer-readonly-note")).toContainText("developer key");
   await page.getByRole("button", { name: "English", exact: true }).click();
   await expect(page.getByRole("heading", { name: "Developer API", exact: true })).toBeVisible();
-  await expect(page.locator(".developer-readonly-note")).toContainText("API key");
+  await expect(page.locator(".developer-readonly-note")).toContainText("developer key");
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
 });

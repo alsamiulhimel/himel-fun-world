@@ -24,6 +24,10 @@ export function DevelopersView() {
           <p>{t("developerDetailEndpointDesc")}</p>
           <a href="/api/v1/templates/funny-face">{t("developerOpenEndpoint")} →</a>
         </section>
+        <section className="developer-endpoint">
+          <span>GET / POST</span><h2><code>/api/v1/projects</code></h2>
+          <p>{t("developerProjectsEndpointDesc")}</p>
+        </section>
       </div>
       <section className="developer-endpoint developer-example">
         <h2>{t("developerExampleTitle")}</h2>
@@ -32,7 +36,7 @@ export function DevelopersView() {
       <section className="developer-endpoint">
         <h2>{t("developerErrorsTitle")}</h2>
         <p>{t("developerErrorsDescription")}</p>
-        <pre><code>{`400 { "error": { "code": "invalid_category" } }\n404 { "error": { "code": "template_not_found" } }`}</code></pre>
+        <pre><code>{`400 { "error": { "code": "invalid_category" } }\n404 { "error": { "code": "template_not_found" } }\n401 { "error": "invalid_developer_key" }`}</code></pre>
       </section>
     </main>
   );

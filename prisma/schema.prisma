@@ -25,6 +25,7 @@ model User {
   assets       Asset[]
   favorites    Favorite[]
   downloads    Download[]
+  developerKeys DeveloperKey[]
 }
 
 model Session {
@@ -36,6 +37,20 @@ model Session {
   createdAt DateTime @default(now())
 
   @@index([userId])
+}
+
+model DeveloperKey {
+  id         String    @id @default(cuid())
+  name       String
+  prefix     String
+  keyHash    String    @unique
+  userId     String
+  user       User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt  DateTime  @default(now())
+  lastUsedAt DateTime?
+  revokedAt  DateTime?
+
+  @@index([userId, createdAt])
 }
 
 model Project {
