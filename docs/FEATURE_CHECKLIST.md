@@ -79,7 +79,7 @@ Status reflects the live `master` branch only; draft PRs are not counted. `Done`
 | 73 | Slide maker | Pending | No slide editor |
 | 74 | Infographic maker | Pending | No infographic workflow |
 | 75 | Book cover maker | Done | Dedicated portrait 1600×2560 book-cover workflow with title/author defaults and verified PNG export |
-| 76 | T-shirt designer | Pending | No apparel designer |
+| 76 | T-shirt designer | Done | Dedicated custom text/emoji/color workflow with a locked preset and verified 1200×1600 PNG export; mobile and bilingual tests included |
 | 77 | Wedding and invitation cards | Done | Dedicated 1080×1350 invitation workflow with editable names/event details and verified PNG export |
 | 78 | Eid and Ramadan pack | Done | Dedicated 1080×1350 Eid and Ramadan workflows with themed defaults and verified PNG exports |
 | 79 | Ayat and Hadith cards | Pending | Skipped for now: awaiting verified Ayat/Hadith source and Bangla translation usage/attribution terms; no unverified content will be invented or copied |

@@ -11,8 +11,9 @@ export const SOCIAL_PRESETS = [
   { id: "invitation-card", width: 1080, height: 1350, name: { en: "Invitation card · 1080×1350", bn: "আমন্ত্রণপত্র · 1080×1350" } },
   { id: "eid-card", width: 1080, height: 1350, name: { en: "Eid card · 1080×1350", bn: "ঈদের কার্ড · 1080×1350" } },
   { id: "ramadan-card", width: 1080, height: 1350, name: { en: "Ramadan card · 1080×1350", bn: "রমজানের কার্ড · 1080×1350" } },
+  { id: "t-shirt", width: 1200, height: 1600, name: { en: "T-shirt design · 1200×1600", bn: "টি-শার্ট ডিজাইন · 1200×1600" } },
 ] as const;
-export const SOCIAL_EMOJIS = ["😎", "🎨", "💼", "🚀", "😂", "🌟", "😱", "💍", "🌙", "🕌"] as const;
+export const SOCIAL_EMOJIS = ["😎", "🎨", "💼", "🚀", "😂", "🌟", "😱", "💍", "🌙", "🕌", "👕"] as const;
 
 export type SocialPresetId = (typeof SOCIAL_PRESETS)[number]["id"];
 export type SocialCardInput = { title: string; tagline: string; presetId: string; emoji: string; colorId: string };

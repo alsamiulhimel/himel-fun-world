@@ -415,6 +415,8 @@ export const dictionaries = {
     stickerDownloaded: "Sticker PNG downloaded",
     stickerExportFailed: "The sticker could not be exported",
     stickerLocalNote: "Stickers are rendered locally from Unicode emoji and original color designs. PNGs are 512×512 with transparent corners. No images are uploaded; GIF animation is not included yet.",
+    tshirtMaker: "T-shirt designer",
+    tshirtMakerDescription: "Create a custom 1200×1600 T-shirt print design with editable text, emoji and colors.",
   },
   bn: {
     brand: "হিমেল ফান ওয়ার্ল্ড",
@@ -829,6 +831,8 @@ export const dictionaries = {
     stickerDownloaded: "স্টিকার PNG ডাউনলোড হয়েছে",
     stickerExportFailed: "স্টিকার এক্সপোর্ট করা যায়নি",
     stickerLocalNote: "স্টিকারগুলো Unicode ইমোজি ও মৌলিক রঙের ডিজাইন থেকে স্থানীয়ভাবে রেন্ডার হয়। PNG 512×512 এবং কোণগুলো স্বচ্ছ। কোনো ছবি আপলোড হয় না; GIF অ্যানিমেশন এখনো যোগ করা হয়নি।",
+    tshirtMaker: "টি-শার্ট ডিজাইনার",
+    tshirtMakerDescription: "লেখা, ইমোজি ও রঙ সম্পাদনা করে নিজস্ব 1200×1600 টি-শার্ট প্রিন্ট ডিজাইন তৈরি করুন।",
   },
 } as const;
 

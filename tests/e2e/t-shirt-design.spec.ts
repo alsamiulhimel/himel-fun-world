@@ -1,0 +1,31 @@
+import { readFileSync } from "node:fs";
+import { test, expect } from "@playwright/test";
+
+test("creates and downloads an exact 1200×1600 T-shirt design on mobile", async ({ page }) => {
+  await page.route("**/api/auth/me", (route) => route.fulfill({ contentType: "application/json", body: JSON.stringify({ user: null }) }));
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/tools");
+  await page.locator('.tool-link-card[href="/tools/t-shirt-design"]').click();
+  await expect(page).toHaveURL(/\/tools\/t-shirt-design$/);
+  await expect(page.getByRole("heading", { name: "টি-শার্ট ডিজাইনার", exact: true })).toBeVisible();
+  await expect(page.getByLabel("ডিজাইনের আকার", { exact: true })).toHaveValue("t-shirt");
+  await expect(page.getByLabel("ডিজাইনের আকার", { exact: true }).locator("option")).toHaveCount(1);
+  await page.getByLabel("নাম বা শিরোনাম", { exact: true }).fill("আমার টি-শার্ট");
+  await page.getByLabel("ইমোজি", { exact: true }).selectOption("👕");
+  await page.getByLabel("রঙের থিম", { exact: true }).selectOption("forest");
+  await page.getByRole("button", { name: "ডিজাইন তৈরি করুন", exact: true }).click();
+  await expect(page.locator('[data-element-id="social-title"]')).toHaveText("আমার টি-শার্ট");
+  await expect(page.locator('[data-element-id="social-emoji"]')).toHaveText("👕");
+  const downloadPromise = page.waitForEvent("download");
+  await page.getByRole("button", { name: "PNG ডাউনলোড", exact: true }).click();
+  const download = await downloadPromise;
+  expect(download.suggestedFilename()).toBe("himel-t-shirt.png");
+  const path = await download.path();
+  expect(path).not.toBeNull();
+  const png = readFileSync(path!);
+  expect(png.readUInt32BE(16)).toBe(1200);
+  expect(png.readUInt32BE(20)).toBe(1600);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+  await page.getByRole("button", { name: "English", exact: true }).click();
+  await expect(page.getByRole("heading", { name: "T-shirt designer", exact: true })).toBeVisible();
+});
