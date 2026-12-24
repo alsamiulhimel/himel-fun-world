@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { createSocialCardDesign, DEFAULT_SOCIAL_CHART, parseSocialChartCsv, SOCIAL_PRESETS } from "@/lib/social-card";
+import { createSocialCardDesign, DEFAULT_SOCIAL_CHART, parseSocialChartCsv, SOCIAL_PRESETS, type SocialCardInput } from "@/lib/social-card";
 
 const valid = { title: "HIMEL", tagline: "Creative creator", presetId: "facebook-profile", emoji: "😎", colorId: "midnight" };
 
@@ -70,7 +70,7 @@ describe("social card presets", () => {
   });
 });
 
-describe("infographic three-bar chart", () => {
+describe("infographic charts", () => {
   const input = (chart: { label: string; value: number }[]) => ({ ...valid, presetId: "infographic", chart });
 
   it("adds three default bars with labels and proportional heights", () => {
@@ -91,7 +91,23 @@ describe("infographic three-bar chart", () => {
     expect([0, 1, 2].map((index) => design.elements.find((element) => element.id === `social-chart-bar-${index}`)?.height)).toEqual([0, 260, 130]);
   });
 
-  it("rejects invalid chart rows, labels and values", () => {
+  it("creates two line segments and three points from the same validated data", () => {
+    const design = createSocialCardDesign({ ...input([
+      { label: "First", value: 0 },
+      { label: "Second", value: 100 },
+      { label: "Third", value: 50 },
+    ]), chartType: "line" });
+    expect(design.elements.filter((element) => element.id.startsWith("social-chart-bar-"))).toHaveLength(0);
+    expect(design.elements.filter((element) => element.id.startsWith("social-chart-line-"))).toHaveLength(2);
+    expect(design.elements.filter((element) => element.id.startsWith("social-chart-point-"))).toHaveLength(3);
+    const firstSegment = design.elements.find((element) => element.id === "social-chart-line-0");
+    expect(firstSegment?.width).toBeCloseTo(Math.hypot(270, -260));
+    expect(firstSegment?.rotation).toBeCloseTo(Math.atan2(-260, 270) * 180 / Math.PI);
+    expect(design.elements.find((element) => element.id === "social-chart-point-1")?.y).toBe(1490);
+    expect([0, 1, 2].map((index) => design.elements.find((element) => element.id === `social-chart-value-${index}`)?.text)).toEqual(["0%", "100%", "50%"]);
+  });
+
+  it("rejects invalid chart rows, labels, values and types", () => {
     const validChart = [{ label: "A", value: 10 }, { label: "B", value: 20 }, { label: "C", value: 30 }];
     expect(() => createSocialCardDesign(input(validChart.slice(0, 2)))).toThrow("invalid_social_chart");
     expect(() => createSocialCardDesign(input([{ label: "", value: 10 }, validChart[1], validChart[2]]))).toThrow("invalid_social_chart");
@@ -99,6 +115,7 @@ describe("infographic three-bar chart", () => {
     for (const value of [-1, 101, Number.NaN]) {
       expect(() => createSocialCardDesign(input([{ label: "A", value }, validChart[1], validChart[2]]))).toThrow("invalid_social_chart");
     }
+    expect(() => createSocialCardDesign({ ...input(validChart), chartType: "pie" as SocialCardInput["chartType"] })).toThrow("invalid_social_chart");
   });
 });
 

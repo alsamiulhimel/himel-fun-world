@@ -6,7 +6,7 @@ import { useLanguage } from "@/components/language-provider";
 import type { PosterDesign } from "@/lib/design";
 import { downloadBlob, renderPoster } from "@/lib/export-poster";
 import { MEME_COLORS, type MemeColorId } from "@/lib/meme";
-import { createSocialCardDesign, DEFAULT_SOCIAL_CHART, parseSocialChartCsv, SOCIAL_EMOJIS, SOCIAL_PRESETS, type SocialChartDatum, type SocialPresetId } from "@/lib/social-card";
+import { createSocialCardDesign, DEFAULT_SOCIAL_CHART, parseSocialChartCsv, SOCIAL_EMOJIS, SOCIAL_PRESETS, type SocialChartDatum, type SocialChartType, type SocialPresetId } from "@/lib/social-card";
 import { serializeSlideDeck } from "@/lib/slide-deck";
 
 const initialInput = { title: "HIMEL", tagline: "প্রফেশনাল ফান ক্রিয়েটর", presetId: "facebook-profile" as SocialPresetId, emoji: "😎", colorId: "midnight" as MemeColorId };
@@ -62,6 +62,7 @@ export function SocialCardMaker({ initialPreset, variant = "profile" }: SocialCa
   const [emoji, setEmoji] = useState(firstInput.emoji);
   const [colorId, setColorId] = useState<MemeColorId>(firstInput.colorId);
   const [showGuides, setShowGuides] = useState(true);
+  const [chartType, setChartType] = useState<SocialChartType>("bar");
   const [chart, setChart] = useState<SocialChartDatum[]>(() => DEFAULT_SOCIAL_CHART.map((datum) => ({ ...datum })));
   const [csvText, setCsvText] = useState(() => formatChartCsv(DEFAULT_SOCIAL_CHART));
   const [design, setDesign] = useState<PosterDesign>(() => createSocialCardDesign(firstInput));
@@ -100,7 +101,7 @@ export function SocialCardMaker({ initialPreset, variant = "profile" }: SocialCa
   function generate(event: FormEvent) {
     event.preventDefault();
     try {
-      const next = createSocialCardDesign({ title, tagline, presetId, emoji, colorId, chart: variant === "infographic" ? chart : undefined });
+      const next = createSocialCardDesign({ title, tagline, presetId, emoji, colorId, chart: variant === "infographic" ? chart : undefined, chartType: variant === "infographic" ? chartType : undefined });
       const nextTitle = next.elements.find((element) => element.id === "social-title")?.text ?? "";
       const nextTagline = next.elements.find((element) => element.id === "social-tagline")?.text ?? "";
       setTitle(nextTitle);
@@ -253,6 +254,12 @@ export function SocialCardMaker({ initialPreset, variant = "profile" }: SocialCa
             </label>
             {variant === "infographic" && <fieldset className="social-chart-fields">
               <legend>{t("infographicChart")}</legend>
+              <label className="field-label" htmlFor="infographic-chart-type">{t("infographicChartType")}
+                <select id="infographic-chart-type" aria-label={t("infographicChartType")} value={chartType} onChange={(event) => { setChartType(event.target.value as SocialChartType); edit(); }}>
+                  <option value="bar">{t("infographicBarChart")}</option>
+                  <option value="line">{t("infographicLineChart")}</option>
+                </select>
+              </label>
               {chart.map((datum, index) => <div className="social-chart-row" key={index}>
                 <label className="field-label"><span>{t("infographicChartLabel")} {index + 1}</span>
                   <input aria-label={`${t("infographicChartLabel")} ${index + 1}`} maxLength={12} value={datum.label} onChange={(event) => updateChart(index, { label: event.target.value })} required />

@@ -21,12 +21,13 @@ export const SOCIAL_EMOJIS = ["😎", "🎨", "💼", "🚀", "😂", "🌟", "�
 
 export type SocialPresetId = (typeof SOCIAL_PRESETS)[number]["id"];
 export type SocialChartDatum = { label: string; value: number };
+export type SocialChartType = "bar" | "line";
 export const DEFAULT_SOCIAL_CHART = [
   { label: "A", value: 65 },
   { label: "B", value: 45 },
   { label: "C", value: 80 },
 ] as const satisfies readonly SocialChartDatum[];
-export type SocialCardInput = { title: string; tagline: string; presetId: string; emoji: string; colorId: string; chart?: readonly SocialChartDatum[] };
+export type SocialCardInput = { title: string; tagline: string; presetId: string; emoji: string; colorId: string; chart?: readonly SocialChartDatum[]; chartType?: SocialChartType };
 
 function normalizedText(value: string, maximum: number, required: boolean): string {
   const text = value.trim().replace(/[ \t]+/g, " ");
@@ -61,12 +62,30 @@ export function parseSocialChartCsv(value: string): SocialChartDatum[] {
   return normalizeSocialChart(chart);
 }
 
-function createInfographicChart(chart: readonly SocialChartDatum[] | undefined, width: number, accent: string): PosterElement[] {
+function createInfographicChart(chart: readonly SocialChartDatum[] | undefined, width: number, accent: string, chartType: SocialChartType): PosterElement[] {
   const normalized = normalizeSocialChart(chart);
   const baselineY = 1750;
   const maximumBarHeight = 260;
+  const baseline: PosterElement = { id: "social-chart-baseline", type: "shape", x: width / 2, y: baselineY, width: width * 0.84, height: 4, rotation: 0, backgroundColor: "#ffffff", borderRadius: 2, opacity: 0.45 };
+  if (chartType === "line") {
+    const points = normalized.map((datum, index) => ({ x: width * (0.25 + index * 0.25), y: baselineY - datum.value / 100 * maximumBarHeight, datum }));
+    return [
+      baseline,
+      ...points.slice(1).map((point, index): PosterElement => {
+        const previous = points[index];
+        const deltaX = point.x - previous.x;
+        const deltaY = point.y - previous.y;
+        return { id: `social-chart-line-${index}`, type: "shape", x: (previous.x + point.x) / 2, y: (previous.y + point.y) / 2, width: Math.hypot(deltaX, deltaY), height: 8, rotation: Math.atan2(deltaY, deltaX) * 180 / Math.PI, backgroundColor: accent, borderRadius: 4, opacity: 0.9 };
+      }),
+      ...points.flatMap((point, index): PosterElement[] => [
+        { id: `social-chart-point-${index}`, type: "shape", x: point.x, y: point.y, width: 24, height: 24, rotation: 0, backgroundColor: accent, borderRadius: 12, opacity: 1 },
+        { id: `social-chart-value-${index}`, type: "text", x: point.x, y: point.y - 42, width: width * 0.18, height: 48, rotation: 0, text: `${point.datum.value}%`, fontSize: 34, fontFamily: "Arial, 'Hind Siliguri', sans-serif", fontWeight: 800, color: "#ffffff", align: "center" },
+        { id: `social-chart-label-${index}`, type: "text", x: point.x, y: 1810, width: width * 0.2, height: 56, rotation: 0, text: point.datum.label, fontSize: 30, fontFamily: "Arial, 'Hind Siliguri', sans-serif", fontWeight: 700, color: "#ffffff", align: "center" },
+      ]),
+    ];
+  }
   return [
-    { id: "social-chart-baseline", type: "shape", x: width / 2, y: baselineY, width: width * 0.84, height: 4, rotation: 0, backgroundColor: "#ffffff", borderRadius: 2, opacity: 0.45 },
+    baseline,
     ...normalized.flatMap((datum, index): PosterElement[] => {
       const barHeight = datum.value / 100 * maximumBarHeight;
       const x = width * (0.25 + index * 0.25);
@@ -84,6 +103,8 @@ export function createSocialCardDesign(input: SocialCardInput): PosterDesign {
   const tagline = normalizedText(input.tagline, 100, false);
   const preset = SOCIAL_PRESETS.find((item) => item.id === input.presetId);
   if (!preset) throw new Error("invalid_social_preset");
+  const chartType = input.chartType ?? "bar";
+  if (preset.id === "infographic" && chartType !== "bar" && chartType !== "line") throw new Error("invalid_social_chart");
   if (!SOCIAL_EMOJIS.includes(input.emoji as (typeof SOCIAL_EMOJIS)[number])) throw new Error("invalid_social_emoji");
   const color = MEME_COLORS.find((item) => item.id === input.colorId);
   if (!color) throw new Error("invalid_social_color");
@@ -104,7 +125,7 @@ export function createSocialCardDesign(input: SocialCardInput): PosterDesign {
       { id: "social-emoji", type: "emoji", x: width * (landscape ? 0.8 : 0.74), y: height * (landscape ? 0.5 : 0.32), width: haloSize * 0.7, height: haloSize * 0.7, rotation: -5, text: input.emoji, fontSize: haloSize * 0.55 },
       { id: "social-title", type: "text", x: width * 0.07 + textWidth / 2, y: titleY, width: textWidth, height: titleSize * 2.2, rotation: 0, text: title, fontSize: titleSize, fontFamily: "Arial, 'Hind Siliguri', sans-serif", fontWeight: 900, color: color.accent, align: "left" },
       { id: "social-tagline", type: "text", x: width * 0.07 + textWidth / 2, y: titleY + Math.max(50, minimum * 0.16), width: textWidth, height: taglineSize * 2.2, rotation: 0, text: tagline, fontSize: taglineSize, fontFamily: "Arial, 'Hind Siliguri', sans-serif", fontWeight: 600, color: "#ffffff", align: "left" },
-      ...(preset.id === "infographic" ? createInfographicChart(input.chart, width, color.accent) : []),
+      ...(preset.id === "infographic" ? createInfographicChart(input.chart, width, color.accent, chartType) : []),
     ],
   };
 }

@@ -27,6 +27,7 @@ test("creates and downloads an exact 1080×1920 infographic poster", async ({ pa
   await expect(page.getByRole("heading", { name: "Infographic maker", exact: true })).toBeVisible();
   await expect(page.getByRole("textbox", { name: "Chart label 1", exact: true })).toBeVisible();
   await expect(page.getByRole("textbox", { name: "CSV data (three label,value rows)", exact: true })).toBeVisible();
+  await expect(page.getByRole("combobox", { name: "Chart type", exact: true })).toHaveValue("bar");
 });
 
 test("validates and exports a custom three-bar chart", async ({ page }) => {
@@ -81,4 +82,54 @@ test("loads CSV into the form and preserves the last valid chart on errors", asy
   await expect(page.getByRole("textbox", { name: "চার্ট লেবেল 1", exact: true })).toHaveValue("Alpha");
   await expect(page.locator('[data-element-id="social-chart-bar-0"]')).toHaveCSS("height", "0px");
   await expect(page.getByRole("button", { name: "PNG ডাউনলোড", exact: true })).toBeEnabled();
+});
+
+test("uses the same CSV data for line and bar chart exports", async ({ page }) => {
+  await page.route("**/api/auth/me", (route) => route.fulfill({ contentType: "application/json", body: JSON.stringify({ user: null }) }));
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/tools/infographic");
+  const chartType = page.getByRole("combobox", { name: "চার্টের ধরন", exact: true });
+  const pngButton = page.getByRole("button", { name: "PNG ডাউনলোড", exact: true });
+  const createButton = page.getByRole("button", { name: "ডিজাইন তৈরি করুন", exact: true });
+  await expect(chartType).toHaveValue("bar");
+  await chartType.selectOption("line");
+  await page.getByRole("textbox", { name: "CSV ডেটা (তিনটি label,value সারি)", exact: true }).fill("Alpha,0\nBeta,100\nGamma,50");
+  await page.getByRole("button", { name: "CSV ফর্মে বসান", exact: true }).click();
+  await expect(pngButton).toBeDisabled();
+  await createButton.click();
+  await expect(page.locator('[data-element-id^="social-chart-line-"]')).toHaveCount(2);
+  await expect(page.locator('[data-element-id^="social-chart-point-"]')).toHaveCount(3);
+  await expect(page.locator('[data-element-id^="social-chart-bar-"]')).toHaveCount(0);
+  await expect(page.locator('[data-element-id="social-chart-label-0"]')).toHaveText("Alpha");
+  await expect(page.locator('[data-element-id="social-chart-value-1"]')).toHaveText("100%");
+  await expect(page.locator('[data-element-id="social-chart-line-0"]')).toHaveCSS("height", "8px");
+
+  const lineDownloadPromise = page.waitForEvent("download");
+  await pngButton.click();
+  const lineDownload = await lineDownloadPromise;
+  const linePath = await lineDownload.path();
+  expect(linePath).not.toBeNull();
+  const linePng = readFileSync(linePath!);
+  expect(linePng.readUInt32BE(16)).toBe(1080);
+  expect(linePng.readUInt32BE(20)).toBe(1920);
+
+  await chartType.selectOption("bar");
+  await expect(pngButton).toBeDisabled();
+  await createButton.click();
+  await expect(page.locator('[data-element-id^="social-chart-bar-"]')).toHaveCount(3);
+  await expect(page.locator('[data-element-id^="social-chart-line-"]')).toHaveCount(0);
+  await expect(page.locator('[data-element-id="social-chart-bar-0"]')).toHaveCSS("height", "0px");
+  await expect(page.locator('[data-element-id="social-chart-bar-1"]')).toHaveCSS("height", "260px");
+  await expect(page.locator('[data-element-id="social-chart-bar-2"]')).toHaveCSS("height", "130px");
+  const barDownloadPromise = page.waitForEvent("download");
+  await pngButton.click();
+  const barDownload = await barDownloadPromise;
+  const barPath = await barDownload.path();
+  expect(barPath).not.toBeNull();
+  const barPng = readFileSync(barPath!);
+  expect(linePng.equals(barPng)).toBe(false);
+
+  await page.getByRole("button", { name: "English", exact: true }).click();
+  await expect(page.getByRole("combobox", { name: "Chart type", exact: true })).toHaveValue("bar");
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
 });
