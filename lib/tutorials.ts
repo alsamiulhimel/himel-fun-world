@@ -163,4 +163,25 @@ export const tutorials = [
       },
     ],
   },
+  {
+    id: "local-invoice-maker",
+    href: "/tools/invoice-maker",
+    title: { en: "Create an invoice with automatic totals", bn: "স্বয়ংক্রিয় মোটসহ ইনভয়েস তৈরি করুন" },
+    description: { en: "A three-minute guide to invoice details, validated line items, BDT totals and local document export.", bn: "ইনভয়েসের তথ্য, যাচাই করা পণ্যতালিকা, BDT মোট ও স্থানীয় ডকুমেন্ট এক্সপোর্টের তিন মিনিটের গাইড।" },
+    minutes: 3,
+    steps: [
+      {
+        title: { en: "Enter the invoice and party details", bn: "ইনভয়েস ও পক্ষগুলোর তথ্য দিন" },
+        body: { en: "Choose Start creating below. Enter an invoice number and date, then add your business and the customer's name and address.", bn: "নিচের ‘তৈরি শুরু করুন’ বাটনে ক্লিক করুন। ইনভয়েস নম্বর ও তারিখ দিন, তারপর আপনার ব্যবসা এবং গ্রাহকের নাম ও ঠিকানা যোগ করুন।" },
+      },
+      {
+        title: { en: "Add items and review the total", bn: "পণ্য যোগ করুন ও মোট দেখুন" },
+        body: { en: "Complete up to three item rows with a description, whole-number quantity and price of up to two decimal places. Blank rows are ignored. Choose Create invoice to calculate the BDT total and update the preview.", bn: "সর্বোচ্চ তিনটি পণ্যের সারিতে বিবরণ, পূর্ণসংখ্যার পরিমাণ ও দশমিকের পর সর্বোচ্চ দুই ঘরসহ মূল্য দিন। খালি সারি বাদ দেওয়া হয়। BDT মোট হিসাব করতে ও প্রিভিউ আপডেট করতে ইনভয়েস তৈরি করুন চাপুন।" },
+      },
+      {
+        title: { en: "Download or print the invoice", bn: "ইনভয়েস ডাউনলোড বা প্রিন্ট করুন" },
+        body: { en: "Download the A4-portrait invoice as PNG or JPG, or choose Print / Save PDF. Invoice data is not uploaded or saved to a server.", bn: "A4 পোর্ট্রেইট ইনভয়েসটি PNG বা JPG হিসেবে ডাউনলোড করুন অথবা প্রিন্ট / PDF সংরক্ষণ বেছে নিন। ইনভয়েসের তথ্য কোনো সার্ভারে আপলোড বা সংরক্ষণ হয় না।" },
+      },
+    ],
+  },
 ] as const satisfies readonly Tutorial[];

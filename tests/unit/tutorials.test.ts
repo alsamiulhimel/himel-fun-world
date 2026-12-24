@@ -3,7 +3,7 @@ import { tutorials } from "@/lib/tutorials";
 
 describe("original tutorials", () => {
   it("contains one complete five-minute bilingual editor tutorial", () => {
-    expect(tutorials).toHaveLength(7);
+    expect(tutorials).toHaveLength(8);
     const tutorial = tutorials[0];
     expect(tutorial.id).toBe("first-funny-poster");
     expect(tutorial.href).toBe("/editor/funny-face");
@@ -96,6 +96,22 @@ describe("original tutorials", () => {
     }
     expect(tutorial.steps[1].body.en).toContain("five palette colors");
     expect(tutorial.steps[2].body.en).toContain("does not sync across devices");
+  });
+
+  it("contains a three-step bilingual local invoice-maker tutorial", () => {
+    const tutorial = tutorials[7];
+    expect(tutorial.id).toBe("local-invoice-maker");
+    expect(tutorial.href).toBe("/tools/invoice-maker");
+    expect(tutorial.minutes).toBe(3);
+    expect(tutorial.steps).toHaveLength(3);
+    const localizedValues = [tutorial.title, tutorial.description, ...tutorial.steps.flatMap((step) => [step.title, step.body])];
+    for (const value of localizedValues) {
+      expect(value.en.trim()).toBeTruthy();
+      expect(value.bn.trim()).toBeTruthy();
+    }
+    expect(tutorial.steps[1].body.en).toContain("Blank rows are ignored");
+    expect(tutorial.steps[1].body.en).toContain("BDT total");
+    expect(tutorial.steps[2].body.en).toContain("not uploaded or saved to a server");
   });
 
   it("uses unique IDs and steps with local action URLs and no external content", () => {
