@@ -1,0 +1,12 @@
+# Performance budget
+
+`npm run build` now runs `npm run test:performance` after the Next.js production build. The check uses Next.js 16.5.3's `.next/diagnostics/route-bundle-stats.json` and the generated files in `.next/static`; it needs no additional package or network access.
+
+| Measure | Uncompressed limit | Current basis |
+| --- | ---: | --- |
+| Home route first-load JavaScript | 600,000 bytes | Next.js route bundle statistics for `/` |
+| All generated CSS files | 65,536 bytes | Recursive total of `.css` files under `.next/static` |
+
+These limits are regression guards, not Lighthouse scores, compressed transfer sizes, or real-device Core Web Vitals measurements. A failure prints the actual and allowed bytes and stops the build. Changes to a limit must be deliberate and reviewed with the feature that requires the additional bytes.
+
+Route-by-route budgets for every public page, compressed transfer measurements, and real-device Web Vitals verification remain future work.

@@ -1,0 +1,25 @@
+export type RouteBundleStat = {
+  route: string;
+  firstLoadUncompressedJsBytes: number;
+};
+
+export type PerformanceBudget = {
+  homeInitialJsBytes: number;
+  totalCssBytes: number;
+};
+
+export type PerformanceBudgetResult = {
+  homeInitialJsBytes: number;
+  totalCssBytes: number;
+  failures: string[];
+};
+
+export const PERFORMANCE_BUDGET: Readonly<PerformanceBudget>;
+
+export function evaluatePerformanceBudget(
+  routeStats: readonly RouteBundleStat[],
+  totalCssBytes: number,
+  budget?: PerformanceBudget,
+): PerformanceBudgetResult;
+
+export function collectCssBytes(directory: string): number;

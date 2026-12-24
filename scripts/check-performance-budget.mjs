@@ -1,0 +1,56 @@
+import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
+import { dirname, join, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+
+export const PERFORMANCE_BUDGET = Object.freeze({
+  homeInitialJsBytes: 600_000,
+  totalCssBytes: 65_536,
+});
+
+export function evaluatePerformanceBudget(routeStats, totalCssBytes, budget = PERFORMANCE_BUDGET) {
+  const home = Array.isArray(routeStats) ? routeStats.find((entry) => entry?.route === "/") : undefined;
+  const homeInitialJsBytes = home?.firstLoadUncompressedJsBytes;
+  if (!Number.isFinite(homeInitialJsBytes) || homeInitialJsBytes < 0) {
+    throw new Error("Home route first-load JavaScript statistics are missing or invalid");
+  }
+  if (!Number.isFinite(totalCssBytes) || totalCssBytes < 0) {
+    throw new Error("Total CSS bytes are invalid");
+  }
+  const failures = [];
+  if (homeInitialJsBytes > budget.homeInitialJsBytes) {
+    failures.push(`Home initial JavaScript is ${homeInitialJsBytes} bytes; limit is ${budget.homeInitialJsBytes} bytes`);
+  }
+  if (totalCssBytes > budget.totalCssBytes) {
+    failures.push(`Total CSS is ${totalCssBytes} bytes; limit is ${budget.totalCssBytes} bytes`);
+  }
+  return { homeInitialJsBytes, totalCssBytes, failures };
+}
+
+export function collectCssBytes(directory) {
+  if (!existsSync(directory)) return 0;
+  return readdirSync(directory, { withFileTypes: true }).reduce((total, entry) => {
+    const path = join(directory, entry.name);
+    if (entry.isDirectory()) return total + collectCssBytes(path);
+    return entry.isFile() && entry.name.endsWith(".css") ? total + statSync(path).size : total;
+  }, 0);
+}
+
+function main() {
+  try {
+    const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+    const statsPath = join(root, ".next", "diagnostics", "route-bundle-stats.json");
+    const routeStats = JSON.parse(readFileSync(statsPath, "utf8"));
+    const result = evaluatePerformanceBudget(routeStats, collectCssBytes(join(root, ".next", "static")));
+    if (result.failures.length) {
+      for (const failure of result.failures) console.error(`Performance budget failed: ${failure}`);
+      process.exitCode = 1;
+      return;
+    }
+    console.log(`Performance budget passed: home initial JS ${result.homeInitialJsBytes}/${PERFORMANCE_BUDGET.homeInitialJsBytes} bytes; total CSS ${result.totalCssBytes}/${PERFORMANCE_BUDGET.totalCssBytes} bytes (uncompressed)`);
+  } catch (cause) {
+    console.error(`Performance budget could not run: ${cause instanceof Error ? cause.message : String(cause)}`);
+    process.exitCode = 1;
+  }
+}
+
+if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1])) main();

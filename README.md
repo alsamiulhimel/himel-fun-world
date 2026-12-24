@@ -8,6 +8,10 @@ Free tools currently include a dedicated meme maker at `/tools/meme-maker`, an o
 
 `/manifest.webmanifest` provides standalone app metadata, an app scope and original 192×192, 512×512, maskable and 180×180 Apple PNG icons. `/sw.js` registers a public-only, network-first worker with a precached bilingual `/offline` fallback. Dashboard, authentication, key-management and API responses are not cached. A bilingual `beforeinstallprompt`/`appinstalled` banner handles accepted, dismissed, failed and installed states with mocked browser tests. Service-worker registration also detects updates only when an earlier controller exists and offers a bilingual refresh banner; first installs do not trigger a false update notice. Real-device installation/update verification, offline editing/sync, background push and advanced caching strategies remain pending, so points 23 and 100 are Partial.
 
+## Performance budget
+
+Every production build checks the home route's first-load JavaScript against 600,000 uncompressed bytes and all generated CSS against 65,536 uncompressed bytes. The check uses Next.js route bundle statistics and fails with actual versus allowed bytes. See [docs/PERFORMANCE.md](docs/PERFORMANCE.md); route-wide budgets and real-device Web Vitals remain pending.
+
 ## Developer API
 
 Bilingual endpoint documentation is available at `/developers`.
@@ -49,7 +53,7 @@ npm run test:e2e
 npm run build
 ```
 
-Browser tests mock API responses and do not require PostgreSQL. Unit tests cover validation, design operations, template integrity, translations, password hashing and API authorization/validation behavior. Currency rates are attributed to [ExchangeRate-API](https://www.exchangerate-api.com); only requested end-user conversion results are returned, not a public raw-rates feed.
+Browser tests mock API responses and do not require PostgreSQL. Unit tests cover validation, design operations, template integrity, translations, password hashing, performance-budget enforcement and API authorization/validation behavior. `npm run build` also runs the production performance-budget check. Currency rates are attributed to [ExchangeRate-API](https://www.exchangerate-api.com); only requested end-user conversion results are returned, not a public raw-rates feed.
 
 ## Deployment
 
