@@ -10,16 +10,26 @@ import { createSocialCardDesign, SOCIAL_EMOJIS, SOCIAL_PRESETS, type SocialPrese
 
 const initialInput = { title: "HIMEL", tagline: "প্রফেশনাল ফান ক্রিয়েটর", presetId: "facebook-profile" as SocialPresetId, emoji: "😎", colorId: "midnight" as MemeColorId };
 
-type SocialCardMakerProps = { initialPreset?: SocialPresetId; variant?: "profile" | "thumbnail" };
+type SocialCardVariant = "profile" | "thumbnail" | "book";
+type SocialCardMakerProps = { initialPreset?: SocialPresetId; variant?: SocialCardVariant };
 
-function getInitialInput(presetId: SocialPresetId, variant: "profile" | "thumbnail"): typeof initialInput {
+function getInitialInput(presetId: SocialPresetId, variant: SocialCardVariant): typeof initialInput {
   if (variant === "thumbnail") return { ...initialInput, presetId, title: "I TRIED THIS!", tagline: "You won't believe the result", emoji: "😱", colorId: "classic" };
+  if (variant === "book") return { ...initialInput, presetId, title: "THE LAST LAUGH", tagline: "A novel by Himel", emoji: "🌟", colorId: "purple" };
   return { ...initialInput, presetId };
 }
 
-export function SocialCardMaker({ initialPreset = "facebook-profile", variant = "profile" }: SocialCardMakerProps) {
+export function SocialCardMaker({ initialPreset, variant = "profile" }: SocialCardMakerProps) {
   const { t, language } = useLanguage();
-  const firstInput = getInitialInput(initialPreset, variant);
+  const defaultPreset = variant === "thumbnail" ? "youtube-thumbnail" : variant === "book" ? "book-cover" : "facebook-profile";
+  const firstInput = getInitialInput(initialPreset ?? defaultPreset, variant);
+  const availablePresets = SOCIAL_PRESETS.filter((preset) => {
+    if (variant === "thumbnail") return preset.id === "youtube-thumbnail";
+    if (variant === "book") return preset.id === "book-cover";
+    return preset.id !== "youtube-thumbnail" && preset.id !== "book-cover";
+  });
+  const headingKey = variant === "thumbnail" ? "youtubeThumbnailMaker" : variant === "book" ? "bookCoverMaker" : "profileCoverMaker";
+  const descriptionKey = variant === "thumbnail" ? "youtubeThumbnailMakerDescription" : variant === "book" ? "bookCoverMakerDescription" : "profileCoverMakerDescription";
   const [title, setTitle] = useState(firstInput.title);
   const [tagline, setTagline] = useState(firstInput.tagline);
   const [presetId, setPresetId] = useState<SocialPresetId>(firstInput.presetId);
@@ -77,13 +87,13 @@ export function SocialCardMaker({ initialPreset = "facebook-profile", variant = 
 
   return (
     <main className="simple-page tool-page meme-page social-card-page">
-      <div className="page-heading"><div><span className="eyebrow">{t("freeTools")}</span><h1>{variant === "thumbnail" ? t("youtubeThumbnailMaker") : t("profileCoverMaker")}</h1><p>{variant === "thumbnail" ? t("youtubeThumbnailMakerDescription") : t("profileCoverMakerDescription")}</p></div></div>
+      <div className="page-heading"><div><span className="eyebrow">{t("freeTools")}</span><h1>{t(headingKey)}</h1><p>{t(descriptionKey)}</p></div></div>
       <div className="meme-builder">
         <section className="tool-card meme-controls">
           <form className="meme-form" onSubmit={generate} noValidate>
             <label className="field-label" htmlFor="social-preset">{t("socialPreset")}
               <select id="social-preset" aria-label={t("socialPreset")} value={presetId} onChange={(event) => { setPresetId(event.target.value as SocialPresetId); edit(); }}>
-                {SOCIAL_PRESETS.map((preset) => <option key={preset.id} value={preset.id}>{preset.name[language]}</option>)}
+                {availablePresets.map((preset) => <option key={preset.id} value={preset.id}>{preset.name[language]}</option>)}
               </select>
             </label>
             <label className="field-label" htmlFor="social-title">{t("socialTitle")}

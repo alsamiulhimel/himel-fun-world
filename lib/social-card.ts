@@ -7,6 +7,7 @@ export const SOCIAL_PRESETS = [
   { id: "youtube-profile", width: 1080, height: 1080, name: { en: "YouTube profile · 1080×1080", bn: "ইউটিউব প্রোফাইল · 1080×1080" } },
   { id: "youtube-cover", width: 2560, height: 1440, name: { en: "YouTube cover · 2560×1440", bn: "ইউটিউব কভার · 2560×1440" } },
   { id: "youtube-thumbnail", width: 1280, height: 720, name: { en: "YouTube thumbnail · 1280×720", bn: "ইউটিউব থাম্বনেইল · 1280×720" } },
+  { id: "book-cover", width: 1600, height: 2560, name: { en: "Book cover · 1600×2560", bn: "বইয়ের প্রচ্ছদ · 1600×2560" } },
 ] as const;
 export const SOCIAL_EMOJIS = ["😎", "🎨", "💼", "🚀", "😂", "🌟", "😱"] as const;
 

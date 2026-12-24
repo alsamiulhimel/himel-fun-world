@@ -78,7 +78,7 @@ Status reflects the live `master` branch only; draft PRs are not counted. `Done`
 | 72 | YouTube thumbnail maker | Done | Dedicated 1280×720 workflow with themed defaults and verified PNG dimensions/export |
 | 73 | Slide maker | Pending | No slide editor |
 | 74 | Infographic maker | Pending | No infographic workflow |
-| 75 | Book cover maker | Pending | No book-cover workflow |
+| 75 | Book cover maker | Done | Dedicated portrait 1600×2560 book-cover workflow with title/author defaults and verified PNG export |
 | 76 | T-shirt designer | Pending | No apparel designer |
 | 77 | Wedding and invitation cards | Partial | Wedding template exists; full invitation workflow is pending |
 | 78 | Eid and Ramadan pack | Partial | Eid/Ramadan templates exist; full pack is pending |
