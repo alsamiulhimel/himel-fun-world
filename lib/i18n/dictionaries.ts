@@ -465,6 +465,9 @@ export const dictionaries = {
     pwaInstallDismissed: "Install dismissed. You can install later from the browser menu.",
     pwaInstalled: "Himel Fun World installed.",
     pwaInstallFailed: "The install prompt could not be opened. Use your browser menu instead.",
+    pwaUpdate: "App update",
+    pwaUpdateDescription: "A new version is ready. Refresh to use it.",
+    pwaUpdateRefresh: "Refresh update",
   },
   bn: {
     brand: "হিমেল ফান ওয়ার্ল্ড",
@@ -929,6 +932,9 @@ export const dictionaries = {
     pwaInstallDismissed: "ইনস্টল বাতিল করা হয়েছে। পরে ব্রাউজার মেনু থেকে ইনস্টল করতে পারেন।",
     pwaInstalled: "হিমেল ফান ওয়ার্ল্ড ইনস্টল হয়েছে।",
     pwaInstallFailed: "ইনস্টল প্রম্পট খোলা যায়নি। ব্রাউজার মেনু ব্যবহার করুন।",
+    pwaUpdate: "অ্যাপ আপডেট",
+    pwaUpdateDescription: "নতুন সংস্করণ প্রস্তুত। এটি ব্যবহার করতে রিফ্রেশ করুন।",
+    pwaUpdateRefresh: "আপডেট রিফ্রেশ করুন",
   },
 } as const;
 

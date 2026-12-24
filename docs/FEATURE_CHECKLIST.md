@@ -26,7 +26,7 @@ Status reflects the live `master` branch only; draft PRs are not counted. `Done`
 | 20 | Free and premium tiers, watermark, and HD | Partial | Labels and export exist; entitlement, watermark, and HD rules are pending |
 | 21 | Referral system | Pending | No referral module |
 | 22 | Trending, search, likes, and comments | Partial | Popular templates and search exist; likes/comments are pending |
-| 23 | PWA | Partial | Chromium-valid manifest, original icons, public-only offline worker and mocked bilingual install-prompt/appinstalled UX; real-device installation, update UX and advanced caching strategies remain pending |
+| 23 | PWA | Partial | Chromium-valid manifest, original icons, public-only offline worker, mocked install UX and controller-guarded update-ready refresh banner; real-device installation/update verification and advanced caching strategies remain pending |
 | 24 | Push notifications | Pending | No push infrastructure |
 | 25 | AI chat assistant | Pending | No chat assistant on master |
 | 26 | Video and animated posters | Pending | No video/animation export |

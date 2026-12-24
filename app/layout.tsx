@@ -27,9 +27,8 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
   return (
     <html lang="bn" data-scroll-behavior="smooth" data-theme="light" suppressHydrationWarning>
       <body>
-        <ServiceWorkerRegister />
         <Script id="theme-init" strategy="beforeInteractive" dangerouslySetInnerHTML={{ __html: themeInitializationScript }} />
-        <ThemeProvider><LanguageProvider><SiteHeader /><PwaInstall />{children}<SiteFooter /></LanguageProvider></ThemeProvider>
+        <ThemeProvider><LanguageProvider><ServiceWorkerRegister /><SiteHeader /><PwaInstall />{children}<SiteFooter /></LanguageProvider></ThemeProvider>
       </body>
     </html>
   );
