@@ -18,6 +18,7 @@ export function ToolsIndex() {
         <Link className="tool-link-card" href="/tools/quiz-game"><span aria-hidden="true">🧠</span><div><h2>{t("quizGame")}</h2><p>{t("quizGameDescription")}</p><strong>{t("open")} →</strong></div></Link>
         <Link className="tool-link-card" href="/tools/qr-maker"><span aria-hidden="true">🔳</span><div><h2>{t("qrMaker")}</h2><p>{t("qrMakerDescription")}</p><strong>{t("open")} →</strong></div></Link>
         <Link className="tool-link-card" href="/tools/jokes-quotes"><span aria-hidden="true">😂</span><div><h2>{t("jokesQuotes")}</h2><p>{t("jokesQuotesDescription")}</p><strong>{t("open")} →</strong></div></Link>
+        <Link className="tool-link-card" href="/tools/currency-converter"><span aria-hidden="true">💱</span><div><h2>{t("currencyConverter")}</h2><p>{t("currencyConverterDescription")}</p><strong>{t("open")} →</strong></div></Link>
       </div>
     </main>
   );

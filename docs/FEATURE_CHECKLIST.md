@@ -47,7 +47,7 @@ Status reflects the live `master` branch only; draft PRs are not counted. `Done`
 | 41 | Jokes and quotes | Done | Twelve original bilingual entries with navigation, wrapping, translation and copy tests; no external feed |
 | 42 | Prayer times and Islamic posters | Partial | Islamic templates exist; prayer times are pending |
 | 43 | Weather | Pending | No weather integration |
-| 44 | Currency converter | Pending | No rates integration |
+| 44 | Currency converter | Done | 13 currencies, validated server-side conversion, 24h provider cache, required attribution and no raw-rate redistribution |
 | 45 | Bangla translation | Pending | No translation tool |
 | 46 | Quiz game | Done | Five original bilingual questions with answer locking, feedback, scoring and restart tests |
 | 47 | News | Pending | No news integration; sources and licenses must be reviewed |

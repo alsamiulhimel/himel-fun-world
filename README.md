@@ -2,7 +2,7 @@
 
 Bilingual funny poster studio built with Next.js, React, Prisma and PostgreSQL. Phase 1 includes credential authentication, 18 original poster templates with 19 gallery filters, a drag-and-drop editor, PNG/JPG export, saved projects, assets, favorites, download history, and Bangla/English UI.
 
-Free tools currently include a local cryptographic password generator at `/tools/password-generator`, age/BMI calculators at `/tools/age-bmi-calculator`, a loan/EMI calculator at `/tools/emi-calculator`, a persistent Dua/Zikr counter at `/tools/zikir-counter`, a color palette generator at `/tools/color-palette`, an image compressor/converter at `/tools/image-compressor`, a bilingual general-knowledge quiz at `/tools/quiz-game`, a local QR code maker at `/tools/qr-maker`, and original bilingual jokes/quotes at `/tools/jokes-quotes`. The complete 101-point implementation status is tracked in [docs/FEATURE_CHECKLIST.md](docs/FEATURE_CHECKLIST.md); partial and pending points remain open until all their sub-requirements are complete.
+Free tools currently include a local cryptographic password generator at `/tools/password-generator`, age/BMI calculators at `/tools/age-bmi-calculator`, a loan/EMI calculator at `/tools/emi-calculator`, a persistent Dua/Zikr counter at `/tools/zikir-counter`, a color palette generator at `/tools/color-palette`, an image compressor/converter at `/tools/image-compressor`, a bilingual general-knowledge quiz at `/tools/quiz-game`, a local QR code maker at `/tools/qr-maker`, original bilingual jokes/quotes at `/tools/jokes-quotes`, and a 13-currency converter at `/tools/currency-converter`. The complete 101-point implementation status is tracked in [docs/FEATURE_CHECKLIST.md](docs/FEATURE_CHECKLIST.md); partial and pending points remain open until all their sub-requirements are complete.
 
 ## Run locally
 
@@ -27,7 +27,7 @@ npm run test:e2e
 npm run build
 ```
 
-Browser tests mock API responses and do not require PostgreSQL. Unit tests cover validation, design operations, template integrity, translations, password hashing and API authorization/validation behavior.
+Browser tests mock API responses and do not require PostgreSQL. Unit tests cover validation, design operations, template integrity, translations, password hashing and API authorization/validation behavior. Currency rates are attributed to [ExchangeRate-API](https://www.exchangerate-api.com); only requested end-user conversion results are returned, not a public raw-rates feed.
 
 ## Deployment
 
