@@ -275,6 +275,16 @@ img { max-width: 100%; }
 .brand-kit-swatches span { display: grid; place-items: center; min-width: 0; min-height: 62px; padding: 7px; border-radius: 9px; font: 800 10px/1.4 ui-monospace, SFMono-Regular, Consolas, monospace; overflow-wrap: anywhere; }
 .brand-kit-actions { display: flex; gap: 10px; margin-top: 16px; }
 .brand-kit-page > .tool-note { text-align: left; }
+.sticker-page { max-width: 1180px; }
+.sticker-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+.sticker-card { display: grid; min-width: 0; gap: 12px; padding: 16px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); }
+.sticker-preview { display: grid; place-content: center; gap: 5px; width: min(100%, 180px); aspect-ratio: 1; margin: auto; border-radius: 50%; box-shadow: 0 8px 24px rgb(0 0 0 / 14%); text-align: center; }
+.sticker-preview span { font-size: 76px; line-height: 1; }
+.sticker-preview strong { color: #fff; font-size: 13px; text-shadow: 0 2px 8px rgb(0 0 0 / 40%); }
+.sticker-card h2 { margin: 0; font-size: 15px; }
+.sticker-card .button { width: 100%; }
+.sticker-status { text-align: center; }
+.sticker-page > .tool-note { margin-top: 24px; text-align: left; }
 .reminders-page { max-width: 900px; }
 .reminders-card { max-width: none; }
 .reminder-form { display: grid; gap: 16px; margin-top: 24px; text-align: left; }
@@ -550,6 +560,7 @@ img { max-width: 100%; }
   .font-pairing-layout { grid-template-columns: 1fr; }
   .font-pairing-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .brand-kit-layout { grid-template-columns: 1fr; }
+  .sticker-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @media (max-width: 520px) {
   .inspiration-feed { columns: 1; }
@@ -601,6 +612,9 @@ img { max-width: 100%; }
   .font-pairing-list { grid-template-columns: 1fr; }
   .reminder-date-row { grid-template-columns: 1fr; }
   .brand-kit-preview { min-height: 280px; padding: 22px; }
+  .sticker-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .sticker-card { padding: 12px; }
+  .sticker-preview span { font-size: 60px; }
   .brand-kit-swatches { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .brand-kit-actions { flex-direction: column; }
   .developer-key-form { grid-template-columns: 1fr; }

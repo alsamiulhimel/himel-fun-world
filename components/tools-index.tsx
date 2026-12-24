@@ -10,6 +10,7 @@ export function ToolsIndex() {
       <div className="page-heading"><div><span className="eyebrow">{t("freeTools")}</span><h1>{t("tools")}</h1><p>{t("toolsDescription")}</p></div></div>
       <div className="tools-grid">
         <Link className="tool-link-card" href="/tools/meme-maker"><span aria-hidden="true">😂</span><div><h2>{t("memeMaker")}</h2><p>{t("memeMakerDescription")}</p><strong>{t("open")} →</strong></div></Link>
+        <Link className="tool-link-card" href="/tools/sticker-pack"><span aria-hidden="true">😀</span><div><h2>{t("stickerPack")}</h2><p>{t("stickerPackDescription")}</p><strong>{t("open")} →</strong></div></Link>
         <Link className="tool-link-card" href="/tools/profile-cover-maker"><span aria-hidden="true">🖼️</span><div><h2>{t("profileCoverMaker")}</h2><p>{t("profileCoverMakerDescription")}</p><strong>{t("open")} →</strong></div></Link>
         <Link className="tool-link-card" href="/tools/youtube-thumbnail"><span aria-hidden="true">▶️</span><div><h2>{t("youtubeThumbnailMaker")}</h2><p>{t("youtubeThumbnailMakerDescription")}</p><strong>{t("open")} →</strong></div></Link>
         <Link className="tool-link-card" href="/tools/book-cover"><span aria-hidden="true">📕</span><div><h2>{t("bookCoverMaker")}</h2><p>{t("bookCoverMakerDescription")}</p><strong>{t("open")} →</strong></div></Link>

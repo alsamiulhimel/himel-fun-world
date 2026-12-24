@@ -408,6 +408,13 @@ export const dictionaries = {
     brandKitDirty: "Save the brand kit to update the preview and enable exports",
     brandKitLocalNote: "The saved kit stays only in this browser. CSS and JSON are generated locally; no brand text, font files or assets are uploaded. System-font availability can vary by device.",
     brandKitExportFailed: "The brand kit could not be exported",
+    stickerPack: "Emoji sticker pack",
+    stickerPackDescription: "Download 12 original emoji stickers as transparent 512×512 PNG images.",
+    downloadSticker: "Download sticker",
+    stickerDownloading: "Downloading…",
+    stickerDownloaded: "Sticker PNG downloaded",
+    stickerExportFailed: "The sticker could not be exported",
+    stickerLocalNote: "Stickers are rendered locally from Unicode emoji and original color designs. PNGs are 512×512 with transparent corners. No images are uploaded; GIF animation is not included yet.",
   },
   bn: {
     brand: "হিমেল ফান ওয়ার্ল্ড",
@@ -815,6 +822,13 @@ export const dictionaries = {
     brandKitDirty: "প্রিভিউ আপডেট ও এক্সপোর্ট চালু করতে ব্র্যান্ড কিট সংরক্ষণ করুন",
     brandKitLocalNote: "সংরক্ষিত কিট শুধু এই ব্রাউজারে থাকে। CSS ও JSON স্থানীয়ভাবে তৈরি হয়; কোনো ব্র্যান্ড লেখা, ফন্ট ফাইল বা অ্যাসেট আপলোড হয় না। ডিভাইসভেদে সিস্টেম ফন্টের প্রাপ্যতা ভিন্ন হতে পারে।",
     brandKitExportFailed: "ব্র্যান্ড কিট এক্সপোর্ট করা যায়নি",
+    stickerPack: "ইমোজি স্টিকার প্যাক",
+    stickerPackDescription: "স্বচ্ছ 512×512 PNG চিত্র হিসেবে ১২টি মৌলিক ইমোজি স্টিকার ডাউনলোড করুন।",
+    downloadSticker: "স্টিকার ডাউনলোড করুন",
+    stickerDownloading: "ডাউনলোড হচ্ছে…",
+    stickerDownloaded: "স্টিকার PNG ডাউনলোড হয়েছে",
+    stickerExportFailed: "স্টিকার এক্সপোর্ট করা যায়নি",
+    stickerLocalNote: "স্টিকারগুলো Unicode ইমোজি ও মৌলিক রঙের ডিজাইন থেকে স্থানীয়ভাবে রেন্ডার হয়। PNG 512×512 এবং কোণগুলো স্বচ্ছ। কোনো ছবি আপলোড হয় না; GIF অ্যানিমেশন এখনো যোগ করা হয়নি।",
   },
 } as const;
 

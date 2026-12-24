@@ -60,7 +60,7 @@ Status reflects the live `master` branch only; draft PRs are not counted. `Done`
 | 54 | bKash and Nagad payments | Pending | No payment integration |
 | 55 | Advertising revenue | Pending | No advertising module |
 | 56 | Affiliate system | Pending | No affiliate module |
-| 57 | Developer API | Partial | Separate hashed developer keys, one-time plaintext reveal, revocation, session-protected management UI/routes and key-only project GET/POST are implemented and tested; approved DB migration application remains before live use |
+| 57 | Developer API | Partial | Separate hashed developer keys, one-time plaintext reveal, revocation, management UI/routes and key-only project GET/POST are implemented and tested; migration and live key verification await the owner's DATABASE_URL/configuration and authorized login; no plaintext key generated |
 | 58 | Version history and backup | Pending | No version history or backup module |
 | 59 | Dark mode and fast loading | Partial | Persistent light/dark theme, system fallback and pre-hydration restore tested; performance budget remains pending |
 | 60 | Support chat, FAQ, privacy, and terms | Pending | No support/legal pages or chat |
@@ -94,7 +94,7 @@ Status reflects the live `master` branch only; draft PRs are not counted. `Done`
 | 88 | Color palette tool | Done | HEX/HSL conversion, four harmonies, contrast and copy with tests |
 | 89 | Font pairing and Bangla fonts | Done | Four bilingual system-font pairings include heading, body and Bangla stacks, editable previews and copyable CSS; no unverified font files are bundled |
 | 90 | Stock photos and icons | Pending | No stock library; asset licenses must be verified |
-| 91 | GIF and sticker packs | Pending | No GIF/sticker pack |
+| 91 | GIF and sticker packs | Partial | Twelve original Unicode-emoji stickers with bilingual labels and verified transparent 512×512 PNG downloads; GIF animation remains pending |
 | 92 | Audio editor | Pending | No audio editor |
 | 93 | Video compression and Bangla subtitles | Pending | No video/subtitle tool |
 | 94 | Live-stream overlays | Pending | No stream-overlay tool |
