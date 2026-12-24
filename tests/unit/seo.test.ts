@@ -1,0 +1,40 @@
+import { describe, expect, it } from "vitest";
+import { publicSitePaths, serializeJsonLd, siteOrigin, websiteJsonLd } from "@/lib/seo";
+import { templates } from "@/lib/templates";
+
+describe("site origin and public routes", () => {
+  it("normalizes HTTP(S) origins", () => {
+    expect(siteOrigin("https://example.com/some/path")).toBe("https://example.com");
+    expect(siteOrigin("http://127.0.0.1:3000")).toBe("http://127.0.0.1:3000");
+    expect(siteOrigin(undefined)).toBe("http://127.0.0.1:3000");
+  });
+
+  it.each(["javascript:alert(1)", "ftp://example.com", "not a url"])("rejects invalid origin %j", (value) => {
+    expect(() => siteOrigin(value)).toThrow();
+  });
+
+  it("includes public tools and editors but excludes private routes", () => {
+    const paths = publicSitePaths([...templates.map((template) => template.id), templates[0].id]);
+    expect(new Set(paths).size).toBe(paths.length);
+    expect(paths).toContain("/tools/meme-maker");
+    expect(paths).toContain("/tools/youtube-thumbnail");
+    expect(paths).toContain(`/editor/${templates[0].id}`);
+    expect(paths.some((path) => path.startsWith("/api/") || path === "/dashboard" || path === "/login" || path === "/register")).toBe(false);
+  });
+});
+
+describe("structured data", () => {
+  it("describes the web application", () => {
+    const data = websiteJsonLd("https://example.com");
+    expect(data["@type"]).toBe("WebApplication");
+    expect(data.url).toBe("https://example.com/");
+    expect(data.inLanguage).toEqual(["bn", "en"]);
+  });
+
+  it("escapes script-breaking less-than characters", () => {
+    const serialized = serializeJsonLd({ name: "</script><script>alert(1)</script>" });
+    expect(serialized).not.toContain("</script>");
+    expect(serialized).toContain("\\u003c/script>");
+    expect(JSON.parse(serialized).name).toBe("</script><script>alert(1)</script>");
+  });
+});

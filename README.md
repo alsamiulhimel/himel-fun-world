@@ -31,7 +31,7 @@ Browser tests mock API responses and do not require PostgreSQL. Unit tests cover
 
 ## Deployment
 
-The app is compatible with Vercel. Provision a PostgreSQL database, set `DATABASE_URL` and `APP_URL`, then run `npx prisma db push` against that database during release setup. Build command: `npm run build`.
+The app is compatible with Vercel. Provision a PostgreSQL database, set `DATABASE_URL` and `APP_URL`, then run `npx prisma db push` against that database during release setup. Build command: `npm run build`. Public sitemap and robots routes are generated from `APP_URL`; private dashboard, authentication and API paths are excluded from the sitemap.
 
 ## Source and licensing
 

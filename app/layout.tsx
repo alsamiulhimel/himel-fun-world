@@ -4,12 +4,13 @@ import Script from "next/script";
 import { LanguageProvider } from "@/components/language-provider";
 import { ThemeProvider } from "@/components/theme-provider";
 import { themeInitializationScript } from "@/lib/theme";
+import { siteOrigin } from "@/lib/seo";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.APP_URL ?? "http://127.0.0.1:3000"),
+  metadataBase: new URL(siteOrigin(process.env.APP_URL)),
   title: { default: "Himel Fun World · AI Funny Poster Studio", template: "%s" },
   description: "Create funny posters, memes and social media designs in Bangla and English with Himel Fun World.",
   applicationName: "Himel Fun World",

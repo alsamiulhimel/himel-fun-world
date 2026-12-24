@@ -1,0 +1,49 @@
+export const DEFAULT_SITE_ORIGIN = "http://127.0.0.1:3000";
+export const PUBLIC_STATIC_PATHS = ["/", "/templates", "/tools"] as const;
+export const PUBLIC_TOOL_PATHS = [
+  "/tools/age-bmi-calculator",
+  "/tools/caption-generator",
+  "/tools/color-palette",
+  "/tools/currency-converter",
+  "/tools/emi-calculator",
+  "/tools/image-compressor",
+  "/tools/jokes-quotes",
+  "/tools/meme-maker",
+  "/tools/password-generator",
+  "/tools/profile-cover-maker",
+  "/tools/qr-maker",
+  "/tools/quiz-game",
+  "/tools/youtube-thumbnail",
+  "/tools/zikir-counter",
+] as const;
+
+export function siteOrigin(value: string | undefined): string {
+  const url = new URL(value || DEFAULT_SITE_ORIGIN);
+  if (url.protocol !== "https:" && url.protocol !== "http:") throw new Error("invalid_app_url");
+  return url.origin;
+}
+
+export function publicSitePaths(templateIds: readonly string[]): string[] {
+  return [...new Set([
+    ...PUBLIC_STATIC_PATHS,
+    ...PUBLIC_TOOL_PATHS,
+    ...templateIds.map((id) => `/editor/${id}`),
+  ])];
+}
+
+export function websiteJsonLd(origin: string) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    name: "Himel Fun World",
+    url: `${origin}/`,
+    applicationCategory: "DesignApplication",
+    operatingSystem: "Any",
+    inLanguage: ["bn", "en"],
+    description: "Create funny posters, memes and social media designs in Bangla and English.",
+  };
+}
+
+export function serializeJsonLd(value: unknown): string {
+  return JSON.stringify(value).replace(/</g, "\\u003c");
+}

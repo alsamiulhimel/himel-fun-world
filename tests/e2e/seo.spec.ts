@@ -1,0 +1,28 @@
+import { test, expect } from "@playwright/test";
+
+test("serves a public sitemap and restrictive robots file", async ({ request }) => {
+  const sitemapResponse = await request.get("/sitemap.xml");
+  expect(sitemapResponse.ok()).toBe(true);
+  const sitemap = await sitemapResponse.text();
+  expect(sitemap).toContain("<loc>http://127.0.0.1:3000/tools/meme-maker</loc>");
+  expect(sitemap).toContain("<loc>http://127.0.0.1:3000/editor/funny-face</loc>");
+  expect(sitemap).not.toContain("/dashboard");
+  expect(sitemap).not.toContain("/api/");
+  const robotsResponse = await request.get("/robots.txt");
+  expect(robotsResponse.ok()).toBe(true);
+  const robots = await robotsResponse.text();
+  expect(robots).toContain("Sitemap: http://127.0.0.1:3000/sitemap.xml");
+  expect(robots).toContain("Disallow: /api/");
+  expect(robots).toContain("Disallow: /dashboard");
+});
+
+test("home page exposes valid WebApplication JSON-LD", async ({ page }) => {
+  await page.goto("/");
+  const script = page.locator('script[type="application/ld+json"]');
+  await expect(script).toHaveCount(1);
+  const data = JSON.parse(await script.textContent() ?? "");
+  expect(data["@context"]).toBe("https://schema.org");
+  expect(data["@type"]).toBe("WebApplication");
+  expect(data.name).toBe("Himel Fun World");
+  expect(data.url).toBe("http://127.0.0.1:3000/");
+});
