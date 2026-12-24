@@ -121,4 +121,25 @@ export const tutorials = [
       },
     ],
   },
+  {
+    id: "slide-snapshot-backup",
+    href: "/tools/slide-maker",
+    title: { en: "Save and restore a slide deck", bn: "স্লাইড ডেকের স্ন্যাপশট সংরক্ষণ ও পুনরুদ্ধার" },
+    description: { en: "A three-minute guide to five browser-local snapshots, confirmed restore and a separate JSON backup.", bn: "ব্রাউজারে সংরক্ষিত পাঁচটি স্ন্যাপশট, নিশ্চিত পুনরুদ্ধার ও আলাদা JSON ব্যাকআপের তিন মিনিটের গাইড।" },
+    minutes: 3,
+    steps: [
+      {
+        title: { en: "Create a deck in the slide maker", bn: "স্লাইড মেকারে ডেক তৈরি করুন" },
+        body: { en: "Choose Start creating below. Edit the title and tagline, choose Create design, and duplicate a slide if you need another one.", bn: "নিচের ‘তৈরি শুরু করুন’ বাটনে ক্লিক করুন। শিরোনাম ও ট্যাগলাইন বদলে ডিজাইন তৈরি করুন চাপুন; প্রয়োজন হলে স্লাইড ডুপ্লিকেট করুন।" },
+      },
+      {
+        title: { en: "Save a local snapshot", bn: "স্থানীয় স্ন্যাপশট সংরক্ষণ করুন" },
+        body: { en: "Under Local version history, choose Save snapshot. Create the design first if the form has unsaved edits. The five newest snapshots stay only in this browser.", bn: "Local version history অংশে স্ন্যাপশট সংরক্ষণ করুন চাপুন। ফর্মে অসমাপ্ত পরিবর্তন থাকলে আগে ডিজাইন তৈরি করুন চাপুন। সর্বশেষ পাঁচটি স্ন্যাপশট শুধু এই ব্রাউজারে থাকে।" },
+      },
+      {
+        title: { en: "Restore or download a JSON backup", bn: "পুনরুদ্ধার করুন বা JSON ব্যাকআপ ডাউনলোড করুন" },
+        body: { en: "Choose Restore snapshot and confirm to replace the current deck. Snapshots survive reloads but clearing site data removes them. Download deck JSON for a separate backup; cloud sync is not included.", bn: "স্ন্যাপশট পুনরুদ্ধার বেছে নিয়ে নিশ্চিত করলে বর্তমান ডেকের জায়গায় সেটি খুলবে। রিলোডের পরও স্ন্যাপশট থাকে, কিন্তু সাইট ডেটা মুছলে মুছে যায়। আলাদা ব্যাকআপের জন্য ডেক JSON ডাউনলোড করুন; ক্লাউড সিঙ্ক নেই।" },
+      },
+    ],
+  },
 ] as const satisfies readonly Tutorial[];

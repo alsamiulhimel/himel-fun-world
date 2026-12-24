@@ -3,7 +3,7 @@ import { tutorials } from "@/lib/tutorials";
 
 describe("original tutorials", () => {
   it("contains one complete five-minute bilingual editor tutorial", () => {
-    expect(tutorials).toHaveLength(5);
+    expect(tutorials).toHaveLength(6);
     const tutorial = tutorials[0];
     expect(tutorial.id).toBe("first-funny-poster");
     expect(tutorial.href).toBe("/editor/funny-face");
@@ -66,6 +66,21 @@ describe("original tutorials", () => {
       expect(value.en.trim()).toBeTruthy();
       expect(value.bn.trim()).toBeTruthy();
     }
+  });
+
+  it("contains a three-step bilingual slide snapshot and backup tutorial", () => {
+    const tutorial = tutorials[5];
+    expect(tutorial.id).toBe("slide-snapshot-backup");
+    expect(tutorial.href).toBe("/tools/slide-maker");
+    expect(tutorial.minutes).toBe(3);
+    expect(tutorial.steps).toHaveLength(3);
+    const localizedValues = [tutorial.title, tutorial.description, ...tutorial.steps.flatMap((step) => [step.title, step.body])];
+    for (const value of localizedValues) {
+      expect(value.en.trim()).toBeTruthy();
+      expect(value.bn.trim()).toBeTruthy();
+    }
+    expect(tutorial.steps[1].body.en).toContain("five newest snapshots");
+    expect(tutorial.steps[2].body.en).toContain("clearing site data removes them");
   });
 
   it("uses unique IDs and steps with local action URLs and no external content", () => {
