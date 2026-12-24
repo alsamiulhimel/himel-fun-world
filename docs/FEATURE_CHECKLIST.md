@@ -8,7 +8,7 @@ Status reflects the live `master` branch only; draft PRs are not counted. `Done`
 | 2 | One-click AI auto poster, PNG/JPG, Facebook size | Partial | PNG/JPG export exists; AI generation and Facebook sizing are pending |
 | 3 | Template gallery with categories | Done | 18 original templates and categorized filters |
 | 4 | Canva-style editor with background removal | Partial | Editor exists; background removal is pending |
-| 5 | Bangla caption and hashtag generator | Pending | Bilingual UI is not a caption/hashtag generator |
+| 5 | Bangla caption and hashtag generator | Done | Three local captions per tone, independent Bangla/English output, Unicode hashtags, platform options and copy tests |
 | 6 | Daily auto poster and one-click Facebook posting | Pending | No scheduler or Facebook integration |
 | 7 | Meme maker | Partial | Meme template exists; no dedicated meme workflow |
 | 8 | Profile and cover maker | Partial | Templates exist; dedicated sizes and workflow are pending |
