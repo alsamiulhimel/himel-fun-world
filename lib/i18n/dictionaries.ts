@@ -423,6 +423,8 @@ export const dictionaries = {
     infographicMakerDescription: "Design a custom 1080×1920 infographic poster with editable text, emoji and colors.",
     streamOverlayMaker: "Live-stream overlay maker",
     streamOverlayMakerDescription: "Design a custom 1920×1080 stream overlay with editable text, emoji and colors.",
+    certificateMaker: "Certificate maker",
+    certificateMakerDescription: "Design a custom A4-landscape certificate with editable text, emoji and colors.",
   },
   bn: {
     brand: "হিমেল ফান ওয়ার্ল্ড",
@@ -845,6 +847,8 @@ export const dictionaries = {
     infographicMakerDescription: "লেখা, ইমোজি ও রঙ সম্পাদনা করে নিজস্ব 1080×1920 ইনফোগ্রাফিক পোস্টার ডিজাইন করুন।",
     streamOverlayMaker: "লাইভ স্ট্রিম ওভারলে মেকার",
     streamOverlayMakerDescription: "লেখা, ইমোজি ও রঙ সম্পাদনা করে নিজস্ব 1920×1080 লাইভ স্ট্রিম ওভারলে ডিজাইন করুন।",
+    certificateMaker: "সার্টিফিকেট মেকার",
+    certificateMakerDescription: "লেখা, ইমোজি ও রঙ সম্পাদনা করে নিজস্ব A4 ল্যান্ডস্কেপ সার্টিফিকেট ডিজাইন করুন।",
   },
 } as const;
 

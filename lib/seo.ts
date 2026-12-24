@@ -5,6 +5,7 @@ export const PUBLIC_TOOL_PATHS = [
   "/tools/book-cover",
   "/tools/brand-kit",
   "/tools/caption-generator",
+  "/tools/certificate-maker",
   "/tools/color-palette",
   "/tools/currency-converter",
   "/tools/eid-card",

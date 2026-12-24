@@ -29,6 +29,7 @@ describe("site origin and public routes", () => {
     expect(paths).toContain("/tools/slide-maker");
     expect(paths).toContain("/tools/infographic");
     expect(paths).toContain("/tools/stream-overlay");
+    expect(paths).toContain("/tools/certificate-maker");
     expect(paths).toContain("/tools/event-reminders");
     expect(paths).toContain("/tools/youtube-thumbnail");
     expect(paths).toContain("/tools/book-cover");

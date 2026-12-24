@@ -15,6 +15,7 @@ export const SOCIAL_PRESETS = [
   { id: "slide", width: 1920, height: 1080, name: { en: "Slide · 1920×1080", bn: "স্লাইড · 1920×1080" } },
   { id: "infographic", width: 1080, height: 1920, name: { en: "Infographic · 1080×1920", bn: "ইনফোগ্রাফিক · 1080×1920" } },
   { id: "stream-overlay", width: 1920, height: 1080, name: { en: "Stream overlay · 1920×1080", bn: "স্ট্রিম ওভারলে · 1920×1080" } },
+  { id: "certificate", width: 1754, height: 1240, name: { en: "Certificate · 1754×1240", bn: "সার্টিফিকেট · 1754×1240" } },
 ] as const;
 export const SOCIAL_EMOJIS = ["😎", "🎨", "💼", "🚀", "😂", "🌟", "😱", "💍", "🌙", "🕌", "👕", "🔴"] as const;
 

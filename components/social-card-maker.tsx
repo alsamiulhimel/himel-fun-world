@@ -10,10 +10,11 @@ import { createSocialCardDesign, SOCIAL_EMOJIS, SOCIAL_PRESETS, type SocialPrese
 
 const initialInput = { title: "HIMEL", tagline: "প্রফেশনাল ফান ক্রিয়েটর", presetId: "facebook-profile" as SocialPresetId, emoji: "😎", colorId: "midnight" as MemeColorId };
 
-type SocialCardVariant = "profile" | "thumbnail" | "book" | "invitation" | "eid" | "ramadan" | "tshirt" | "slide" | "infographic" | "stream";
+type SocialCardVariant = "profile" | "thumbnail" | "book" | "invitation" | "eid" | "ramadan" | "tshirt" | "slide" | "infographic" | "stream" | "certificate";
 type SocialCardMakerProps = { initialPreset?: SocialPresetId; variant?: SocialCardVariant };
 
 function getInitialInput(presetId: SocialPresetId, variant: SocialCardVariant): typeof initialInput {
+  if (variant === "certificate") return { ...initialInput, presetId, title: "CERTIFICATE OF ACHIEVEMENT", tagline: "Proudly presented to Ayesha Rahman", emoji: "🌟", colorId: "purple" };
   if (variant === "stream") return { ...initialInput, presetId, title: "LIVE WITH HIMEL", tagline: "Funny moments · Every Friday", emoji: "🔴", colorId: "classic" };
   if (variant === "infographic") return { ...initialInput, presetId, title: "YOUR DATA", tagline: "A clear story · One poster", emoji: "🌟", colorId: "purple" };
   if (variant === "slide") return { ...initialInput, presetId, title: "BIG IDEA", tagline: "One clear message · One slide", emoji: "🚀", colorId: "classic" };
@@ -28,9 +29,10 @@ function getInitialInput(presetId: SocialPresetId, variant: SocialCardVariant): 
 
 export function SocialCardMaker({ initialPreset, variant = "profile" }: SocialCardMakerProps) {
   const { t, language } = useLanguage();
-  const defaultPreset = variant === "stream" ? "stream-overlay" : variant === "infographic" ? "infographic" : variant === "slide" ? "slide" : variant === "tshirt" ? "t-shirt" : variant === "thumbnail" ? "youtube-thumbnail" : variant === "book" ? "book-cover" : variant === "invitation" ? "invitation-card" : variant === "eid" ? "eid-card" : variant === "ramadan" ? "ramadan-card" : "facebook-profile";
+  const defaultPreset = variant === "certificate" ? "certificate" : variant === "stream" ? "stream-overlay" : variant === "infographic" ? "infographic" : variant === "slide" ? "slide" : variant === "tshirt" ? "t-shirt" : variant === "thumbnail" ? "youtube-thumbnail" : variant === "book" ? "book-cover" : variant === "invitation" ? "invitation-card" : variant === "eid" ? "eid-card" : variant === "ramadan" ? "ramadan-card" : "facebook-profile";
   const firstInput = getInitialInput(initialPreset ?? defaultPreset, variant);
   const availablePresets = SOCIAL_PRESETS.filter((preset) => {
+    if (variant === "certificate") return preset.id === "certificate";
     if (variant === "stream") return preset.id === "stream-overlay";
     if (variant === "infographic") return preset.id === "infographic";
     if (variant === "slide") return preset.id === "slide";
@@ -40,10 +42,10 @@ export function SocialCardMaker({ initialPreset, variant = "profile" }: SocialCa
     if (variant === "invitation") return preset.id === "invitation-card";
     if (variant === "eid") return preset.id === "eid-card";
     if (variant === "ramadan") return preset.id === "ramadan-card";
-    return preset.id !== "youtube-thumbnail" && preset.id !== "book-cover" && preset.id !== "invitation-card" && preset.id !== "eid-card" && preset.id !== "ramadan-card" && preset.id !== "t-shirt" && preset.id !== "slide" && preset.id !== "infographic" && preset.id !== "stream-overlay";
+    return preset.id !== "youtube-thumbnail" && preset.id !== "book-cover" && preset.id !== "invitation-card" && preset.id !== "eid-card" && preset.id !== "ramadan-card" && preset.id !== "t-shirt" && preset.id !== "slide" && preset.id !== "infographic" && preset.id !== "stream-overlay" && preset.id !== "certificate";
   });
-  const headingKey = variant === "stream" ? "streamOverlayMaker" : variant === "infographic" ? "infographicMaker" : variant === "slide" ? "slideMaker" : variant === "tshirt" ? "tshirtMaker" : variant === "thumbnail" ? "youtubeThumbnailMaker" : variant === "book" ? "bookCoverMaker" : variant === "invitation" ? "invitationMaker" : variant === "eid" ? "eidCardMaker" : variant === "ramadan" ? "ramadanCardMaker" : "profileCoverMaker";
-  const descriptionKey = variant === "stream" ? "streamOverlayMakerDescription" : variant === "infographic" ? "infographicMakerDescription" : variant === "slide" ? "slideMakerDescription" : variant === "tshirt" ? "tshirtMakerDescription" : variant === "thumbnail" ? "youtubeThumbnailMakerDescription" : variant === "book" ? "bookCoverMakerDescription" : variant === "invitation" ? "invitationMakerDescription" : variant === "eid" ? "eidCardMakerDescription" : variant === "ramadan" ? "ramadanCardMakerDescription" : "profileCoverMakerDescription";
+  const headingKey = variant === "certificate" ? "certificateMaker" : variant === "stream" ? "streamOverlayMaker" : variant === "infographic" ? "infographicMaker" : variant === "slide" ? "slideMaker" : variant === "tshirt" ? "tshirtMaker" : variant === "thumbnail" ? "youtubeThumbnailMaker" : variant === "book" ? "bookCoverMaker" : variant === "invitation" ? "invitationMaker" : variant === "eid" ? "eidCardMaker" : variant === "ramadan" ? "ramadanCardMaker" : "profileCoverMaker";
+  const descriptionKey = variant === "certificate" ? "certificateMakerDescription" : variant === "stream" ? "streamOverlayMakerDescription" : variant === "infographic" ? "infographicMakerDescription" : variant === "slide" ? "slideMakerDescription" : variant === "tshirt" ? "tshirtMakerDescription" : variant === "thumbnail" ? "youtubeThumbnailMakerDescription" : variant === "book" ? "bookCoverMakerDescription" : variant === "invitation" ? "invitationMakerDescription" : variant === "eid" ? "eidCardMakerDescription" : variant === "ramadan" ? "ramadanCardMakerDescription" : "profileCoverMakerDescription";
   const [title, setTitle] = useState(firstInput.title);
   const [tagline, setTagline] = useState(firstInput.tagline);
   const [presetId, setPresetId] = useState<SocialPresetId>(firstInput.presetId);

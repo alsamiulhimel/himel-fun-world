@@ -19,6 +19,7 @@ describe("social card presets", () => {
       ["slide", 1920, 1080],
       ["infographic", 1080, 1920],
       ["stream-overlay", 1920, 1080],
+      ["certificate", 1754, 1240],
     ]);
   });
 
