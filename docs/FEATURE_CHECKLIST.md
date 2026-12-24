@@ -4,7 +4,7 @@ Status reflects the live `master` branch only; draft PRs are not counted. `Done`
 
 | # | Feature | Status | Notes |
 |---:|---|---|---|
-| 1 | Beautiful Pinterest-style funny poster | Partial | Funny templates and editor exist; no Pinterest-style feed |
+| 1 | Beautiful Pinterest-style funny poster | Done | Public responsive masonry inspiration feed with 18 original templates, category filters and editor links |
 | 2 | One-click AI auto poster, PNG/JPG, Facebook size | Partial | PNG/JPG export exists; AI generation and Facebook sizing are pending |
 | 3 | Template gallery with categories | Done | 18 original templates and categorized filters |
 | 4 | Canva-style editor with background removal | Partial | Editor exists; background removal is pending |
@@ -82,7 +82,7 @@ Status reflects the live `master` branch only; draft PRs are not counted. `Done`
 | 76 | T-shirt designer | Pending | No apparel designer |
 | 77 | Wedding and invitation cards | Done | Dedicated 1080×1350 invitation workflow with editable names/event details and verified PNG export |
 | 78 | Eid and Ramadan pack | Done | Dedicated 1080×1350 Eid and Ramadan workflows with themed defaults and verified PNG exports |
-| 79 | Ayat and Hadith cards | Pending | Verified content, sources, and card workflow are required |
+| 79 | Ayat and Hadith cards | Pending | Skipped for now: awaiting verified Ayat/Hadith source and Bangla translation usage/attribution terms; no unverified content will be invented or copied |
 | 80 | Dua and Zikr counter | Done | Local target, increment/reset, progress and persistent storage with tests |
 | 81 | Age and BMI calculator | Done | UTC calendar-aware age and BMI categories with unit and browser tests |
 | 82 | Loan and EMI calculator | Done | Reducing-balance EMI, zero-interest handling, totals and validation tests |

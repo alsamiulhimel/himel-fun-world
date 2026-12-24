@@ -276,6 +276,11 @@ export const dictionaries = {
     eidCardMakerDescription: "Create a custom 1080×1350 Eid greeting with editable text, emoji and colors.",
     ramadanCardMaker: "Ramadan card maker",
     ramadanCardMakerDescription: "Create a custom 1080×1350 Ramadan greeting with editable text, emoji and colors.",
+    inspiration: "Inspiration",
+    inspirationTitle: "Poster inspiration feed",
+    inspirationDescription: "Browse original funny posters in a Pinterest-style masonry feed and open them in the editor.",
+    inspirationCategories: "Inspiration categories",
+    useTemplate: "Use template",
   },
   bn: {
     brand: "হিমেল ফান ওয়ার্ল্ড",
@@ -551,6 +556,11 @@ export const dictionaries = {
     eidCardMakerDescription: "লেখা, ইমোজি ও রঙ সম্পাদনা করে নিজস্ব 1080×1350 ঈদের शुभकामना কার্ড তৈরি করুন।",
     ramadanCardMaker: "রমজানের কার্ড মেকার",
     ramadanCardMakerDescription: "লেখা, ইমোজি ও রঙ সম্পাদনা করে নিজস্ব 1080×1350 রমজানের शुभकामना কার্ড তৈরি করুন।",
+    inspiration: "অনুপ্রেরণা",
+    inspirationTitle: "পোস্টার অনুপ্রেরণার ফিড",
+    inspirationDescription: "Pinterest-ধাঁচের মেসনরি ফিডে মৌলিক মজার পোস্টার দেখুন এবং এডিটরে খুলুন।",
+    inspirationCategories: "অনুপ্রেরণার ক্যাটাগরি",
+    useTemplate: "টেমপ্লেট ব্যবহার করুন",
   },
 } as const;
 

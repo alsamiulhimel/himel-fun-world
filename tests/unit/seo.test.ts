@@ -16,6 +16,7 @@ describe("site origin and public routes", () => {
   it("includes public tools and editors but excludes private routes", () => {
     const paths = publicSitePaths([...templates.map((template) => template.id), templates[0].id]);
     expect(new Set(paths).size).toBe(paths.length);
+    expect(paths).toContain("/inspiration");
     expect(paths).toContain("/tools/meme-maker");
     expect(paths).toContain("/tools/youtube-thumbnail");
     expect(paths).toContain("/tools/book-cover");
