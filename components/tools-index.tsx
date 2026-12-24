@@ -11,6 +11,7 @@ export function ToolsIndex() {
       <div className="tools-grid">
         <Link className="tool-link-card" href="/tools/password-generator"><span aria-hidden="true">🔐</span><div><h2>{t("passwordGenerator")}</h2><p>{t("passwordGeneratorDescription")}</p><strong>{t("open")} →</strong></div></Link>
         <Link className="tool-link-card" href="/tools/age-bmi-calculator"><span aria-hidden="true">🧮</span><div><h2>{t("ageBmiCalculator")}</h2><p>{t("ageBmiDescription")}</p><strong>{t("open")} →</strong></div></Link>
+        <Link className="tool-link-card" href="/tools/emi-calculator"><span aria-hidden="true">💳</span><div><h2>{t("emiCalculator")}</h2><p>{t("emiDescription")}</p><strong>{t("open")} →</strong></div></Link>
       </div>
     </main>
   );

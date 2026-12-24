@@ -197,6 +197,10 @@ img { max-width: 100%; }
 .calculator-result strong { font-size: 20px; line-height: 1.5; }
 .calculator-card > .form-error { margin-top: 16px; }
 .calculator-card .tool-note { font-size: 11px; }
+.emi-card { max-width: 720px; margin: 0 auto; }
+.emi-results { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.emi-results > div { display: grid; gap: 7px; min-width: 0; }
+.emi-results strong { font-size: 17px; overflow-wrap: anywhere; }
 
 @media (min-width: 1500px) {
   .hero { padding-left: 20px; padding-right: 20px; }
@@ -268,4 +272,5 @@ img { max-width: 100%; }
   .tool-card h1 { font-size: 27px; }
   .password-options, .tools-grid { grid-template-columns: 1fr; }
   .password-output-row { flex-direction: column; }
+  .emi-results { grid-template-columns: 1fr; }
 }
