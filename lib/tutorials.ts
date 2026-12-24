@@ -100,4 +100,25 @@ export const tutorials = [
       },
     ],
   },
+  {
+    id: "infographic-csv-charts",
+    href: "/tools/infographic",
+    title: { en: "Turn three rows into an infographic", bn: "তিনটি সারি দিয়ে ইনফোগ্রাফিক বানান" },
+    description: { en: "A four-minute guide to paste-only CSV, three chart types and local PNG export.", bn: "পেস্ট-করা CSV, তিন ধরনের চার্ট ও স্থানীয় PNG এক্সপোর্টের চার মিনিটের গাইড।" },
+    minutes: 4,
+    steps: [
+      {
+        title: { en: "Open the infographic maker", bn: "ইনফোগ্রাফিক মেকারটি খুলুন" },
+        body: { en: "Choose Start creating below. The infographic maker opens with an editable title and three example data rows.", bn: "নিচের ‘তৈরি শুরু করুন’ বাটনে ক্লিক করুন। সম্পাদনযোগ্য শিরোনাম ও তিনটি নমুনা ডেটা সারিসহ ইনফোগ্রাফিক মেকারটি খুলবে।" },
+      },
+      {
+        title: { en: "Load CSV and choose a chart", bn: "CSV বসান ও চার্ট বেছে নিন" },
+        body: { en: "Paste exactly three label,value rows with values from 0 to 100 and choose Load CSV into form. Then pick a vertical bar, horizontal bar or line chart.", bn: "০ থেকে ১০০-এর মধ্যে মানসহ ঠিক তিনটি label,value সারি পেস্ট করে CSV ফর্মে বসান বেছে নিন। তারপর উল্লম্ব বার, অনুভূমিক বার বা লাইন চার্ট বাছুন।" },
+      },
+      {
+        title: { en: "Create and download the infographic", bn: "ইনফোগ্রাফিক তৈরি ও ডাউনলোড করুন" },
+        body: { en: "Choose Create design to update the preview, then Download PNG. The 1080×1920 export runs locally and needs no file upload.", bn: "প্রিভিউ আপডেট করতে ডিজাইন তৈরি করুন এবং তারপর PNG ডাউনলোড করুন বেছে নিন। 1080×1920 এক্সপোর্ট স্থানীয়ভাবে হয়, তাই ফাইল আপলোডের প্রয়োজন নেই।" },
+      },
+    ],
+  },
 ] as const satisfies readonly Tutorial[];

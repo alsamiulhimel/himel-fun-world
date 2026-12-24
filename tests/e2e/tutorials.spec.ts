@@ -7,11 +7,12 @@ test("shows an original bilingual editor tutorial from the tools index", async (
   await page.locator('.tool-link-card[href="/tools/tutorials"]').click();
   await expect(page).toHaveURL(/\/tools\/tutorials$/);
   await expect(page.getByRole("heading", { name: "কোর্স ও টিউটোরিয়াল", exact: true })).toBeVisible();
-  await expect(page.locator(".tutorial-card")).toHaveCount(4);
+  await expect(page.locator(".tutorial-card")).toHaveCount(5);
   const firstTutorial = page.locator(".tutorial-card").first();
   const secondTutorial = page.locator(".tutorial-card").nth(1);
   const thirdTutorial = page.locator(".tutorial-card").nth(2);
   const fourthTutorial = page.locator(".tutorial-card").nth(3);
+  const fifthTutorial = page.locator(".tutorial-card").nth(4);
   await expect(firstTutorial.locator(".tutorial-steps li")).toHaveCount(4);
   await expect(firstTutorial.locator(".tutorial-steps h3").first()).toHaveText("funny-face টেমপ্লেটটি খুলুন");
   await expect(firstTutorial.locator(".tutorial-meta")).toContainText("5 মিনিট");
@@ -23,6 +24,9 @@ test("shows an original bilingual editor tutorial from the tools index", async (
   await expect(fourthTutorial.locator("h2")).toHaveText("স্থানীয়ভাবে QR কোড তৈরি করুন");
   await expect(fourthTutorial.locator(".tutorial-steps li")).toHaveCount(3);
   await expect(fourthTutorial.locator(".tutorial-meta")).toContainText("2 মিনিট");
+  await expect(fifthTutorial.locator("h2")).toHaveText("তিনটি সারি দিয়ে ইনফোগ্রাফিক বানান");
+  await expect(fifthTutorial.locator(".tutorial-steps li")).toHaveCount(3);
+  await expect(fifthTutorial.locator(".tutorial-meta")).toContainText("4 মিনিট");
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", "http://127.0.0.1:3000/tools/tutorials");
 
   await page.getByRole("button", { name: "English", exact: true }).click();
@@ -41,5 +45,10 @@ test("shows an original bilingual editor tutorial from the tools index", async (
   await expect(fourthTutorial.locator(".tutorial-steps h3").first()).toHaveText("Open the QR maker");
   await expect(fourthTutorial.locator(".tutorial-steps h3").last()).toHaveText("Download the QR image");
   await expect(fourthTutorial.getByRole("link", { name: /Start creating/ })).toHaveAttribute("href", "/tools/qr-maker");
+  await expect(fifthTutorial.locator("h2")).toHaveText("Turn three rows into an infographic");
+  await expect(fifthTutorial.locator(".tutorial-steps h3").first()).toHaveText("Open the infographic maker");
+  await expect(fifthTutorial.locator(".tutorial-steps h3").nth(1)).toHaveText("Load CSV and choose a chart");
+  await expect(fifthTutorial.locator(".tutorial-steps h3").last()).toHaveText("Create and download the infographic");
+  await expect(fifthTutorial.getByRole("link", { name: /Start creating/ })).toHaveAttribute("href", "/tools/infographic");
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
 });
