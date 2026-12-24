@@ -19,6 +19,7 @@ test("serves a public sitemap and restrictive robots file", async ({ request }) 
   expect(sitemap).toContain("<loc>http://127.0.0.1:3000/tools/stream-overlay</loc>");
   expect(sitemap).toContain("<loc>http://127.0.0.1:3000/tools/certificate-maker</loc>");
   expect(sitemap).toContain("<loc>http://127.0.0.1:3000/tools/cv-maker</loc>");
+  expect(sitemap).toContain("<loc>http://127.0.0.1:3000/tools/invoice-maker</loc>");
   expect(sitemap).toContain("<loc>http://127.0.0.1:3000/tools/event-reminders</loc>");
   expect(sitemap).toContain("<loc>http://127.0.0.1:3000/tools/faq</loc>");
   expect(sitemap).toContain("<loc>http://127.0.0.1:3000/editor/funny-face</loc>");
@@ -96,7 +97,7 @@ test("social design tools expose self-referencing canonical links", async ({ pag
 });
 
 test("document design tools expose self-referencing canonical links", async ({ page }) => {
-  for (const path of ["/tools/book-cover", "/tools/certificate-maker", "/tools/invitation-maker", "/tools/slide-maker", "/tools/t-shirt-design"]) {
+  for (const path of ["/tools/book-cover", "/tools/certificate-maker", "/tools/cv-maker", "/tools/invoice-maker", "/tools/invitation-maker", "/tools/slide-maker", "/tools/t-shirt-design"]) {
     await page.goto(`${path}?utm_source=share`);
     const canonical = page.locator('link[rel="canonical"]');
     await expect(canonical).toHaveCount(1);

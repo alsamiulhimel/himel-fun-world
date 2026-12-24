@@ -20,6 +20,7 @@ export function ToolsIndex() {
         <Link className="tool-link-card" href="/tools/book-cover"><span aria-hidden="true">📕</span><div><h2>{t("bookCoverMaker")}</h2><p>{t("bookCoverMakerDescription")}</p><strong>{t("open")} →</strong></div></Link>
         <Link className="tool-link-card" href="/tools/certificate-maker"><span aria-hidden="true">📜</span><div><h2>{t("certificateMaker")}</h2><p>{t("certificateMakerDescription")}</p><strong>{t("open")} →</strong></div></Link>
         <Link className="tool-link-card" href="/tools/cv-maker"><span aria-hidden="true">📄</span><div><h2>{t("cvMaker")}</h2><p>{t("cvMakerDescription")}</p><strong>{t("open")} →</strong></div></Link>
+        <Link className="tool-link-card" href="/tools/invoice-maker"><span aria-hidden="true">🧾</span><div><h2>{t("invoiceMaker")}</h2><p>{t("invoiceMakerDescription")}</p><strong>{t("open")} →</strong></div></Link>
         <Link className="tool-link-card" href="/tools/invitation-maker"><span aria-hidden="true">💍</span><div><h2>{t("invitationMaker")}</h2><p>{t("invitationMakerDescription")}</p><strong>{t("open")} →</strong></div></Link>
         <Link className="tool-link-card" href="/tools/eid-card"><span aria-hidden="true">🌙</span><div><h2>{t("eidCardMaker")}</h2><p>{t("eidCardMakerDescription")}</p><strong>{t("open")} →</strong></div></Link>
         <Link className="tool-link-card" href="/tools/ramadan-card"><span aria-hidden="true">🕌</span><div><h2>{t("ramadanCardMaker")}</h2><p>{t("ramadanCardMakerDescription")}</p><strong>{t("open")} →</strong></div></Link>

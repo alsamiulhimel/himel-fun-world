@@ -508,6 +508,11 @@ img { max-width: 100%; }
 .stream-guides { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
 .stream-guides::before { content: ""; position: absolute; inset: 5%; border: 2px dashed #ffd60a; }
 .stream-guides::after { content: ""; position: absolute; inset: 10%; border: 2px solid rgb(255 255 255 / 85%); }
+.invoice-item-fields { min-width: 0; margin: 0; padding: 14px; display: grid; gap: 12px; border: 1px solid var(--line); border-radius: 12px; }
+.invoice-item-fields legend { padding: 0 6px; font-size: 12px; font-weight: 800; }
+.invoice-item-row { display: grid; grid-template-columns: minmax(0, 1fr) 72px 110px; gap: 8px; align-items: end; }
+.invoice-item-row .field-label { min-width: 0; font-size: 11px; }
+.invoice-item-row input { width: 100%; min-width: 0; }
 .meme-dirty { color: var(--muted); font-size: 12px; }
 .meme-downloads { display: flex; justify-content: center; gap: 12px; margin-top: 20px; }
 .theme-button { display: inline-flex; align-items: center; gap: 6px; }
@@ -709,24 +714,32 @@ img { max-width: 100%; }
   .pwa-install-banner .button { width: 100%; }
 }
 
+@media (max-width: 600px) {
+  .invoice-item-row { grid-template-columns: 1fr 1fr; }
+  .invoice-item-description { grid-column: 1 / -1; }
+}
+
 @media print {
   @page { size: A4 landscape; margin: 0; }
   @page cv { size: A4 portrait; margin: 0; }
-  body:has(.certificate-page, .cv-page) { background: #ffffff; }
+  @page invoice { size: A4 portrait; margin: 0; }
+  body:has(.certificate-page, .cv-page, .invoice-page) { background: #ffffff; }
   body:has(.cv-page) { page: cv; }
-  body:has(.certificate-page, .cv-page) .site-header,
-  body:has(.certificate-page, .cv-page) .site-footer,
-  body:has(.certificate-page, .cv-page) .pwa-install-banner,
-  body:has(.certificate-page, .cv-page) .page-heading,
-  body:has(.certificate-page, .cv-page) .meme-controls,
-  body:has(.certificate-page, .cv-page) .social-preview > h2,
-  body:has(.certificate-page, .cv-page) .meme-downloads,
-  body:has(.certificate-page, .cv-page) .meme-dirty { display: none !important; }
-  body:has(.certificate-page, .cv-page) .certificate-page,
-  body:has(.certificate-page, .cv-page) .cv-page { max-width: none; min-height: 0; margin: 0; padding: 0; }
-  body:has(.certificate-page, .cv-page) .meme-builder { display: block; }
-  body:has(.certificate-page, .cv-page) .social-preview { max-width: none; margin: 0; padding: 0; border: 0; border-radius: 0; box-shadow: none; background: #ffffff; }
-  body:has(.certificate-page, .cv-page) .social-preview .poster-outer { width: 100%; box-shadow: none; }
-  body:has(.cv-page) .social-preview .poster-outer { width: 210mm; height: 296.8mm; overflow: hidden; }
-  body:has(.certificate-page, .cv-page) .poster-canvas { transform: scale(.6395) !important; transform-origin: left top; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body:has(.invoice-page) { page: invoice; }
+  body:has(.certificate-page, .cv-page, .invoice-page) .site-header,
+  body:has(.certificate-page, .cv-page, .invoice-page) .site-footer,
+  body:has(.certificate-page, .cv-page, .invoice-page) .pwa-install-banner,
+  body:has(.certificate-page, .cv-page, .invoice-page) .page-heading,
+  body:has(.certificate-page, .cv-page, .invoice-page) .meme-controls,
+  body:has(.certificate-page, .cv-page, .invoice-page) .social-preview > h2,
+  body:has(.certificate-page, .cv-page, .invoice-page) .meme-downloads,
+  body:has(.certificate-page, .cv-page, .invoice-page) .meme-dirty { display: none !important; }
+  body:has(.certificate-page, .cv-page, .invoice-page) .certificate-page,
+  body:has(.certificate-page, .cv-page, .invoice-page) .cv-page,
+  body:has(.certificate-page, .cv-page, .invoice-page) .invoice-page { max-width: none; min-height: 0; margin: 0; padding: 0; }
+  body:has(.certificate-page, .cv-page, .invoice-page) .meme-builder { display: block; }
+  body:has(.certificate-page, .cv-page, .invoice-page) .social-preview { max-width: none; margin: 0; padding: 0; border: 0; border-radius: 0; box-shadow: none; background: #ffffff; }
+  body:has(.certificate-page, .cv-page, .invoice-page) .social-preview .poster-outer { width: 100%; box-shadow: none; }
+  body:has(.cv-page, .invoice-page) .social-preview .poster-outer { width: 210mm; height: 296.8mm; overflow: hidden; }
+  body:has(.certificate-page, .cv-page, .invoice-page) .poster-canvas { transform: scale(.6395) !important; transform-origin: left top; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }

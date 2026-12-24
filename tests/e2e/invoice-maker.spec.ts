@@ -1,0 +1,110 @@
+import { readFileSync } from "node:fs";
+import { test, expect } from "@playwright/test";
+
+test("creates and downloads an exact A4-portrait invoice with calculated totals", async ({ page }) => {
+  await page.route("**/api/auth/me", (route) => route.fulfill({ contentType: "application/json", body: JSON.stringify({ user: null }) }));
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/tools");
+  await page.locator('.tool-link-card[href="/tools/invoice-maker"]').click();
+  await expect(page).toHaveURL(/\/tools\/invoice-maker$/);
+  await expect(page.getByRole("heading", { name: "ইনভয়েস মেকার", exact: true })).toBeVisible();
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", "http://127.0.0.1:3000/tools/invoice-maker");
+  const printButton = page.getByRole("button", { name: "প্রিন্ট / PDF সংরক্ষণ", exact: true });
+
+  await page.getByLabel("ইনভয়েস নম্বর", { exact: true }).fill("INV-42");
+  await page.getByLabel("ইনভয়েসের তারিখ", { exact: true }).fill("2026-02-28");
+  await page.getByRole("textbox", { name: "আপনার ব্যবসা ও ঠিকানা", exact: true }).fill("আমার ব্যবসা\nঢাকা");
+  await page.getByRole("textbox", { name: "গ্রাহক ও ঠিকানা", exact: true }).fill("আমার গ্রাহক\nচট্টগ্রাম");
+  await page.getByRole("textbox", { name: "পণ্যের বিবরণ 1", exact: true }).fill("লোগো ডিজাইন");
+  await page.getByRole("textbox", { name: "পরিমাণ 1", exact: true }).fill("2");
+  await page.getByRole("textbox", { name: "একক মূল্য (BDT) 1", exact: true }).fill("1500.50");
+  await page.getByRole("textbox", { name: "পণ্যের বিবরণ 2", exact: true }).fill("ব্যানার");
+  await page.getByRole("textbox", { name: "পরিমাণ 2", exact: true }).fill("1");
+  await page.getByRole("textbox", { name: "একক মূল্য (BDT) 2", exact: true }).fill("499.50");
+  await expect(printButton).toBeDisabled();
+  await page.getByRole("button", { name: "ইনভয়েস তৈরি করুন", exact: true }).click();
+  await expect(printButton).toBeEnabled();
+  await expect(page.locator('[data-element-id="invoice-number"]')).toHaveText("INV-42");
+  await expect(page.locator('[data-element-id="invoice-date"]')).toHaveText("তারিখ: 2026-02-28");
+  await expect(page.locator('[data-element-id="invoice-seller"]')).toHaveText("আমার ব্যবসা\nঢাকা");
+  await expect(page.locator('[data-element-id="invoice-customer"]')).toHaveText("আমার গ্রাহক\nচট্টগ্রাম");
+  await expect(page.locator('[data-element-id="invoice-item-total-0"]')).toHaveText("BDT 3001.00");
+  await expect(page.locator('[data-element-id="invoice-item-total-1"]')).toHaveText("BDT 499.50");
+  await expect(page.locator('[data-element-id="invoice-subtotal"]')).toHaveText("BDT 3500.50");
+  await expect(page.locator('[data-element-id="invoice-total"]')).toHaveText("BDT 3500.50");
+  await expect(page.locator('[data-element-id="invoice-item-description-2"]')).toHaveCount(0);
+
+  await page.evaluate(() => {
+    window.print = () => { document.documentElement.dataset.printInvoked = "true"; };
+  });
+  await printButton.click();
+  expect(await page.evaluate(() => document.documentElement.dataset.printInvoked)).toBe("true");
+
+  const downloadPromise = page.waitForEvent("download");
+  await page.getByRole("button", { name: "PNG ডাউনলোড", exact: true }).click();
+  const download = await downloadPromise;
+  expect(download.suggestedFilename()).toBe("himel-invoice.png");
+  const path = await download.path();
+  expect(path).not.toBeNull();
+  const png = readFileSync(path!);
+  expect(png.readUInt32BE(16)).toBe(1240);
+  expect(png.readUInt32BE(20)).toBe(1754);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+
+  await page.getByRole("button", { name: "English", exact: true }).click();
+  await expect(page.getByRole("heading", { name: "Invoice maker", exact: true })).toBeVisible();
+  await expect(page.getByLabel("Invoice number", { exact: true })).toHaveValue("INV-42");
+  await expect(page.getByRole("textbox", { name: "Item description 1", exact: true })).toHaveValue("লোগো ডিজাইন");
+  await expect(page.getByRole("button", { name: "Print / Save PDF", exact: true })).toBeVisible();
+});
+
+test("prints only the invoice as one A4-portrait PDF", async ({ page }) => {
+  await page.route("**/api/auth/me", (route) => route.fulfill({ contentType: "application/json", body: JSON.stringify({ user: null }) }));
+  await page.goto("/tools/invoice-maker");
+  await page.getByLabel("ইনভয়েস নম্বর", { exact: true }).fill("PRINT-READY-42");
+  await page.getByRole("button", { name: "ইনভয়েস তৈরি করুন", exact: true }).click();
+  await page.emulateMedia({ media: "print" });
+  await expect(page.locator(".site-header")).toBeHidden();
+  await expect(page.locator(".site-footer")).toBeHidden();
+  await expect(page.locator(".meme-controls")).toBeHidden();
+  await expect(page.locator(".meme-downloads")).toBeHidden();
+  await expect(page.locator(".social-preview > h2")).toBeHidden();
+  await expect(page.locator(".social-preview")).toBeVisible();
+  await expect(page.locator('[data-element-id="invoice-number"]')).toHaveText("PRINT-READY-42");
+  await expect(page.locator('[data-element-id="invoice-seller"]')).toBeVisible();
+  await expect(page.locator('[data-element-id="invoice-customer"]')).toBeVisible();
+  await expect(page.locator('[data-element-id="invoice-item-description-0"]')).toBeVisible();
+  await expect(page.locator('[data-element-id="invoice-total"]')).toHaveText("BDT 5000.00");
+
+  const pdf = await page.pdf({ preferCSSPageSize: true, printBackground: true });
+  expect(pdf.subarray(0, 5).toString()).toBe("%PDF-");
+  const source = pdf.toString("latin1");
+  expect(source.match(/\/Type\s*\/Page\b/g) ?? []).toHaveLength(1);
+  const mediaBoxes = [...source.matchAll(/\/MediaBox\s*\[\s*0\s+0\s+([\d.]+)\s+([\d.]+)\s*\]/g)];
+  expect(mediaBoxes).toHaveLength(1);
+  const width = Number(mediaBoxes[0][1]);
+  const height = Number(mediaBoxes[0][2]);
+  expect(width).toBeLessThan(height);
+  expect(Math.abs(width - 595.28)).toBeLessThan(2);
+  expect(Math.abs(height - 841.89)).toBeLessThan(2);
+});
+
+test("rejects invalid line items without replacing the last valid preview", async ({ page }) => {
+  await page.route("**/api/auth/me", (route) => route.fulfill({ contentType: "application/json", body: JSON.stringify({ user: null }) }));
+  await page.goto("/tools/invoice-maker");
+  const quantity = page.getByRole("textbox", { name: "পরিমাণ 1", exact: true });
+  const price = page.getByRole("textbox", { name: "একক মূল্য (BDT) 1", exact: true });
+  await expect(page.locator('[data-element-id="invoice-total"]')).toHaveText("BDT 5000.00");
+  await quantity.fill("0");
+  await page.getByRole("button", { name: "ইনভয়েস তৈরি করুন", exact: true }).click();
+  await expect(page.locator(".form-error[role='alert']")).toHaveText("সঠিক পরিমাণ ও দশমিকের পর সর্বোচ্চ দুই ঘরসহ এক থেকে তিনটি সম্পূর্ণ পণ্য যোগ করুন");
+  await expect(page.getByRole("button", { name: "PNG ডাউনলোড", exact: true })).toBeDisabled();
+  await expect(page.locator('[data-element-id="invoice-total"]')).toHaveText("BDT 5000.00");
+
+  await quantity.fill("2");
+  await price.fill("0.001");
+  await page.getByRole("button", { name: "ইনভয়েস তৈরি করুন", exact: true }).click();
+  await expect(page.locator(".form-error[role='alert']")).toBeVisible();
+  await expect(page.locator('[data-element-id="invoice-total"]')).toHaveText("BDT 5000.00");
+  await expect(page.getByRole("button", { name: "PNG ডাউনলোড", exact: true })).toBeDisabled();
+});
