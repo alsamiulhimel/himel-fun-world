@@ -12,6 +12,7 @@ export const PUBLIC_TOOL_PATHS = [
   "/tools/eid-card",
   "/tools/emi-calculator",
   "/tools/event-reminders",
+  "/tools/faq",
   "/tools/font-pairing",
   "/tools/image-compressor",
   "/tools/infographic",

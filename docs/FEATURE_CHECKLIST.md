@@ -63,7 +63,7 @@ Status reflects the live `master` branch only; draft PRs are not counted. `Done`
 | 57 | Developer API | Partial | Separate hashed developer keys, one-time plaintext reveal, revocation, management UI/routes and key-only project GET/POST are implemented and tested; migration and live key verification await the owner's DATABASE_URL/configuration and authorized login; no plaintext key generated |
 | 58 | Version history and backup | Pending | No version history or backup module |
 | 59 | Dark mode and fast loading | Partial | Persistent light/dark theme, system fallback and pre-hydration restore tested; production build enforces home first-load JS and total CSS budgets; route-wide budgets and real-device Web Vitals remain pending |
-| 60 | Support chat, FAQ, privacy, and terms | Pending | No support/legal pages or chat |
+| 60 | Support chat, FAQ, privacy, and terms | Partial | Five original bilingual current-product FAQ entries with accessible disclosures, canonical/sitemap coverage and browser tests; support chat and legally reviewed privacy/terms pages remain pending |
 | 61 | AI video maker | Pending | No AI video module |
 | 62 | AI voice | Pending | No AI voice module |
 | 63 | Free music library | Pending | No music library; licenses must be verified |

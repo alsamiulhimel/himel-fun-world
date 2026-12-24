@@ -1,0 +1,32 @@
+import type { Language } from "@/lib/i18n/dictionaries";
+
+type LocalizedText = Record<Language, string>;
+export type FaqEntry = { id: string; question: LocalizedText; answer: LocalizedText };
+
+export const faqEntries = [
+  {
+    id: "account-required",
+    question: { en: "Do I need an account to use the tools?", bn: "টুলগুলো ব্যবহার করতে কি অ্যাকাউন্ট লাগবে?" },
+    answer: { en: "No. Public tools and PNG/JPG downloads work without an account. Saving projects, favorites and developer-key management require login.", bn: "না। পাবলিক টুল ও PNG/JPG ডাউনলোড অ্যাকাউন্ট ছাড়াই কাজ করে। প্রজেক্ট সেভ, ফেভারিট ও ডেভেলপার-কি ব্যবস্থাপনার জন্য লগইন লাগবে।" },
+  },
+  {
+    id: "local-processing",
+    question: { en: "When is design or image data sent to the server?", bn: "কখন ডিজাইন বা ছবির ডেটা সার্ভারে যায়?" },
+    answer: { en: "Many tools render or convert files locally in your browser. Data is sent when you explicitly save a project or, while signed in, upload an image in the editor. Choosing a file for local conversion does not itself upload it.", bn: "অনেক টুল আপনার ব্রাউজারেই ফাইল রেন্ডার বা রূপান্তর করে। আপনি স্পষ্টভাবে প্রজেক্ট সেভ করলে অথবা সাইন-ইন অবস্থায় এডিটরে ছবি আপলোড করলে ডেটা সার্ভারে যায়। স্থানীয় রূপান্তরের জন্য ফাইল বাছাই করলেই তা আপলোড হয় না।" },
+  },
+  {
+    id: "export-formats",
+    question: { en: "Which export formats are available?", bn: "কোন কোন এক্সপোর্ট ফরম্যাট রয়েছে?" },
+    answer: { en: "Poster tools offer PNG and JPG. Certificate and CV makers also support Print / Save PDF. Slide decks export as JSON, and brand kits export as CSS or JSON.", bn: "পোস্টার টুলে PNG ও JPG রয়েছে। সার্টিফিকেট ও সিভি মেকারে Print / Save PDF-ও রয়েছে। স্লাইড ডেক JSON এবং ব্র্যান্ড কিট CSS বা JSON হিসেবে এক্সপোর্ট হয়।" },
+  },
+  {
+    id: "offline-use",
+    question: { en: "Does the site work offline?", bn: "সাইটটি কি অফলাইনে কাজ করে?" },
+    answer: { en: "The service worker uses network-first caching for visited public pages and static assets, with an offline fallback page. Offline editing and background sync are not complete yet.", bn: "সার্ভিস ওয়ার্কার সম্প্রতি দেখা পাবলিক পৃষ্ঠা ও স্ট্যাটিক অ্যাসেটের জন্য নেটওয়ার্ক-ফার্স্ট ক্যাশিং ব্যবহার করে এবং অফলাইন ফলব্যাক পৃষ্ঠা দেখায়। অফলাইন এডিটিং ও ব্যাকগ্রাউন্ড সিঙ্ক এখনো সম্পূর্ণ নয়।" },
+  },
+  {
+    id: "browser-storage",
+    question: { en: "Where are my brand kit, reminders and preferences stored?", bn: "আমার ব্র্যান্ড কিট, রিমাইন্ডার ও পছন্দগুলো কোথায় সংরক্ষিত থাকে?" },
+    answer: { en: "Brand kits, reminders, the Zikr counter, achievements, language and theme use this browser's localStorage. Clearing site data removes them, and they do not sync across devices.", bn: "ব্র্যান্ড কিট, রিমাইন্ডার, জিকির কাউন্টার, অ্যাচিভমেন্ট, ভাষা ও থিম এই ব্রাউজারের localStorage-এ থাকে। সাইট ডেটা মুছলে এগুলোও মুছে যায় এবং ডিভাইসগুলোর মধ্যে সিঙ্ক হয় না।" },
+  },
+] as const satisfies readonly FaqEntry[];
