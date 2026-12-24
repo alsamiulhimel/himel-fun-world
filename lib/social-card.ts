@@ -14,8 +14,9 @@ export const SOCIAL_PRESETS = [
   { id: "t-shirt", width: 1200, height: 1600, name: { en: "T-shirt design · 1200×1600", bn: "টি-শার্ট ডিজাইন · 1200×1600" } },
   { id: "slide", width: 1920, height: 1080, name: { en: "Slide · 1920×1080", bn: "স্লাইড · 1920×1080" } },
   { id: "infographic", width: 1080, height: 1920, name: { en: "Infographic · 1080×1920", bn: "ইনফোগ্রাফিক · 1080×1920" } },
+  { id: "stream-overlay", width: 1920, height: 1080, name: { en: "Stream overlay · 1920×1080", bn: "স্ট্রিম ওভারলে · 1920×1080" } },
 ] as const;
-export const SOCIAL_EMOJIS = ["😎", "🎨", "💼", "🚀", "😂", "🌟", "😱", "💍", "🌙", "🕌", "👕"] as const;
+export const SOCIAL_EMOJIS = ["😎", "🎨", "💼", "🚀", "😂", "🌟", "😱", "💍", "🌙", "🕌", "👕", "🔴"] as const;
 
 export type SocialPresetId = (typeof SOCIAL_PRESETS)[number]["id"];
 export type SocialCardInput = { title: string; tagline: string; presetId: string; emoji: string; colorId: string };

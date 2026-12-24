@@ -18,6 +18,7 @@ describe("social card presets", () => {
       ["t-shirt", 1200, 1600],
       ["slide", 1920, 1080],
       ["infographic", 1080, 1920],
+      ["stream-overlay", 1920, 1080],
     ]);
   });
 
