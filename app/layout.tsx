@@ -1,6 +1,9 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
+import Script from "next/script";
 import { LanguageProvider } from "@/components/language-provider";
+import { ThemeProvider } from "@/components/theme-provider";
+import { themeInitializationScript } from "@/lib/theme";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import "./globals.css";
@@ -17,5 +20,12 @@ export const metadata: Metadata = {
 export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#c1121f" };
 
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
-  return <html lang="bn" data-scroll-behavior="smooth"><body><LanguageProvider><SiteHeader />{children}<SiteFooter /></LanguageProvider></body></html>;
+  return (
+    <html lang="bn" data-scroll-behavior="smooth" data-theme="light" suppressHydrationWarning>
+      <body>
+        <Script id="theme-init" strategy="beforeInteractive" dangerouslySetInnerHTML={{ __html: themeInitializationScript }} />
+        <ThemeProvider><LanguageProvider><SiteHeader />{children}<SiteFooter /></LanguageProvider></ThemeProvider>
+      </body>
+    </html>
+  );
 }

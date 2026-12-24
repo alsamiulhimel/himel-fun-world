@@ -62,7 +62,7 @@ Status reflects the live `master` branch only; draft PRs are not counted. `Done`
 | 56 | Affiliate system | Pending | No affiliate module |
 | 57 | Developer API | Partial | Internal APIs exist; public developer API, auth, and docs are pending |
 | 58 | Version history and backup | Pending | No version history or backup module |
-| 59 | Dark mode and fast loading | Partial | Next.js production build exists; dark mode and performance budget are pending |
+| 59 | Dark mode and fast loading | Partial | Persistent light/dark theme, system fallback and pre-hydration restore tested; performance budget remains pending |
 | 60 | Support chat, FAQ, privacy, and terms | Pending | No support/legal pages or chat |
 | 61 | AI video maker | Pending | No AI video module |
 | 62 | AI voice | Pending | No AI voice module |

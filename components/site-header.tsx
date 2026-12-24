@@ -4,11 +4,13 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { useLanguage } from "@/components/language-provider";
+import { useTheme } from "@/components/theme-provider";
 
 type User = { id: string; name: string; email: string; role: string };
 
 export function SiteHeader() {
   const { t, toggleLanguage } = useLanguage();
+  const { theme, loaded, toggleTheme } = useTheme();
   const pathname = usePathname();
   const router = useRouter();
   const [user, setUser] = useState<User | null>(null);
@@ -40,6 +42,18 @@ export function SiteHeader() {
           {user && <Link href="/dashboard" onClick={() => setOpen(false)}>{t("dashboard")}</Link>}
         </nav>
         <div className="header-actions">
+          <button
+            className="language-button theme-button"
+            type="button"
+            aria-label={theme === "dark" ? t("lightMode") : t("darkMode")}
+            aria-pressed={theme === "dark"}
+            title={theme === "dark" ? t("lightMode") : t("darkMode")}
+            disabled={!loaded}
+            onClick={toggleTheme}
+          >
+            <span aria-hidden="true">{theme === "dark" ? "☀️" : "🌙"}</span>
+            <span className="theme-button-label">{theme === "dark" ? t("lightMode") : t("darkMode")}</span>
+          </button>
           <button className="language-button" type="button" onClick={toggleLanguage}>{t("language")}</button>
           {user ? <button className="button button-ghost" type="button" onClick={logout}>{t("logout")}</button> : <>
             <Link className="login-link" href="/login">{t("login")}</Link>

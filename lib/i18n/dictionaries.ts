@@ -232,6 +232,8 @@ export const dictionaries = {
     hashtags: "Hashtags",
     copyHashtags: "Copy hashtags",
     captionLocalNote: "Captions are generated locally from original templates. No text is sent to an AI or external service.",
+    darkMode: "Dark mode",
+    lightMode: "Light mode",
   },
   bn: {
     brand: "হিমেল ফান ওয়ার্ল্ড",
@@ -463,6 +465,8 @@ export const dictionaries = {
     hashtags: "হ্যাশট্যাগ",
     copyHashtags: "হ্যাশট্যাগ কপি করুন",
     captionLocalNote: "ক্যাপশনগুলো মৌলিক টেমপ্লেট থেকে আপনার ব্রাউজারে তৈরি হয়। কোনো লেখা AI বা বাহ্যিক সার্ভিসে পাঠানো হয় না।",
+    darkMode: "ডার্ক মোড",
+    lightMode: "লাইট মোড",
   },
 } as const;
 
