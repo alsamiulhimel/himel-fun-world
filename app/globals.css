@@ -367,6 +367,21 @@ img { max-width: 100%; }
 :root[data-theme="dark"] .auth-page { background: radial-gradient(circle at 20% 20%, #3b2227, transparent 35%), radial-gradient(circle at 80% 80%, #3b351f, transparent 32%); }
 :root[data-theme="dark"] .editor-stage { background: #17181e; background-image: radial-gradient(#3a333d 1px, transparent 1px); }
 
+.games-grid { max-width: 850px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.game-tag { display: inline-block; margin-bottom: 7px; color: var(--muted); font-size: 10px; font-weight: 800; text-transform: uppercase; }
+.tic-card { max-width: 640px; }
+.tic-scoreboard { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 20px 0; }
+.tic-scoreboard > div { display: grid; gap: 5px; padding: 12px; border-radius: 12px; background: var(--surface-muted); }
+.tic-scoreboard span { color: var(--muted); font-size: 11px; font-weight: 700; }
+.tic-scoreboard strong { font-size: 25px; }
+.tic-status { min-height: 26px; margin: 12px 0; font-size: 18px; font-weight: 850; }
+.tic-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; max-width: 420px; margin: 18px auto 24px; }
+.tic-cell { aspect-ratio: 1; border: 2px solid var(--line); border-radius: 14px; background: var(--surface-soft); color: var(--ink); font-size: 48px; font-weight: 900; }
+.tic-cell:hover:not(:disabled) { border-color: var(--primary); background: var(--surface-muted); }
+.tic-cell:disabled { cursor: default; opacity: 1; }
+.tic-cell.is-winning { border-color: #4c9a62; background: #e9f7ef; color: #237804; }
+.tic-actions { display: flex; justify-content: center; gap: 12px; }
+:root[data-theme="dark"] .tic-cell.is-winning { background: #1d332b; color: #a9dfc8; }
 .inspiration-page { max-width: 1440px; }
 .inspiration-categories { margin-bottom: 26px; }
 .inspiration-feed { columns: 4 260px; column-gap: 20px; }
@@ -475,5 +490,6 @@ img { max-width: 100%; }
   .caption-list li::before { grid-row: 1; }
   .caption-list p, .caption-list small, .caption-list .button { grid-column: 2; }
   .caption-list .button { grid-row: auto; justify-self: start; }
-  .meme-downloads { flex-direction: column; }
+  .meme-downloads, .tic-actions { flex-direction: column; }
+  .tic-cell { font-size: 38px; }
 }

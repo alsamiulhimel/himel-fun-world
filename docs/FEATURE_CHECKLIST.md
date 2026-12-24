@@ -67,7 +67,7 @@ Status reflects the live `master` branch only; draft PRs are not counted. `Done`
 | 61 | AI video maker | Pending | No AI video module |
 | 62 | AI voice | Pending | No AI voice module |
 | 63 | Free music library | Pending | No music library; licenses must be verified |
-| 64 | Game section | Partial | A playable bilingual quiz exists; a broader multi-game section is pending |
+| 64 | Game section | Done | Public game index with bilingual quiz and local two-player tic-tac-toe, including win/draw/score/reset tests |
 | 65 | CV, invoice, and certificate maker | Pending | No document makers |
 | 66 | Courses and tutorials | Pending | No course module |
 | 67 | Freelance job board | Pending | No job board |
