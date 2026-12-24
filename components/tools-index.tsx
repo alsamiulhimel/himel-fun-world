@@ -15,6 +15,7 @@ export function ToolsIndex() {
         <Link className="tool-link-card" href="/tools/book-cover"><span aria-hidden="true">📕</span><div><h2>{t("bookCoverMaker")}</h2><p>{t("bookCoverMakerDescription")}</p><strong>{t("open")} →</strong></div></Link>
         <Link className="tool-link-card" href="/tools/invitation-maker"><span aria-hidden="true">💍</span><div><h2>{t("invitationMaker")}</h2><p>{t("invitationMakerDescription")}</p><strong>{t("open")} →</strong></div></Link>
         <Link className="tool-link-card" href="/tools/eid-card"><span aria-hidden="true">🌙</span><div><h2>{t("eidCardMaker")}</h2><p>{t("eidCardMakerDescription")}</p><strong>{t("open")} →</strong></div></Link>
+        <Link className="tool-link-card" href="/tools/ramadan-card"><span aria-hidden="true">🕌</span><div><h2>{t("ramadanCardMaker")}</h2><p>{t("ramadanCardMakerDescription")}</p><strong>{t("open")} →</strong></div></Link>
         <Link className="tool-link-card" href="/tools/password-generator"><span aria-hidden="true">🔐</span><div><h2>{t("passwordGenerator")}</h2><p>{t("passwordGeneratorDescription")}</p><strong>{t("open")} →</strong></div></Link>
         <Link className="tool-link-card" href="/tools/age-bmi-calculator"><span aria-hidden="true">🧮</span><div><h2>{t("ageBmiCalculator")}</h2><p>{t("ageBmiDescription")}</p><strong>{t("open")} →</strong></div></Link>
         <Link className="tool-link-card" href="/tools/emi-calculator"><span aria-hidden="true">💳</span><div><h2>{t("emiCalculator")}</h2><p>{t("emiDescription")}</p><strong>{t("open")} →</strong></div></Link>

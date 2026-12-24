@@ -274,6 +274,8 @@ export const dictionaries = {
     invitationMakerDescription: "Create a wedding or event invitation at 1080×1350 with editable names and event details.",
     eidCardMaker: "Eid card maker",
     eidCardMakerDescription: "Create a custom 1080×1350 Eid greeting with editable text, emoji and colors.",
+    ramadanCardMaker: "Ramadan card maker",
+    ramadanCardMakerDescription: "Create a custom 1080×1350 Ramadan greeting with editable text, emoji and colors.",
   },
   bn: {
     brand: "হিমেল ফান ওয়ার্ল্ড",
@@ -547,6 +549,8 @@ export const dictionaries = {
     invitationMakerDescription: "নাম ও ইভেন্টের তথ্য সম্পাদনা করে 1080×1350 মাপের বিয়ে বা অনুষ্ঠানের আমন্ত্রণপত্র তৈরি করুন।",
     eidCardMaker: "ঈদের কার্ড মেকার",
     eidCardMakerDescription: "লেখা, ইমোজি ও রঙ সম্পাদনা করে নিজস্ব 1080×1350 ঈদের शुभकामना কার্ড তৈরি করুন।",
+    ramadanCardMaker: "রমজানের কার্ড মেকার",
+    ramadanCardMakerDescription: "লেখা, ইমোজি ও রঙ সম্পাদনা করে নিজস্ব 1080×1350 রমজানের शुभकामना কার্ড তৈরি করুন।",
   },
 } as const;
 

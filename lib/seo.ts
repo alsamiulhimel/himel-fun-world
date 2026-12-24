@@ -16,6 +16,7 @@ export const PUBLIC_TOOL_PATHS = [
   "/tools/profile-cover-maker",
   "/tools/qr-maker",
   "/tools/quiz-game",
+  "/tools/ramadan-card",
   "/tools/youtube-thumbnail",
   "/tools/zikir-counter",
 ] as const;
