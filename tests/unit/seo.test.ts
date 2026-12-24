@@ -26,6 +26,7 @@ describe("site origin and public routes", () => {
     expect(paths).toContain("/tools/brand-kit");
     expect(paths).toContain("/tools/sticker-pack");
     expect(paths).toContain("/tools/t-shirt-design");
+    expect(paths).toContain("/tools/text-to-speech");
     expect(paths).toContain("/tools/slide-maker");
     expect(paths).toContain("/tools/infographic");
     expect(paths).toContain("/tools/stream-overlay");

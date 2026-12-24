@@ -26,6 +26,7 @@ export const PUBLIC_TOOL_PATHS = [
   "/tools/stream-overlay",
   "/tools/slide-maker",
   "/tools/t-shirt-design",
+  "/tools/text-to-speech",
   "/tools/youtube-thumbnail",
   "/tools/zikir-counter",
 ] as const;

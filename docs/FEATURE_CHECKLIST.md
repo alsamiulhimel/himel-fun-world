@@ -43,7 +43,7 @@ Status reflects the live `master` branch only; draft PRs are not counted. `Done`
 | 37 | Upscaler: upscale, colorize, and text behind people | Pending | Verify Apache license and attribution before reuse |
 | 38 | Fizzdoc-style video/photo/sticker/collage tools | Pending | Verify Apache license and attribution before reuse |
 | 39 | Xenkio-style tools | Pending | No Xenkio-style module |
-| 40 | Bangla fonts, TTS, and stickers | Pending | Bangla UI exists; font/TTS/sticker libraries are pending |
+| 40 | Bangla fonts, TTS, and stickers | Partial | Bangla system-font pairings, original PNG stickers and browser-native Bangla/English TTS with rate/voice/stop controls and mocked speech tests exist; device voice packs and audio-file export remain pending |
 | 41 | Jokes and quotes | Done | Twelve original bilingual entries with navigation, wrapping, translation and copy tests; no external feed |
 | 42 | Prayer times and Islamic posters | Partial | Islamic templates exist; prayer times are pending |
 | 43 | Weather | Pending | No weather integration |

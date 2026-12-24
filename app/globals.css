@@ -212,6 +212,14 @@ img { max-width: 100%; }
 .password-output-row .button { flex: 0 0 auto; }
 .tool-card > .form-error { margin-top: 16px; text-align: left; }
 .tool-note { margin: 20px 0 0; padding: 13px; border-radius: 10px; background: #f2f8f1; color: #356859; font-size: 12px; line-height: 1.6; }
+.speech-card { max-width: 760px; }
+.speech-form { display: grid; gap: 18px; text-align: left; }
+.speech-form select { width: 100%; border: 1px solid var(--field-border); border-radius: 10px; padding: 12px; background: var(--surface-soft); color: var(--ink); }
+.speech-rate-row { display: flex; align-items: center; gap: 12px; }
+.speech-rate-row input { width: auto; min-width: 0; flex: 1; accent-color: var(--red); }
+.speech-rate-row output { min-width: 48px; font-weight: 800; text-align: right; }
+.speech-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+.speech-card .content-status { margin-top: 16px; }
 .tools-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
 .tool-link-card { display: flex; gap: 18px; padding: 24px; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; transition: transform .2s, box-shadow .2s; }
 .tool-link-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
