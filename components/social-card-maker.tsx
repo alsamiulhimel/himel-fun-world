@@ -102,7 +102,7 @@ export function SocialCardMaker({ initialPreset, variant = "profile" }: SocialCa
   }
 
   return (
-    <main className="simple-page tool-page meme-page social-card-page">
+    <main className={`simple-page tool-page meme-page social-card-page ${variant === "certificate" ? "certificate-page" : ""}`}>
       <div className="page-heading"><div><span className="eyebrow">{t("freeTools")}</span><h1>{t(headingKey)}</h1><p>{t(descriptionKey)}</p></div></div>
       <div className="meme-builder">
         <section className="tool-card meme-controls">
@@ -141,6 +141,7 @@ export function SocialCardMaker({ initialPreset, variant = "profile" }: SocialCa
           <div className="meme-downloads">
             <button className="button" type="button" disabled={dirty || pending} onClick={() => download("png")}>{t("downloadPng")}</button>
             {variant !== "stream" && <button className="button button-secondary" type="button" disabled={dirty || pending} onClick={() => download("jpg")}>{t("downloadJpg")}</button>}
+            {variant === "certificate" && <button className="button button-secondary" type="button" disabled={dirty || pending} onClick={() => window.print()}>{t("printCertificate")}</button>}
           </div>
         </section>
       </div>

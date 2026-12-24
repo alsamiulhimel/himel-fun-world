@@ -630,3 +630,20 @@ img { max-width: 100%; }
   .font-preview-bangla { font-size: 23px; }
   .tic-cell { font-size: 38px; }
 }
+
+@media print {
+  @page { size: A4 landscape; margin: 0; }
+  body:has(.certificate-page) { background: #ffffff; }
+  body:has(.certificate-page) .site-header,
+  body:has(.certificate-page) .site-footer,
+  body:has(.certificate-page) .page-heading,
+  body:has(.certificate-page) .meme-controls,
+  body:has(.certificate-page) .social-preview > h2,
+  body:has(.certificate-page) .meme-downloads,
+  body:has(.certificate-page) .meme-dirty { display: none !important; }
+  body:has(.certificate-page) .certificate-page { max-width: none; min-height: 0; margin: 0; padding: 0; }
+  body:has(.certificate-page) .meme-builder { display: block; }
+  body:has(.certificate-page) .social-preview { max-width: none; margin: 0; padding: 0; border: 0; border-radius: 0; box-shadow: none; background: #ffffff; }
+  body:has(.certificate-page) .social-preview .poster-outer { width: 100%; box-shadow: none; }
+  body:has(.certificate-page) .poster-canvas { transform: scale(.6395) !important; transform-origin: left top; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
