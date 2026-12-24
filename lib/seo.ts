@@ -6,6 +6,7 @@ export const PUBLIC_TOOL_PATHS = [
   "/tools/caption-generator",
   "/tools/color-palette",
   "/tools/currency-converter",
+  "/tools/eid-card",
   "/tools/emi-calculator",
   "/tools/image-compressor",
   "/tools/invitation-maker",

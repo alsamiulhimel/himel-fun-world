@@ -10,28 +10,30 @@ import { createSocialCardDesign, SOCIAL_EMOJIS, SOCIAL_PRESETS, type SocialPrese
 
 const initialInput = { title: "HIMEL", tagline: "প্রফেশনাল ফান ক্রিয়েটর", presetId: "facebook-profile" as SocialPresetId, emoji: "😎", colorId: "midnight" as MemeColorId };
 
-type SocialCardVariant = "profile" | "thumbnail" | "book" | "invitation";
+type SocialCardVariant = "profile" | "thumbnail" | "book" | "invitation" | "eid";
 type SocialCardMakerProps = { initialPreset?: SocialPresetId; variant?: SocialCardVariant };
 
 function getInitialInput(presetId: SocialPresetId, variant: SocialCardVariant): typeof initialInput {
   if (variant === "thumbnail") return { ...initialInput, presetId, title: "I TRIED THIS!", tagline: "You won't believe the result", emoji: "😱", colorId: "classic" };
   if (variant === "book") return { ...initialInput, presetId, title: "THE LAST LAUGH", tagline: "A novel by Himel", emoji: "🌟", colorId: "purple" };
   if (variant === "invitation") return { ...initialInput, presetId, title: "Ayesha & Rahim", tagline: "12 December 2027 · Dhaka", emoji: "💍", colorId: "purple" };
+  if (variant === "eid") return { ...initialInput, presetId, title: "EID MUBARAK", tagline: "Joy, peace and togetherness", emoji: "🌙", colorId: "forest" };
   return { ...initialInput, presetId };
 }
 
 export function SocialCardMaker({ initialPreset, variant = "profile" }: SocialCardMakerProps) {
   const { t, language } = useLanguage();
-  const defaultPreset = variant === "thumbnail" ? "youtube-thumbnail" : variant === "book" ? "book-cover" : variant === "invitation" ? "invitation-card" : "facebook-profile";
+  const defaultPreset = variant === "thumbnail" ? "youtube-thumbnail" : variant === "book" ? "book-cover" : variant === "invitation" ? "invitation-card" : variant === "eid" ? "eid-card" : "facebook-profile";
   const firstInput = getInitialInput(initialPreset ?? defaultPreset, variant);
   const availablePresets = SOCIAL_PRESETS.filter((preset) => {
     if (variant === "thumbnail") return preset.id === "youtube-thumbnail";
     if (variant === "book") return preset.id === "book-cover";
     if (variant === "invitation") return preset.id === "invitation-card";
-    return preset.id !== "youtube-thumbnail" && preset.id !== "book-cover" && preset.id !== "invitation-card";
+    if (variant === "eid") return preset.id === "eid-card";
+    return preset.id !== "youtube-thumbnail" && preset.id !== "book-cover" && preset.id !== "invitation-card" && preset.id !== "eid-card";
   });
-  const headingKey = variant === "thumbnail" ? "youtubeThumbnailMaker" : variant === "book" ? "bookCoverMaker" : variant === "invitation" ? "invitationMaker" : "profileCoverMaker";
-  const descriptionKey = variant === "thumbnail" ? "youtubeThumbnailMakerDescription" : variant === "book" ? "bookCoverMakerDescription" : variant === "invitation" ? "invitationMakerDescription" : "profileCoverMakerDescription";
+  const headingKey = variant === "thumbnail" ? "youtubeThumbnailMaker" : variant === "book" ? "bookCoverMaker" : variant === "invitation" ? "invitationMaker" : variant === "eid" ? "eidCardMaker" : "profileCoverMaker";
+  const descriptionKey = variant === "thumbnail" ? "youtubeThumbnailMakerDescription" : variant === "book" ? "bookCoverMakerDescription" : variant === "invitation" ? "invitationMakerDescription" : variant === "eid" ? "eidCardMakerDescription" : "profileCoverMakerDescription";
   const [title, setTitle] = useState(firstInput.title);
   const [tagline, setTagline] = useState(firstInput.tagline);
   const [presetId, setPresetId] = useState<SocialPresetId>(firstInput.presetId);

@@ -81,7 +81,7 @@ Status reflects the live `master` branch only; draft PRs are not counted. `Done`
 | 75 | Book cover maker | Done | Dedicated portrait 1600×2560 book-cover workflow with title/author defaults and verified PNG export |
 | 76 | T-shirt designer | Pending | No apparel designer |
 | 77 | Wedding and invitation cards | Done | Dedicated 1080×1350 invitation workflow with editable names/event details and verified PNG export |
-| 78 | Eid and Ramadan pack | Partial | Eid/Ramadan templates exist; full pack is pending |
+| 78 | Eid and Ramadan pack | Partial | Dedicated 1080×1350 Eid card workflow and export tests added; matching Ramadan workflow remains pending |
 | 79 | Ayat and Hadith cards | Pending | Verified content, sources, and card workflow are required |
 | 80 | Dua and Zikr counter | Done | Local target, increment/reset, progress and persistent storage with tests |
 | 81 | Age and BMI calculator | Done | UTC calendar-aware age and BMI categories with unit and browser tests |
