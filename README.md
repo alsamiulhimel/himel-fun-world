@@ -4,6 +4,16 @@ Bilingual funny poster studio built with Next.js, React, Prisma and PostgreSQL. 
 
 Free tools currently include a dedicated meme maker at `/tools/meme-maker`, exact-size profile/cover design at `/tools/profile-cover-maker`, a 1280×720 YouTube thumbnail maker at `/tools/youtube-thumbnail`, a portrait book-cover maker at `/tools/book-cover`, an invitation card maker at `/tools/invitation-maker`, an Eid card maker at `/tools/eid-card`, a Ramadan card maker at `/tools/ramadan-card`, a local cryptographic password generator at `/tools/password-generator`, age/BMI calculators at `/tools/age-bmi-calculator`, a loan/EMI calculator at `/tools/emi-calculator`, a persistent Dua/Zikr counter at `/tools/zikir-counter`, a color palette generator at `/tools/color-palette`, a system-font and Bangla font-pairing previewer at `/tools/font-pairing`, an image compressor/converter at `/tools/image-compressor`, a bilingual general-knowledge quiz at `/tools/quiz-game`, a local QR code maker at `/tools/qr-maker`, original bilingual jokes/quotes at `/tools/jokes-quotes`, a 13-currency converter at `/tools/currency-converter`, and a local bilingual caption/hashtag generator at `/tools/caption-generator`. The complete 101-point implementation status is tracked in [docs/FEATURE_CHECKLIST.md](docs/FEATURE_CHECKLIST.md); partial and pending points remain open until all their sub-requirements are complete.
 
+## Read-only developer API
+
+Bilingual endpoint documentation is available at `/developers`. API v1 currently exposes public template data without authentication:
+
+- `GET /api/v1/templates` — metadata and dimensions for the full catalog; optional `?category=eid` filtering.
+- `GET /api/v1/templates/:templateId` — one template's metadata and original design JSON.
+- Errors use `invalid_category` (400) and `template_not_found` (404); write methods return 405.
+
+Authenticated and write scopes are not implemented yet. Private projects, assets, favorites and user data are not exposed by these endpoints.
+
 ## Run locally
 
 Requirements: Node.js 22+ and PostgreSQL 15+.

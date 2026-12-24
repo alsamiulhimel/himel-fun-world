@@ -258,6 +258,16 @@ img { max-width: 100%; }
 .palette-swatch:hover { transform: translateY(-3px); }
 .palette-status { color: #237804; font-size: 13px; font-weight: 700; }
 .palette-card > .form-error { margin-top: 16px; text-align: left; }
+.developers-page { max-width: 960px; }
+.developer-readonly-note { margin: 24px 0; text-align: left; }
+.developer-endpoints { display: grid; gap: 16px; }
+.developer-endpoint { display: grid; gap: 10px; margin-top: 16px; padding: 20px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); text-align: left; }
+.developer-endpoint > span { width: fit-content; padding: 4px 8px; border-radius: 6px; background: var(--surface-muted); color: var(--red); font-size: 11px; font-weight: 900; }
+.developer-endpoint h2 { margin: 0; font-size: 18px; overflow-wrap: anywhere; }
+.developer-endpoint p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.6; }
+.developer-endpoint a { width: fit-content; color: var(--red); font-size: 12px; font-weight: 800; }
+.developer-endpoint pre { max-width: 100%; margin: 0; padding: 16px; overflow-x: auto; border-radius: 10px; background: #21181a; color: #fff4d6; font-size: 12px; line-height: 1.65; white-space: pre; }
+.developer-example { margin-top: 24px; }
 .font-pairing-page { max-width: 1120px; }
 .font-pairing-card { max-width: none; }
 .font-sample-label { max-width: 620px; margin: 22px auto; text-align: left; }
