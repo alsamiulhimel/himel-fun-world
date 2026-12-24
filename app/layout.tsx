@@ -14,6 +14,7 @@ export const metadata: Metadata = {
   title: { default: "Himel Fun World · AI Funny Poster Studio", template: "%s" },
   description: "Create funny posters, memes and social media designs in Bangla and English with Himel Fun World.",
   applicationName: "Himel Fun World",
+  appleWebApp: { capable: true, title: "Himel Fun World", statusBarStyle: "default" },
   keywords: ["funny poster", "Bangla poster", "meme maker", "poster editor"],
   openGraph: { title: "Himel Fun World", description: "AI Funny Poster Studio", type: "website", locale: "en_US", alternateLocale: "bn_BD" },
 };
