@@ -12,6 +12,7 @@ export const PUBLIC_TOOL_PATHS = [
   "/tools/event-reminders",
   "/tools/font-pairing",
   "/tools/image-compressor",
+  "/tools/infographic",
   "/tools/invitation-maker",
   "/tools/jokes-quotes",
   "/tools/meme-maker",

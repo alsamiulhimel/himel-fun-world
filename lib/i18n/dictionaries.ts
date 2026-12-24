@@ -419,6 +419,8 @@ export const dictionaries = {
     tshirtMakerDescription: "Create a custom 1200×1600 T-shirt print design with editable text, emoji and colors.",
     slideMaker: "Slide maker",
     slideMakerDescription: "Design a custom 1920×1080 slide with editable text, emoji and colors.",
+    infographicMaker: "Infographic maker",
+    infographicMakerDescription: "Design a custom 1080×1920 infographic poster with editable text, emoji and colors.",
   },
   bn: {
     brand: "হিমেল ফান ওয়ার্ল্ড",
@@ -837,6 +839,8 @@ export const dictionaries = {
     tshirtMakerDescription: "লেখা, ইমোজি ও রঙ সম্পাদনা করে নিজস্ব 1200×1600 টি-শার্ট প্রিন্ট ডিজাইন তৈরি করুন।",
     slideMaker: "স্লাইড মেকার",
     slideMakerDescription: "লেখা, ইমোজি ও রঙ সম্পাদনা করে নিজস্ব 1920×1080 স্লাইড ডিজাইন করুন।",
+    infographicMaker: "ইনফোগ্রাফিক মেকার",
+    infographicMakerDescription: "লেখা, ইমোজি ও রঙ সম্পাদনা করে নিজস্ব 1080×1920 ইনফোগ্রাফিক পোস্টার ডিজাইন করুন।",
   },
 } as const;
 

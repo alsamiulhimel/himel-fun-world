@@ -13,6 +13,7 @@ export const SOCIAL_PRESETS = [
   { id: "ramadan-card", width: 1080, height: 1350, name: { en: "Ramadan card · 1080×1350", bn: "রমজানের কার্ড · 1080×1350" } },
   { id: "t-shirt", width: 1200, height: 1600, name: { en: "T-shirt design · 1200×1600", bn: "টি-শার্ট ডিজাইন · 1200×1600" } },
   { id: "slide", width: 1920, height: 1080, name: { en: "Slide · 1920×1080", bn: "স্লাইড · 1920×1080" } },
+  { id: "infographic", width: 1080, height: 1920, name: { en: "Infographic · 1080×1920", bn: "ইনফোগ্রাফিক · 1080×1920" } },
 ] as const;
 export const SOCIAL_EMOJIS = ["😎", "🎨", "💼", "🚀", "😂", "🌟", "😱", "💍", "🌙", "🕌", "👕"] as const;
 
