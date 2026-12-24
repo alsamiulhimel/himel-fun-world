@@ -235,6 +235,26 @@ img { max-width: 100%; }
 .image-result > div { display: grid; gap: 5px; }
 .image-result span { color: var(--muted); font-size: 12px; overflow-wrap: anywhere; }
 .image-tool-card > .form-error { margin-top: 16px; text-align: left; }
+.quiz-card { max-width: 760px; }
+.quiz-play { display: grid; gap: 20px; text-align: left; }
+.quiz-meta { display: flex; justify-content: space-between; gap: 16px; color: var(--muted); font-size: 13px; font-weight: 800; }
+.quiz-meta p { margin: 0; }
+.quiz-progress { width: 100%; height: 10px; accent-color: var(--primary); }
+.quiz-question { margin: 4px 0; font-size: 22px; line-height: 1.45; }
+.quiz-options { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.quiz-option { min-height: 58px; padding: 13px 16px; border: 2px solid var(--line); border-radius: 12px; background: #fffdfa; color: var(--ink); font: 700 14px/1.4 inherit; cursor: pointer; }
+.quiz-option:hover:not(:disabled) { border-color: var(--primary); transform: translateY(-2px); }
+.quiz-option:disabled { cursor: default; opacity: 0.72; }
+.quiz-option.is-correct { border-color: #237804; background: #edf9e8; color: #185c03; opacity: 1; }
+.quiz-option.is-wrong { border-color: #b42318; background: #fff0ee; color: #8f1d14; opacity: 1; }
+.quiz-feedback { display: grid; justify-items: start; gap: 10px; padding: 16px; border-radius: 12px; background: #f7f2ec; }
+.quiz-feedback p { margin: 0; }
+.answer-correct { color: #237804; font-weight: 800; }
+.answer-wrong { color: #b42318; font-weight: 800; }
+.quiz-result { display: grid; justify-items: center; gap: 12px; padding: 28px 16px; }
+.quiz-result > span { font-size: 54px; }
+.quiz-result h2, .quiz-result p { margin: 0; }
+.quiz-final-score { color: var(--primary); font-size: 48px; font-weight: 900; }
 
 @media (min-width: 1500px) {
   .hero { padding-left: 20px; padding-right: 20px; }
@@ -279,7 +299,7 @@ img { max-width: 100%; }
   .calculator-grid { grid-template-columns: 1fr; }
   .palette-form { grid-template-columns: 1fr 1fr; }
   .palette-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .image-options { grid-template-columns: 1fr; }
+  .image-options, .quiz-options { grid-template-columns: 1fr; }
 }
 @media (max-width: 520px) {
   .header-actions .button-small { display: none; }

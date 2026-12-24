@@ -49,7 +49,7 @@ Status reflects the live `master` branch only; draft PRs are not counted. `Done`
 | 43 | Weather | Pending | No weather integration |
 | 44 | Currency converter | Pending | No rates integration |
 | 45 | Bangla translation | Pending | No translation tool |
-| 46 | Quiz game | Pending | A quiz template is not a playable game |
+| 46 | Quiz game | Done | Five original bilingual questions with answer locking, feedback, scoring and restart tests |
 | 47 | News | Pending | No news integration; sources and licenses must be reviewed |
 | 48 | Crypto prices | Pending | No market-data integration |
 | 49 | Holiday calendar and poster suggestions | Pending | No calendar module |
