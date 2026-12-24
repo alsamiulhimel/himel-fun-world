@@ -12,6 +12,7 @@ test("serves a public sitemap and restrictive robots file", async ({ request }) 
   expect(sitemap).toContain("<loc>http://127.0.0.1:3000/tools/sticker-pack</loc>");
   expect(sitemap).toContain("<loc>http://127.0.0.1:3000/tools/t-shirt-design</loc>");
   expect(sitemap).toContain("<loc>http://127.0.0.1:3000/tools/text-to-speech</loc>");
+  expect(sitemap).toContain("<loc>http://127.0.0.1:3000/tools/tutorials</loc>");
   expect(sitemap).toContain("<loc>http://127.0.0.1:3000/tools/slide-maker</loc>");
   expect(sitemap).toContain("<loc>http://127.0.0.1:3000/tools/infographic</loc>");
   expect(sitemap).toContain("<loc>http://127.0.0.1:3000/tools/stream-overlay</loc>");

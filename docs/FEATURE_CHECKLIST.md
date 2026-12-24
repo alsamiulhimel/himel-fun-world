@@ -69,7 +69,7 @@ Status reflects the live `master` branch only; draft PRs are not counted. `Done`
 | 63 | Free music library | Pending | No music library; licenses must be verified |
 | 64 | Game section | Done | Public game index with bilingual quiz and local two-player tic-tac-toe, including win/draw/score/reset tests |
 | 65 | CV, invoice, and certificate maker | Partial | Dedicated A4-landscape certificate with verified PNG/Print PDF and an A4-portrait 1240×1754 CV with editable name, role, contact, summary, verified PNG and single-page A4-portrait Print / Save PDF; invoice maker and structured CV sections remain pending |
-| 66 | Courses and tutorials | Pending | No course module |
+| 66 | Courses and tutorials | Partial | One original four-step bilingual editor tutorial with tools-index, canonical, sitemap and browser coverage; additional lessons and a full course module remain pending |
 | 67 | Freelance job board | Pending | No job board |
 | 68 | Digital shop | Pending | No shop module |
 | 69 | Live chat community | Pending | No community chat |

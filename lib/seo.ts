@@ -28,6 +28,7 @@ export const PUBLIC_TOOL_PATHS = [
   "/tools/slide-maker",
   "/tools/t-shirt-design",
   "/tools/text-to-speech",
+  "/tools/tutorials",
   "/tools/youtube-thumbnail",
   "/tools/zikir-counter",
 ] as const;
