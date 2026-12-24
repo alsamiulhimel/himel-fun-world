@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useLanguage } from "@/components/language-provider";
+import { recordAchievementEvent } from "@/components/achievement-recorder";
 import { applyTicMove, createTicBoard, getTicStatus, nextTicPlayer, type TicPlayer } from "@/lib/tic-tac-toe";
 
 const initialScores = { X: 0, O: 0, draws: 0 };
@@ -19,8 +20,10 @@ export function TicTacToe() {
     const next = applyTicMove(board, index, player);
     const nextStatus = getTicStatus(next);
     setBoard(next);
-    if (nextStatus.winner) setScores((current) => ({ ...current, [nextStatus.winner!]: current[nextStatus.winner!] + 1 }));
-    else if (nextStatus.draw) setScores((current) => ({ ...current, draws: current.draws + 1 }));
+    if (nextStatus.winner) {
+      setScores((current) => ({ ...current, [nextStatus.winner!]: current[nextStatus.winner!] + 1 }));
+      recordAchievementEvent({ type: "tic-win" });
+    } else if (nextStatus.draw) setScores((current) => ({ ...current, draws: current.draws + 1 }));
     else setPlayer(nextTicPlayer(player));
   }
 

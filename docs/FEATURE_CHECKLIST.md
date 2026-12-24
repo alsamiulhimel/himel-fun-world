@@ -101,7 +101,7 @@ Status reflects the live `master` branch only; draft PRs are not counted. `Done`
 | 95 | Social-media scheduler | Pending | No scheduler |
 | 96 | Trending hashtags | Pending | No hashtag trends integration |
 | 97 | Profile analytics | Pending | No profile analytics |
-| 98 | Badges and achievements | Pending | No achievement module |
+| 98 | Badges and achievements | Done | Five local badges track quiz completion/perfect scores, tic-tac-toe wins and meme exports, with persistent progress, bilingual UI and browser tests |
 | 99 | Bangla, English, Hindi, and Arabic | Partial | Bangla and English exist; Hindi and Arabic are pending |
 | 100 | Offline mode | Pending | No offline data/service-worker support |
 | 101 | Windows exe desktop app, installer, auto-update, and sync | Pending | Tauri app, signed installer, updater, and sync are pending |

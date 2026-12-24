@@ -1,5 +1,5 @@
 export const DEFAULT_SITE_ORIGIN = "http://127.0.0.1:3000";
-export const PUBLIC_STATIC_PATHS = ["/", "/templates", "/inspiration", "/games", "/games/tic-tac-toe", "/tools"] as const;
+export const PUBLIC_STATIC_PATHS = ["/", "/templates", "/inspiration", "/games", "/games/tic-tac-toe", "/achievements", "/tools"] as const;
 export const PUBLIC_TOOL_PATHS = [
   "/tools/age-bmi-calculator",
   "/tools/book-cover",

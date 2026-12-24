@@ -12,6 +12,7 @@ export function GamesIndex() {
         <Link className="tool-link-card" href="/tools/quiz-game"><span aria-hidden="true">🧠</span><div><h2>{t("quizGame")}</h2><p>{t("quizGameDescription")}</p><strong>{t("open")} →</strong></div></Link>
         <Link className="tool-link-card" href="/games/tic-tac-toe"><span aria-hidden="true">❌</span><div><span className="game-tag">{t("twoPlayersLocal")}</span><h2>{t("ticTacToe")}</h2><p>{t("ticTacToeDescription")}</p><strong>{t("open")} →</strong></div></Link>
       </div>
+      <Link className="tool-link-card achievements-entry" href="/achievements"><span aria-hidden="true">🏆</span><div><h2>{t("achievementsTitle")}</h2><p>{t("achievementsDescription")}</p><strong>{t("open")} →</strong></div></Link>
     </main>
   );
 }

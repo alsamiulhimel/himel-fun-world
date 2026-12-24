@@ -3,6 +3,7 @@
 import { useState, type FormEvent } from "react";
 import { Poster } from "@/components/poster";
 import { useLanguage } from "@/components/language-provider";
+import { recordAchievementEvent } from "@/components/achievement-recorder";
 import { downloadBlob, renderPoster } from "@/lib/export-poster";
 import { createMemeDesign, MEME_COLORS, MEME_EMOJIS, validateMemeText, type MemeColorId } from "@/lib/meme";
 import type { PosterDesign } from "@/lib/design";
@@ -52,6 +53,7 @@ export function MemeMaker() {
     try {
       const blob = await renderPoster(design, format);
       downloadBlob(blob, `himel-meme.${format}`);
+      recordAchievementEvent({ type: "meme-export" });
       setMessage(t("memeDownloaded"));
     } catch {
       setMessage("");

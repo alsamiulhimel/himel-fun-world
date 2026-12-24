@@ -382,6 +382,21 @@ img { max-width: 100%; }
 .tic-cell.is-winning { border-color: #4c9a62; background: #e9f7ef; color: #237804; }
 .tic-actions { display: flex; justify-content: center; gap: 12px; }
 :root[data-theme="dark"] .tic-cell.is-winning { background: #1d332b; color: #a9dfc8; }
+.achievements-entry { max-width: 425px; margin-top: 20px; }
+.achievements-card { max-width: 850px; }
+.achievement-summary { display: grid; gap: 10px; margin: 24px 0; padding: 18px; border-radius: 14px; background: var(--surface-muted); text-align: left; }
+.achievement-summary progress { width: 100%; height: 12px; accent-color: var(--primary); }
+.achievements-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; text-align: left; }
+.achievement-card { display: grid; grid-template-columns: auto 1fr; gap: 7px 14px; padding: 18px; border: 2px solid var(--line); border-radius: 14px; background: var(--surface); opacity: .72; }
+.achievement-card.is-unlocked { border-color: #4c9a62; background: #f0f9f1; opacity: 1; }
+.achievement-icon { grid-row: 1 / 5; align-self: center; font-size: 34px; }
+.achievement-card h2 { margin: 0; font-size: 16px; }
+.achievement-card p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.5; }
+.achievement-card small { color: var(--muted); font-weight: 700; }
+.achievement-status { color: var(--muted); font-size: 11px; text-transform: uppercase; }
+.achievement-card.is-unlocked .achievement-status { color: #237804; }
+:root[data-theme="dark"] .achievement-card.is-unlocked { background: #1d332b; }
+:root[data-theme="dark"] .achievement-card.is-unlocked .achievement-status { color: #a9dfc8; }
 .inspiration-page { max-width: 1440px; }
 .inspiration-categories { margin-bottom: 26px; }
 .inspiration-feed { columns: 4 260px; column-gap: 20px; }
@@ -491,5 +506,6 @@ img { max-width: 100%; }
   .caption-list p, .caption-list small, .caption-list .button { grid-column: 2; }
   .caption-list .button { grid-row: auto; justify-self: start; }
   .meme-downloads, .tic-actions { flex-direction: column; }
+  .achievements-grid { grid-template-columns: 1fr; }
   .tic-cell { font-size: 38px; }
 }

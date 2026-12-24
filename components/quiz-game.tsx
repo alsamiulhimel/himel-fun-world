@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useLanguage } from "@/components/language-provider";
+import { recordAchievementEvent } from "@/components/achievement-recorder";
 import { answerQuizQuestion, advanceQuiz, createQuizState, quizPercentage, quizQuestions } from "@/lib/quiz";
 
 export function QuizGame() {
@@ -11,6 +12,12 @@ export function QuizGame() {
 
   function restart() {
     setState(createQuizState());
+  }
+
+  function nextQuestion() {
+    const next = advanceQuiz(state, quizQuestions);
+    setState(next);
+    if (next.finished) recordAchievementEvent({ type: "quiz-complete", percentage: quizPercentage(next.score, quizQuestions.length) });
   }
 
   return (
@@ -65,7 +72,7 @@ export function QuizGame() {
                 <button
                   className="button"
                   type="button"
-                  onClick={() => setState((current) => advanceQuiz(current, quizQuestions))}
+                  onClick={nextQuestion}
                 >
                   {state.questionIndex === quizQuestions.length - 1 ? t("seeResults") : t("nextQuestion")}
                 </button>

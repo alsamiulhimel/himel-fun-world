@@ -5,6 +5,7 @@ test("serves a public sitemap and restrictive robots file", async ({ request }) 
   expect(sitemapResponse.ok()).toBe(true);
   const sitemap = await sitemapResponse.text();
   expect(sitemap).toContain("<loc>http://127.0.0.1:3000/tools/meme-maker</loc>");
+  expect(sitemap).toContain("<loc>http://127.0.0.1:3000/achievements</loc>");
   expect(sitemap).toContain("<loc>http://127.0.0.1:3000/editor/funny-face</loc>");
   expect(sitemap).not.toContain("/dashboard");
   expect(sitemap).not.toContain("/api/");
