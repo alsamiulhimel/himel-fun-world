@@ -17,6 +17,7 @@ test("creates and downloads an exact A4-portrait CV from the tools index", async
   await page.getByRole("textbox", { name: "পদবি ও যোগাযোগ", exact: true }).fill("ডিজাইনার · ঢাকা");
   await page.getByRole("textbox", { name: "পেশাদার সারসংক্ষেপ", exact: true }).fill("আমি মজার ও কার্যকর ডিজাইন তৈরি করি।");
   await page.getByRole("textbox", { name: /^দক্ষতা/ }).fill("React, Node.js\nUI design");
+  await page.getByRole("textbox", { name: /^অভিজ্ঞতা/ }).fill("Senior designer · Acme\n2022–2024 · Studio");
   await expect(printButton).toBeDisabled();
   await page.getByRole("button", { name: "ডিজাইন তৈরি করুন", exact: true }).click();
   await expect(printButton).toBeEnabled();
@@ -25,6 +26,8 @@ test("creates and downloads an exact A4-portrait CV from the tools index", async
   await expect(page.locator('[data-element-id="social-details"]')).toHaveText("আমি মজার ও কার্যকর ডিজাইন তৈরি করি।");
   await expect(page.locator('[data-element-id="social-cv-skills-heading"]')).toHaveText("দক্ষতা");
   expect(await page.locator('[data-element-id="social-cv-skills"]').textContent()).toBe("• React\n• Node.js\n• UI design");
+  await expect(page.locator('[data-element-id="social-cv-experience-heading"]')).toHaveText("অভিজ্ঞতা");
+  expect(await page.locator('[data-element-id="social-cv-experience"]').textContent()).toBe("• Senior designer · Acme\n• 2022–2024 · Studio");
   await page.evaluate(() => {
     window.print = () => { document.documentElement.dataset.printInvoked = "true"; };
   });
@@ -48,6 +51,7 @@ test("creates and downloads an exact A4-portrait CV from the tools index", async
   await expect(page.getByRole("textbox", { name: "Role and contact", exact: true })).toBeVisible();
   await expect(page.getByRole("textbox", { name: "Professional summary", exact: true })).toBeVisible();
   await expect(page.getByRole("textbox", { name: /^Skills/ })).toHaveValue("React, Node.js, UI design");
+  await expect(page.getByRole("textbox", { name: /^Experience/ })).toHaveValue("Senior designer · Acme\n2022–2024 · Studio");
   await expect(page.getByRole("button", { name: "Print / Save PDF", exact: true })).toBeVisible();
 });
 
@@ -67,6 +71,7 @@ test("prints only the CV as one A4-portrait PDF", async ({ page }) => {
   await expect(page.locator('[data-element-id="social-title"]')).toBeVisible();
   await expect(page.locator('[data-element-id="social-details"]')).toBeVisible();
   await expect(page.locator('[data-element-id="social-cv-skills"]')).toBeVisible();
+  await expect(page.locator('[data-element-id="social-cv-experience"]')).toBeVisible();
 
   const pdf = await page.pdf({ preferCSSPageSize: true, printBackground: true });
   expect(pdf.subarray(0, 5).toString()).toBe("%PDF-");
@@ -89,4 +94,14 @@ test("rejects more than five skills without replacing the last valid preview", a
   await expect(page.locator(".form-error[role='alert']")).toHaveText("সর্বোচ্চ পাঁচটি দক্ষতা দিন, প্রতিটি ৪০ অক্ষরের মধ্যে");
   await expect(page.getByRole("button", { name: "PNG ডাউনলোড", exact: true })).toBeDisabled();
   expect(await page.locator('[data-element-id="social-cv-skills"]').textContent()).toBe("• React\n• Node.js\n• UI design");
+});
+
+test("rejects more than three experience entries without replacing the last valid preview", async ({ page }) => {
+  await page.route("**/api/auth/me", (route) => route.fulfill({ contentType: "application/json", body: JSON.stringify({ user: null }) }));
+  await page.goto("/tools/cv-maker");
+  await page.getByRole("textbox", { name: /^অভিজ্ঞতা/ }).fill("One\nTwo\nThree\nFour");
+  await page.getByRole("button", { name: "ডিজাইন তৈরি করুন", exact: true }).click();
+  await expect(page.locator(".form-error[role='alert']")).toHaveText("সর্বোচ্চ তিনটি অভিজ্ঞতার তথ্য দিন, প্রতিটি ৬০ অক্ষরের মধ্যে");
+  await expect(page.getByRole("button", { name: "PNG ডাউনলোড", exact: true })).toBeDisabled();
+  expect(await page.locator('[data-element-id="social-cv-experience"]').textContent()).toBe("• 2024–Present · Freelance designer");
 });

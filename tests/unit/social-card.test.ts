@@ -72,8 +72,8 @@ describe("social card presets", () => {
 });
 
 describe("CV maker", () => {
-  it("creates an A4-portrait layout with normalized name, role, summary and skills", () => {
-    const design = createSocialCardDesign({ ...valid, presetId: "cv", title: "  Ayesha   Rahman ", tagline: "  Product   designer ", details: "  Builds   useful tools. ", skills: " React,  Node.js\nUI design ", skillsLabel: "Skills" });
+  it("creates an A4-portrait layout with normalized name, role, summary, skills and experience", () => {
+    const design = createSocialCardDesign({ ...valid, presetId: "cv", title: "  Ayesha   Rahman ", tagline: "  Product   designer ", details: "  Builds   useful tools. ", skills: " React,  Node.js\nUI design ", skillsLabel: "Skills", experience: "  Senior   designer · Acme\n2022–2024 · Studio ", experienceLabel: "Experience" });
     expect(design.width).toBe(1240);
     expect(design.height).toBe(1754);
     expect(design.elements.find((element) => element.id === "social-title")?.text).toBe("Ayesha Rahman");
@@ -81,6 +81,13 @@ describe("CV maker", () => {
     expect(design.elements.find((element) => element.id === "social-details")?.text).toBe("Builds useful tools.");
     expect(design.elements.find((element) => element.id === "social-cv-skills-heading")?.text).toBe("Skills");
     expect(design.elements.find((element) => element.id === "social-cv-skills")?.text).toBe("• React\n• Node.js\n• UI design");
+    expect(design.elements.find((element) => element.id === "social-cv-experience-heading")?.text).toBe("Experience");
+    expect(design.elements.find((element) => element.id === "social-cv-experience")?.text).toBe("• Senior designer · Acme\n• 2022–2024 · Studio");
+    const skillsElement = design.elements.find((element) => element.id === "social-cv-skills")!;
+    const experienceHeading = design.elements.find((element) => element.id === "social-cv-experience-heading")!;
+    const experienceElement = design.elements.find((element) => element.id === "social-cv-experience")!;
+    expect(skillsElement.y + skillsElement.height / 2).toBeLessThan(experienceHeading.y - experienceHeading.height / 2);
+    expect(experienceElement.y + experienceElement.height / 2).toBeLessThanOrEqual(design.height);
     expect(design.elements.find((element) => element.id === "social-title")!.y).toBeLessThan(design.elements.find((element) => element.id === "social-details")!.y);
     expect(design.elements.some((element) => element.id === "social-cv-divider")).toBe(true);
     const longName = createSocialCardDesign({ ...valid, presetId: "cv", title: "x".repeat(60) });
@@ -99,6 +106,15 @@ describe("CV maker", () => {
     const design = createSocialCardDesign({ ...valid, presetId: "cv", skills: " , \n " });
     expect(design.elements.some((element) => element.id === "social-cv-skills")).toBe(false);
     expect(design.elements.some((element) => element.id === "social-cv-skills-heading")).toBe(false);
+  });
+
+  it("validates up to three experience entries with 60 characters each and omits an empty section", () => {
+    expect(() => createSocialCardDesign({ ...valid, presetId: "cv", experience: "One\nTwo\nThree\nFour" })).toThrow("invalid_cv_experience");
+    expect(() => createSocialCardDesign({ ...valid, presetId: "cv", experience: "x".repeat(61) })).toThrow("invalid_cv_experience");
+    expect(() => createSocialCardDesign({ ...valid, presetId: "cv", experience: ["x".repeat(60), "y".repeat(60), "z".repeat(60)].join("\n") })).toThrow("invalid_cv_experience");
+    const design = createSocialCardDesign({ ...valid, presetId: "cv", experience: " \n " });
+    expect(design.elements.some((element) => element.id === "social-cv-experience")).toBe(false);
+    expect(design.elements.some((element) => element.id === "social-cv-experience-heading")).toBe(false);
   });
 });
 
