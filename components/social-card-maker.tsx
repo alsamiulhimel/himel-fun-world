@@ -17,6 +17,11 @@ function formatChartCsv(chart: readonly SocialChartDatum[]): string {
 
 type SocialCardVariant = "profile" | "thumbnail" | "book" | "invitation" | "eid" | "ramadan" | "tshirt" | "slide" | "infographic" | "stream" | "certificate";
 type SocialCardMakerProps = { initialPreset?: SocialPresetId; variant?: SocialCardVariant };
+type SlideEntry = { input: typeof initialInput; design: PosterDesign };
+
+function copySlideEntry(entry: SlideEntry): SlideEntry {
+  return { input: { ...entry.input }, design: JSON.parse(JSON.stringify(entry.design)) as PosterDesign };
+}
 
 function getInitialInput(presetId: SocialPresetId, variant: SocialCardVariant): typeof initialInput {
   if (variant === "certificate") return { ...initialInput, presetId, title: "CERTIFICATE OF ACHIEVEMENT", tagline: "Proudly presented to Ayesha Rahman", emoji: "🌟", colorId: "purple" };
@@ -60,6 +65,8 @@ export function SocialCardMaker({ initialPreset, variant = "profile" }: SocialCa
   const [chart, setChart] = useState<SocialChartDatum[]>(() => DEFAULT_SOCIAL_CHART.map((datum) => ({ ...datum })));
   const [csvText, setCsvText] = useState(() => formatChartCsv(DEFAULT_SOCIAL_CHART));
   const [design, setDesign] = useState<PosterDesign>(() => createSocialCardDesign(firstInput));
+  const [slides, setSlides] = useState<SlideEntry[]>(() => [{ input: { ...firstInput }, design }]);
+  const [activeSlide, setActiveSlide] = useState(0);
   const [dirty, setDirty] = useState(false);
   const [pending, setPending] = useState(false);
   const [message, setMessage] = useState("");
@@ -94,14 +101,19 @@ export function SocialCardMaker({ initialPreset, variant = "profile" }: SocialCa
     event.preventDefault();
     try {
       const next = createSocialCardDesign({ title, tagline, presetId, emoji, colorId, chart: variant === "infographic" ? chart : undefined });
-      setTitle(next.elements.find((element) => element.id === "social-title")?.text ?? "");
-      setTagline(next.elements.find((element) => element.id === "social-tagline")?.text ?? "");
+      const nextTitle = next.elements.find((element) => element.id === "social-title")?.text ?? "";
+      const nextTagline = next.elements.find((element) => element.id === "social-tagline")?.text ?? "";
+      setTitle(nextTitle);
+      setTagline(nextTagline);
       if (variant === "infographic") {
         const normalizedChart = chart.map((datum, index) => ({ ...datum, label: next.elements.find((element) => element.id === `social-chart-label-${index}`)?.text ?? datum.label }));
         setChart(normalizedChart);
         setCsvText(formatChartCsv(normalizedChart));
       }
       setDesign(next);
+      if (variant === "slide") {
+        setSlides((current) => current.map((entry, index) => index === activeSlide ? { input: { title: nextTitle, tagline: nextTagline, presetId, emoji, colorId }, design: next } : entry));
+      }
       setDirty(false);
       setMessage(t("socialCardReady"));
       setError("");
@@ -134,10 +146,41 @@ export function SocialCardMaker({ initialPreset, variant = "profile" }: SocialCa
     }
   }
 
+  function restoreSlide(entry: SlideEntry) {
+    setTitle(entry.input.title);
+    setTagline(entry.input.tagline);
+    setPresetId(entry.input.presetId);
+    setEmoji(entry.input.emoji);
+    setColorId(entry.input.colorId);
+    setDesign(entry.design);
+    setDirty(false);
+    setMessage("");
+    setError("");
+  }
+
+  function selectSlide(index: number) {
+    if (dirty || pending || index === activeSlide) return;
+    const entry = slides[index];
+    if (!entry) return;
+    setActiveSlide(index);
+    restoreSlide(entry);
+  }
+
+  function duplicateSlide() {
+    if (variant !== "slide" || dirty || pending) return;
+    const entry = slides[activeSlide];
+    if (!entry) return;
+    const copy = copySlideEntry(entry);
+    setSlides((current) => [...current.slice(0, activeSlide + 1), copy, ...current.slice(activeSlide + 1)]);
+    setActiveSlide(activeSlide + 1);
+    restoreSlide(copy);
+    setMessage(t("slideDuplicated"));
+  }
+
   function downloadDeck() {
     if (dirty) return;
     try {
-      const blob = new Blob([serializeSlideDeck([design])], { type: "application/json;charset=utf-8" });
+      const blob = new Blob([serializeSlideDeck(slides.map((entry) => entry.design))], { type: "application/json;charset=utf-8" });
       downloadBlob(blob, "himel-slide-deck.json");
       setMessage(t("slideDeckDownloaded"));
       setError("");
@@ -152,6 +195,10 @@ export function SocialCardMaker({ initialPreset, variant = "profile" }: SocialCa
       <div className="page-heading"><div><span className="eyebrow">{t("freeTools")}</span><h1>{t(headingKey)}</h1><p>{t(descriptionKey)}</p></div></div>
       <div className="meme-builder">
         <section className="tool-card meme-controls">
+          {variant === "slide" && <div className="slide-tabs" role="group" aria-label={t("slideTabs")}>
+            {slides.map((_, index) => <button key={index} className="slide-tab" type="button" aria-pressed={activeSlide === index} disabled={dirty || pending} onClick={() => selectSlide(index)}>{t("slideTab")} {index + 1}</button>)}
+            <button className="slide-tab slide-duplicate" type="button" disabled={dirty || pending} onClick={duplicateSlide}>{t("duplicateSlide")}</button>
+          </div>}
           <form className="meme-form" onSubmit={generate} noValidate>
             <label className="field-label" htmlFor="social-preset">{t("socialPreset")}
               <select id="social-preset" aria-label={t("socialPreset")} value={presetId} onChange={(event) => { setPresetId(event.target.value as SocialPresetId); edit(); }}>

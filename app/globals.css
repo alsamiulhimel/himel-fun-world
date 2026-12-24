@@ -450,6 +450,11 @@ img { max-width: 100%; }
 .meme-builder { display: grid; grid-template-columns: minmax(280px, 380px) minmax(0, 1fr); gap: 24px; align-items: start; }
 .meme-controls, .meme-preview-card { max-width: none; margin: 0; }
 .meme-controls { text-align: left; }
+.slide-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+.slide-tab { min-height: 40px; padding: 8px 12px; border: 1px solid var(--field-border); border-radius: 10px; background: var(--surface-soft); color: var(--ink); font-size: 12px; font-weight: 800; }
+.slide-tab:hover:not(:disabled) { border-color: var(--primary); }
+.slide-tab[aria-pressed="true"] { border-color: var(--button-to); background: var(--button-to); color: #ffffff; }
+.slide-duplicate { margin-left: auto; color: var(--red-dark); }
 .meme-form { display: grid; gap: 16px; }
 .meme-form select { width: 100%; border: 1px solid var(--field-border); border-radius: 10px; padding: 12px; background: var(--surface-soft); color: var(--ink); }
 .meme-controls > .form-error { margin-top: 16px; }
@@ -637,6 +642,7 @@ img { max-width: 100%; }
   .caption-list p, .caption-list small, .caption-list .button { grid-column: 2; }
   .caption-list .button { grid-row: auto; justify-self: start; }
   .meme-downloads, .tic-actions { flex-direction: column; }
+  .slide-duplicate { width: 100%; margin-left: 0; }
   .achievements-grid { grid-template-columns: 1fr; }
   .font-pairing-list { grid-template-columns: 1fr; }
   .reminder-date-row { grid-template-columns: 1fr; }

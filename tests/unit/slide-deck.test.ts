@@ -25,6 +25,16 @@ describe("slide deck export", () => {
     expect(parsed.slides[0].elements.find((element) => element.id === "social-title")?.text).toBe("BIG IDEA");
   });
 
+  it("preserves every slide in deck order with independent design data", () => {
+    const second = createSocialCardDesign({ title: "SECOND IDEA", tagline: "Two slides", presetId: "slide", emoji: "🌟", colorId: "purple" });
+    const deck = createSlideDeck([design, second]);
+    expect(deck.slides).toHaveLength(2);
+    expect(deck.slides.map((slide) => slide.elements.find((element) => element.id === "social-title")?.text)).toEqual(["BIG IDEA", "SECOND IDEA"]);
+    expect(deck.slides[1]).not.toBe(second);
+    deck.slides[1].elements[0].x = -1;
+    expect(second.elements[0].x).not.toBe(-1);
+  });
+
   it("rejects empty decks and non-slide dimensions", () => {
     expect(() => createSlideDeck([])).toThrow("invalid_slide_deck");
     expect(() => createSlideDeck([{ ...design, width: 1080 }])).toThrow("invalid_slide_deck");
