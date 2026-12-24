@@ -97,7 +97,7 @@ Status reflects the live `master` branch only; draft PRs are not counted. `Done`
 | 91 | GIF and sticker packs | Partial | Twelve original Unicode-emoji stickers with bilingual labels and verified transparent 512×512 PNG downloads; GIF animation remains pending |
 | 92 | Audio editor | Pending | No audio editor |
 | 93 | Video compression and Bangla subtitles | Pending | No video/subtitle tool |
-| 94 | Live-stream overlays | Partial | Dedicated 1920×1080 workflow with checkerboard preview, verified transparent RGBA PNG and preview-only safe-zone guides proven absent from export; animated overlays remain pending |
+| 94 | Live-stream overlays | Partial | Dedicated 1920×1080 workflow with checkerboard preview, verified transparent RGBA PNG, preview-only safe-zone guides and an optional reduced-motion-aware brightness-pulse preview proven byte-identical in PNG export; animated export remains pending |
 | 95 | Social-media scheduler | Pending | No scheduler |
 | 96 | Trending hashtags | Pending | No hashtag trends integration |
 | 97 | Profile analytics | Pending | No profile analytics |

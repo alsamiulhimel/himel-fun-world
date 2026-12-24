@@ -64,3 +64,47 @@ test("keeps safe-zone guides preview-only in transparent PNG export", async ({ p
   await expect(page.getByRole("heading", { name: "Live-stream overlay maker", exact: true })).toBeVisible();
   await expect(page.getByRole("checkbox", { name: "Show safe-zone guides (preview only)", exact: true })).not.toBeChecked();
 });
+
+test("animates only the preview, respects reduced motion and keeps PNG bytes identical", async ({ page }) => {
+  await page.route("**/api/auth/me", (route) => route.fulfill({ contentType: "application/json", body: JSON.stringify({ user: null }) }));
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/tools/stream-overlay");
+  const animationToggle = page.getByRole("checkbox", { name: "প্রিভিউ অ্যানিমেট করুন (শুধু প্রিভিউ)", exact: true });
+  const canvas = page.locator(".stream-preview-wrap .poster-canvas");
+  const pngButton = page.getByRole("button", { name: "PNG ডাউনলোড", exact: true });
+  async function downloadPng() {
+    const downloadPromise = page.waitForEvent("download");
+    await pngButton.click();
+    const download = await downloadPromise;
+    const path = await download.path();
+    expect(path).not.toBeNull();
+    return readFileSync(path!);
+  }
+
+  await expect(animationToggle).not.toBeChecked();
+  await expect(canvas).toHaveCSS("animation-name", "none");
+  await expect(pngButton).toBeEnabled();
+  const baseline = await downloadPng();
+  expect(baseline.readUInt32BE(16)).toBe(1920);
+  expect(baseline.readUInt32BE(20)).toBe(1080);
+
+  await animationToggle.check();
+  await expect(page.locator(".stream-preview-wrap")).toHaveClass(/stream-preview-animated/);
+  await expect(canvas).toHaveCSS("animation-name", "stream-preview-pulse");
+  await expect(pngButton).toBeEnabled();
+  const animatedPreview = await downloadPng();
+  expect(animatedPreview.equals(baseline)).toBe(true);
+
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await expect(canvas).toHaveCSS("animation-name", "none");
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await expect(canvas).toHaveCSS("animation-name", "stream-preview-pulse");
+  await animationToggle.uncheck();
+  await expect(canvas).toHaveCSS("animation-name", "none");
+  await expect(page.locator(".stream-preview-wrap")).not.toHaveClass(/stream-preview-animated/);
+
+  await page.getByRole("button", { name: "English", exact: true }).click();
+  await expect(page.getByRole("checkbox", { name: "Animate preview (preview only)", exact: true })).not.toBeChecked();
+  await expect(page.getByText("Adds a gentle brightness pulse to the preview only. PNG export is unchanged; reduced-motion preferences disable the animation.", { exact: true })).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+});

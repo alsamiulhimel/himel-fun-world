@@ -494,6 +494,12 @@ img { max-width: 100%; }
 .meme-preview-card h2 { margin: 0 0 18px; font-size: 20px; }
 .meme-preview-card .poster-outer { box-shadow: var(--shadow); }
 .stream-preview-wrap { position: relative; }
+.stream-preview-options { display: grid; gap: 10px; }
+.stream-preview-animated .poster-canvas { animation: stream-preview-pulse 2.4s ease-in-out infinite alternate; }
+@keyframes stream-preview-pulse { from { filter: brightness(1); } to { filter: brightness(1.25); } }
+@media (prefers-reduced-motion: reduce) {
+  .stream-preview-animated .poster-canvas { animation: none; }
+}
 .stream-guide-toggle { display: flex; align-items: center; gap: 9px; font-size: 12px; font-weight: 700; }
 .stream-guide-toggle input { width: 17px; height: 17px; accent-color: var(--red); }
 .stream-guide-note { margin: 0; color: var(--muted); font-size: 11px; line-height: 1.5; }

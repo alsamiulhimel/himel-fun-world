@@ -87,6 +87,7 @@ export function SocialCardMaker({ initialPreset, variant = "profile" }: SocialCa
   const [emoji, setEmoji] = useState(firstInput.emoji);
   const [colorId, setColorId] = useState<MemeColorId>(firstInput.colorId);
   const [showGuides, setShowGuides] = useState(true);
+  const [animatePreview, setAnimatePreview] = useState(false);
   const [chartType, setChartType] = useState<SocialChartType>("bar");
   const [chart, setChart] = useState<SocialChartDatum[]>(() => DEFAULT_SOCIAL_CHART.map((datum) => ({ ...datum })));
   const [csvText, setCsvText] = useState(() => formatChartCsv(DEFAULT_SOCIAL_CHART));
@@ -376,9 +377,11 @@ export function SocialCardMaker({ initialPreset, variant = "profile" }: SocialCa
               </div>
               <p className="stream-guide-note">{t("infographicChartNote")}</p>
             </fieldset>}
-            {variant === "stream" && <div>
+            {variant === "stream" && <div className="stream-preview-options">
               <label className="stream-guide-toggle"><input type="checkbox" checked={showGuides} onChange={(event) => setShowGuides(event.target.checked)} />{t("streamGuidesLabel")}</label>
               <p className="stream-guide-note">{t("streamGuidesNote")}</p>
+              <label className="stream-guide-toggle"><input type="checkbox" checked={animatePreview} onChange={(event) => setAnimatePreview(event.target.checked)} />{t("streamAnimationLabel")}</label>
+              <p className="stream-guide-note">{t("streamAnimationNote")}</p>
             </div>}
             <button className="button button-full" type="submit" disabled={pending}>{t("createSocialCard")}</button>
           </form>
@@ -388,7 +391,7 @@ export function SocialCardMaker({ initialPreset, variant = "profile" }: SocialCa
         </section>
         <section className="tool-card meme-preview-card social-preview" aria-label={t("socialCardPreview")}>
           <h2>{t("socialCardPreview")}</h2>
-          {variant === "stream" ? <div className="stream-preview-wrap">
+          {variant === "stream" ? <div className={`stream-preview-wrap${animatePreview ? " stream-preview-animated" : ""}`}>
             <Poster design={design} />
             {showGuides && <div className="stream-guides" aria-hidden="true" />}
           </div> : <Poster design={design} />}
