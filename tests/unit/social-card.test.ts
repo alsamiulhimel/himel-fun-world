@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { createSocialCardDesign, DEFAULT_SOCIAL_CHART, SOCIAL_PRESETS } from "@/lib/social-card";
+import { createSocialCardDesign, DEFAULT_SOCIAL_CHART, parseSocialChartCsv, SOCIAL_PRESETS } from "@/lib/social-card";
 
 const valid = { title: "HIMEL", tagline: "Creative creator", presetId: "facebook-profile", emoji: "😎", colorId: "midnight" };
 
@@ -99,5 +99,31 @@ describe("infographic three-bar chart", () => {
     for (const value of [-1, 101, Number.NaN]) {
       expect(() => createSocialCardDesign(input([{ label: "A", value }, validChart[1], validChart[2]]))).toThrow("invalid_social_chart");
     }
+  });
+});
+
+describe("infographic CSV import", () => {
+  it("parses three CRLF rows and normalizes labels and decimal values", () => {
+    expect(parseSocialChartCsv("  Alpha  ,0\r\nBeta,100\r\nGamma,50.5\r\n")).toEqual([
+      { label: "Alpha", value: 0 },
+      { label: "Beta", value: 100 },
+      { label: "Gamma", value: 50.5 },
+    ]);
+  });
+
+  it("rejects malformed rows, headers, extra columns and invalid values", () => {
+    const invalid = [
+      "",
+      "A,1\nB,2",
+      "A,1\nB,2\nC,3\nD,4",
+      "label,value\nB,2\nC,3",
+      "A,1\nB,\nC,3",
+      "A,1\nB,two\nC,3",
+      "A,1\nB,2,extra\nC,3",
+      "\"A,one\",1\nB,2\nC,3",
+      "A,1\nB,-1\nC,3",
+      "A,1\nB,101\nC,3",
+    ];
+    for (const value of invalid) expect(() => parseSocialChartCsv(value)).toThrow("invalid_social_chart");
   });
 });

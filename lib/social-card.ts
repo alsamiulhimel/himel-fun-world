@@ -34,7 +34,7 @@ function normalizedText(value: string, maximum: number, required: boolean): stri
   return text;
 }
 
-function createInfographicChart(chart: readonly SocialChartDatum[] | undefined, width: number, accent: string): PosterElement[] {
+export function normalizeSocialChart(chart: readonly SocialChartDatum[] | undefined): SocialChartDatum[] {
   const data = chart ?? DEFAULT_SOCIAL_CHART;
   if (data.length !== 3) throw new Error("invalid_social_chart");
   const normalized = data.map((datum) => ({
@@ -44,6 +44,25 @@ function createInfographicChart(chart: readonly SocialChartDatum[] | undefined, 
   if (normalized.some((datum) => !datum.label || Array.from(datum.label).length > 12 || !Number.isFinite(datum.value) || datum.value < 0 || datum.value > 100)) {
     throw new Error("invalid_social_chart");
   }
+  return normalized;
+}
+
+export function parseSocialChartCsv(value: string): SocialChartDatum[] {
+  const source = value.trim();
+  const rows = source ? source.split(/\r?\n/) : [];
+  if (rows.length !== 3) throw new Error("invalid_social_chart");
+  const chart = rows.map((row) => {
+    const cells = row.split(",");
+    if (cells.length !== 2 || !cells[0].trim() || !/^-?(?:\d+(?:\.\d+)?|\.\d+)$/.test(cells[1].trim())) {
+      throw new Error("invalid_social_chart");
+    }
+    return { label: cells[0], value: Number(cells[1]) };
+  });
+  return normalizeSocialChart(chart);
+}
+
+function createInfographicChart(chart: readonly SocialChartDatum[] | undefined, width: number, accent: string): PosterElement[] {
+  const normalized = normalizeSocialChart(chart);
   const baselineY = 1750;
   const maximumBarHeight = 260;
   return [

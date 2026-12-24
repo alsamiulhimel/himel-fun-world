@@ -6,9 +6,13 @@ import { useLanguage } from "@/components/language-provider";
 import type { PosterDesign } from "@/lib/design";
 import { downloadBlob, renderPoster } from "@/lib/export-poster";
 import { MEME_COLORS, type MemeColorId } from "@/lib/meme";
-import { createSocialCardDesign, DEFAULT_SOCIAL_CHART, SOCIAL_EMOJIS, SOCIAL_PRESETS, type SocialChartDatum, type SocialPresetId } from "@/lib/social-card";
+import { createSocialCardDesign, DEFAULT_SOCIAL_CHART, parseSocialChartCsv, SOCIAL_EMOJIS, SOCIAL_PRESETS, type SocialChartDatum, type SocialPresetId } from "@/lib/social-card";
 
 const initialInput = { title: "HIMEL", tagline: "প্রফেশনাল ফান ক্রিয়েটর", presetId: "facebook-profile" as SocialPresetId, emoji: "😎", colorId: "midnight" as MemeColorId };
+
+function formatChartCsv(chart: readonly SocialChartDatum[]): string {
+  return chart.map((datum) => `${datum.label},${datum.value}`).join("\n");
+}
 
 type SocialCardVariant = "profile" | "thumbnail" | "book" | "invitation" | "eid" | "ramadan" | "tshirt" | "slide" | "infographic" | "stream" | "certificate";
 type SocialCardMakerProps = { initialPreset?: SocialPresetId; variant?: SocialCardVariant };
@@ -53,6 +57,7 @@ export function SocialCardMaker({ initialPreset, variant = "profile" }: SocialCa
   const [colorId, setColorId] = useState<MemeColorId>(firstInput.colorId);
   const [showGuides, setShowGuides] = useState(true);
   const [chart, setChart] = useState<SocialChartDatum[]>(() => DEFAULT_SOCIAL_CHART.map((datum) => ({ ...datum })));
+  const [csvText, setCsvText] = useState(() => formatChartCsv(DEFAULT_SOCIAL_CHART));
   const [design, setDesign] = useState<PosterDesign>(() => createSocialCardDesign(firstInput));
   const [dirty, setDirty] = useState(false);
   const [pending, setPending] = useState(false);
@@ -70,6 +75,20 @@ export function SocialCardMaker({ initialPreset, variant = "profile" }: SocialCa
     edit();
   }
 
+  function applyCsv() {
+    try {
+      const next = parseSocialChartCsv(csvText);
+      setChart(next);
+      setCsvText(formatChartCsv(next));
+      edit();
+      setMessage(t("infographicCsvLoaded"));
+      setError("");
+    } catch {
+      setMessage("");
+      setError(t("invalidSocialChart"));
+    }
+  }
+
   function generate(event: FormEvent) {
     event.preventDefault();
     try {
@@ -77,7 +96,9 @@ export function SocialCardMaker({ initialPreset, variant = "profile" }: SocialCa
       setTitle(next.elements.find((element) => element.id === "social-title")?.text ?? "");
       setTagline(next.elements.find((element) => element.id === "social-tagline")?.text ?? "");
       if (variant === "infographic") {
-        setChart((current) => current.map((datum, index) => ({ ...datum, label: next.elements.find((element) => element.id === `social-chart-label-${index}`)?.text ?? datum.label })));
+        const normalizedChart = chart.map((datum, index) => ({ ...datum, label: next.elements.find((element) => element.id === `social-chart-label-${index}`)?.text ?? datum.label }));
+        setChart(normalizedChart);
+        setCsvText(formatChartCsv(normalizedChart));
       }
       setDesign(next);
       setDirty(false);
@@ -149,6 +170,13 @@ export function SocialCardMaker({ initialPreset, variant = "profile" }: SocialCa
                   <input aria-label={`${t("infographicChartValue")} ${index + 1}`} type="number" min={0} max={100} step="any" value={Number.isFinite(datum.value) ? datum.value : ""} onChange={(event) => updateChart(index, { value: event.target.valueAsNumber })} required />
                 </label>
               </div>)}
+              <div className="social-csv-fields">
+                <label className="field-label" htmlFor="infographic-csv">{t("infographicCsvLabel")}
+                  <textarea id="infographic-csv" aria-label={t("infographicCsvLabel")} rows={4} maxLength={200} value={csvText} onChange={(event) => { setCsvText(event.target.value); setMessage(""); setError(""); }} />
+                </label>
+                <p className="stream-guide-note">{t("infographicCsvNote")}</p>
+                <button className="button button-secondary" type="button" disabled={pending} onClick={applyCsv}>{t("infographicCsvApply")}</button>
+              </div>
               <p className="stream-guide-note">{t("infographicChartNote")}</p>
             </fieldset>}
             {variant === "stream" && <div>

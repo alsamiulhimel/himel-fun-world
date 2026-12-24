@@ -26,6 +26,7 @@ test("creates and downloads an exact 1080×1920 infographic poster", async ({ pa
   await page.getByRole("button", { name: "English", exact: true }).click();
   await expect(page.getByRole("heading", { name: "Infographic maker", exact: true })).toBeVisible();
   await expect(page.getByRole("textbox", { name: "Chart label 1", exact: true })).toBeVisible();
+  await expect(page.getByRole("textbox", { name: "CSV data (three label,value rows)", exact: true })).toBeVisible();
 });
 
 test("validates and exports a custom three-bar chart", async ({ page }) => {
@@ -55,4 +56,29 @@ test("validates and exports a custom three-bar chart", async ({ page }) => {
   await page.getByRole("button", { name: "ডিজাইন তৈরি করুন", exact: true }).click();
   await expect(page.locator(".form-error[role='alert']")).toHaveText("তিনটি চার্ট লেবেল (১–১২ অক্ষর) এবং ০–১০০ এর মধ্যে মান দিন");
   await expect(page.getByRole("button", { name: "PNG ডাউনলোড", exact: true })).toBeDisabled();
+});
+
+test("loads CSV into the form and preserves the last valid chart on errors", async ({ page }) => {
+  await page.route("**/api/auth/me", (route) => route.fulfill({ contentType: "application/json", body: JSON.stringify({ user: null }) }));
+  await page.goto("/tools/infographic");
+  const csv = page.getByRole("textbox", { name: "CSV ডেটা (তিনটি label,value সারি)", exact: true });
+  const apply = page.getByRole("button", { name: "CSV ফর্মে বসান", exact: true });
+  await csv.fill("Alpha,0\nBeta,100\nGamma,50");
+  await apply.click();
+  await expect(page.locator(".meme-message[role='status']")).toHaveText("CSV ফর্মে বসানো হয়েছে; প্রিভিউ আপডেট করতে ডিজাইন তৈরি করুন");
+  await expect(page.getByRole("textbox", { name: "চার্ট লেবেল 1", exact: true })).toHaveValue("Alpha");
+  await expect(page.getByRole("spinbutton", { name: "চার্ট মান 1", exact: true })).toHaveValue("0");
+  await expect(page.getByRole("button", { name: "PNG ডাউনলোড", exact: true })).toBeDisabled();
+  await page.getByRole("button", { name: "ডিজাইন তৈরি করুন", exact: true }).click();
+  await expect(page.locator('[data-element-id="social-chart-bar-0"]')).toHaveCSS("height", "0px");
+  await expect(page.locator('[data-element-id="social-chart-bar-1"]')).toHaveCSS("height", "260px");
+  await expect(page.locator('[data-element-id="social-chart-bar-2"]')).toHaveCSS("height", "130px");
+  await expect(page.getByRole("button", { name: "PNG ডাউনলোড", exact: true })).toBeEnabled();
+
+  await csv.fill("Only,20");
+  await apply.click();
+  await expect(page.locator(".form-error[role='alert']")).toHaveText("তিনটি চার্ট লেবেল (১–১২ অক্ষর) এবং ০–১০০ এর মধ্যে মান দিন");
+  await expect(page.getByRole("textbox", { name: "চার্ট লেবেল 1", exact: true })).toHaveValue("Alpha");
+  await expect(page.locator('[data-element-id="social-chart-bar-0"]')).toHaveCSS("height", "0px");
+  await expect(page.getByRole("button", { name: "PNG ডাউনলোড", exact: true })).toBeEnabled();
 });

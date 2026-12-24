@@ -77,7 +77,7 @@ Status reflects the live `master` branch only; draft PRs are not counted. `Done`
 | 71 | AI logo maker | Pending | No AI logo module |
 | 72 | YouTube thumbnail maker | Done | Dedicated 1280×720 workflow with themed defaults and verified PNG dimensions/export |
 | 73 | Slide maker | Partial | Dedicated 1920×1080 single-slide text/emoji/color designer with verified PNG export; multi-slide decks, reordering and deck export remain pending |
-| 74 | Infographic maker | Partial | Dedicated 1080×1920 workflow with verified PNG and an editable three-bar chart with validated labels/0–100 values; data imports and additional visualization types remain pending |
+| 74 | Infographic maker | Partial | Dedicated 1080×1920 workflow with verified PNG, an editable validated three-bar chart and strict three-row paste-only CSV import; additional visualization types and file/external data imports remain pending |
 | 75 | Book cover maker | Done | Dedicated portrait 1600×2560 book-cover workflow with title/author defaults and verified PNG export |
 | 76 | T-shirt designer | Done | Dedicated custom text/emoji/color workflow with a locked preset and verified 1200×1600 PNG export; mobile and bilingual tests included |
 | 77 | Wedding and invitation cards | Done | Dedicated 1080×1350 invitation workflow with editable names/event details and verified PNG export |
