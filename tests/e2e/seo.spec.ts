@@ -63,3 +63,13 @@ test("core static pages expose self-referencing canonical links", async ({ page 
     await expect(canonical).toHaveAttribute("href", `http://127.0.0.1:3000${path}`);
   }
 });
+
+test("local utility tools expose self-referencing canonical links", async ({ page }) => {
+  for (const path of ["/tools/qr-maker", "/tools/password-generator", "/tools/color-palette"]) {
+    await page.goto(`${path}?utm_source=share`);
+    const canonical = page.locator('link[rel="canonical"]');
+    await expect(canonical).toHaveCount(1);
+    await expect(canonical).toHaveAttribute("href", `http://127.0.0.1:3000${path}`);
+    await expect(page.locator('link[rel="alternate"][hreflang]')).toHaveCount(0);
+  }
+});
