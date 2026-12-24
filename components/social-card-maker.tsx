@@ -177,6 +177,18 @@ export function SocialCardMaker({ initialPreset, variant = "profile" }: SocialCa
     setMessage(t("slideDuplicated"));
   }
 
+  function deleteSlide() {
+    if (variant !== "slide" || dirty || pending || slides.length <= 1) return;
+    const remaining = slides.filter((_, index) => index !== activeSlide);
+    const nextIndex = Math.min(activeSlide, remaining.length - 1);
+    const nextEntry = remaining[nextIndex];
+    if (!nextEntry) return;
+    setSlides(remaining);
+    setActiveSlide(nextIndex);
+    restoreSlide(nextEntry);
+    setMessage(t("slideDeleted"));
+  }
+
   function downloadDeck() {
     if (dirty) return;
     try {
@@ -198,6 +210,7 @@ export function SocialCardMaker({ initialPreset, variant = "profile" }: SocialCa
           {variant === "slide" && <div className="slide-tabs" role="group" aria-label={t("slideTabs")}>
             {slides.map((_, index) => <button key={index} className="slide-tab" type="button" aria-pressed={activeSlide === index} disabled={dirty || pending} onClick={() => selectSlide(index)}>{t("slideTab")} {index + 1}</button>)}
             <button className="slide-tab slide-duplicate" type="button" disabled={dirty || pending} onClick={duplicateSlide}>{t("duplicateSlide")}</button>
+            <button className="slide-tab slide-delete" type="button" disabled={dirty || pending || slides.length === 1} onClick={deleteSlide}>{t("deleteSlide")}</button>
           </div>}
           <form className="meme-form" onSubmit={generate} noValidate>
             <label className="field-label" htmlFor="social-preset">{t("socialPreset")}

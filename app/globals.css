@@ -455,6 +455,7 @@ img { max-width: 100%; }
 .slide-tab:hover:not(:disabled) { border-color: var(--primary); }
 .slide-tab[aria-pressed="true"] { border-color: var(--button-to); background: var(--button-to); color: #ffffff; }
 .slide-duplicate { margin-left: auto; color: var(--red-dark); }
+.slide-delete { color: #b42318; }
 .meme-form { display: grid; gap: 16px; }
 .meme-form select { width: 100%; border: 1px solid var(--field-border); border-radius: 10px; padding: 12px; background: var(--surface-soft); color: var(--ink); }
 .meme-controls > .form-error { margin-top: 16px; }
@@ -485,6 +486,7 @@ img { max-width: 100%; }
 :root[data-theme="dark"] .button-secondary:hover { background: #4a2a31; }
 :root[data-theme="dark"] .button-ghost:hover { background: var(--surface-soft); }
 :root[data-theme="dark"] .danger-button, :root[data-theme="dark"] .form-error { background: #3b2227; color: #ffb4ab; }
+:root[data-theme="dark"] .slide-delete { color: #ffb4ab; }
 :root[data-theme="dark"] .eyebrow { background: #3a2328; border-color: #6b3841; }
 :root[data-theme="dark"] .auth-emoji, :root[data-theme="dark"] .tool-icon { background: #3b351f; }
 :root[data-theme="dark"] .editor-message, :root[data-theme="dark"] .calculator-result { background: #3b351f; color: #f5d90a; }
@@ -642,7 +644,7 @@ img { max-width: 100%; }
   .caption-list p, .caption-list small, .caption-list .button { grid-column: 2; }
   .caption-list .button { grid-row: auto; justify-self: start; }
   .meme-downloads, .tic-actions { flex-direction: column; }
-  .slide-duplicate { width: 100%; margin-left: 0; }
+  .slide-duplicate, .slide-delete { width: 100%; margin-left: 0; }
   .achievements-grid { grid-template-columns: 1fr; }
   .font-pairing-list { grid-template-columns: 1fr; }
   .reminder-date-row { grid-template-columns: 1fr; }

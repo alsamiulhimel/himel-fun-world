@@ -45,6 +45,7 @@ test("creates a slide and downloads PNG and versioned deck JSON", async ({ page 
   await expect(page.getByRole("heading", { name: "Slide maker", exact: true })).toBeVisible();
   await expect(page.getByRole("button", { name: "Download deck JSON", exact: true })).toBeVisible();
   await expect(page.getByRole("button", { name: "Duplicate slide", exact: true })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Delete slide", exact: true })).toBeVisible();
 });
 
 test("duplicates and selects independent slides and exports the complete deck", async ({ page }) => {
@@ -107,5 +108,55 @@ test("duplicates and selects independent slides and exports the complete deck", 
   const deck = JSON.parse(readFileSync(deckPath!, "utf8"));
   expect(deck.slides).toHaveLength(3);
   expect(deck.slides.map((slide: { elements: { id: string; text?: string }[] }) => slide.elements.find((element) => element.id === "social-title")?.text)).toEqual(["প্রথম স্লাইড", "নতুন দ্বিতীয়", "দ্বিতীয় স্লাইড"]);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+});
+
+test("deletes the active slide safely and keeps at least one slide", async ({ page }) => {
+  await page.route("**/api/auth/me", (route) => route.fulfill({ contentType: "application/json", body: JSON.stringify({ user: null }) }));
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/tools/slide-maker");
+  const titleInput = page.getByLabel("নাম বা শিরোনাম", { exact: true });
+  const createButton = page.getByRole("button", { name: "ডিজাইন তৈরি করুন", exact: true });
+  const duplicateButton = page.getByRole("button", { name: "স্লাইড ডুপ্লিকেট করুন", exact: true });
+  const deleteButton = page.getByRole("button", { name: "স্লাইড মুছে ফেলুন", exact: true });
+  const firstTab = page.getByRole("button", { name: "স্লাইড 1", exact: true });
+  const secondTab = page.getByRole("button", { name: "স্লাইড 2", exact: true });
+  await expect(deleteButton).toBeDisabled();
+
+  await titleInput.fill("First");
+  await createButton.click();
+  await duplicateButton.click();
+  await titleInput.fill("Second");
+  await createButton.click();
+  await duplicateButton.click();
+  await titleInput.fill("Third");
+  await createButton.click();
+  await deleteButton.click();
+  await expect(page.locator(".slide-tab[aria-pressed]")).toHaveCount(2);
+  await expect(secondTab).toHaveAttribute("aria-pressed", "true");
+  await expect(titleInput).toHaveValue("Second");
+  await expect(page.locator(".meme-message[role='status']")).toHaveText("স্লাইড মুছে ফেলা হয়েছে; কাছের বাকি স্লাইডটি নির্বাচিত হয়েছে");
+
+  await firstTab.click();
+  await expect(titleInput).toHaveValue("First");
+  await titleInput.fill("Unsaved change");
+  await expect(deleteButton).toBeDisabled();
+  await createButton.click();
+  await expect(deleteButton).toBeEnabled();
+  await deleteButton.click();
+  await expect(page.locator(".slide-tab[aria-pressed]")).toHaveCount(1);
+  await expect(firstTab).toHaveAttribute("aria-pressed", "true");
+  await expect(titleInput).toHaveValue("Second");
+  await expect(page.locator('[data-element-id="social-title"]')).toHaveText("Second");
+  await expect(deleteButton).toBeDisabled();
+
+  const deckPromise = page.waitForEvent("download");
+  await page.getByRole("button", { name: "ডেক JSON ডাউনলোড", exact: true }).click();
+  const deckDownload = await deckPromise;
+  const deckPath = await deckDownload.path();
+  expect(deckPath).not.toBeNull();
+  const deck = JSON.parse(readFileSync(deckPath!, "utf8"));
+  expect(deck.slides).toHaveLength(1);
+  expect(deck.slides[0].elements.find((element: { id: string }) => element.id === "social-title").text).toBe("Second");
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
 });
