@@ -4,6 +4,7 @@ import { SocialCardMaker } from "@/components/social-card-maker";
 export const metadata: Metadata = {
   title: "YouTube thumbnail maker · Himel Fun World",
   description: "Create a custom 1280×720 YouTube thumbnail and download it as PNG or JPG.",
+  alternates: { canonical: "/tools/youtube-thumbnail" },
 };
 
 export default function YouTubeThumbnailPage() {

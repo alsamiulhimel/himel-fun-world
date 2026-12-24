@@ -83,3 +83,13 @@ test("calculator tools expose self-referencing canonical links", async ({ page }
     await expect(page.locator('link[rel="alternate"][hreflang]')).toHaveCount(0);
   }
 });
+
+test("social design tools expose self-referencing canonical links", async ({ page }) => {
+  for (const path of ["/tools/meme-maker", "/tools/profile-cover-maker", "/tools/youtube-thumbnail"]) {
+    await page.goto(`${path}?utm_source=share`);
+    const canonical = page.locator('link[rel="canonical"]');
+    await expect(canonical).toHaveCount(1);
+    await expect(canonical).toHaveAttribute("href", `http://127.0.0.1:3000${path}`);
+    await expect(page.locator('link[rel="alternate"][hreflang]')).toHaveCount(0);
+  }
+});
