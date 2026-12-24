@@ -459,6 +459,12 @@ export const dictionaries = {
     invalidSpeechText: "Enter 1–500 characters of text",
     invalidSpeechRate: "Choose a speech rate from 0.5 to 2",
     speechLocalNote: "Audio is synthesized by your device and browser. Voice availability and Bangla pronunciation vary; no text or audio is uploaded, and no audio file is exported.",
+    pwaInstall: "Install app",
+    pwaInstallDescription: "Install Himel Fun World for quick access from your device.",
+    pwaInstallAccepted: "Install accepted; follow your browser's instructions.",
+    pwaInstallDismissed: "Install dismissed. You can install later from the browser menu.",
+    pwaInstalled: "Himel Fun World installed.",
+    pwaInstallFailed: "The install prompt could not be opened. Use your browser menu instead.",
   },
   bn: {
     brand: "হিমেল ফান ওয়ার্ল্ড",
@@ -917,6 +923,12 @@ export const dictionaries = {
     invalidSpeechText: "১–৫০০ অক্ষরের মধ্যে লেখা দিন",
     invalidSpeechRate: "০.৫–২ এর মধ্যে স্পিচের গতি বাছুন",
     speechLocalNote: "অডিও আপনার ডিভাইস ও ব্রাউজারেই তৈরি হয়। কণ্ঠের প্রাপ্যতা ও বাংলা উচ্চারণ ডিভাইসভেদে ভিন্ন হতে পারে; কোনো লেখা বা অডিও আপলোড হয় না এবং অডিও ফাইল এক্সপোর্ট হয় না।",
+    pwaInstall: "অ্যাপ ইনস্টল করুন",
+    pwaInstallDescription: "ডিভাইস থেকে দ্রুত খুলতে হিমেল ফান ওয়ার্ল্ড ইনস্টল করুন।",
+    pwaInstallAccepted: "ইনস্টল গৃহীত হয়েছে; ব্রাউজারের নির্দেশ অনুসরণ করুন।",
+    pwaInstallDismissed: "ইনস্টল বাতিল করা হয়েছে। পরে ব্রাউজার মেনু থেকে ইনস্টল করতে পারেন।",
+    pwaInstalled: "হিমেল ফান ওয়ার্ল্ড ইনস্টল হয়েছে।",
+    pwaInstallFailed: "ইনস্টল প্রম্পট খোলা যায়নি। ব্রাউজার মেনু ব্যবহার করুন।",
   },
 } as const;
 

@@ -8,6 +8,7 @@ import { siteOrigin } from "@/lib/seo";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { ServiceWorkerRegister } from "@/components/service-worker-register";
+import { PwaInstall } from "@/components/pwa-install";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -28,7 +29,7 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
       <body>
         <ServiceWorkerRegister />
         <Script id="theme-init" strategy="beforeInteractive" dangerouslySetInnerHTML={{ __html: themeInitializationScript }} />
-        <ThemeProvider><LanguageProvider><SiteHeader />{children}<SiteFooter /></LanguageProvider></ThemeProvider>
+        <ThemeProvider><LanguageProvider><SiteHeader /><PwaInstall />{children}<SiteFooter /></LanguageProvider></ThemeProvider>
       </body>
     </html>
   );
