@@ -1,5 +1,7 @@
+import { readFileSync } from "node:fs";
+import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { publicSitePaths, serializeJsonLd, siteOrigin, websiteJsonLd } from "@/lib/seo";
+import { PUBLIC_TOOL_PATHS, publicSitePaths, serializeJsonLd, siteOrigin, websiteJsonLd } from "@/lib/seo";
 import { templates } from "@/lib/templates";
 
 describe("site origin and public routes", () => {
@@ -48,6 +50,13 @@ describe("site origin and public routes", () => {
     expect(paths).toContain("/tools/ramadan-card");
     expect(paths).toContain(`/editor/${templates[0].id}`);
     expect(paths.some((path) => path.startsWith("/api/") || path === "/dashboard" || path === "/developers/keys" || path === "/offline" || path === "/login" || path === "/register")).toBe(false);
+  });
+
+  it("declares a matching canonical for every public tool page", () => {
+    for (const toolPath of PUBLIC_TOOL_PATHS) {
+      const source = readFileSync(path.join(process.cwd(), "app", toolPath.slice(1), "page.tsx"), "utf8");
+      expect(source, toolPath).toContain(`alternates: { canonical: "${toolPath}" }`);
+    }
   });
 });
 

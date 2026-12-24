@@ -123,3 +123,13 @@ test("local productivity tools expose self-referencing canonical links", async (
     await expect(page.locator('link[rel="alternate"][hreflang]')).toHaveCount(0);
   }
 });
+
+test("remaining public tools expose self-referencing canonical links", async ({ page }) => {
+  for (const path of ["/tools/jokes-quotes", "/tools/quiz-game", "/tools/text-to-speech", "/tools/zikir-counter"]) {
+    await page.goto(`${path}?utm_source=share`);
+    const canonical = page.locator('link[rel="canonical"]');
+    await expect(canonical).toHaveCount(1);
+    await expect(canonical).toHaveAttribute("href", `http://127.0.0.1:3000${path}`);
+    await expect(page.locator('link[rel="alternate"][hreflang]')).toHaveCount(0);
+  }
+});
