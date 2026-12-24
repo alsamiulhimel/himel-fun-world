@@ -201,6 +201,17 @@ img { max-width: 100%; }
 .emi-results { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
 .emi-results > div { display: grid; gap: 7px; min-width: 0; }
 .emi-results strong { font-size: 17px; overflow-wrap: anywhere; }
+.counter-card { max-width: 640px; }
+.counter-target-form { display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: end; text-align: left; }
+.counter-display { display: grid; place-items: center; margin: 28px 0 20px; }
+.counter-display strong { color: var(--red-dark); font-size: 72px; line-height: 1; letter-spacing: -.05em; }
+.counter-display span { margin-top: 8px; color: var(--muted); font-size: 13px; }
+.counter-progress-label { display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 12px; }
+.counter-progress { display: block; width: 100%; height: 12px; accent-color: var(--red); }
+.counter-complete { padding: 10px; border-radius: 9px; background: #e9f7ef; color: #237804; font-weight: 800; }
+.counter-actions { display: grid; grid-template-columns: 1fr auto; gap: 12px; margin-top: 22px; }
+.counter-increment { min-height: 64px; font-size: 18px; }
+.counter-card > .form-error { margin-top: 16px; text-align: left; }
 
 @media (min-width: 1500px) {
   .hero { padding-left: 20px; padding-right: 20px; }
@@ -273,4 +284,6 @@ img { max-width: 100%; }
   .password-options, .tools-grid { grid-template-columns: 1fr; }
   .password-output-row { flex-direction: column; }
   .emi-results { grid-template-columns: 1fr; }
+  .counter-target-form, .counter-actions { grid-template-columns: 1fr; }
+  .counter-display strong { font-size: 60px; }
 }
