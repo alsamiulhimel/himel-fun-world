@@ -31,7 +31,7 @@ Status reflects the live `master` branch only; draft PRs are not counted. `Done`
 | 25 | AI chat assistant | Pending | No chat assistant on master |
 | 26 | Video and animated posters | Pending | No video/animation export |
 | 27 | QR maker | Done | Local MIT-licensed QR generation with text, size, margin, error correction and PNG download tests |
-| 28 | SEO | Partial | Public-only sitemap, robots rules, safe WebApplication JSON-LD and tested self-referencing canonical links for home/tools index; canonical coverage for other pages and URL-based language alternates remain pending |
+| 28 | SEO | Partial | Public-only sitemap, robots rules, safe WebApplication JSON-LD and tested self-referencing canonical links for home, tools index and five core static pages; remaining tool/editor canonical coverage and URL-based language alternates remain pending |
 | 29 | Analytics | Pending | No analytics module |
 | 30 | Multi-admin roles | Partial | Role enum exists; no role management or admin UI |
 | 31 | BrowseryTools-style tools without copying AGPL code | Pending | Original tools only; no AGPL code copied |

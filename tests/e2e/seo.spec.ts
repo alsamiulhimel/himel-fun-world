@@ -54,3 +54,12 @@ test("home and tools index expose stable self-referencing canonical links", asyn
     await expect(page.locator('link[rel="alternate"][hreflang]')).toHaveCount(0);
   }
 });
+
+test("core static pages expose self-referencing canonical links", async ({ page }) => {
+  for (const path of ["/templates", "/inspiration", "/games", "/achievements", "/developers"]) {
+    await page.goto(path);
+    const canonical = page.locator('link[rel="canonical"]');
+    await expect(canonical).toHaveCount(1);
+    await expect(canonical).toHaveAttribute("href", `http://127.0.0.1:3000${path}`);
+  }
+});
