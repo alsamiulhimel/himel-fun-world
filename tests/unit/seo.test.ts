@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { PUBLIC_TOOL_PATHS, publicSitePaths, serializeJsonLd, siteOrigin, websiteJsonLd } from "@/lib/seo";
+import { PUBLIC_STATIC_PATHS, PUBLIC_TOOL_PATHS, publicSitePaths, serializeJsonLd, siteOrigin, websiteJsonLd } from "@/lib/seo";
 import { templates } from "@/lib/templates";
 
 describe("site origin and public routes", () => {
@@ -56,6 +56,14 @@ describe("site origin and public routes", () => {
     for (const toolPath of PUBLIC_TOOL_PATHS) {
       const source = readFileSync(path.join(process.cwd(), "app", toolPath.slice(1), "page.tsx"), "utf8");
       expect(source, toolPath).toContain(`alternates: { canonical: "${toolPath}" }`);
+    }
+  });
+
+  it("declares a matching canonical for every public static page", () => {
+    for (const publicPath of PUBLIC_STATIC_PATHS) {
+      const pagePath = publicPath === "/" ? path.join(process.cwd(), "app", "page.tsx") : path.join(process.cwd(), "app", publicPath.slice(1), "page.tsx");
+      const source = readFileSync(pagePath, "utf8");
+      expect(source, publicPath).toContain(`alternates: { canonical: "${publicPath}" }`);
     }
   });
 });

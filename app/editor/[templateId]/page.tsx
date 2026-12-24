@@ -10,7 +10,8 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ templateId: string }> }): Promise<Metadata> {
   const { templateId } = await params;
   const template = getTemplate(templateId);
-  return { title: template ? `${template.title.en} · Himel Fun World` : "Template · Himel Fun World" };
+  if (!template) return { title: "Template · Himel Fun World" };
+  return { title: `${template.title.en} · Himel Fun World`, alternates: { canonical: `/editor/${template.id}` } };
 }
 
 export default async function EditorPage({ params, searchParams }: { params: Promise<{ templateId: string }>; searchParams: Promise<{ project?: string }> }) {

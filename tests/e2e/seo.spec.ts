@@ -1,4 +1,5 @@
 import { test, expect } from "@playwright/test";
+import { templates } from "../../lib/templates";
 
 test("serves a public sitemap and restrictive robots file", async ({ request }) => {
   const sitemapResponse = await request.get("/sitemap.xml");
@@ -56,7 +57,7 @@ test("home and tools index expose stable self-referencing canonical links", asyn
 });
 
 test("core static pages expose self-referencing canonical links", async ({ page }) => {
-  for (const path of ["/templates", "/inspiration", "/games", "/achievements", "/developers"]) {
+  for (const path of ["/templates", "/inspiration", "/games", "/games/tic-tac-toe", "/achievements", "/developers"]) {
     await page.goto(path);
     const canonical = page.locator('link[rel="canonical"]');
     await expect(canonical).toHaveCount(1);
@@ -132,4 +133,18 @@ test("remaining public tools expose self-referencing canonical links", async ({ 
     await expect(canonical).toHaveAttribute("href", `http://127.0.0.1:3000${path}`);
     await expect(page.locator('link[rel="alternate"][hreflang]')).toHaveCount(0);
   }
+});
+
+test("template editors expose clean canonical links and unknown templates have none", async ({ page }) => {
+  for (const template of templates) {
+    const path = `/editor/${template.id}`;
+    await page.goto(`${path}?project=private-project&utm_source=share`);
+    const canonical = page.locator('link[rel="canonical"]');
+    await expect(canonical).toHaveCount(1);
+    await expect(canonical).toHaveAttribute("href", `http://127.0.0.1:3000${path}`);
+    await expect(page.locator('link[rel="alternate"][hreflang]')).toHaveCount(0);
+  }
+  const response = await page.goto("/editor/not-a-template?project=private-project");
+  expect(response?.status()).toBe(404);
+  await expect(page.locator('link[rel="canonical"]')).toHaveCount(0);
 });
