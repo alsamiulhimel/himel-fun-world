@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { createSocialCardDesign } from "@/lib/social-card";
-import { createSlideDeck, serializeSlideDeck } from "@/lib/slide-deck";
+import { createSlideDeck, parseSlideDeck, serializeSlideDeck } from "@/lib/slide-deck";
 
 const design = createSocialCardDesign({ title: "BIG IDEA", tagline: "One slide", presetId: "slide", emoji: "🚀", colorId: "classic" });
 
@@ -39,5 +39,13 @@ describe("slide deck export", () => {
     expect(() => createSlideDeck([])).toThrow("invalid_slide_deck");
     expect(() => createSlideDeck([{ ...design, width: 1080 }])).toThrow("invalid_slide_deck");
     expect(() => createSlideDeck([{ ...design, height: 1920 }])).toThrow("invalid_slide_deck");
+  });
+
+  it("parses only valid versioned slide decks", () => {
+    const deck = createSlideDeck([design]);
+    expect(parseSlideDeck(JSON.parse(JSON.stringify(deck)))).toEqual(deck);
+    expect(parseSlideDeck({ ...deck, version: 2 })).toBeNull();
+    expect(parseSlideDeck({ ...deck, slides: [{ ...design, background: { from: "red" } }] })).toBeNull();
+    expect(parseSlideDeck({ ...deck, slides: [{ ...design, elements: [{ id: "bad" }] }] })).toBeNull();
   });
 });

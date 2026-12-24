@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { Poster } from "@/components/poster";
 import { useLanguage } from "@/components/language-provider";
 import type { PosterDesign } from "@/lib/design";
@@ -8,6 +8,7 @@ import { downloadBlob, renderPoster } from "@/lib/export-poster";
 import { MEME_COLORS, type MemeColorId } from "@/lib/meme";
 import { createSocialCardDesign, DEFAULT_SOCIAL_CHART, normalizeCvExperience, normalizeCvSkills, parseSocialChartCsv, SOCIAL_EMOJIS, SOCIAL_PRESETS, type SocialChartDatum, type SocialChartType, type SocialPresetId } from "@/lib/social-card";
 import { serializeSlideDeck } from "@/lib/slide-deck";
+import { addSlideSnapshot, createSlideSnapshot, readSlideHistory, SLIDE_HISTORY_STORAGE_KEY, type SlideSnapshot } from "@/lib/slide-history";
 
 const initialInput = { title: "HIMEL", tagline: "প্রফেশনাল ফান ক্রিয়েটর", presetId: "facebook-profile" as SocialPresetId, emoji: "😎", colorId: "midnight" as MemeColorId };
 
@@ -21,6 +22,22 @@ type SlideEntry = { input: typeof initialInput; design: PosterDesign };
 
 function copySlideEntry(entry: SlideEntry): SlideEntry {
   return { input: { ...entry.input }, design: JSON.parse(JSON.stringify(entry.design)) as PosterDesign };
+}
+
+function slideEntryFromDesign(design: PosterDesign): SlideEntry {
+  const copy = JSON.parse(JSON.stringify(design)) as PosterDesign;
+  const emoji = copy.elements.find((element) => element.id === "social-emoji")?.text ?? "😎";
+  const color = MEME_COLORS.find((item) => item.from === copy.background.from && item.to === copy.background.to);
+  return {
+    input: {
+      title: copy.elements.find((element) => element.id === "social-title")?.text || "BIG IDEA",
+      tagline: copy.elements.find((element) => element.id === "social-tagline")?.text ?? "",
+      presetId: "slide",
+      emoji: SOCIAL_EMOJIS.includes(emoji as (typeof SOCIAL_EMOJIS)[number]) ? emoji : "😎",
+      colorId: color?.id ?? "classic",
+    },
+    design: copy,
+  };
 }
 
 function getInitialInput(presetId: SocialPresetId, variant: SocialCardVariant): typeof initialInput & { details?: string; skills?: string; experience?: string } {
@@ -75,10 +92,16 @@ export function SocialCardMaker({ initialPreset, variant = "profile" }: SocialCa
   const [design, setDesign] = useState<PosterDesign>(() => createSocialCardDesign({ ...firstInput, skillsLabel: variant === "cv" ? t("cvSkillsHeading") : undefined, experienceLabel: variant === "cv" ? t("cvExperienceHeading") : undefined }));
   const [slides, setSlides] = useState<SlideEntry[]>(() => [{ input: { ...firstInput }, design }]);
   const [activeSlide, setActiveSlide] = useState(0);
+  const [snapshots, setSnapshots] = useState<SlideSnapshot[]>([]);
   const [dirty, setDirty] = useState(false);
   const [pending, setPending] = useState(false);
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
+
+  useEffect(() => {
+    if (variant !== "slide") return;
+    setSnapshots(readSlideHistory(window.localStorage.getItem(SLIDE_HISTORY_STORAGE_KEY)));
+  }, [variant]);
 
   function edit() {
     setDirty(true);
@@ -235,6 +258,32 @@ export function SocialCardMaker({ initialPreset, variant = "profile" }: SocialCa
     }
   }
 
+  function saveSnapshot() {
+    if (variant !== "slide" || dirty || pending) return;
+    try {
+      const snapshot = createSlideSnapshot(slides.map((entry) => entry.design), crypto.randomUUID(), Date.now());
+      const next = addSlideSnapshot(snapshots, snapshot);
+      window.localStorage.setItem(SLIDE_HISTORY_STORAGE_KEY, JSON.stringify(next));
+      setSnapshots(next);
+      setMessage(t("slideSnapshotSaved"));
+      setError("");
+    } catch {
+      setMessage("");
+      setError(t("slideHistoryStorageFailed"));
+    }
+  }
+
+  function restoreSnapshot(snapshot: SlideSnapshot) {
+    if (variant !== "slide" || dirty || pending || !window.confirm(t("slideRestoreConfirm"))) return;
+    const restored = snapshot.deck.slides.map((slide) => slideEntryFromDesign(slide));
+    const first = restored[0];
+    if (!first) return;
+    setSlides(restored);
+    setActiveSlide(0);
+    restoreSlide(first);
+    setMessage(t("slideSnapshotRestored"));
+  }
+
   return (
     <main className={`simple-page tool-page meme-page social-card-page ${variant === "certificate" ? "certificate-page" : variant === "cv" ? "cv-page" : ""}`}>
       <div className="page-heading"><div><span className="eyebrow">{t("freeTools")}</span><h1>{t(headingKey)}</h1><p>{t(descriptionKey)}</p></div></div>
@@ -246,6 +295,19 @@ export function SocialCardMaker({ initialPreset, variant = "profile" }: SocialCa
             <button className="slide-tab slide-delete" type="button" disabled={dirty || pending || slides.length === 1} onClick={deleteSlide}>{t("deleteSlide")}</button>
             <button className="slide-tab slide-move" type="button" disabled={dirty || pending || activeSlide === 0} onClick={() => moveSlide(-1)}>{t("moveSlideLeft")}</button>
             <button className="slide-tab slide-move" type="button" disabled={dirty || pending || activeSlide === slides.length - 1} onClick={() => moveSlide(1)}>{t("moveSlideRight")}</button>
+          </div>}
+          {variant === "slide" && <div className="slide-history">
+            <div className="slide-history-header">
+              <h2>{t("slideHistory")}</h2>
+              <button className="button button-secondary" type="button" disabled={dirty || pending} onClick={saveSnapshot}>{t("saveSlideSnapshot")}</button>
+            </div>
+            <p className="slide-history-note">{t("slideHistoryNote")}</p>
+            {snapshots.length > 0 && <ol className="slide-history-list">
+              {snapshots.map((snapshot, index) => <li className="slide-history-item" key={snapshot.id}>
+                <span>{t("slideSnapshot")} {index + 1} · {new Date(snapshot.createdAt).toLocaleString(language === "bn" ? "bn-BD" : "en-GB", { dateStyle: "medium", timeStyle: "short" })}</span>
+                <button className="button button-secondary" type="button" aria-label={`${t("restoreSlideSnapshot")} ${index + 1}`} disabled={dirty || pending} onClick={() => restoreSnapshot(snapshot)}>{t("restoreSlideSnapshot")}</button>
+              </li>)}
+            </ol>}
           </div>}
           <form className="meme-form" onSubmit={generate} noValidate>
             <label className="field-label" htmlFor="social-preset">{t("socialPreset")}

@@ -26,7 +26,7 @@ export const faqEntries = [
   },
   {
     id: "browser-storage",
-    question: { en: "Where are my brand kit, reminders and preferences stored?", bn: "আমার ব্র্যান্ড কিট, রিমাইন্ডার ও পছন্দগুলো কোথায় সংরক্ষিত থাকে?" },
-    answer: { en: "Brand kits, reminders, the Zikr counter, achievements, language and theme use this browser's localStorage. Clearing site data removes them, and they do not sync across devices.", bn: "ব্র্যান্ড কিট, রিমাইন্ডার, জিকির কাউন্টার, অ্যাচিভমেন্ট, ভাষা ও থিম এই ব্রাউজারের localStorage-এ থাকে। সাইট ডেটা মুছলে এগুলোও মুছে যায় এবং ডিভাইসগুলোর মধ্যে সিঙ্ক হয় না।" },
+    question: { en: "Where are my brand kit, slide snapshots, reminders and preferences stored?", bn: "আমার ব্র্যান্ড কিট, স্লাইড স্ন্যাপশট, রিমাইন্ডার ও পছন্দগুলো কোথায় সংরক্ষিত থাকে?" },
+    answer: { en: "Brand kits, up to five manual slide-deck snapshots, reminders, the Zikr counter, achievements, language and theme use this browser's localStorage. Clearing site data removes them, and they do not sync across devices. Download deck JSON for a separate slide backup.", bn: "ব্র্যান্ড কিট, সর্বোচ্চ পাঁচটি ম্যানুয়াল স্লাইড-ডেক স্ন্যাপশট, রিমাইন্ডার, জিকির কাউন্টার, অ্যাচিভমেন্ট, ভাষা ও থিম এই ব্রাউজারের localStorage-এ থাকে। সাইট ডেটা মুছলে এগুলোও মুছে যায় এবং ডিভাইসগুলোর মধ্যে সিঙ্ক হয় না। আলাদা স্লাইড ব্যাকআপের জন্য ডেক JSON ডাউনলোড করুন।" },
   },
 ] as const satisfies readonly FaqEntry[];

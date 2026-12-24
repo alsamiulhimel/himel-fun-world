@@ -479,6 +479,14 @@ img { max-width: 100%; }
 .slide-duplicate { margin-left: auto; color: var(--red-dark); }
 .slide-delete { color: #b42318; }
 .slide-move { flex: 1 1 110px; }
+.slide-history { margin-bottom: 18px; padding: 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface-soft); }
+.slide-history-header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+.slide-history-header h2 { margin: 0; font-size: 16px; }
+.slide-history-header .button, .slide-history-item .button { min-height: 40px; padding: 8px 12px; font-size: 12px; }
+.slide-history-note { margin: 10px 0 0; color: var(--muted); font-size: 11px; line-height: 1.5; }
+.slide-history-list { display: grid; gap: 8px; margin: 12px 0 0; padding: 0; list-style: none; }
+.slide-history-item { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+.slide-history-item span { min-width: 0; font-size: 11px; overflow-wrap: anywhere; }
 .meme-form { display: grid; gap: 16px; }
 .meme-form select { width: 100%; border: 1px solid var(--field-border); border-radius: 10px; padding: 12px; background: var(--surface-soft); color: var(--ink); }
 .meme-controls > .form-error { margin-top: 16px; }
