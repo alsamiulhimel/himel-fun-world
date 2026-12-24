@@ -7,6 +7,7 @@ import type { PosterDesign } from "@/lib/design";
 import { downloadBlob, renderPoster } from "@/lib/export-poster";
 import { MEME_COLORS, type MemeColorId } from "@/lib/meme";
 import { createSocialCardDesign, DEFAULT_SOCIAL_CHART, parseSocialChartCsv, SOCIAL_EMOJIS, SOCIAL_PRESETS, type SocialChartDatum, type SocialPresetId } from "@/lib/social-card";
+import { serializeSlideDeck } from "@/lib/slide-deck";
 
 const initialInput = { title: "HIMEL", tagline: "প্রফেশনাল ফান ক্রিয়েটর", presetId: "facebook-profile" as SocialPresetId, emoji: "😎", colorId: "midnight" as MemeColorId };
 
@@ -133,6 +134,19 @@ export function SocialCardMaker({ initialPreset, variant = "profile" }: SocialCa
     }
   }
 
+  function downloadDeck() {
+    if (dirty) return;
+    try {
+      const blob = new Blob([serializeSlideDeck([design])], { type: "application/json;charset=utf-8" });
+      downloadBlob(blob, "himel-slide-deck.json");
+      setMessage(t("slideDeckDownloaded"));
+      setError("");
+    } catch {
+      setMessage("");
+      setError(t("slideDeckExportFailed"));
+    }
+  }
+
   return (
     <main className={`simple-page tool-page meme-page social-card-page ${variant === "certificate" ? "certificate-page" : ""}`}>
       <div className="page-heading"><div><span className="eyebrow">{t("freeTools")}</span><h1>{t(headingKey)}</h1><p>{t(descriptionKey)}</p></div></div>
@@ -199,6 +213,7 @@ export function SocialCardMaker({ initialPreset, variant = "profile" }: SocialCa
           <div className="meme-downloads">
             <button className="button" type="button" disabled={dirty || pending} onClick={() => download("png")}>{t("downloadPng")}</button>
             {variant !== "stream" && <button className="button button-secondary" type="button" disabled={dirty || pending} onClick={() => download("jpg")}>{t("downloadJpg")}</button>}
+            {variant === "slide" && <button className="button button-secondary" type="button" disabled={dirty || pending} onClick={downloadDeck}>{t("downloadSlideDeck")}</button>}
             {variant === "certificate" && <button className="button button-secondary" type="button" disabled={dirty || pending} onClick={() => window.print()}>{t("printCertificate")}</button>}
           </div>
         </section>

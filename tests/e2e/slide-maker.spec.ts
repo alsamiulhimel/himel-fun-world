@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { test, expect } from "@playwright/test";
 
-test("creates and downloads an exact 1920×1080 single slide", async ({ page }) => {
+test("creates a slide and downloads PNG and versioned deck JSON", async ({ page }) => {
   await page.route("**/api/auth/me", (route) => route.fulfill({ contentType: "application/json", body: JSON.stringify({ user: null }) }));
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/tools");
@@ -10,9 +10,12 @@ test("creates and downloads an exact 1920×1080 single slide", async ({ page }) 
   await expect(page.getByRole("heading", { name: "স্লাইড মেকার", exact: true })).toBeVisible();
   await expect(page.getByLabel("ডিজাইনের আকার", { exact: true })).toHaveValue("slide");
   await expect(page.getByLabel("ডিজাইনের আকার", { exact: true }).locator("option")).toHaveCount(1);
+  const deckButton = page.getByRole("button", { name: "ডেক JSON ডাউনলোড", exact: true });
   await page.getByLabel("নাম বা শিরোনাম", { exact: true }).fill("আমার স্লাইড");
+  await expect(deckButton).toBeDisabled();
   await page.getByRole("button", { name: "ডিজাইন তৈরি করুন", exact: true }).click();
   await expect(page.locator('[data-element-id="social-title"]')).toHaveText("আমার স্লাইড");
+  await expect(deckButton).toBeEnabled();
   const downloadPromise = page.waitForEvent("download");
   await page.getByRole("button", { name: "PNG ডাউনলোড", exact: true }).click();
   const download = await downloadPromise;
@@ -22,7 +25,23 @@ test("creates and downloads an exact 1920×1080 single slide", async ({ page }) 
   const png = readFileSync(path!);
   expect(png.readUInt32BE(16)).toBe(1920);
   expect(png.readUInt32BE(20)).toBe(1080);
+
+  const deckPromise = page.waitForEvent("download");
+  await deckButton.click();
+  const deckDownload = await deckPromise;
+  expect(deckDownload.suggestedFilename()).toBe("himel-slide-deck.json");
+  const deckPath = await deckDownload.path();
+  expect(deckPath).not.toBeNull();
+  const deck = JSON.parse(readFileSync(deckPath!, "utf8"));
+  expect(deck.format).toBe("himel-slide-deck");
+  expect(deck.version).toBe(1);
+  expect(deck.slides).toHaveLength(1);
+  expect(deck.slides[0].width).toBe(1920);
+  expect(deck.slides[0].height).toBe(1080);
+  expect(deck.slides[0].elements.find((element: { id: string }) => element.id === "social-title").text).toBe("আমার স্লাইড");
+  await expect(page.locator(".meme-message[role='status']")).toHaveText("স্লাইড ডেক JSON ডাউনলোড হয়েছে");
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
   await page.getByRole("button", { name: "English", exact: true }).click();
   await expect(page.getByRole("heading", { name: "Slide maker", exact: true })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Download deck JSON", exact: true })).toBeVisible();
 });
