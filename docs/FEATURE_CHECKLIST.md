@@ -44,7 +44,7 @@ Status reflects the live `master` branch only; draft PRs are not counted. `Done`
 | 38 | Fizzdoc-style video/photo/sticker/collage tools | Pending | Verify Apache license and attribution before reuse |
 | 39 | Xenkio-style tools | Pending | No Xenkio-style module |
 | 40 | Bangla fonts, TTS, and stickers | Pending | Bangla UI exists; font/TTS/sticker libraries are pending |
-| 41 | Jokes and quotes | Pending | No content module; sources and licenses must be reviewed |
+| 41 | Jokes and quotes | Done | Twelve original bilingual entries with navigation, wrapping, translation and copy tests; no external feed |
 | 42 | Prayer times and Islamic posters | Partial | Islamic templates exist; prayer times are pending |
 | 43 | Weather | Pending | No weather integration |
 | 44 | Currency converter | Pending | No rates integration |
