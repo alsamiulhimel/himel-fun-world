@@ -84,7 +84,7 @@ Status reflects the live `master` branch only; draft PRs are not counted. `Done`
 | 78 | Eid and Ramadan pack | Partial | Eid/Ramadan templates exist; full pack is pending |
 | 79 | Ayat and Hadith cards | Pending | Verified content, sources, and card workflow are required |
 | 80 | Dua and Zikr counter | Pending | No counter module |
-| 81 | Age and BMI calculator | Pending | No calculator |
+| 81 | Age and BMI calculator | Done | UTC calendar-aware age and BMI categories with unit and browser tests |
 | 82 | Loan and EMI calculator | Pending | No calculator |
 | 83 | Password generator | Done | Local cryptographic generator with options, copy, unit and browser tests |
 | 84 | Link shortener with QR tracking | Pending | No shortener or tracking |

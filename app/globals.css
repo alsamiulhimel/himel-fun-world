@@ -184,6 +184,19 @@ img { max-width: 100%; }
 .tool-link-card h2 { margin: 0 0 8px; font-size: 18px; }
 .tool-link-card p { color: var(--muted); font-size: 13px; line-height: 1.6; }
 .tool-link-card strong { color: var(--red); font-size: 12px; }
+.calculator-page { max-width: 1100px; }
+.calculator-heading { text-align: center; margin-bottom: 28px; }
+.calculator-heading h1 { margin: 16px 0 10px; font-size: 34px; letter-spacing: -.04em; }
+.calculator-heading .tool-description { margin-bottom: 0; }
+.calculator-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start; }
+.calculator-card { max-width: none; margin: 0; padding: 28px; text-align: left; }
+.calculator-card h2 { margin: 0; font-size: 22px; }
+.calculator-form { display: grid; gap: 17px; margin-top: 24px; }
+.calculator-result { display: grid; gap: 8px; margin-top: 22px; padding: 18px; border-radius: 12px; background: #fff5d6; color: #6b4e00; }
+.calculator-result span, .calculator-result small { font-size: 12px; }
+.calculator-result strong { font-size: 20px; line-height: 1.5; }
+.calculator-card > .form-error { margin-top: 16px; }
+.calculator-card .tool-note { font-size: 11px; }
 
 @media (min-width: 1500px) {
   .hero { padding-left: 20px; padding-right: 20px; }
@@ -225,6 +238,7 @@ img { max-width: 100%; }
   .editor-panel > .field-label, .panel-actions { grid-column: 1 / -1; }
   .editor-actions-panel { grid-row: 3; grid-column: auto; grid-template-columns: 1fr 1fr; }
   .editor-heading p { display: block; margin: 7px 0 0; }
+  .calculator-grid { grid-template-columns: 1fr; }
 }
 @media (max-width: 520px) {
   .header-actions .button-small { display: none; }
