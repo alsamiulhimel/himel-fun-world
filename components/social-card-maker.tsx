@@ -6,7 +6,7 @@ import { useLanguage } from "@/components/language-provider";
 import type { PosterDesign } from "@/lib/design";
 import { downloadBlob, renderPoster } from "@/lib/export-poster";
 import { MEME_COLORS, type MemeColorId } from "@/lib/meme";
-import { createSocialCardDesign, SOCIAL_EMOJIS, SOCIAL_PRESETS, type SocialPresetId } from "@/lib/social-card";
+import { createSocialCardDesign, DEFAULT_SOCIAL_CHART, SOCIAL_EMOJIS, SOCIAL_PRESETS, type SocialChartDatum, type SocialPresetId } from "@/lib/social-card";
 
 const initialInput = { title: "HIMEL", tagline: "প্রফেশনাল ফান ক্রিয়েটর", presetId: "facebook-profile" as SocialPresetId, emoji: "😎", colorId: "midnight" as MemeColorId };
 
@@ -52,6 +52,7 @@ export function SocialCardMaker({ initialPreset, variant = "profile" }: SocialCa
   const [emoji, setEmoji] = useState(firstInput.emoji);
   const [colorId, setColorId] = useState<MemeColorId>(firstInput.colorId);
   const [showGuides, setShowGuides] = useState(true);
+  const [chart, setChart] = useState<SocialChartDatum[]>(() => DEFAULT_SOCIAL_CHART.map((datum) => ({ ...datum })));
   const [design, setDesign] = useState<PosterDesign>(() => createSocialCardDesign(firstInput));
   const [dirty, setDirty] = useState(false);
   const [pending, setPending] = useState(false);
@@ -64,12 +65,20 @@ export function SocialCardMaker({ initialPreset, variant = "profile" }: SocialCa
     setError("");
   }
 
+  function updateChart(index: number, patch: Partial<SocialChartDatum>) {
+    setChart((current) => current.map((datum, itemIndex) => itemIndex === index ? { ...datum, ...patch } : datum));
+    edit();
+  }
+
   function generate(event: FormEvent) {
     event.preventDefault();
     try {
-      const next = createSocialCardDesign({ title, tagline, presetId, emoji, colorId });
+      const next = createSocialCardDesign({ title, tagline, presetId, emoji, colorId, chart: variant === "infographic" ? chart : undefined });
       setTitle(next.elements.find((element) => element.id === "social-title")?.text ?? "");
       setTagline(next.elements.find((element) => element.id === "social-tagline")?.text ?? "");
+      if (variant === "infographic") {
+        setChart((current) => current.map((datum, index) => ({ ...datum, label: next.elements.find((element) => element.id === `social-chart-label-${index}`)?.text ?? datum.label })));
+      }
       setDesign(next);
       setDirty(false);
       setMessage(t("socialCardReady"));
@@ -79,7 +88,8 @@ export function SocialCardMaker({ initialPreset, variant = "profile" }: SocialCa
       const key = code === "invalid_social_tagline" ? "invalidSocialTagline"
         : code === "invalid_social_preset" ? "invalidSocialPreset"
           : code === "invalid_social_emoji" ? "invalidSocialEmoji"
-            : code === "invalid_social_color" ? "invalidSocialColor" : "invalidSocialTitle";
+            : code === "invalid_social_color" ? "invalidSocialColor"
+              : code === "invalid_social_chart" ? "invalidSocialChart" : "invalidSocialTitle";
       setDirty(true);
       setMessage("");
       setError(t(key));
@@ -129,6 +139,18 @@ export function SocialCardMaker({ initialPreset, variant = "profile" }: SocialCa
                 {MEME_COLORS.map((color) => <option key={color.id} value={color.id}>{color.name[language]}</option>)}
               </select>
             </label>
+            {variant === "infographic" && <fieldset className="social-chart-fields">
+              <legend>{t("infographicChart")}</legend>
+              {chart.map((datum, index) => <div className="social-chart-row" key={index}>
+                <label className="field-label"><span>{t("infographicChartLabel")} {index + 1}</span>
+                  <input aria-label={`${t("infographicChartLabel")} ${index + 1}`} maxLength={12} value={datum.label} onChange={(event) => updateChart(index, { label: event.target.value })} required />
+                </label>
+                <label className="field-label"><span>{t("infographicChartValue")} {index + 1}</span>
+                  <input aria-label={`${t("infographicChartValue")} ${index + 1}`} type="number" min={0} max={100} step="any" value={Number.isFinite(datum.value) ? datum.value : ""} onChange={(event) => updateChart(index, { value: event.target.valueAsNumber })} required />
+                </label>
+              </div>)}
+              <p className="stream-guide-note">{t("infographicChartNote")}</p>
+            </fieldset>}
             {variant === "stream" && <div>
               <label className="stream-guide-toggle"><input type="checkbox" checked={showGuides} onChange={(event) => setShowGuides(event.target.checked)} />{t("streamGuidesLabel")}</label>
               <p className="stream-guide-note">{t("streamGuidesNote")}</p>

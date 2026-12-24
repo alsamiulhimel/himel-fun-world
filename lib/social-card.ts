@@ -1,4 +1,4 @@
-import type { PosterDesign } from "@/lib/design";
+import type { PosterDesign, PosterElement } from "@/lib/design";
 import { MEME_COLORS } from "@/lib/meme";
 
 export const SOCIAL_PRESETS = [
@@ -20,12 +20,44 @@ export const SOCIAL_PRESETS = [
 export const SOCIAL_EMOJIS = ["😎", "🎨", "💼", "🚀", "😂", "🌟", "😱", "💍", "🌙", "🕌", "👕", "🔴"] as const;
 
 export type SocialPresetId = (typeof SOCIAL_PRESETS)[number]["id"];
-export type SocialCardInput = { title: string; tagline: string; presetId: string; emoji: string; colorId: string };
+export type SocialChartDatum = { label: string; value: number };
+export const DEFAULT_SOCIAL_CHART = [
+  { label: "A", value: 65 },
+  { label: "B", value: 45 },
+  { label: "C", value: 80 },
+] as const satisfies readonly SocialChartDatum[];
+export type SocialCardInput = { title: string; tagline: string; presetId: string; emoji: string; colorId: string; chart?: readonly SocialChartDatum[] };
 
 function normalizedText(value: string, maximum: number, required: boolean): string {
   const text = value.trim().replace(/[ \t]+/g, " ");
   if ((required && !text) || Array.from(text).length > maximum) throw new Error(required ? "invalid_social_title" : "invalid_social_tagline");
   return text;
+}
+
+function createInfographicChart(chart: readonly SocialChartDatum[] | undefined, width: number, accent: string): PosterElement[] {
+  const data = chart ?? DEFAULT_SOCIAL_CHART;
+  if (data.length !== 3) throw new Error("invalid_social_chart");
+  const normalized = data.map((datum) => ({
+    label: datum.label.trim().replace(/[ \t]+/g, " "),
+    value: datum.value,
+  }));
+  if (normalized.some((datum) => !datum.label || Array.from(datum.label).length > 12 || !Number.isFinite(datum.value) || datum.value < 0 || datum.value > 100)) {
+    throw new Error("invalid_social_chart");
+  }
+  const baselineY = 1750;
+  const maximumBarHeight = 260;
+  return [
+    { id: "social-chart-baseline", type: "shape", x: width / 2, y: baselineY, width: width * 0.84, height: 4, rotation: 0, backgroundColor: "#ffffff", borderRadius: 2, opacity: 0.45 },
+    ...normalized.flatMap((datum, index): PosterElement[] => {
+      const barHeight = datum.value / 100 * maximumBarHeight;
+      const x = width * (0.25 + index * 0.25);
+      return [
+        { id: `social-chart-bar-${index}`, type: "shape", x, y: baselineY - barHeight / 2, width: width * 0.14, height: barHeight, rotation: 0, backgroundColor: accent, borderRadius: Math.min(12, barHeight / 2), opacity: 0.9 },
+        { id: `social-chart-value-${index}`, type: "text", x, y: baselineY - barHeight - 32, width: width * 0.18, height: 48, rotation: 0, text: `${datum.value}%`, fontSize: 34, fontFamily: "Arial, 'Hind Siliguri', sans-serif", fontWeight: 800, color: "#ffffff", align: "center" },
+        { id: `social-chart-label-${index}`, type: "text", x, y: 1810, width: width * 0.2, height: 56, rotation: 0, text: datum.label, fontSize: 30, fontFamily: "Arial, 'Hind Siliguri', sans-serif", fontWeight: 700, color: "#ffffff", align: "center" },
+      ];
+    }),
+  ];
 }
 
 export function createSocialCardDesign(input: SocialCardInput): PosterDesign {
@@ -53,6 +85,7 @@ export function createSocialCardDesign(input: SocialCardInput): PosterDesign {
       { id: "social-emoji", type: "emoji", x: width * (landscape ? 0.8 : 0.74), y: height * (landscape ? 0.5 : 0.32), width: haloSize * 0.7, height: haloSize * 0.7, rotation: -5, text: input.emoji, fontSize: haloSize * 0.55 },
       { id: "social-title", type: "text", x: width * 0.07 + textWidth / 2, y: titleY, width: textWidth, height: titleSize * 2.2, rotation: 0, text: title, fontSize: titleSize, fontFamily: "Arial, 'Hind Siliguri', sans-serif", fontWeight: 900, color: color.accent, align: "left" },
       { id: "social-tagline", type: "text", x: width * 0.07 + textWidth / 2, y: titleY + Math.max(50, minimum * 0.16), width: textWidth, height: taglineSize * 2.2, rotation: 0, text: tagline, fontSize: taglineSize, fontFamily: "Arial, 'Hind Siliguri', sans-serif", fontWeight: 600, color: "#ffffff", align: "left" },
+      ...(preset.id === "infographic" ? createInfographicChart(input.chart, width, color.accent) : []),
     ],
   };
 }

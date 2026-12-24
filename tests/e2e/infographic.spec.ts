@@ -25,4 +25,34 @@ test("creates and downloads an exact 1080×1920 infographic poster", async ({ pa
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
   await page.getByRole("button", { name: "English", exact: true }).click();
   await expect(page.getByRole("heading", { name: "Infographic maker", exact: true })).toBeVisible();
+  await expect(page.getByRole("textbox", { name: "Chart label 1", exact: true })).toBeVisible();
+});
+
+test("validates and exports a custom three-bar chart", async ({ page }) => {
+  await page.route("**/api/auth/me", (route) => route.fulfill({ contentType: "application/json", body: JSON.stringify({ user: null }) }));
+  await page.goto("/tools/infographic");
+  await expect(page.locator('[data-element-id^="social-chart-bar-"]')).toHaveCount(3);
+  await page.getByRole("textbox", { name: "চার্ট লেবেল 1", exact: true }).fill("  Alpha  one");
+  await page.getByRole("spinbutton", { name: "চার্ট মান 1", exact: true }).fill("0");
+  await page.getByRole("spinbutton", { name: "চার্ট মান 2", exact: true }).fill("100");
+  await page.getByRole("spinbutton", { name: "চার্ট মান 3", exact: true }).fill("50");
+  await page.getByRole("button", { name: "ডিজাইন তৈরি করুন", exact: true }).click();
+  await expect(page.locator('[data-element-id="social-chart-label-0"]')).toHaveText("Alpha one");
+  await expect(page.locator('[data-element-id="social-chart-bar-0"]')).toHaveCSS("height", "0px");
+  await expect(page.locator('[data-element-id="social-chart-bar-1"]')).toHaveCSS("height", "260px");
+  await expect(page.locator('[data-element-id="social-chart-bar-2"]')).toHaveCSS("height", "130px");
+
+  const downloadPromise = page.waitForEvent("download");
+  await page.getByRole("button", { name: "PNG ডাউনলোড", exact: true }).click();
+  const download = await downloadPromise;
+  const path = await download.path();
+  expect(path).not.toBeNull();
+  const png = readFileSync(path!);
+  expect(png.readUInt32BE(16)).toBe(1080);
+  expect(png.readUInt32BE(20)).toBe(1920);
+
+  await page.getByRole("spinbutton", { name: "চার্ট মান 1", exact: true }).fill("101");
+  await page.getByRole("button", { name: "ডিজাইন তৈরি করুন", exact: true }).click();
+  await expect(page.locator(".form-error[role='alert']")).toHaveText("তিনটি চার্ট লেবেল (১–১২ অক্ষর) এবং ০–১০০ এর মধ্যে মান দিন");
+  await expect(page.getByRole("button", { name: "PNG ডাউনলোড", exact: true })).toBeDisabled();
 });

@@ -3,7 +3,7 @@ import { SocialCardMaker } from "@/components/social-card-maker";
 
 export const metadata: Metadata = {
   title: "Infographic maker · Himel Fun World",
-  description: "Design a custom 1080×1920 infographic poster and download it as PNG or JPG.",
+  description: "Design a 1080×1920 infographic with an editable three-bar chart and PNG or JPG export.",
 };
 
 export default function InfographicPage() {

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { createSocialCardDesign, SOCIAL_PRESETS } from "@/lib/social-card";
+import { createSocialCardDesign, DEFAULT_SOCIAL_CHART, SOCIAL_PRESETS } from "@/lib/social-card";
 
 const valid = { title: "HIMEL", tagline: "Creative creator", presetId: "facebook-profile", emoji: "😎", colorId: "midnight" };
 
@@ -67,5 +67,37 @@ describe("social card presets", () => {
     expect(() => createSocialCardDesign({ ...valid, presetId: "unknown" })).toThrow("invalid_social_preset");
     expect(() => createSocialCardDesign({ ...valid, emoji: "🦖" })).toThrow("invalid_social_emoji");
     expect(() => createSocialCardDesign({ ...valid, colorId: "unknown" })).toThrow("invalid_social_color");
+  });
+});
+
+describe("infographic three-bar chart", () => {
+  const input = (chart: { label: string; value: number }[]) => ({ ...valid, presetId: "infographic", chart });
+
+  it("adds three default bars with labels and proportional heights", () => {
+    const design = createSocialCardDesign({ ...valid, presetId: "infographic" });
+    const bars = DEFAULT_SOCIAL_CHART.map((_, index) => design.elements.find((element) => element.id === `social-chart-bar-${index}`));
+    const labels = DEFAULT_SOCIAL_CHART.map((_, index) => design.elements.find((element) => element.id === `social-chart-label-${index}`)?.text);
+    expect(labels).toEqual(["A", "B", "C"]);
+    bars.forEach((bar, index) => expect(bar?.height).toBeCloseTo(DEFAULT_SOCIAL_CHART[index].value * 2.6));
+  });
+
+  it("normalizes labels and supports zero, full and partial values", () => {
+    const design = createSocialCardDesign(input([
+      { label: "  First   bar ", value: 0 },
+      { label: "Second", value: 100 },
+      { label: "Third", value: 50 },
+    ]));
+    expect(design.elements.find((element) => element.id === "social-chart-label-0")?.text).toBe("First bar");
+    expect([0, 1, 2].map((index) => design.elements.find((element) => element.id === `social-chart-bar-${index}`)?.height)).toEqual([0, 260, 130]);
+  });
+
+  it("rejects invalid chart rows, labels and values", () => {
+    const validChart = [{ label: "A", value: 10 }, { label: "B", value: 20 }, { label: "C", value: 30 }];
+    expect(() => createSocialCardDesign(input(validChart.slice(0, 2)))).toThrow("invalid_social_chart");
+    expect(() => createSocialCardDesign(input([{ label: "", value: 10 }, validChart[1], validChart[2]]))).toThrow("invalid_social_chart");
+    expect(() => createSocialCardDesign(input([{ label: "x".repeat(13), value: 10 }, validChart[1], validChart[2]]))).toThrow("invalid_social_chart");
+    for (const value of [-1, 101, Number.NaN]) {
+      expect(() => createSocialCardDesign(input([{ label: "A", value }, validChart[1], validChart[2]]))).toThrow("invalid_social_chart");
+    }
   });
 });
