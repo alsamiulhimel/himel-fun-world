@@ -72,13 +72,15 @@ describe("social card presets", () => {
 });
 
 describe("CV maker", () => {
-  it("creates an A4-portrait layout with normalized name, role and summary", () => {
-    const design = createSocialCardDesign({ ...valid, presetId: "cv", title: "  Ayesha   Rahman ", tagline: "  Product   designer ", details: "  Builds   useful tools. " });
+  it("creates an A4-portrait layout with normalized name, role, summary and skills", () => {
+    const design = createSocialCardDesign({ ...valid, presetId: "cv", title: "  Ayesha   Rahman ", tagline: "  Product   designer ", details: "  Builds   useful tools. ", skills: " React,  Node.js\nUI design ", skillsLabel: "Skills" });
     expect(design.width).toBe(1240);
     expect(design.height).toBe(1754);
     expect(design.elements.find((element) => element.id === "social-title")?.text).toBe("Ayesha Rahman");
     expect(design.elements.find((element) => element.id === "social-tagline")?.text).toBe("Product designer");
     expect(design.elements.find((element) => element.id === "social-details")?.text).toBe("Builds useful tools.");
+    expect(design.elements.find((element) => element.id === "social-cv-skills-heading")?.text).toBe("Skills");
+    expect(design.elements.find((element) => element.id === "social-cv-skills")?.text).toBe("• React\n• Node.js\n• UI design");
     expect(design.elements.find((element) => element.id === "social-title")!.y).toBeLessThan(design.elements.find((element) => element.id === "social-details")!.y);
     expect(design.elements.some((element) => element.id === "social-cv-divider")).toBe(true);
     const longName = createSocialCardDesign({ ...valid, presetId: "cv", title: "x".repeat(60) });
@@ -88,6 +90,15 @@ describe("CV maker", () => {
   it("enforces the 160-character summary limit", () => {
     expect(() => createSocialCardDesign({ ...valid, presetId: "cv", details: "x".repeat(161) })).toThrow("invalid_social_details");
     expect(() => createSocialCardDesign({ ...valid, presetId: "cv", details: "x".repeat(160) })).not.toThrow();
+  });
+
+  it("validates up to five skills with 40 characters each and omits an empty section", () => {
+    expect(() => createSocialCardDesign({ ...valid, presetId: "cv", skills: "One, Two, Three, Four, Five, Six" })).toThrow("invalid_cv_skills");
+    expect(() => createSocialCardDesign({ ...valid, presetId: "cv", skills: "x".repeat(41) })).toThrow("invalid_cv_skills");
+    expect(() => createSocialCardDesign({ ...valid, presetId: "cv", skills: "x".repeat(201) })).toThrow("invalid_cv_skills");
+    const design = createSocialCardDesign({ ...valid, presetId: "cv", skills: " , \n " });
+    expect(design.elements.some((element) => element.id === "social-cv-skills")).toBe(false);
+    expect(design.elements.some((element) => element.id === "social-cv-skills-heading")).toBe(false);
   });
 });
 

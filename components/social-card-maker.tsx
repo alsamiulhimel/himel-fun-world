@@ -6,7 +6,7 @@ import { useLanguage } from "@/components/language-provider";
 import type { PosterDesign } from "@/lib/design";
 import { downloadBlob, renderPoster } from "@/lib/export-poster";
 import { MEME_COLORS, type MemeColorId } from "@/lib/meme";
-import { createSocialCardDesign, DEFAULT_SOCIAL_CHART, parseSocialChartCsv, SOCIAL_EMOJIS, SOCIAL_PRESETS, type SocialChartDatum, type SocialChartType, type SocialPresetId } from "@/lib/social-card";
+import { createSocialCardDesign, DEFAULT_SOCIAL_CHART, normalizeCvSkills, parseSocialChartCsv, SOCIAL_EMOJIS, SOCIAL_PRESETS, type SocialChartDatum, type SocialChartType, type SocialPresetId } from "@/lib/social-card";
 import { serializeSlideDeck } from "@/lib/slide-deck";
 
 const initialInput = { title: "HIMEL", tagline: "প্রফেশনাল ফান ক্রিয়েটর", presetId: "facebook-profile" as SocialPresetId, emoji: "😎", colorId: "midnight" as MemeColorId };
@@ -23,8 +23,8 @@ function copySlideEntry(entry: SlideEntry): SlideEntry {
   return { input: { ...entry.input }, design: JSON.parse(JSON.stringify(entry.design)) as PosterDesign };
 }
 
-function getInitialInput(presetId: SocialPresetId, variant: SocialCardVariant): typeof initialInput & { details?: string } {
-  if (variant === "cv") return { ...initialInput, presetId, title: "YOUR NAME", tagline: "Your role · Your city · your@email.com", details: "Short professional summary with skills, experience and goals.", emoji: "💼", colorId: "midnight" };
+function getInitialInput(presetId: SocialPresetId, variant: SocialCardVariant): typeof initialInput & { details?: string; skills?: string } {
+  if (variant === "cv") return { ...initialInput, presetId, title: "YOUR NAME", tagline: "Your role · Your city · your@email.com", details: "Short professional summary with experience and goals.", skills: "React, Node.js, UI design", emoji: "💼", colorId: "midnight" };
   if (variant === "certificate") return { ...initialInput, presetId, title: "CERTIFICATE OF ACHIEVEMENT", tagline: "Proudly presented to Ayesha Rahman", emoji: "🌟", colorId: "purple" };
   if (variant === "stream") return { ...initialInput, presetId, title: "LIVE WITH HIMEL", tagline: "Funny moments · Every Friday", emoji: "🔴", colorId: "classic" };
   if (variant === "infographic") return { ...initialInput, presetId, title: "YOUR DATA", tagline: "A clear story · One poster", emoji: "🌟", colorId: "purple" };
@@ -63,6 +63,7 @@ export function SocialCardMaker({ initialPreset, variant = "profile" }: SocialCa
   const [title, setTitle] = useState(firstInput.title);
   const [tagline, setTagline] = useState(firstInput.tagline);
   const [details, setDetails] = useState(firstInput.details ?? "");
+  const [skills, setSkills] = useState(firstInput.skills ?? "");
   const [presetId, setPresetId] = useState<SocialPresetId>(firstInput.presetId);
   const [emoji, setEmoji] = useState(firstInput.emoji);
   const [colorId, setColorId] = useState<MemeColorId>(firstInput.colorId);
@@ -70,7 +71,7 @@ export function SocialCardMaker({ initialPreset, variant = "profile" }: SocialCa
   const [chartType, setChartType] = useState<SocialChartType>("bar");
   const [chart, setChart] = useState<SocialChartDatum[]>(() => DEFAULT_SOCIAL_CHART.map((datum) => ({ ...datum })));
   const [csvText, setCsvText] = useState(() => formatChartCsv(DEFAULT_SOCIAL_CHART));
-  const [design, setDesign] = useState<PosterDesign>(() => createSocialCardDesign(firstInput));
+  const [design, setDesign] = useState<PosterDesign>(() => createSocialCardDesign({ ...firstInput, skillsLabel: variant === "cv" ? t("cvSkillsHeading") : undefined }));
   const [slides, setSlides] = useState<SlideEntry[]>(() => [{ input: { ...firstInput }, design }]);
   const [activeSlide, setActiveSlide] = useState(0);
   const [dirty, setDirty] = useState(false);
@@ -106,12 +107,16 @@ export function SocialCardMaker({ initialPreset, variant = "profile" }: SocialCa
   function generate(event: FormEvent) {
     event.preventDefault();
     try {
-      const next = createSocialCardDesign({ title, tagline, presetId, emoji, colorId, details: variant === "cv" ? details : undefined, chart: variant === "infographic" ? chart : undefined, chartType: variant === "infographic" ? chartType : undefined });
+      const nextSkills = variant === "cv" ? normalizeCvSkills(skills) : [];
+      const next = createSocialCardDesign({ title, tagline, presetId, emoji, colorId, details: variant === "cv" ? details : undefined, skills: variant === "cv" ? nextSkills.join(", ") : undefined, skillsLabel: variant === "cv" ? t("cvSkillsHeading") : undefined, chart: variant === "infographic" ? chart : undefined, chartType: variant === "infographic" ? chartType : undefined });
       const nextTitle = next.elements.find((element) => element.id === "social-title")?.text ?? "";
       const nextTagline = next.elements.find((element) => element.id === "social-tagline")?.text ?? "";
       setTitle(nextTitle);
       setTagline(nextTagline);
-      if (variant === "cv") setDetails(next.elements.find((element) => element.id === "social-details")?.text ?? "");
+      if (variant === "cv") {
+        setDetails(next.elements.find((element) => element.id === "social-details")?.text ?? "");
+        setSkills(nextSkills.join(", "));
+      }
       if (variant === "infographic") {
         const normalizedChart = chart.map((datum, index) => ({ ...datum, label: next.elements.find((element) => element.id === `social-chart-label-${index}`)?.text ?? datum.label }));
         setChart(normalizedChart);
@@ -128,7 +133,8 @@ export function SocialCardMaker({ initialPreset, variant = "profile" }: SocialCa
       const code = cause instanceof Error ? cause.message : "";
       const key = code === "invalid_social_tagline" ? "invalidSocialTagline"
         : code === "invalid_social_details" ? "invalidSocialDetails"
-          : code === "invalid_social_preset" ? "invalidSocialPreset"
+          : code === "invalid_cv_skills" ? "invalidCvSkills"
+            : code === "invalid_social_preset" ? "invalidSocialPreset"
             : code === "invalid_social_emoji" ? "invalidSocialEmoji"
               : code === "invalid_social_color" ? "invalidSocialColor"
                 : code === "invalid_social_chart" ? "invalidSocialChart" : "invalidSocialTitle";
@@ -251,6 +257,9 @@ export function SocialCardMaker({ initialPreset, variant = "profile" }: SocialCa
             </label>
             {variant === "cv" && <label className="field-label" htmlFor="social-details">{t("cvSummaryLabel")}
               <textarea id="social-details" aria-label={t("cvSummaryLabel")} rows={5} maxLength={160} value={details} onChange={(event) => { setDetails(event.target.value); edit(); }} />
+            </label>}
+            {variant === "cv" && <label className="field-label" htmlFor="social-skills">{t("cvSkillsLabel")}
+              <textarea id="social-skills" aria-label={t("cvSkillsLabel")} rows={3} maxLength={200} value={skills} onChange={(event) => { setSkills(event.target.value); edit(); }} />
             </label>}
             <label className="field-label" htmlFor="social-emoji">{t("memeEmoji")}
               <select id="social-emoji" aria-label={t("memeEmoji")} value={emoji} onChange={(event) => { setEmoji(event.target.value); edit(); }}>

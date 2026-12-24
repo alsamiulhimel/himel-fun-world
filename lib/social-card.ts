@@ -28,7 +28,7 @@ export const DEFAULT_SOCIAL_CHART = [
   { label: "B", value: 45 },
   { label: "C", value: 80 },
 ] as const satisfies readonly SocialChartDatum[];
-export type SocialCardInput = { title: string; tagline: string; presetId: string; emoji: string; colorId: string; details?: string; chart?: readonly SocialChartDatum[]; chartType?: SocialChartType };
+export type SocialCardInput = { title: string; tagline: string; presetId: string; emoji: string; colorId: string; details?: string; skills?: string; skillsLabel?: string; chart?: readonly SocialChartDatum[]; chartType?: SocialChartType };
 
 function normalizedText(value: string, maximum: number, required: boolean): string {
   const text = value.trim().replace(/[ \t]+/g, " ");
@@ -40,6 +40,14 @@ function normalizedDetails(value: string | undefined): string {
   const text = (value ?? "").trim().replace(/[ \t]+/g, " ");
   if (Array.from(text).length > 160) throw new Error("invalid_social_details");
   return text;
+}
+
+export function normalizeCvSkills(value: string | undefined): string[] {
+  const text = (value ?? "").trim();
+  if (Array.from(text).length > 200) throw new Error("invalid_cv_skills");
+  const skills = text.split(/[,\n]/).map((skill) => skill.trim().replace(/[ \t]+/g, " ")).filter(Boolean);
+  if (skills.length > 5 || skills.some((skill) => Array.from(skill).length > 40)) throw new Error("invalid_cv_skills");
+  return skills;
 }
 
 export function normalizeSocialChart(chart: readonly SocialChartDatum[] | undefined): SocialChartDatum[] {
@@ -120,6 +128,7 @@ export function createSocialCardDesign(input: SocialCardInput): PosterDesign {
   const minimum = Math.min(width, height);
   const landscape = width > height;
   const cv = preset.id === "cv";
+  const skills = cv ? normalizeCvSkills(input.skills) : [];
   const haloSize = minimum * (cv ? 0.28 : landscape ? 0.72 : 0.46);
   const haloX = width * (cv ? 0.82 : landscape ? 0.8 : 0.74);
   const haloY = height * (cv ? 0.16 : landscape ? 0.5 : 0.32);
@@ -140,6 +149,10 @@ export function createSocialCardDesign(input: SocialCardInput): PosterDesign {
       ...(cv ? [
         { id: "social-cv-divider", type: "shape" as const, x: width / 2, y: height * 0.4, width: width * 0.84, height: 4, rotation: 0, backgroundColor: color.accent, borderRadius: 2, opacity: 0.65 },
         { id: "social-details", type: "text" as const, x: width / 2, y: height * 0.52, width: width * 0.84, height: 240, rotation: 0, text: details, fontSize: 30, fontFamily: "Arial, 'Hind Siliguri', sans-serif", fontWeight: 500, color: "#ffffff", align: "left" as const },
+        ...(skills.length > 0 ? [
+          { id: "social-cv-skills-heading", type: "text" as const, x: width / 2, y: height * 0.68, width: width * 0.84, height: 56, rotation: 0, text: input.skillsLabel?.trim() || "Skills", fontSize: 34, fontFamily: "Arial, 'Hind Siliguri', sans-serif", fontWeight: 800, color: color.accent, align: "left" as const },
+          { id: "social-cv-skills", type: "text" as const, x: width / 2, y: height * 0.78, width: width * 0.84, height: 220, rotation: 0, text: skills.map((skill) => `• ${skill}`).join("\n"), fontSize: 30, fontFamily: "Arial, 'Hind Siliguri', sans-serif", fontWeight: 500, color: "#ffffff", align: "left" as const },
+        ] : []),
       ] : []),
       ...(preset.id === "infographic" ? createInfographicChart(input.chart, width, color.accent, chartType) : []),
     ],
