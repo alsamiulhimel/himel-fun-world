@@ -2,7 +2,7 @@
 
 Bilingual funny poster studio built with Next.js, React, Prisma and PostgreSQL. Phase 1 includes credential authentication, 18 original poster templates with 19 gallery filters, a drag-and-drop editor, PNG/JPG export, saved projects, assets, favorites, download history, and Bangla/English UI.
 
-Phase 2 foundation adds a monthly AI quota model and an authenticated `GET /api/ai/quota` status endpoint with 10 credits per UTC month. Credit consumption and the Gemini provider are separate later steps.
+Phase 2 foundation adds a monthly AI quota model and an authenticated `GET /api/ai/quota` status endpoint with 10 credits per UTC month. The server-only Gemini provider uses `GEMINI_API_KEY` and optional `GEMINI_MODEL`; credit consumption, AI routes, and UI are separate later steps.
 
 ## Run locally
 
@@ -15,7 +15,7 @@ npx prisma db push
 npm run dev
 ```
 
-Set `DATABASE_URL` in `.env` before using authentication or saving data. The development server listens on `127.0.0.1:3000`.
+Set `DATABASE_URL` in `.env` before using authentication or saving data. Set `GEMINI_API_KEY` only when using the server-side Gemini provider; never expose it through a `NEXT_PUBLIC_` variable. The development server listens on `127.0.0.1:3000`.
 
 ## Checks
 
