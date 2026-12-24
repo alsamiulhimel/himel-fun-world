@@ -258,6 +258,23 @@ img { max-width: 100%; }
 .palette-swatch:hover { transform: translateY(-3px); }
 .palette-status { color: #237804; font-size: 13px; font-weight: 700; }
 .palette-card > .form-error { margin-top: 16px; text-align: left; }
+.brand-kit-page { max-width: 1180px; }
+.brand-kit-layout { display: grid; grid-template-columns: 380px minmax(0, 1fr); gap: 22px; align-items: start; }
+.brand-kit-controls, .brand-kit-preview-card { max-width: none; }
+.brand-kit-form { display: grid; gap: 14px; text-align: left; }
+.brand-kit-form select { width: 100%; border: 1px solid var(--field-border); border-radius: 10px; padding: 12px; background: var(--surface-soft); color: var(--ink); }
+.brand-kit-dirty { padding: 10px; border-radius: 8px; background: var(--surface-muted); color: var(--muted); font-size: 12px; }
+.brand-kit-status { color: #237804; font-size: 13px; font-weight: 700; }
+:root[data-theme="dark"] .brand-kit-status { color: #8fd19a; }
+.brand-kit-preview { display: grid; align-content: center; gap: 14px; min-height: 330px; padding: 30px; border-radius: 14px; color: #fff; text-align: left; text-shadow: 0 2px 12px rgb(0 0 0 / 35%); }
+.brand-kit-preview-label { font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+.brand-kit-preview h2 { margin: 0; font-size: clamp(30px, 5vw, 54px); line-height: 1.08; overflow-wrap: anywhere; }
+.brand-kit-preview p { margin: 0; font-size: 17px; line-height: 1.5; overflow-wrap: anywhere; }
+.brand-kit-preview .brand-kit-bangla { font-size: 25px; }
+.brand-kit-swatches { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; margin-top: 14px; }
+.brand-kit-swatches span { display: grid; place-items: center; min-width: 0; min-height: 62px; padding: 7px; border-radius: 9px; font: 800 10px/1.4 ui-monospace, SFMono-Regular, Consolas, monospace; overflow-wrap: anywhere; }
+.brand-kit-actions { display: flex; gap: 10px; margin-top: 16px; }
+.brand-kit-page > .tool-note { text-align: left; }
 .reminders-page { max-width: 900px; }
 .reminders-card { max-width: none; }
 .reminder-form { display: grid; gap: 16px; margin-top: 24px; text-align: left; }
@@ -514,6 +531,7 @@ img { max-width: 100%; }
   .meme-preview-card { grid-row: 1; }
   .font-pairing-layout { grid-template-columns: 1fr; }
   .font-pairing-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .brand-kit-layout { grid-template-columns: 1fr; }
 }
 @media (max-width: 520px) {
   .inspiration-feed { columns: 1; }
@@ -564,6 +582,9 @@ img { max-width: 100%; }
   .achievements-grid { grid-template-columns: 1fr; }
   .font-pairing-list { grid-template-columns: 1fr; }
   .reminder-date-row { grid-template-columns: 1fr; }
+  .brand-kit-preview { min-height: 280px; padding: 22px; }
+  .brand-kit-swatches { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .brand-kit-actions { flex-direction: column; }
   .notification-panel { align-items: stretch; flex-direction: column; }
   .notification-panel .button { width: 100%; }
   .reminder-item { align-items: stretch; flex-direction: column; }

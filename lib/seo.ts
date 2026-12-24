@@ -3,6 +3,7 @@ export const PUBLIC_STATIC_PATHS = ["/", "/templates", "/inspiration", "/games",
 export const PUBLIC_TOOL_PATHS = [
   "/tools/age-bmi-calculator",
   "/tools/book-cover",
+  "/tools/brand-kit",
   "/tools/caption-generator",
   "/tools/color-palette",
   "/tools/currency-converter",
