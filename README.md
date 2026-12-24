@@ -2,6 +2,8 @@
 
 Bilingual funny poster studio built with Next.js, React, Prisma and PostgreSQL. Phase 1 includes credential authentication, 18 original poster templates with 19 gallery filters, a drag-and-drop editor, PNG/JPG export, saved projects, assets, favorites, download history, and Bangla/English UI.
 
+Phase 2 foundation adds a monthly AI quota model and an authenticated `GET /api/ai/quota` status endpoint with 10 credits per UTC month. Credit consumption and the Gemini provider are separate later steps.
+
 ## Run locally
 
 Requirements: Node.js 22+ and PostgreSQL 15+.
@@ -33,4 +35,4 @@ The app is compatible with Vercel. Provision a PostgreSQL database, set `DATABAS
 
 ## Source and licensing
 
-Phase 1 is an original implementation for this repository. No AGPL-licensed or unlicensed third-party source code is copied. Add third-party MIT/Apache code only with its license and attribution preserved.
+Phase 1 and the AI monthly quota foundation are original implementations for this repository. No AGPL-licensed or unlicensed third-party source code is copied. Add third-party MIT/Apache code only with its license and attribution preserved.
