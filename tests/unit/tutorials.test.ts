@@ -3,9 +3,10 @@ import { tutorials } from "@/lib/tutorials";
 
 describe("original tutorials", () => {
   it("contains one complete five-minute bilingual editor tutorial", () => {
-    expect(tutorials).toHaveLength(1);
+    expect(tutorials).toHaveLength(2);
     const tutorial = tutorials[0];
     expect(tutorial.id).toBe("first-funny-poster");
+    expect(tutorial.href).toBe("/editor/funny-face");
     expect(tutorial.minutes).toBe(5);
     expect(tutorial.steps).toHaveLength(4);
     const localizedValues = [tutorial.title, tutorial.description, ...tutorial.steps.flatMap((step) => [step.title, step.body])];
@@ -15,9 +16,26 @@ describe("original tutorials", () => {
     }
   });
 
-  it("uses unique IDs and steps without external content URLs", () => {
+  it("contains a three-step bilingual Facebook profile tutorial", () => {
+    const tutorial = tutorials[1];
+    expect(tutorial.id).toBe("facebook-profile-poster");
+    expect(tutorial.href).toBe("/tools/profile-cover-maker");
+    expect(tutorial.minutes).toBe(3);
+    expect(tutorial.steps).toHaveLength(3);
+    const localizedValues = [tutorial.title, tutorial.description, ...tutorial.steps.flatMap((step) => [step.title, step.body])];
+    for (const value of localizedValues) {
+      expect(value.en.trim()).toBeTruthy();
+      expect(value.bn.trim()).toBeTruthy();
+    }
+  });
+
+  it("uses unique IDs and steps with local action URLs and no external content", () => {
     expect(new Set(tutorials.map((tutorial) => tutorial.id)).size).toBe(tutorials.length);
-    expect(new Set(tutorials[0].steps.map((step) => step.title.en)).size).toBe(tutorials[0].steps.length);
+    for (const tutorial of tutorials) {
+      expect(tutorial.href.startsWith("/")).toBe(true);
+      expect(tutorial.href.startsWith("//")).toBe(false);
+      expect(new Set(tutorial.steps.map((step) => step.title.en)).size).toBe(tutorial.steps.length);
+    }
     expect(JSON.stringify(tutorials)).not.toMatch(/https?:\/\//);
   });
 });

@@ -20,7 +20,7 @@ export function TutorialsIndex() {
               <div><h3>{step.title[language]}</h3><p>{step.body[language]}</p></div>
             </li>)}
           </ol>
-          <Link className="button" href="/editor/funny-face">{t("startCreating")} →</Link>
+          <Link className="button" href={tutorial.href}>{t("startCreating")} →</Link>
           <p className="tool-note">{t("tutorialOriginalNote")}</p>
         </article>)}
       </div>
