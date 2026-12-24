@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useLanguage } from "@/components/language-provider";
-import { ACHIEVEMENTS, ACHIEVEMENT_CHANGED_EVENT, ACHIEVEMENT_STORAGE_KEY, achievementProgress, defaultAchievementState, readAchievementState } from "@/lib/achievements";
+import { ACHIEVEMENTS, ACHIEVEMENT_CHANGED_EVENT, ACHIEVEMENT_STORAGE_KEY, achievementPoints, achievementProgress, defaultAchievementState, readAchievementState } from "@/lib/achievements";
 
 export function AchievementsView() {
   const { t } = useLanguage();
@@ -22,6 +22,7 @@ export function AchievementsView() {
   }, []);
 
   const unlockedCount = ACHIEVEMENTS.filter((achievement) => achievementProgress(state, achievement).unlocked).length;
+  const points = achievementPoints(state);
 
   return (
     <main className="simple-page tool-page achievements-page">
@@ -33,6 +34,11 @@ export function AchievementsView() {
         <div className="achievement-summary">
           <strong data-testid="achievement-summary">{unlockedCount} / {ACHIEVEMENTS.length} {t("achievementUnlocked")}</strong>
           <progress max={ACHIEVEMENTS.length} value={unlockedCount} aria-label={t("achievementProgress")}>{unlockedCount} / {ACHIEVEMENTS.length}</progress>
+          <div className="achievement-points">
+            <span>{t("achievementPointsLabel")}</span>
+            <strong data-testid="achievement-points">{points} {t("achievementPointsUnit")}</strong>
+            <small>{t("achievementPointsNote")}</small>
+          </div>
         </div>
         <div className="achievements-grid">
           {ACHIEVEMENTS.map((achievement) => {

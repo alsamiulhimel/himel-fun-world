@@ -55,7 +55,7 @@ Status reflects the live `master` branch only; draft PRs are not counted. `Done`
 | 49 | Holiday calendar and poster suggestions | Pending | No calendar module |
 | 50 | Brand kit | Done | Validated local brand name/tagline, five-color palette and font pairing with persistent preview, dirty-export protection and verified CSS/JSON export |
 | 51 | Team workspace | Pending | No team workspace |
-| 52 | Points and leaderboard | Pending | No gamification module |
+| 52 | Points and leaderboard | Partial | Local points use existing sanitized achievement counters: 10 per quiz, 20 per perfect-score bonus and 5 per tic-tac-toe win or meme export, with a bilingual total and formula note; a shared/online leaderboard remains pending |
 | 53 | Design competitions | Pending | No competition module |
 | 54 | bKash and Nagad payments | Pending | No payment integration |
 | 55 | Advertising revenue | Pending | No advertising module |

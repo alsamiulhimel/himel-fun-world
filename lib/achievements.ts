@@ -16,6 +16,14 @@ export type AchievementDefinition = {
 };
 
 export const defaultAchievementState: AchievementState = { quizCompletions: 0, perfectQuizzes: 0, ticWins: 0, memeExports: 0 };
+export const ACHIEVEMENT_POINT_VALUES = { quizCompletions: 10, perfectQuizzes: 20, ticWins: 5, memeExports: 5 } as const satisfies Record<keyof AchievementState, number>;
+
+export function achievementPoints(state: AchievementState): number {
+  return state.quizCompletions * ACHIEVEMENT_POINT_VALUES.quizCompletions
+    + state.perfectQuizzes * ACHIEVEMENT_POINT_VALUES.perfectQuizzes
+    + state.ticWins * ACHIEVEMENT_POINT_VALUES.ticWins
+    + state.memeExports * ACHIEVEMENT_POINT_VALUES.memeExports;
+}
 
 export const ACHIEVEMENTS = [
   { id: "quiz-first", icon: "🧠", metric: "quizCompletions", target: 1, titleKey: "badgeQuizFirst", descriptionKey: "badgeQuizFirstDesc" },
