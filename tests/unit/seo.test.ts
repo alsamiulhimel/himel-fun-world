@@ -7,10 +7,16 @@ describe("site origin and public routes", () => {
     expect(siteOrigin("https://example.com/some/path")).toBe("https://example.com");
     expect(siteOrigin("http://127.0.0.1:3000")).toBe("http://127.0.0.1:3000");
     expect(siteOrigin(undefined)).toBe("http://127.0.0.1:3000");
+    expect(siteOrigin(undefined, "himel-fun-world.vercel.app")).toBe("https://himel-fun-world.vercel.app");
+    expect(siteOrigin("https://example.com/some/path", "ignored.vercel.app")).toBe("https://example.com");
   });
 
   it.each(["javascript:alert(1)", "ftp://example.com", "not a url"])("rejects invalid origin %j", (value) => {
     expect(() => siteOrigin(value)).toThrow();
+  });
+
+  it("rejects an invalid Vercel production domain", () => {
+    expect(() => siteOrigin(undefined, "javascript:alert(1)")).toThrow();
   });
 
   it("includes public tools and editors but excludes private routes", () => {

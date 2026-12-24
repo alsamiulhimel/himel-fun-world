@@ -12,7 +12,7 @@ import { PwaInstall } from "@/components/pwa-install";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  metadataBase: new URL(siteOrigin(process.env.APP_URL)),
+  metadataBase: new URL(siteOrigin(process.env.APP_URL, process.env.VERCEL_PROJECT_PRODUCTION_URL)),
   title: { default: "Himel Fun World · AI Funny Poster Studio", template: "%s" },
   description: "Create funny posters, memes and social media designs in Bangla and English with Himel Fun World.",
   applicationName: "Himel Fun World",

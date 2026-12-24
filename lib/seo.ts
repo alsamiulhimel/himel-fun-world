@@ -34,8 +34,9 @@ export const PUBLIC_TOOL_PATHS = [
   "/tools/zikir-counter",
 ] as const;
 
-export function siteOrigin(value: string | undefined): string {
-  const url = new URL(value || DEFAULT_SITE_ORIGIN);
+export function siteOrigin(value: string | undefined, vercelProductionDomain?: string): string {
+  const fallback = vercelProductionDomain ? `https://${vercelProductionDomain}` : DEFAULT_SITE_ORIGIN;
+  const url = new URL(value || fallback);
   if (url.protocol !== "https:" && url.protocol !== "http:") throw new Error("invalid_app_url");
   return url.origin;
 }
