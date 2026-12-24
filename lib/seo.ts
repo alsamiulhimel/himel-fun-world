@@ -8,6 +8,7 @@ export const PUBLIC_TOOL_PATHS = [
   "/tools/currency-converter",
   "/tools/emi-calculator",
   "/tools/image-compressor",
+  "/tools/invitation-maker",
   "/tools/jokes-quotes",
   "/tools/meme-maker",
   "/tools/password-generator",

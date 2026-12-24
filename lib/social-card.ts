@@ -8,8 +8,9 @@ export const SOCIAL_PRESETS = [
   { id: "youtube-cover", width: 2560, height: 1440, name: { en: "YouTube cover · 2560×1440", bn: "ইউটিউব কভার · 2560×1440" } },
   { id: "youtube-thumbnail", width: 1280, height: 720, name: { en: "YouTube thumbnail · 1280×720", bn: "ইউটিউব থাম্বনেইল · 1280×720" } },
   { id: "book-cover", width: 1600, height: 2560, name: { en: "Book cover · 1600×2560", bn: "বইয়ের প্রচ্ছদ · 1600×2560" } },
+  { id: "invitation-card", width: 1080, height: 1350, name: { en: "Invitation card · 1080×1350", bn: "আমন্ত্রণপত্র · 1080×1350" } },
 ] as const;
-export const SOCIAL_EMOJIS = ["😎", "🎨", "💼", "🚀", "😂", "🌟", "😱"] as const;
+export const SOCIAL_EMOJIS = ["😎", "🎨", "💼", "🚀", "😂", "🌟", "😱", "💍"] as const;
 
 export type SocialPresetId = (typeof SOCIAL_PRESETS)[number]["id"];
 export type SocialCardInput = { title: string; tagline: string; presetId: string; emoji: string; colorId: string };

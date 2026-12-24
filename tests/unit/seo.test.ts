@@ -19,6 +19,7 @@ describe("site origin and public routes", () => {
     expect(paths).toContain("/tools/meme-maker");
     expect(paths).toContain("/tools/youtube-thumbnail");
     expect(paths).toContain("/tools/book-cover");
+    expect(paths).toContain("/tools/invitation-maker");
     expect(paths).toContain(`/editor/${templates[0].id}`);
     expect(paths.some((path) => path.startsWith("/api/") || path === "/dashboard" || path === "/login" || path === "/register")).toBe(false);
   });

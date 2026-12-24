@@ -12,6 +12,7 @@ describe("social card presets", () => {
       ["youtube-cover", 2560, 1440],
       ["youtube-thumbnail", 1280, 720],
       ["book-cover", 1600, 2560],
+      ["invitation-card", 1080, 1350],
     ]);
   });
 

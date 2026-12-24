@@ -270,6 +270,8 @@ export const dictionaries = {
     youtubeThumbnailMakerDescription: "Create a custom 1280×720 thumbnail with bold text, emoji and colors.",
     bookCoverMaker: "Book cover maker",
     bookCoverMakerDescription: "Design a portrait 1600×2560 book cover with a title, author and original artwork.",
+    invitationMaker: "Invitation card maker",
+    invitationMakerDescription: "Create a wedding or event invitation at 1080×1350 with editable names and event details.",
   },
   bn: {
     brand: "হিমেল ফান ওয়ার্ল্ড",
@@ -539,6 +541,8 @@ export const dictionaries = {
     youtubeThumbnailMakerDescription: "বড় লেখা, ইমোজি ও রঙ দিয়ে নিজস্ব 1280×720 থাম্বনেইল তৈরি করুন।",
     bookCoverMaker: "বইয়ের প্রচ্ছদ মেকার",
     bookCoverMakerDescription: "শিরোনাম, লেখকের নাম ও মৌলিক আর্টওয়ার্ক দিয়ে 1600×2560 মাপের প্রচ্ছদ তৈরি করুন।",
+    invitationMaker: "আমন্ত্রণপত্র মেকার",
+    invitationMakerDescription: "নাম ও ইভেন্টের তথ্য সম্পাদনা করে 1080×1350 মাপের বিয়ে বা অনুষ্ঠানের আমন্ত্রণপত্র তৈরি করুন।",
   },
 } as const;
 
