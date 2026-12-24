@@ -1,0 +1,45 @@
+import { test, expect } from "@playwright/test";
+
+test.beforeEach(async ({ page }) => {
+  await page.route("**/api/auth/me", (route) => route.fulfill({ contentType: "application/json", body: JSON.stringify({ user: null }) }));
+  await page.emulateMedia({ colorScheme: "light" });
+});
+
+test("creates a custom meme and downloads PNG", async ({ page }) => {
+  await page.goto("/tools/meme-maker");
+  await page.getByRole("textbox", { name: "উপরের লেখা", exact: true }).fill("পরীক্ষার আগে");
+  await page.getByRole("textbox", { name: "নিচের লেখা", exact: true }).fill("আমার ব্রেইন: ঘুমাও");
+  await page.getByLabel("ইমোজি", { exact: true }).selectOption("😂");
+  await page.getByLabel("রঙের থিম", { exact: true }).selectOption("midnight");
+  await expect(page.getByRole("button", { name: "PNG ডাউনলোড", exact: true })).toBeDisabled();
+  await page.getByRole("button", { name: "মিম তৈরি করুন", exact: true }).click();
+  await expect(page.locator(".meme-message[role='status']")).toHaveText("মিম প্রস্তুত");
+  await expect(page.locator('[data-element-id="meme-top"]')).toHaveText("পরীক্ষার আগে");
+  await expect(page.locator('[data-element-id="meme-bottom"]')).toHaveText("আমার ব্রেইন: ঘুমাও");
+  await expect(page.locator('[data-element-id="meme-emoji"]')).toHaveText("😂");
+  const downloadPromise = page.waitForEvent("download");
+  await page.getByRole("button", { name: "PNG ডাউনলোড", exact: true }).click();
+  expect((await downloadPromise).suggestedFilename()).toBe("himel-meme.png");
+});
+
+test("downloads JPG from the generated preview", async ({ page }) => {
+  await page.goto("/tools/meme-maker");
+  await page.getByRole("button", { name: "মিম তৈরি করুন", exact: true }).click();
+  const downloadPromise = page.waitForEvent("download");
+  await page.getByRole("button", { name: "JPG ডাউনলোড", exact: true }).click();
+  expect((await downloadPromise).suggestedFilename()).toBe("himel-meme.jpg");
+});
+
+test("validates empty text and prevents stale exports after edits", async ({ page }) => {
+  await page.goto("/tools/meme-maker");
+  await page.getByRole("textbox", { name: "উপরের লেখা", exact: true }).fill("");
+  await page.getByRole("button", { name: "মিম তৈরি করুন", exact: true }).click();
+  await expect(page.locator(".form-error[role='alert']")).toHaveText("উপরের ও নিচের লেখা ১–১২০ অক্ষরের মধ্যে দিন");
+  await expect(page.getByRole("button", { name: "PNG ডাউনলোড", exact: true })).toBeDisabled();
+  await page.getByRole("textbox", { name: "উপরের লেখা", exact: true }).fill("নতুন শিরোনাম");
+  await page.getByRole("button", { name: "মিম তৈরি করুন", exact: true }).click();
+  await expect(page.getByRole("button", { name: "PNG ডাউনলোড", exact: true })).toBeEnabled();
+  await page.getByRole("textbox", { name: "নিচের লেখা", exact: true }).fill("পরিবর্তিত লেখা");
+  await expect(page.getByRole("button", { name: "PNG ডাউনলোড", exact: true })).toBeDisabled();
+  await expect(page.locator(".meme-dirty[role='status']")).toHaveText("প্রিভিউ আপডেট করতে আবার মিম তৈরি করুন");
+});

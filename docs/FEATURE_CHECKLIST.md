@@ -10,7 +10,7 @@ Status reflects the live `master` branch only; draft PRs are not counted. `Done`
 | 4 | Canva-style editor with background removal | Partial | Editor exists; background removal is pending |
 | 5 | Bangla caption and hashtag generator | Done | Three local captions per tone, independent Bangla/English output, Unicode hashtags, platform options and copy tests |
 | 6 | Daily auto poster and one-click Facebook posting | Pending | No scheduler or Facebook integration |
-| 7 | Meme maker | Partial | Meme template exists; no dedicated meme workflow |
+| 7 | Meme maker | Done | Dedicated bilingual top/bottom text, emoji and color workflow with dirty-preview protection and PNG/JPG tests |
 | 8 | Profile and cover maker | Partial | Templates exist; dedicated sizes and workflow are pending |
 | 9 | Login and saved designs | Done | Credential sessions and owner-scoped project APIs |
 | 10 | Admin panel, offers, and coupons | Pending | No admin UI, offers, or coupons |
