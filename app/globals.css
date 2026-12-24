@@ -675,18 +675,22 @@ img { max-width: 100%; }
 
 @media print {
   @page { size: A4 landscape; margin: 0; }
-  body:has(.certificate-page) { background: #ffffff; }
-  body:has(.certificate-page) .site-header,
-  body:has(.certificate-page) .site-footer,
-  body:has(.certificate-page) .pwa-install-banner,
-  body:has(.certificate-page) .page-heading,
-  body:has(.certificate-page) .meme-controls,
-  body:has(.certificate-page) .social-preview > h2,
-  body:has(.certificate-page) .meme-downloads,
-  body:has(.certificate-page) .meme-dirty { display: none !important; }
-  body:has(.certificate-page) .certificate-page { max-width: none; min-height: 0; margin: 0; padding: 0; }
-  body:has(.certificate-page) .meme-builder { display: block; }
-  body:has(.certificate-page) .social-preview { max-width: none; margin: 0; padding: 0; border: 0; border-radius: 0; box-shadow: none; background: #ffffff; }
-  body:has(.certificate-page) .social-preview .poster-outer { width: 100%; box-shadow: none; }
-  body:has(.certificate-page) .poster-canvas { transform: scale(.6395) !important; transform-origin: left top; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  @page cv { size: A4 portrait; margin: 0; }
+  body:has(.certificate-page, .cv-page) { background: #ffffff; }
+  body:has(.cv-page) { page: cv; }
+  body:has(.certificate-page, .cv-page) .site-header,
+  body:has(.certificate-page, .cv-page) .site-footer,
+  body:has(.certificate-page, .cv-page) .pwa-install-banner,
+  body:has(.certificate-page, .cv-page) .page-heading,
+  body:has(.certificate-page, .cv-page) .meme-controls,
+  body:has(.certificate-page, .cv-page) .social-preview > h2,
+  body:has(.certificate-page, .cv-page) .meme-downloads,
+  body:has(.certificate-page, .cv-page) .meme-dirty { display: none !important; }
+  body:has(.certificate-page, .cv-page) .certificate-page,
+  body:has(.certificate-page, .cv-page) .cv-page { max-width: none; min-height: 0; margin: 0; padding: 0; }
+  body:has(.certificate-page, .cv-page) .meme-builder { display: block; }
+  body:has(.certificate-page, .cv-page) .social-preview { max-width: none; margin: 0; padding: 0; border: 0; border-radius: 0; box-shadow: none; background: #ffffff; }
+  body:has(.certificate-page, .cv-page) .social-preview .poster-outer { width: 100%; box-shadow: none; }
+  body:has(.cv-page) .social-preview .poster-outer { width: 210mm; height: 296.8mm; overflow: hidden; }
+  body:has(.certificate-page, .cv-page) .poster-canvas { transform: scale(.6395) !important; transform-origin: left top; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }

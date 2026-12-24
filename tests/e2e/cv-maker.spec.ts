@@ -11,14 +11,22 @@ test("creates and downloads an exact A4-portrait CV from the tools index", async
   await expect(page.getByLabel("ডিজাইনের আকার", { exact: true })).toHaveValue("cv");
   await expect(page.getByLabel("ডিজাইনের আকার", { exact: true }).locator("option")).toHaveCount(1);
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", "http://127.0.0.1:3000/tools/cv-maker");
+  const printButton = page.getByRole("button", { name: "প্রিন্ট / PDF সংরক্ষণ", exact: true });
 
   await page.getByLabel("পুরো নাম", { exact: true }).fill("আমার নাম");
   await page.getByRole("textbox", { name: "পদবি ও যোগাযোগ", exact: true }).fill("ডিজাইনার · ঢাকা");
   await page.getByRole("textbox", { name: "পেশাদার সারসংক্ষেপ", exact: true }).fill("আমি মজার ও কার্যকর ডিজাইন তৈরি করি।");
+  await expect(printButton).toBeDisabled();
   await page.getByRole("button", { name: "ডিজাইন তৈরি করুন", exact: true }).click();
+  await expect(printButton).toBeEnabled();
   await expect(page.locator('[data-element-id="social-title"]')).toHaveText("আমার নাম");
   await expect(page.locator('[data-element-id="social-tagline"]')).toHaveText("ডিজাইনার · ঢাকা");
   await expect(page.locator('[data-element-id="social-details"]')).toHaveText("আমি মজার ও কার্যকর ডিজাইন তৈরি করি।");
+  await page.evaluate(() => {
+    window.print = () => { document.documentElement.dataset.printInvoked = "true"; };
+  });
+  await printButton.click();
+  expect(await page.evaluate(() => document.documentElement.dataset.printInvoked)).toBe("true");
 
   const downloadPromise = page.waitForEvent("download");
   await page.getByRole("button", { name: "PNG ডাউনলোড", exact: true }).click();
@@ -36,4 +44,34 @@ test("creates and downloads an exact A4-portrait CV from the tools index", async
   await expect(page.getByLabel("Full name", { exact: true })).toHaveValue("আমার নাম");
   await expect(page.getByRole("textbox", { name: "Role and contact", exact: true })).toBeVisible();
   await expect(page.getByRole("textbox", { name: "Professional summary", exact: true })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Print / Save PDF", exact: true })).toBeVisible();
+});
+
+test("prints only the CV as one A4-portrait PDF", async ({ page }) => {
+  await page.route("**/api/auth/me", (route) => route.fulfill({ contentType: "application/json", body: JSON.stringify({ user: null }) }));
+  await page.goto("/tools/cv-maker");
+  await page.getByLabel("পুরো নাম", { exact: true }).fill("PRINT READY CV");
+  await page.getByRole("button", { name: "ডিজাইন তৈরি করুন", exact: true }).click();
+  await page.emulateMedia({ media: "print" });
+  await expect(page.locator(".site-header")).toBeHidden();
+  await expect(page.locator(".site-footer")).toBeHidden();
+  await expect(page.locator(".meme-controls")).toBeHidden();
+  await expect(page.locator(".meme-downloads")).toBeHidden();
+  await expect(page.locator(".social-preview > h2")).toBeHidden();
+  await expect(page.locator(".social-preview")).toBeVisible();
+  await expect(page.locator('[data-element-id="social-title"]')).toHaveText("PRINT READY CV");
+  await expect(page.locator('[data-element-id="social-title"]')).toBeVisible();
+  await expect(page.locator('[data-element-id="social-details"]')).toBeVisible();
+
+  const pdf = await page.pdf({ preferCSSPageSize: true, printBackground: true });
+  expect(pdf.subarray(0, 5).toString()).toBe("%PDF-");
+  const source = pdf.toString("latin1");
+  expect(source.match(/\/Type\s*\/Page\b/g) ?? []).toHaveLength(1);
+  const mediaBoxes = [...source.matchAll(/\/MediaBox\s*\[\s*0\s+0\s+([\d.]+)\s+([\d.]+)\s*\]/g)];
+  expect(mediaBoxes).toHaveLength(1);
+  const width = Number(mediaBoxes[0][1]);
+  const height = Number(mediaBoxes[0][2]);
+  expect(width).toBeLessThan(height);
+  expect(Math.abs(width - 595.28)).toBeLessThan(2);
+  expect(Math.abs(height - 841.89)).toBeLessThan(2);
 });
