@@ -258,6 +258,29 @@ img { max-width: 100%; }
 .palette-swatch:hover { transform: translateY(-3px); }
 .palette-status { color: #237804; font-size: 13px; font-weight: 700; }
 .palette-card > .form-error { margin-top: 16px; text-align: left; }
+.reminders-page { max-width: 900px; }
+.reminders-card { max-width: none; }
+.reminder-form { display: grid; gap: 16px; margin-top: 24px; text-align: left; }
+.reminder-date-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.notification-panel { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 20px; padding: 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface-muted); text-align: left; }
+.notification-panel > div { display: grid; gap: 4px; }
+.notification-panel span { color: var(--muted); font-size: 12px; }
+.notification-panel .button { flex: 0 0 auto; }
+.reminder-summary { display: flex; gap: 24px; margin: 24px 0 14px; color: var(--muted); font-size: 13px; text-align: left; }
+.reminder-summary strong { color: var(--ink); }
+.reminder-list-section { text-align: left; }
+.reminder-list-section > h2 { font-size: 20px; }
+.reminder-list-section > .empty-state { padding: 28px 18px; font-size: 13px; }
+.reminder-list { display: grid; gap: 12px; }
+.reminder-item { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px; border: 2px solid var(--line); border-radius: 12px; background: var(--surface); }
+.reminder-item.is-due { border-color: #c67a00; background: #fff8e7; }
+.reminder-item h3 { margin: 0; font-size: 16px; overflow-wrap: anywhere; }
+.reminder-item p { margin: 5px 0; color: var(--muted); font-size: 12px; }
+.reminder-item strong { color: var(--muted); font-size: 11px; text-transform: uppercase; }
+.reminder-item.is-due strong { color: #8a5300; }
+.reminder-delete { flex: 0 0 auto; }
+:root[data-theme="dark"] .reminder-item.is-due { background: #3b351f; }
+:root[data-theme="dark"] .reminder-item.is-due strong { color: #f5d90a; }
 .developers-page { max-width: 960px; }
 .developer-readonly-note { margin: 24px 0; text-align: left; }
 .developer-endpoints { display: grid; gap: 16px; }
@@ -540,6 +563,11 @@ img { max-width: 100%; }
   .meme-downloads, .tic-actions { flex-direction: column; }
   .achievements-grid { grid-template-columns: 1fr; }
   .font-pairing-list { grid-template-columns: 1fr; }
+  .reminder-date-row { grid-template-columns: 1fr; }
+  .notification-panel { align-items: stretch; flex-direction: column; }
+  .notification-panel .button { width: 100%; }
+  .reminder-item { align-items: stretch; flex-direction: column; }
+  .reminder-delete { width: 100%; }
   .font-preview-section { padding: 15px; }
   .font-preview-heading { font-size: 27px; }
   .font-preview-bangla { font-size: 23px; }

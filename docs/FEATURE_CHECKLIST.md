@@ -73,7 +73,7 @@ Status reflects the live `master` branch only; draft PRs are not counted. `Done`
 | 67 | Freelance job board | Pending | No job board |
 | 68 | Digital shop | Pending | No shop module |
 | 69 | Live chat community | Pending | No community chat |
-| 70 | Event reminders | Pending | No reminder module |
+| 70 | Event reminders | Done | Fifty validated local reminders with persistent sorted upcoming/due lists, deletion and explicit opt-in notifications while the page is open; no external or background push service |
 | 71 | AI logo maker | Pending | No AI logo module |
 | 72 | YouTube thumbnail maker | Done | Dedicated 1280×720 workflow with themed defaults and verified PNG dimensions/export |
 | 73 | Slide maker | Pending | No slide editor |
