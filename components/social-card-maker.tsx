@@ -51,6 +51,7 @@ export function SocialCardMaker({ initialPreset, variant = "profile" }: SocialCa
   const [presetId, setPresetId] = useState<SocialPresetId>(firstInput.presetId);
   const [emoji, setEmoji] = useState(firstInput.emoji);
   const [colorId, setColorId] = useState<MemeColorId>(firstInput.colorId);
+  const [showGuides, setShowGuides] = useState(true);
   const [design, setDesign] = useState<PosterDesign>(() => createSocialCardDesign(firstInput));
   const [dirty, setDirty] = useState(false);
   const [pending, setPending] = useState(false);
@@ -128,6 +129,10 @@ export function SocialCardMaker({ initialPreset, variant = "profile" }: SocialCa
                 {MEME_COLORS.map((color) => <option key={color.id} value={color.id}>{color.name[language]}</option>)}
               </select>
             </label>
+            {variant === "stream" && <div>
+              <label className="stream-guide-toggle"><input type="checkbox" checked={showGuides} onChange={(event) => setShowGuides(event.target.checked)} />{t("streamGuidesLabel")}</label>
+              <p className="stream-guide-note">{t("streamGuidesNote")}</p>
+            </div>}
             <button className="button button-full" type="submit" disabled={pending}>{t("createSocialCard")}</button>
           </form>
           {error && <p className="form-error" role="alert">{error}</p>}
@@ -136,7 +141,10 @@ export function SocialCardMaker({ initialPreset, variant = "profile" }: SocialCa
         </section>
         <section className="tool-card meme-preview-card social-preview" aria-label={t("socialCardPreview")}>
           <h2>{t("socialCardPreview")}</h2>
-          <Poster design={design} />
+          {variant === "stream" ? <div className="stream-preview-wrap">
+            <Poster design={design} />
+            {showGuides && <div className="stream-guides" aria-hidden="true" />}
+          </div> : <Poster design={design} />}
           {dirty && <p className="meme-dirty" role="status">{t("memeDirty")}</p>}
           <div className="meme-downloads">
             <button className="button" type="button" disabled={dirty || pending} onClick={() => download("png")}>{t("downloadPng")}</button>

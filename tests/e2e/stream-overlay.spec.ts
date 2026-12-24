@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { test, expect } from "@playwright/test";
 
-test("creates and downloads an exact 1920×1080 transparent stream overlay", async ({ page }) => {
+test("keeps safe-zone guides preview-only in transparent PNG export", async ({ page }) => {
   await page.route("**/api/auth/me", (route) => route.fulfill({ contentType: "application/json", body: JSON.stringify({ user: null }) }));
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/tools");
@@ -13,6 +13,13 @@ test("creates and downloads an exact 1920×1080 transparent stream overlay", asy
   await expect(page.locator(".poster-outer")).toHaveClass(/poster-transparent/);
   await expect(page.locator(".poster-canvas")).toHaveCSS("background-image", "none");
   await expect(page.getByRole("button", { name: "JPG ডাউনলোড", exact: true })).toHaveCount(0);
+  const guidesToggle = page.getByRole("checkbox", { name: "সেফ-জোন গাইড দেখান (শুধু প্রিভিউ)", exact: true });
+  await expect(guidesToggle).toBeChecked();
+  await expect(page.locator(".stream-guides")).toBeVisible();
+  await guidesToggle.uncheck();
+  await expect(page.locator(".stream-guides")).toHaveCount(0);
+  await guidesToggle.check();
+  await expect(page.locator(".stream-guides")).toBeVisible();
   await page.getByLabel("নাম বা শিরোনাম", { exact: true }).fill("আমার লাইভ শো");
   await page.getByRole("button", { name: "ডিজাইন তৈরি করুন", exact: true }).click();
   await expect(page.locator('[data-element-id="social-title"]')).toHaveText("আমার লাইভ শো");
@@ -43,7 +50,17 @@ test("creates and downloads an exact 1920×1080 transparent stream overlay", asy
   }, png.toString("base64"));
   expect(alpha.corners).toEqual([0, 0, 0, 0]);
   expect(alpha.halo).toBeGreaterThan(0);
+
+  await guidesToggle.uncheck();
+  await expect(page.locator(".stream-guides")).toHaveCount(0);
+  const withoutGuidesPromise = page.waitForEvent("download");
+  await page.getByRole("button", { name: "PNG ডাউনলোড", exact: true }).click();
+  const withoutGuidesDownload = await withoutGuidesPromise;
+  const withoutGuidesPath = await withoutGuidesDownload.path();
+  expect(withoutGuidesPath).not.toBeNull();
+  expect(readFileSync(withoutGuidesPath!).equals(png)).toBe(true);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
   await page.getByRole("button", { name: "English", exact: true }).click();
   await expect(page.getByRole("heading", { name: "Live-stream overlay maker", exact: true })).toBeVisible();
+  await expect(page.getByRole("checkbox", { name: "Show safe-zone guides (preview only)", exact: true })).not.toBeChecked();
 });

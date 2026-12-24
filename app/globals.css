@@ -443,6 +443,13 @@ img { max-width: 100%; }
 .meme-message { padding: 10px; border-radius: 9px; background: #1d332b; color: #a9dfc8; font-size: 12px; }
 .meme-preview-card h2 { margin: 0 0 18px; font-size: 20px; }
 .meme-preview-card .poster-outer { box-shadow: var(--shadow); }
+.stream-preview-wrap { position: relative; }
+.stream-guide-toggle { display: flex; align-items: center; gap: 9px; font-size: 12px; font-weight: 700; }
+.stream-guide-toggle input { width: 17px; height: 17px; accent-color: var(--red); }
+.stream-guide-note { margin: 0; color: var(--muted); font-size: 11px; line-height: 1.5; }
+.stream-guides { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+.stream-guides::before { content: ""; position: absolute; inset: 5%; border: 2px dashed #ffd60a; }
+.stream-guides::after { content: ""; position: absolute; inset: 10%; border: 2px solid rgb(255 255 255 / 85%); }
 .meme-dirty { color: var(--muted); font-size: 12px; }
 .meme-downloads { display: flex; justify-content: center; gap: 12px; margin-top: 20px; }
 .theme-button { display: inline-flex; align-items: center; gap: 6px; }
