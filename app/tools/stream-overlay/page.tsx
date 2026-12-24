@@ -4,6 +4,7 @@ import { SocialCardMaker } from "@/components/social-card-maker";
 export const metadata: Metadata = {
   title: "Live-stream overlay maker · Himel Fun World",
   description: "Design a 1920×1080 live-stream overlay with transparent PNG export and preview-only safe-zone guides.",
+  alternates: { canonical: "/tools/stream-overlay" },
 };
 
 export default function StreamOverlayPage() {
