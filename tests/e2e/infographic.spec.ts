@@ -211,3 +211,43 @@ test("uses the same CSV data for lollipop chart export", async ({ page }) => {
   await expect(page.locator('option[value="lollipop"]')).toHaveText("Lollipop chart");
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
 });
+
+test("uses the same CSV data for dot-plot export", async ({ page }) => {
+  await page.route("**/api/auth/me", (route) => route.fulfill({ contentType: "application/json", body: JSON.stringify({ user: null }) }));
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/tools/infographic");
+  const chartType = page.getByRole("combobox", { name: "চার্টের ধরন", exact: true });
+  const pngButton = page.getByRole("button", { name: "PNG ডাউনলোড", exact: true });
+  await chartType.selectOption("dot");
+  await page.getByRole("textbox", { name: "CSV ডেটা (তিনটি label,value সারি)", exact: true }).fill("Alpha,0\nBeta,100\nGamma,50");
+  await page.getByRole("button", { name: "CSV ফর্মে বসান", exact: true }).click();
+  await expect(pngButton).toBeDisabled();
+  await page.getByRole("button", { name: "ডিজাইন তৈরি করুন", exact: true }).click();
+  await expect(page.locator('[data-element-id^="social-chart-dot-"]')).toHaveCount(3);
+  await expect(page.locator('[data-element-id^="social-chart-bar-"]')).toHaveCount(0);
+  await expect(page.locator('[data-element-id^="social-chart-line-"]')).toHaveCount(0);
+  await expect(page.locator('[data-element-id^="social-chart-horizontal-bar-"]')).toHaveCount(0);
+  await expect(page.locator('[data-element-id^="social-chart-lollipop-"]')).toHaveCount(0);
+  await expect(page.locator('[data-element-id^="social-chart-point-"]')).toHaveCount(0);
+  await expect(page.locator('[data-element-id="social-chart-dot-0"]')).toHaveCSS("width", "40px");
+  await expect(page.locator('[data-element-id="social-chart-dot-0"]')).toHaveCSS("height", "40px");
+  await expect(page.locator('[data-element-id="social-chart-dot-1"]')).toHaveCSS("top", "1490px");
+  await expect(page.locator('[data-element-id="social-chart-dot-2"]')).toHaveCSS("top", "1620px");
+  await expect(page.locator('[data-element-id="social-chart-label-0"]')).toHaveText("Alpha");
+  await expect(page.locator('[data-element-id="social-chart-value-1"]')).toHaveText("100%");
+
+  const downloadPromise = page.waitForEvent("download");
+  await pngButton.click();
+  const download = await downloadPromise;
+  expect(download.suggestedFilename()).toBe("himel-infographic.png");
+  const path = await download.path();
+  expect(path).not.toBeNull();
+  const png = readFileSync(path!);
+  expect(png.readUInt32BE(16)).toBe(1080);
+  expect(png.readUInt32BE(20)).toBe(1920);
+
+  await page.getByRole("button", { name: "English", exact: true }).click();
+  await expect(page.getByRole("combobox", { name: "Chart type", exact: true })).toHaveValue("dot");
+  await expect(page.locator('option[value="dot"]')).toHaveText("Dot plot");
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+});

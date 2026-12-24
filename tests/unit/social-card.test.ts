@@ -211,6 +211,29 @@ describe("infographic charts", () => {
     expect([0, 1, 2].map((index) => design.elements.find((element) => element.id === `social-chart-value-${index}`)?.text)).toEqual(["0%", "100%", "50%"]);
   });
 
+  it("creates three proportional dot-plot points without bars, stems or connecting lines", () => {
+    const design = createSocialCardDesign({ ...input([
+      { label: "First", value: 0 },
+      { label: "Second", value: 100 },
+      { label: "Third", value: 50 },
+    ]), chartType: "dot" });
+    const dots = [0, 1, 2].map((index) => design.elements.find((element) => element.id === `social-chart-dot-${index}`)!);
+    expect(dots.map((dot) => dot.y)).toEqual([1750, 1490, 1620]);
+    for (const dot of dots) {
+      expect(dot.width).toBe(40);
+      expect(dot.height).toBe(40);
+      expect(dot.borderRadius).toBe(20);
+    }
+    expect(design.elements.filter((element) => element.id === "social-chart-baseline")).toHaveLength(1);
+    expect(design.elements.filter((element) => element.id.startsWith("social-chart-bar-"))).toHaveLength(0);
+    expect(design.elements.filter((element) => element.id.startsWith("social-chart-line-"))).toHaveLength(0);
+    expect(design.elements.filter((element) => element.id.startsWith("social-chart-horizontal-bar-"))).toHaveLength(0);
+    expect(design.elements.filter((element) => element.id.startsWith("social-chart-lollipop-"))).toHaveLength(0);
+    expect(design.elements.filter((element) => element.id.startsWith("social-chart-point-"))).toHaveLength(0);
+    expect([0, 1, 2].map((index) => design.elements.find((element) => element.id === `social-chart-label-${index}`)?.text)).toEqual(["First", "Second", "Third"]);
+    expect([0, 1, 2].map((index) => design.elements.find((element) => element.id === `social-chart-value-${index}`)?.text)).toEqual(["0%", "100%", "50%"]);
+  });
+
   it("creates proportional horizontal bars from the same validated data", () => {
     const design = createSocialCardDesign({ ...input([
       { label: "First", value: 0 },

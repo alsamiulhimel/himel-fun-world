@@ -355,6 +355,7 @@ export function SocialCardMaker({ initialPreset, variant = "profile" }: SocialCa
                   <option value="line">{t("infographicLineChart")}</option>
                   <option value="horizontal-bar">{t("infographicHorizontalBarChart")}</option>
                   <option value="lollipop">{t("infographicLollipopChart")}</option>
+                  <option value="dot">{t("infographicDotChart")}</option>
                 </select>
               </label>
               {chart.map((datum, index) => <div className="social-chart-row" key={index}>
