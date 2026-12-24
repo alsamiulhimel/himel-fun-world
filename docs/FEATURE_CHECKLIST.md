@@ -75,7 +75,7 @@ Status reflects the live `master` branch only; draft PRs are not counted. `Done`
 | 69 | Live chat community | Pending | No community chat |
 | 70 | Event reminders | Pending | No reminder module |
 | 71 | AI logo maker | Pending | No AI logo module |
-| 72 | YouTube thumbnail maker | Partial | Editor/export exists; dedicated 1280×720 workflow is pending |
+| 72 | YouTube thumbnail maker | Done | Dedicated 1280×720 workflow with themed defaults and verified PNG dimensions/export |
 | 73 | Slide maker | Pending | No slide editor |
 | 74 | Infographic maker | Pending | No infographic workflow |
 | 75 | Book cover maker | Pending | No book-cover workflow |

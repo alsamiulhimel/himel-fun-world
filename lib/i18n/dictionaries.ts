@@ -266,6 +266,8 @@ export const dictionaries = {
     invalidSocialColor: "Choose a supported color theme",
     socialCardLocalNote: "Designs are rendered locally at the selected dimensions. Nothing is uploaded.",
     socialCardPreview: "Design preview",
+    youtubeThumbnailMaker: "YouTube thumbnail maker",
+    youtubeThumbnailMakerDescription: "Create a custom 1280×720 thumbnail with bold text, emoji and colors.",
   },
   bn: {
     brand: "হিমেল ফান ওয়ার্ল্ড",
@@ -531,6 +533,8 @@ export const dictionaries = {
     invalidSocialColor: "সমর্থিত রঙের থিম বাছুন",
     socialCardLocalNote: "বাছাই করা সঠিক মাপে ডিজাইনটি স্থানীয়ভাবে রেন্ডার হয়। কিছু আপলোড হয় না।",
     socialCardPreview: "ডিজাইনের প্রিভিউ",
+    youtubeThumbnailMaker: "ইউটিউব থাম্বনেইল মেকার",
+    youtubeThumbnailMakerDescription: "বড় লেখা, ইমোজি ও রঙ দিয়ে নিজস্ব 1280×720 থাম্বনেইল তৈরি করুন।",
   },
 } as const;
 

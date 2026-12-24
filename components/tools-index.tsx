@@ -11,6 +11,7 @@ export function ToolsIndex() {
       <div className="tools-grid">
         <Link className="tool-link-card" href="/tools/meme-maker"><span aria-hidden="true">😂</span><div><h2>{t("memeMaker")}</h2><p>{t("memeMakerDescription")}</p><strong>{t("open")} →</strong></div></Link>
         <Link className="tool-link-card" href="/tools/profile-cover-maker"><span aria-hidden="true">🖼️</span><div><h2>{t("profileCoverMaker")}</h2><p>{t("profileCoverMakerDescription")}</p><strong>{t("open")} →</strong></div></Link>
+        <Link className="tool-link-card" href="/tools/youtube-thumbnail"><span aria-hidden="true">▶️</span><div><h2>{t("youtubeThumbnailMaker")}</h2><p>{t("youtubeThumbnailMakerDescription")}</p><strong>{t("open")} →</strong></div></Link>
         <Link className="tool-link-card" href="/tools/password-generator"><span aria-hidden="true">🔐</span><div><h2>{t("passwordGenerator")}</h2><p>{t("passwordGeneratorDescription")}</p><strong>{t("open")} →</strong></div></Link>
         <Link className="tool-link-card" href="/tools/age-bmi-calculator"><span aria-hidden="true">🧮</span><div><h2>{t("ageBmiCalculator")}</h2><p>{t("ageBmiDescription")}</p><strong>{t("open")} →</strong></div></Link>
         <Link className="tool-link-card" href="/tools/emi-calculator"><span aria-hidden="true">💳</span><div><h2>{t("emiCalculator")}</h2><p>{t("emiDescription")}</p><strong>{t("open")} →</strong></div></Link>

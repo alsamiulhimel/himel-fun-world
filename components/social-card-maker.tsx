@@ -10,14 +10,22 @@ import { createSocialCardDesign, SOCIAL_EMOJIS, SOCIAL_PRESETS, type SocialPrese
 
 const initialInput = { title: "HIMEL", tagline: "প্রফেশনাল ফান ক্রিয়েটর", presetId: "facebook-profile" as SocialPresetId, emoji: "😎", colorId: "midnight" as MemeColorId };
 
-export function SocialCardMaker() {
+type SocialCardMakerProps = { initialPreset?: SocialPresetId; variant?: "profile" | "thumbnail" };
+
+function getInitialInput(presetId: SocialPresetId, variant: "profile" | "thumbnail"): typeof initialInput {
+  if (variant === "thumbnail") return { ...initialInput, presetId, title: "I TRIED THIS!", tagline: "You won't believe the result", emoji: "😱", colorId: "classic" };
+  return { ...initialInput, presetId };
+}
+
+export function SocialCardMaker({ initialPreset = "facebook-profile", variant = "profile" }: SocialCardMakerProps) {
   const { t, language } = useLanguage();
-  const [title, setTitle] = useState(initialInput.title);
-  const [tagline, setTagline] = useState(initialInput.tagline);
-  const [presetId, setPresetId] = useState<SocialPresetId>(initialInput.presetId);
-  const [emoji, setEmoji] = useState(initialInput.emoji);
-  const [colorId, setColorId] = useState<MemeColorId>(initialInput.colorId);
-  const [design, setDesign] = useState<PosterDesign>(() => createSocialCardDesign(initialInput));
+  const firstInput = getInitialInput(initialPreset, variant);
+  const [title, setTitle] = useState(firstInput.title);
+  const [tagline, setTagline] = useState(firstInput.tagline);
+  const [presetId, setPresetId] = useState<SocialPresetId>(firstInput.presetId);
+  const [emoji, setEmoji] = useState(firstInput.emoji);
+  const [colorId, setColorId] = useState<MemeColorId>(firstInput.colorId);
+  const [design, setDesign] = useState<PosterDesign>(() => createSocialCardDesign(firstInput));
   const [dirty, setDirty] = useState(false);
   const [pending, setPending] = useState(false);
   const [message, setMessage] = useState("");
@@ -69,7 +77,7 @@ export function SocialCardMaker() {
 
   return (
     <main className="simple-page tool-page meme-page social-card-page">
-      <div className="page-heading"><div><span className="eyebrow">{t("freeTools")}</span><h1>{t("profileCoverMaker")}</h1><p>{t("profileCoverMakerDescription")}</p></div></div>
+      <div className="page-heading"><div><span className="eyebrow">{t("freeTools")}</span><h1>{variant === "thumbnail" ? t("youtubeThumbnailMaker") : t("profileCoverMaker")}</h1><p>{variant === "thumbnail" ? t("youtubeThumbnailMakerDescription") : t("profileCoverMakerDescription")}</p></div></div>
       <div className="meme-builder">
         <section className="tool-card meme-controls">
           <form className="meme-form" onSubmit={generate} noValidate>

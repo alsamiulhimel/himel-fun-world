@@ -10,6 +10,7 @@ describe("social card presets", () => {
       ["facebook-cover", 1640, 624],
       ["youtube-profile", 1080, 1080],
       ["youtube-cover", 2560, 1440],
+      ["youtube-thumbnail", 1280, 720],
     ]);
   });
 
