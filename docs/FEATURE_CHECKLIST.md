@@ -60,7 +60,7 @@ Status reflects the live `master` branch only; draft PRs are not counted. `Done`
 | 54 | bKash and Nagad payments | Pending | No payment integration |
 | 55 | Advertising revenue | Pending | No advertising module |
 | 56 | Affiliate system | Pending | No affiliate module |
-| 57 | Developer API | Partial | Separate developer keys use SHA-256 hashes, one-time plaintext disclosure and revocation; session-protected management routes and key-only project GET/POST are tested; management UI/docs rollout and approved DB migration remain |
+| 57 | Developer API | Partial | Separate hashed developer keys, one-time plaintext reveal, revocation, session-protected management UI/routes and key-only project GET/POST are implemented and tested; approved DB migration application remains before live use |
 | 58 | Version history and backup | Pending | No version history or backup module |
 | 59 | Dark mode and fast loading | Partial | Persistent light/dark theme, system fallback and pre-hydration restore tested; performance budget remains pending |
 | 60 | Support chat, FAQ, privacy, and terms | Pending | No support/legal pages or chat |

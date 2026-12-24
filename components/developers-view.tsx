@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useLanguage } from "@/components/language-provider";
 
 export function DevelopersView() {
@@ -8,6 +9,7 @@ export function DevelopersView() {
     <main className="simple-page developers-page">
       <div className="page-heading"><div><span className="eyebrow">API v1</span><h1>{t("developersTitle")}</h1><p>{t("developersDescription")}</p></div></div>
       <p className="tool-note developer-readonly-note">{t("developerReadonlyNote")}</p>
+      <Link className="button developer-key-manager-link" href="/developers/keys">{t("developerKeyManageLink")} →</Link>
       <div className="developer-endpoints">
         <section className="developer-endpoint">
           <span>GET</span><h2><code>/api/v1/templates</code></h2>
@@ -31,7 +33,7 @@ export function DevelopersView() {
       </div>
       <section className="developer-endpoint developer-example">
         <h2>{t("developerExampleTitle")}</h2>
-        <pre><code>{`fetch("/api/v1/templates?category=eid")\n  .then((response) => response.json())\n  .then(({ data }) => console.log(data));`}</code></pre>
+        <pre><code>{`fetch("/api/v1/projects", {\n  headers: { Authorization: "Bearer " + DEVELOPER_KEY }\n})\n  .then((response) => response.json())\n  .then(({ projects }) => console.log(projects));`}</code></pre>
       </section>
       <section className="developer-endpoint">
         <h2>{t("developerErrorsTitle")}</h2>

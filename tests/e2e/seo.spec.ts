@@ -19,6 +19,7 @@ test("serves a public sitemap and restrictive robots file", async ({ request }) 
   expect(robots).toContain("Sitemap: http://127.0.0.1:3000/sitemap.xml");
   expect(robots).toContain("Disallow: /api/");
   expect(robots).toContain("Disallow: /dashboard");
+  expect(robots).toContain("Disallow: /developers/keys");
 });
 
 test("home page exposes valid WebApplication JSON-LD", async ({ page }) => {

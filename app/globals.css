@@ -308,6 +308,24 @@ img { max-width: 100%; }
 .developer-endpoint a { width: fit-content; color: var(--red); font-size: 12px; font-weight: 800; }
 .developer-endpoint pre { max-width: 100%; margin: 0; padding: 16px; overflow-x: auto; border-radius: 10px; background: #21181a; color: #fff4d6; font-size: 12px; line-height: 1.65; white-space: pre; }
 .developer-example { margin-top: 24px; }
+.developer-key-manager-link { margin-bottom: 20px; }
+.developer-key-form { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: end; }
+.developer-key-reveal { display: grid; gap: 12px; margin: 20px 0; padding: 20px; border: 2px solid #c67a00; border-radius: 14px; background: #fff8e7; text-align: left; }
+.developer-key-reveal h2, .developer-key-reveal p { margin: 0; }
+.developer-key-reveal p { color: var(--muted); font-size: 13px; line-height: 1.55; }
+.developer-key-reveal > code { display: block; padding: 14px; overflow-wrap: anywhere; border-radius: 9px; background: #21181a; color: #fff4d6; font-size: 14px; line-height: 1.6; user-select: all; }
+.developer-key-reveal-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.developer-key-list { display: grid; gap: 12px; margin-top: 26px; text-align: left; }
+.developer-key-list > h2 { margin: 0; font-size: 20px; }
+.developer-key-list > .empty-state { padding: 28px 18px; font-size: 13px; }
+.developer-key-item { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 17px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+.developer-key-item.is-revoked { opacity: .68; }
+.developer-key-item h3 { margin: 0 0 5px; font-size: 16px; overflow-wrap: anywhere; }
+.developer-key-item code { color: var(--red); font-size: 12px; }
+.developer-key-item p { margin: 5px 0; color: var(--muted); font-size: 11px; }
+.developer-key-item strong { font-size: 11px; text-transform: uppercase; }
+.developer-key-item.is-revoked strong { color: var(--muted); }
+:root[data-theme="dark"] .developer-key-reveal { background: #3b351f; }
 .font-pairing-page { max-width: 1120px; }
 .font-pairing-card { max-width: none; }
 .font-sample-label { max-width: 620px; margin: 22px auto; text-align: left; }
@@ -585,6 +603,9 @@ img { max-width: 100%; }
   .brand-kit-preview { min-height: 280px; padding: 22px; }
   .brand-kit-swatches { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .brand-kit-actions { flex-direction: column; }
+  .developer-key-form { grid-template-columns: 1fr; }
+  .developer-key-item { align-items: stretch; flex-direction: column; }
+  .developer-key-item .danger-button { width: 100%; }
   .notification-panel { align-items: stretch; flex-direction: column; }
   .notification-panel .button { width: 100%; }
   .reminder-item { align-items: stretch; flex-direction: column; }

@@ -15,6 +15,7 @@ Public template endpoints need no authentication:
 
 Developer-key endpoints:
 
+- `/developers/keys` — session-protected management UI for creating, copying once and revoking keys. Plaintext is held only in transient page state and is never written to localStorage.
 - `GET/POST /api/developer-keys` — session-protected key metadata list and creation. Plaintext is returned only by creation; only a SHA-256 hash and prefix are persisted.
 - `DELETE /api/developer-keys/:id` — session-protected, ownership-checked revocation.
 - `GET/POST /api/v1/projects` — project list/creation authenticated only by `Authorization: Bearer hfw_sk_…`; account sessions are not accepted for these API routes.
