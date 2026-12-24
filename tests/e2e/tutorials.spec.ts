@@ -7,13 +7,14 @@ test("shows an original bilingual editor tutorial from the tools index", async (
   await page.locator('.tool-link-card[href="/tools/tutorials"]').click();
   await expect(page).toHaveURL(/\/tools\/tutorials$/);
   await expect(page.getByRole("heading", { name: "কোর্স ও টিউটোরিয়াল", exact: true })).toBeVisible();
-  await expect(page.locator(".tutorial-card")).toHaveCount(6);
+  await expect(page.locator(".tutorial-card")).toHaveCount(7);
   const firstTutorial = page.locator(".tutorial-card").first();
   const secondTutorial = page.locator(".tutorial-card").nth(1);
   const thirdTutorial = page.locator(".tutorial-card").nth(2);
   const fourthTutorial = page.locator(".tutorial-card").nth(3);
   const fifthTutorial = page.locator(".tutorial-card").nth(4);
   const sixthTutorial = page.locator(".tutorial-card").nth(5);
+  const seventhTutorial = page.locator(".tutorial-card").nth(6);
   await expect(firstTutorial.locator(".tutorial-steps li")).toHaveCount(4);
   await expect(firstTutorial.locator(".tutorial-steps h3").first()).toHaveText("funny-face টেমপ্লেটটি খুলুন");
   await expect(firstTutorial.locator(".tutorial-meta")).toContainText("5 মিনিট");
@@ -31,6 +32,9 @@ test("shows an original bilingual editor tutorial from the tools index", async (
   await expect(sixthTutorial.locator("h2")).toHaveText("স্লাইড ডেকের স্ন্যাপশট সংরক্ষণ ও পুনরুদ্ধার");
   await expect(sixthTutorial.locator(".tutorial-steps li")).toHaveCount(3);
   await expect(sixthTutorial.locator(".tutorial-meta")).toContainText("3 মিনিট");
+  await expect(seventhTutorial.locator("h2")).toHaveText("পুনরায় ব্যবহারযোগ্য ব্র্যান্ড কিট তৈরি করুন");
+  await expect(seventhTutorial.locator(".tutorial-steps li")).toHaveCount(3);
+  await expect(seventhTutorial.locator(".tutorial-meta")).toContainText("3 মিনিট");
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", "http://127.0.0.1:3000/tools/tutorials");
 
   await page.getByRole("button", { name: "English", exact: true }).click();
@@ -59,5 +63,10 @@ test("shows an original bilingual editor tutorial from the tools index", async (
   await expect(sixthTutorial.locator(".tutorial-steps h3").nth(1)).toHaveText("Save a local snapshot");
   await expect(sixthTutorial.locator(".tutorial-steps h3").last()).toHaveText("Restore or download a JSON backup");
   await expect(sixthTutorial.getByRole("link", { name: /Start creating/ })).toHaveAttribute("href", "/tools/slide-maker");
+  await expect(seventhTutorial.locator("h2")).toHaveText("Build a reusable brand kit");
+  await expect(seventhTutorial.locator(".tutorial-steps h3").first()).toHaveText("Choose your brand basics");
+  await expect(seventhTutorial.locator(".tutorial-steps h3").nth(1)).toHaveText("Save the kit and review the preview");
+  await expect(seventhTutorial.locator(".tutorial-steps h3").last()).toHaveText("Copy CSS or download JSON");
+  await expect(seventhTutorial.getByRole("link", { name: /Start creating/ })).toHaveAttribute("href", "/tools/brand-kit");
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
 });

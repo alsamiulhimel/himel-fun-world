@@ -142,4 +142,25 @@ export const tutorials = [
       },
     ],
   },
+  {
+    id: "local-brand-kit",
+    href: "/tools/brand-kit",
+    title: { en: "Build a reusable brand kit", bn: "পুনরায় ব্যবহারযোগ্য ব্র্যান্ড কিট তৈরি করুন" },
+    description: { en: "A three-minute guide to saving a palette and fonts, copying CSS and downloading JSON locally.", bn: "রঙের প্যালেট ও ফন্ট সংরক্ষণ, CSS কপি এবং স্থানীয় JSON ডাউনলোডের তিন মিনিটের গাইড।" },
+    minutes: 3,
+    steps: [
+      {
+        title: { en: "Choose your brand basics", bn: "ব্র্যান্ডের মৌলিক তথ্য দিন" },
+        body: { en: "Choose Start creating below. Enter a brand name and optional tagline, then pick a base HEX color, color harmony and font pairing.", bn: "নিচের ‘তৈরি শুরু করুন’ বাটনে ক্লিক করুন। ব্র্যান্ডের নাম ও ঐচ্ছিক ট্যাগলাইন দিন, তারপর বেস HEX রঙ, রঙের হারমনি ও ফন্ট পেয়ারিং বাছুন।" },
+      },
+      {
+        title: { en: "Save the kit and review the preview", bn: "কিট সংরক্ষণ করুন ও প্রিভিউ দেখুন" },
+        body: { en: "Choose Save brand kit. The preview updates with five palette colors and your heading, body and Bangla font stacks; export buttons stay disabled while edits are unsaved.", bn: "ব্র্যান্ড কিট সংরক্ষণ করুন চাপুন। প্রিভিউতে পাঁচটি প্যালেট রঙ এবং আপনার হেডিং, বডি ও বাংলা ফন্ট স্ট্যাক দেখা যাবে; অসমাপ্ত সম্পাদনার সময় এক্সপোর্ট বাটন বন্ধ থাকে।" },
+      },
+      {
+        title: { en: "Copy CSS or download JSON", bn: "CSS কপি করুন বা JSON ডাউনলোড করুন" },
+        body: { en: "Choose Copy brand CSS for use in your own styles, or Download JSON for a versioned local backup. The kit stays in this browser and does not sync across devices.", bn: "নিজের স্টাইলে ব্যবহারের জন্য ব্র্যান্ড CSS কপি করুন অথবা ভার্সনসহ স্থানীয় ব্যাকআপের জন্য JSON ডাউনলোড করুন। কিটটি এই ব্রাউজারে থাকে এবং ডিভাইসগুলোর মধ্যে সিঙ্ক হয় না।" },
+      },
+    ],
+  },
 ] as const satisfies readonly Tutorial[];
