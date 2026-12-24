@@ -88,7 +88,7 @@ Status reflects the live `master` branch only; draft PRs are not counted. `Done`
 | 82 | Loan and EMI calculator | Done | Reducing-balance EMI, zero-interest handling, totals and validation tests |
 | 83 | Password generator | Done | Local cryptographic generator with options, copy, unit and browser tests |
 | 84 | Link shortener with QR tracking | Pending | No shortener or tracking |
-| 85 | Image compression and format conversion | Pending | No image tool |
+| 85 | Image compression and format conversion | Done | Local Canvas PNG/JPEG/WebP conversion, resizing and download tests |
 | 86 | PDF editor | Pending | No PDF tool; library license must be reviewed |
 | 87 | Screenshot and mockup tools | Pending | No screenshot/mockup tool |
 | 88 | Color palette tool | Done | HEX/HSL conversion, four harmonies, contrast and copy with tests |

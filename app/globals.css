@@ -224,6 +224,17 @@ img { max-width: 100%; }
 .palette-swatch:hover { transform: translateY(-3px); }
 .palette-status { color: #237804; font-size: 13px; font-weight: 700; }
 .palette-card > .form-error { margin-top: 16px; text-align: left; }
+.image-tool-card { max-width: 760px; }
+.image-form { display: grid; gap: 18px; text-align: left; }
+.image-form input[type="file"] { padding: 10px; font-size: 12px; }
+.image-form select { width: 100%; border: 1px solid #dfd3ce; border-radius: 10px; padding: 12px; background: #fffdfa; color: var(--ink); }
+.image-file-meta { margin: -8px 0 0; color: var(--muted); font-size: 12px; overflow-wrap: anywhere; }
+.image-options { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.image-result { display: grid; gap: 14px; margin-top: 24px; padding: 16px; border-radius: 14px; background: #f7f2ec; text-align: center; }
+.image-result img { display: block; max-width: 100%; max-height: 320px; margin: auto; border-radius: 10px; object-fit: contain; }
+.image-result > div { display: grid; gap: 5px; }
+.image-result span { color: var(--muted); font-size: 12px; overflow-wrap: anywhere; }
+.image-tool-card > .form-error { margin-top: 16px; text-align: left; }
 
 @media (min-width: 1500px) {
   .hero { padding-left: 20px; padding-right: 20px; }
@@ -268,6 +279,7 @@ img { max-width: 100%; }
   .calculator-grid { grid-template-columns: 1fr; }
   .palette-form { grid-template-columns: 1fr 1fr; }
   .palette-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .image-options { grid-template-columns: 1fr; }
 }
 @media (max-width: 520px) {
   .header-actions .button-small { display: none; }
