@@ -79,4 +79,25 @@ export const tutorials = [
       },
     ],
   },
+  {
+    id: "local-qr-maker",
+    href: "/tools/qr-maker",
+    title: { en: "Create a local QR code", bn: "স্থানীয়ভাবে QR কোড তৈরি করুন" },
+    description: { en: "A two-minute guide to content, size, margin and error correction with local PNG download.", bn: "কনটেন্ট, আকার, মার্জিন ও এরর কারেকশন এবং স্থানীয় PNG ডাউনলোডের দুই মিনিটের গাইড।" },
+    minutes: 2,
+    steps: [
+      {
+        title: { en: "Open the QR maker", bn: "QR মেকারটি খুলুন" },
+        body: { en: "Choose Start creating below. The QR maker opens with editable sample content and default options.", bn: "নিচের ‘তৈরি শুরু করুন’ বাটনে ক্লিক করুন। সম্পাদনযোগ্য নমুনা কনটেন্ট ও ডিফল্ট অপশনসহ QR মেকারটি খুলবে।" },
+      },
+      {
+        title: { en: "Enter content and generate", bn: "কনটেন্ট দিয়ে QR তৈরি করুন" },
+        body: { en: "Enter a link or text, adjust size, margin and error correction, then choose Generate QR. Editing afterward clears the old result.", bn: "লিংক বা লেখা দিন, আকার, মার্জিন ও এরর কারেকশন ঠিক করে QR তৈরি করুন বাটনে ক্লিক করুন। পরে বদলালে আগের ফলাফল মুছে যাবে।" },
+      },
+      {
+        title: { en: "Download the QR image", bn: "QR ছবিটি ডাউনলোড করুন" },
+        body: { en: "Choose Download QR to save a PNG. Generation happens locally in your browser and needs no account.", bn: "PNG সংরক্ষণ করতে QR ডাউনলোড করুন বেছে নিন। ব্রাউজারেই QR তৈরি হয়, তাই অ্যাকাউন্টের প্রয়োজন নেই।" },
+      },
+    ],
+  },
 ] as const satisfies readonly Tutorial[];
