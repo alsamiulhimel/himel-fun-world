@@ -21,6 +21,7 @@ export const PUBLIC_TOOL_PATHS = [
   "/tools/quiz-game",
   "/tools/ramadan-card",
   "/tools/sticker-pack",
+  "/tools/slide-maker",
   "/tools/t-shirt-design",
   "/tools/youtube-thumbnail",
   "/tools/zikir-counter",

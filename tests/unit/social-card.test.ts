@@ -16,6 +16,7 @@ describe("social card presets", () => {
       ["eid-card", 1080, 1350],
       ["ramadan-card", 1080, 1350],
       ["t-shirt", 1200, 1600],
+      ["slide", 1920, 1080],
     ]);
   });
 
