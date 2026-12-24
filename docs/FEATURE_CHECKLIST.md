@@ -92,7 +92,7 @@ Status reflects the live `master` branch only; draft PRs are not counted. `Done`
 | 86 | PDF editor | Pending | No PDF tool; library license must be reviewed |
 | 87 | Screenshot and mockup tools | Pending | No screenshot/mockup tool |
 | 88 | Color palette tool | Done | HEX/HSL conversion, four harmonies, contrast and copy with tests |
-| 89 | Font pairing and Bangla fonts | Pending | No font-pairing tool or licensed font library |
+| 89 | Font pairing and Bangla fonts | Done | Four bilingual system-font pairings include heading, body and Bangla stacks, editable previews and copyable CSS; no unverified font files are bundled |
 | 90 | Stock photos and icons | Pending | No stock library; asset licenses must be verified |
 | 91 | GIF and sticker packs | Pending | No GIF/sticker pack |
 | 92 | Audio editor | Pending | No audio editor |
