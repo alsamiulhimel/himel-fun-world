@@ -6,7 +6,7 @@ import { useLanguage } from "@/components/language-provider";
 import type { PosterDesign } from "@/lib/design";
 import { downloadBlob, renderPoster } from "@/lib/export-poster";
 import { MEME_COLORS, type MemeColorId } from "@/lib/meme";
-import { createSocialCardDesign, DEFAULT_SOCIAL_CHART, normalizeCvExperience, normalizeCvSkills, parseSocialChartCsv, SOCIAL_EMOJIS, SOCIAL_PRESETS, type SocialChartDatum, type SocialChartType, type SocialPresetId } from "@/lib/social-card";
+import { createSocialCardDesign, DEFAULT_SOCIAL_CHART, normalizeCvEducation, normalizeCvExperience, normalizeCvSkills, parseSocialChartCsv, SOCIAL_EMOJIS, SOCIAL_PRESETS, type SocialChartDatum, type SocialChartType, type SocialPresetId } from "@/lib/social-card";
 import { serializeSlideDeck } from "@/lib/slide-deck";
 import { addSlideSnapshot, createSlideSnapshot, readSlideHistory, SLIDE_HISTORY_STORAGE_KEY, type SlideSnapshot } from "@/lib/slide-history";
 
@@ -40,8 +40,8 @@ function slideEntryFromDesign(design: PosterDesign): SlideEntry {
   };
 }
 
-function getInitialInput(presetId: SocialPresetId, variant: SocialCardVariant): typeof initialInput & { details?: string; skills?: string; experience?: string } {
-  if (variant === "cv") return { ...initialInput, presetId, title: "YOUR NAME", tagline: "Your role · Your city · your@email.com", details: "Short professional summary with experience and goals.", skills: "React, Node.js, UI design", experience: "2024–Present · Freelance designer", emoji: "💼", colorId: "midnight" };
+function getInitialInput(presetId: SocialPresetId, variant: SocialCardVariant): typeof initialInput & { details?: string; skills?: string; experience?: string; education?: string } {
+  if (variant === "cv") return { ...initialInput, presetId, title: "YOUR NAME", tagline: "Your role · Your city · your@email.com", details: "Short professional summary with experience and goals.", skills: "React, Node.js, UI design", experience: "2024–Present · Freelance designer", education: "", emoji: "💼", colorId: "midnight" };
   if (variant === "certificate") return { ...initialInput, presetId, title: "CERTIFICATE OF ACHIEVEMENT", tagline: "Proudly presented to Ayesha Rahman", emoji: "🌟", colorId: "purple" };
   if (variant === "stream") return { ...initialInput, presetId, title: "LIVE WITH HIMEL", tagline: "Funny moments · Every Friday", emoji: "🔴", colorId: "classic" };
   if (variant === "infographic") return { ...initialInput, presetId, title: "YOUR DATA", tagline: "A clear story · One poster", emoji: "🌟", colorId: "purple" };
@@ -82,6 +82,7 @@ export function SocialCardMaker({ initialPreset, variant = "profile" }: SocialCa
   const [details, setDetails] = useState(firstInput.details ?? "");
   const [skills, setSkills] = useState(firstInput.skills ?? "");
   const [experience, setExperience] = useState(firstInput.experience ?? "");
+  const [education, setEducation] = useState(firstInput.education ?? "");
   const [presetId, setPresetId] = useState<SocialPresetId>(firstInput.presetId);
   const [emoji, setEmoji] = useState(firstInput.emoji);
   const [colorId, setColorId] = useState<MemeColorId>(firstInput.colorId);
@@ -89,7 +90,7 @@ export function SocialCardMaker({ initialPreset, variant = "profile" }: SocialCa
   const [chartType, setChartType] = useState<SocialChartType>("bar");
   const [chart, setChart] = useState<SocialChartDatum[]>(() => DEFAULT_SOCIAL_CHART.map((datum) => ({ ...datum })));
   const [csvText, setCsvText] = useState(() => formatChartCsv(DEFAULT_SOCIAL_CHART));
-  const [design, setDesign] = useState<PosterDesign>(() => createSocialCardDesign({ ...firstInput, skillsLabel: variant === "cv" ? t("cvSkillsHeading") : undefined, experienceLabel: variant === "cv" ? t("cvExperienceHeading") : undefined }));
+  const [design, setDesign] = useState<PosterDesign>(() => createSocialCardDesign({ ...firstInput, skillsLabel: variant === "cv" ? t("cvSkillsHeading") : undefined, experienceLabel: variant === "cv" ? t("cvExperienceHeading") : undefined, educationLabel: variant === "cv" ? t("cvEducationHeading") : undefined }));
   const [slides, setSlides] = useState<SlideEntry[]>(() => [{ input: { ...firstInput }, design }]);
   const [activeSlide, setActiveSlide] = useState(0);
   const [snapshots, setSnapshots] = useState<SlideSnapshot[]>([]);
@@ -133,7 +134,8 @@ export function SocialCardMaker({ initialPreset, variant = "profile" }: SocialCa
     try {
       const nextSkills = variant === "cv" ? normalizeCvSkills(skills) : [];
       const nextExperience = variant === "cv" ? normalizeCvExperience(experience) : [];
-      const next = createSocialCardDesign({ title, tagline, presetId, emoji, colorId, details: variant === "cv" ? details : undefined, skills: variant === "cv" ? nextSkills.join(", ") : undefined, skillsLabel: variant === "cv" ? t("cvSkillsHeading") : undefined, experience: variant === "cv" ? nextExperience.join("\n") : undefined, experienceLabel: variant === "cv" ? t("cvExperienceHeading") : undefined, chart: variant === "infographic" ? chart : undefined, chartType: variant === "infographic" ? chartType : undefined });
+      const nextEducation = variant === "cv" ? normalizeCvEducation(education) : [];
+      const next = createSocialCardDesign({ title, tagline, presetId, emoji, colorId, details: variant === "cv" ? details : undefined, skills: variant === "cv" ? nextSkills.join(", ") : undefined, skillsLabel: variant === "cv" ? t("cvSkillsHeading") : undefined, experience: variant === "cv" ? nextExperience.join("\n") : undefined, experienceLabel: variant === "cv" ? t("cvExperienceHeading") : undefined, education: variant === "cv" ? nextEducation.join("\n") : undefined, educationLabel: variant === "cv" ? t("cvEducationHeading") : undefined, chart: variant === "infographic" ? chart : undefined, chartType: variant === "infographic" ? chartType : undefined });
       const nextTitle = next.elements.find((element) => element.id === "social-title")?.text ?? "";
       const nextTagline = next.elements.find((element) => element.id === "social-tagline")?.text ?? "";
       setTitle(nextTitle);
@@ -142,6 +144,7 @@ export function SocialCardMaker({ initialPreset, variant = "profile" }: SocialCa
         setDetails(next.elements.find((element) => element.id === "social-details")?.text ?? "");
         setSkills(nextSkills.join(", "));
         setExperience(nextExperience.join("\n"));
+        setEducation(nextEducation.join("\n"));
       }
       if (variant === "infographic") {
         const normalizedChart = chart.map((datum, index) => ({ ...datum, label: next.elements.find((element) => element.id === `social-chart-label-${index}`)?.text ?? datum.label }));
@@ -161,7 +164,8 @@ export function SocialCardMaker({ initialPreset, variant = "profile" }: SocialCa
         : code === "invalid_social_details" ? "invalidSocialDetails"
           : code === "invalid_cv_skills" ? "invalidCvSkills"
             : code === "invalid_cv_experience" ? "invalidCvExperience"
-              : code === "invalid_social_preset" ? "invalidSocialPreset"
+              : code === "invalid_cv_education" ? "invalidCvEducation"
+                : code === "invalid_social_preset" ? "invalidSocialPreset"
             : code === "invalid_social_emoji" ? "invalidSocialEmoji"
               : code === "invalid_social_color" ? "invalidSocialColor"
                 : code === "invalid_social_chart" ? "invalidSocialChart" : "invalidSocialTitle";
@@ -329,6 +333,9 @@ export function SocialCardMaker({ initialPreset, variant = "profile" }: SocialCa
             </label>}
             {variant === "cv" && <label className="field-label" htmlFor="social-experience">{t("cvExperienceLabel")}
               <textarea id="social-experience" aria-label={t("cvExperienceLabel")} rows={3} maxLength={180} value={experience} onChange={(event) => { setExperience(event.target.value); edit(); }} />
+            </label>}
+            {variant === "cv" && <label className="field-label" htmlFor="social-education">{t("cvEducationLabel")}
+              <textarea id="social-education" aria-label={t("cvEducationLabel")} rows={3} maxLength={120} value={education} onChange={(event) => { setEducation(event.target.value); edit(); }} />
             </label>}
             <label className="field-label" htmlFor="social-emoji">{t("memeEmoji")}
               <select id="social-emoji" aria-label={t("memeEmoji")} value={emoji} onChange={(event) => { setEmoji(event.target.value); edit(); }}>

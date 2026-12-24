@@ -116,6 +116,38 @@ describe("CV maker", () => {
     expect(design.elements.some((element) => element.id === "social-cv-experience")).toBe(false);
     expect(design.elements.some((element) => element.id === "social-cv-experience-heading")).toBe(false);
   });
+
+  it("adds optional education with compact non-overlapping A4 sections", () => {
+    const design = createSocialCardDesign({ ...valid, presetId: "cv", details: "Summary", skills: "React, Node.js", skillsLabel: "Skills", experience: "Designer · Acme", experienceLabel: "Experience", education: "BSc · University\n2020–2024 · Dhaka", educationLabel: "Education" });
+    expect(design.elements.find((element) => element.id === "social-cv-education-heading")?.text).toBe("Education");
+    expect(design.elements.find((element) => element.id === "social-cv-education")?.text).toBe("• BSc · University\n• 2020–2024 · Dhaka");
+    const details = design.elements.find((element) => element.id === "social-details")!;
+    const skillsHeading = design.elements.find((element) => element.id === "social-cv-skills-heading")!;
+    const skills = design.elements.find((element) => element.id === "social-cv-skills")!;
+    const experienceHeading = design.elements.find((element) => element.id === "social-cv-experience-heading")!;
+    const experience = design.elements.find((element) => element.id === "social-cv-experience")!;
+    const educationHeading = design.elements.find((element) => element.id === "social-cv-education-heading")!;
+    const education = design.elements.find((element) => element.id === "social-cv-education")!;
+    expect(details.y + details.height / 2).toBeLessThan(skillsHeading.y - skillsHeading.height / 2);
+    expect(skills.y + skills.height / 2).toBeLessThan(experienceHeading.y - experienceHeading.height / 2);
+    expect(experience.y + experience.height / 2).toBeLessThan(educationHeading.y - educationHeading.height / 2);
+    expect(educationHeading.y + educationHeading.height / 2).toBeLessThan(education.y - education.height / 2);
+    expect(education.y + education.height / 2).toBeLessThanOrEqual(design.height);
+    expect([details.height, skills.height, experience.height, education.height]).toEqual([200, 180, 140, 110]);
+    expect([details.fontSize, skills.fontSize, experience.fontSize, education.fontSize]).toEqual([28, 26, 22, 22]);
+  });
+
+  it("validates education and preserves the original layout when empty", () => {
+    expect(() => createSocialCardDesign({ ...valid, presetId: "cv", education: "One\nTwo\nThree" })).toThrow("invalid_cv_education");
+    expect(() => createSocialCardDesign({ ...valid, presetId: "cv", education: "x".repeat(61) })).toThrow("invalid_cv_education");
+    expect(() => createSocialCardDesign({ ...valid, presetId: "cv", education: `${"x".repeat(60)}\n${"y".repeat(60)}` })).toThrow("invalid_cv_education");
+    expect(() => createSocialCardDesign({ ...valid, presetId: "cv", education: `${"x".repeat(60)}\n${"y".repeat(59)}` })).not.toThrow();
+    const design = createSocialCardDesign({ ...valid, presetId: "cv", experience: "Designer", education: " \n " });
+    expect(design.elements.some((element) => element.id === "social-cv-education")).toBe(false);
+    expect(design.elements.some((element) => element.id === "social-cv-education-heading")).toBe(false);
+    expect(design.elements.find((element) => element.id === "social-details")?.height).toBe(240);
+    expect(design.elements.find((element) => element.id === "social-cv-experience")?.height).toBe(150);
+  });
 });
 
 describe("infographic charts", () => {

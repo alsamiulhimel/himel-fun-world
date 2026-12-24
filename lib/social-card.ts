@@ -28,7 +28,7 @@ export const DEFAULT_SOCIAL_CHART = [
   { label: "B", value: 45 },
   { label: "C", value: 80 },
 ] as const satisfies readonly SocialChartDatum[];
-export type SocialCardInput = { title: string; tagline: string; presetId: string; emoji: string; colorId: string; details?: string; skills?: string; skillsLabel?: string; experience?: string; experienceLabel?: string; chart?: readonly SocialChartDatum[]; chartType?: SocialChartType };
+export type SocialCardInput = { title: string; tagline: string; presetId: string; emoji: string; colorId: string; details?: string; skills?: string; skillsLabel?: string; experience?: string; experienceLabel?: string; education?: string; educationLabel?: string; chart?: readonly SocialChartDatum[]; chartType?: SocialChartType };
 
 function normalizedText(value: string, maximum: number, required: boolean): string {
   const text = value.trim().replace(/[ \t]+/g, " ");
@@ -55,6 +55,14 @@ export function normalizeCvExperience(value: string | undefined): string[] {
   if (Array.from(text).length > 180) throw new Error("invalid_cv_experience");
   const entries = text.split(/\r?\n/).map((entry) => entry.trim().replace(/[ \t]+/g, " ")).filter(Boolean);
   if (entries.length > 3 || entries.some((entry) => Array.from(entry).length > 60)) throw new Error("invalid_cv_experience");
+  return entries;
+}
+
+export function normalizeCvEducation(value: string | undefined): string[] {
+  const text = (value ?? "").trim();
+  if (Array.from(text).length > 120) throw new Error("invalid_cv_education");
+  const entries = text.split(/\r?\n/).map((entry) => entry.trim().replace(/[ \t]+/g, " ")).filter(Boolean);
+  if (entries.length > 2 || entries.some((entry) => Array.from(entry).length > 60)) throw new Error("invalid_cv_education");
   return entries;
 }
 
@@ -168,6 +176,21 @@ export function createSocialCardDesign(input: SocialCardInput): PosterDesign {
   const cv = preset.id === "cv";
   const skills = cv ? normalizeCvSkills(input.skills) : [];
   const experience = cv ? normalizeCvExperience(input.experience) : [];
+  const education = cv ? normalizeCvEducation(input.education) : [];
+  const compactCv = cv && education.length > 0;
+  const cvLayout = {
+    detailsY: compactCv ? 0.5 : 0.52,
+    detailsHeight: compactCv ? 200 : 240,
+    detailsFontSize: compactCv ? 28 : 30,
+    skillsHeadingY: compactCv ? 0.63 : 0.68,
+    skillsY: compactCv ? 0.715 : 0.78,
+    skillsHeight: compactCv ? 180 : 220,
+    skillsFontSize: compactCv ? 26 : 30,
+    experienceHeadingY: compactCv ? 0.795 : 0.875,
+    experienceY: compactCv ? 0.855 : 0.935,
+    experienceHeight: compactCv ? 140 : 150,
+    experienceFontSize: compactCv ? 22 : 26,
+  };
   const haloSize = minimum * (cv ? 0.28 : landscape ? 0.72 : 0.46);
   const haloX = width * (cv ? 0.82 : landscape ? 0.8 : 0.74);
   const haloY = height * (cv ? 0.16 : landscape ? 0.5 : 0.32);
@@ -187,14 +210,18 @@ export function createSocialCardDesign(input: SocialCardInput): PosterDesign {
       { id: "social-tagline", type: "text", x: width * 0.07 + textWidth / 2, y: taglineY, width: textWidth, height: taglineSize * 2.2, rotation: 0, text: tagline, fontSize: taglineSize, fontFamily: "Arial, 'Hind Siliguri', sans-serif", fontWeight: 600, color: "#ffffff", align: "left" },
       ...(cv ? [
         { id: "social-cv-divider", type: "shape" as const, x: width / 2, y: height * 0.4, width: width * 0.84, height: 4, rotation: 0, backgroundColor: color.accent, borderRadius: 2, opacity: 0.65 },
-        { id: "social-details", type: "text" as const, x: width / 2, y: height * 0.52, width: width * 0.84, height: 240, rotation: 0, text: details, fontSize: 30, fontFamily: "Arial, 'Hind Siliguri', sans-serif", fontWeight: 500, color: "#ffffff", align: "left" as const },
+        { id: "social-details", type: "text" as const, x: width / 2, y: height * cvLayout.detailsY, width: width * 0.84, height: cvLayout.detailsHeight, rotation: 0, text: details, fontSize: cvLayout.detailsFontSize, fontFamily: "Arial, 'Hind Siliguri', sans-serif", fontWeight: 500, color: "#ffffff", align: "left" as const },
         ...(skills.length > 0 ? [
-          { id: "social-cv-skills-heading", type: "text" as const, x: width / 2, y: height * 0.68, width: width * 0.84, height: 56, rotation: 0, text: input.skillsLabel?.trim() || "Skills", fontSize: 34, fontFamily: "Arial, 'Hind Siliguri', sans-serif", fontWeight: 800, color: color.accent, align: "left" as const },
-          { id: "social-cv-skills", type: "text" as const, x: width / 2, y: height * 0.78, width: width * 0.84, height: 220, rotation: 0, text: skills.map((skill) => `• ${skill}`).join("\n"), fontSize: 30, fontFamily: "Arial, 'Hind Siliguri', sans-serif", fontWeight: 500, color: "#ffffff", align: "left" as const },
+          { id: "social-cv-skills-heading", type: "text" as const, x: width / 2, y: height * cvLayout.skillsHeadingY, width: width * 0.84, height: 56, rotation: 0, text: input.skillsLabel?.trim() || "Skills", fontSize: 34, fontFamily: "Arial, 'Hind Siliguri', sans-serif", fontWeight: 800, color: color.accent, align: "left" as const },
+          { id: "social-cv-skills", type: "text" as const, x: width / 2, y: height * cvLayout.skillsY, width: width * 0.84, height: cvLayout.skillsHeight, rotation: 0, text: skills.map((skill) => `• ${skill}`).join("\n"), fontSize: cvLayout.skillsFontSize, fontFamily: "Arial, 'Hind Siliguri', sans-serif", fontWeight: 500, color: "#ffffff", align: "left" as const },
         ] : []),
         ...(experience.length > 0 ? [
-          { id: "social-cv-experience-heading", type: "text" as const, x: width / 2, y: height * 0.875, width: width * 0.84, height: 50, rotation: 0, text: input.experienceLabel?.trim() || "Experience", fontSize: 30, fontFamily: "Arial, 'Hind Siliguri', sans-serif", fontWeight: 800, color: color.accent, align: "left" as const },
-          { id: "social-cv-experience", type: "text" as const, x: width / 2, y: height * 0.935, width: width * 0.84, height: 150, rotation: 0, text: experience.map((entry) => `• ${entry}`).join("\n"), fontSize: 26, fontFamily: "Arial, 'Hind Siliguri', sans-serif", fontWeight: 500, color: "#ffffff", align: "left" as const },
+          { id: "social-cv-experience-heading", type: "text" as const, x: width / 2, y: height * cvLayout.experienceHeadingY, width: width * 0.84, height: 50, rotation: 0, text: input.experienceLabel?.trim() || "Experience", fontSize: 30, fontFamily: "Arial, 'Hind Siliguri', sans-serif", fontWeight: 800, color: color.accent, align: "left" as const },
+          { id: "social-cv-experience", type: "text" as const, x: width / 2, y: height * cvLayout.experienceY, width: width * 0.84, height: cvLayout.experienceHeight, rotation: 0, text: experience.map((entry) => `• ${entry}`).join("\n"), fontSize: cvLayout.experienceFontSize, fontFamily: "Arial, 'Hind Siliguri', sans-serif", fontWeight: 500, color: "#ffffff", align: "left" as const },
+        ] : []),
+        ...(education.length > 0 ? [
+          { id: "social-cv-education-heading", type: "text" as const, x: width / 2, y: height * 0.915, width: width * 0.84, height: 44, rotation: 0, text: input.educationLabel?.trim() || "Education", fontSize: 28, fontFamily: "Arial, 'Hind Siliguri', sans-serif", fontWeight: 800, color: color.accent, align: "left" as const },
+          { id: "social-cv-education", type: "text" as const, x: width / 2, y: height * 0.96, width: width * 0.84, height: 110, rotation: 0, text: education.map((entry) => `• ${entry}`).join("\n"), fontSize: 22, fontFamily: "Arial, 'Hind Siliguri', sans-serif", fontWeight: 500, color: "#ffffff", align: "left" as const },
         ] : []),
       ] : []),
       ...(preset.id === "infographic" ? createInfographicChart(input.chart, width, color.accent, chartType) : []),

@@ -59,6 +59,7 @@ test("prints only the CV as one A4-portrait PDF", async ({ page }) => {
   await page.route("**/api/auth/me", (route) => route.fulfill({ contentType: "application/json", body: JSON.stringify({ user: null }) }));
   await page.goto("/tools/cv-maker");
   await page.getByLabel("পুরো নাম", { exact: true }).fill("PRINT READY CV");
+  await page.getByRole("textbox", { name: /^শিক্ষা/ }).fill("BSc · University\n2020–2024 · Dhaka");
   await page.getByRole("button", { name: "ডিজাইন তৈরি করুন", exact: true }).click();
   await page.emulateMedia({ media: "print" });
   await expect(page.locator(".site-header")).toBeHidden();
@@ -72,6 +73,8 @@ test("prints only the CV as one A4-portrait PDF", async ({ page }) => {
   await expect(page.locator('[data-element-id="social-details"]')).toBeVisible();
   await expect(page.locator('[data-element-id="social-cv-skills"]')).toBeVisible();
   await expect(page.locator('[data-element-id="social-cv-experience"]')).toBeVisible();
+  await expect(page.locator('[data-element-id="social-cv-education-heading"]')).toHaveText("শিক্ষা");
+  await expect(page.locator('[data-element-id="social-cv-education"]')).toBeVisible();
 
   const pdf = await page.pdf({ preferCSSPageSize: true, printBackground: true });
   expect(pdf.subarray(0, 5).toString()).toBe("%PDF-");
@@ -104,4 +107,41 @@ test("rejects more than three experience entries without replacing the last vali
   await expect(page.locator(".form-error[role='alert']")).toHaveText("সর্বোচ্চ তিনটি অভিজ্ঞতার তথ্য দিন, প্রতিটি ৬০ অক্ষরের মধ্যে");
   await expect(page.getByRole("button", { name: "PNG ডাউনলোড", exact: true })).toBeDisabled();
   expect(await page.locator('[data-element-id="social-cv-experience"]').textContent()).toBe("• 2024–Present · Freelance designer");
+});
+
+test("adds validated education with compact PNG and print-safe geometry", async ({ page }) => {
+  await page.route("**/api/auth/me", (route) => route.fulfill({ contentType: "application/json", body: JSON.stringify({ user: null }) }));
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/tools/cv-maker");
+  const educationInput = page.getByRole("textbox", { name: /^শিক্ষা/ });
+  const printButton = page.getByRole("button", { name: "প্রিন্ট / PDF সংরক্ষণ", exact: true });
+  await educationInput.fill("BSc · University\n2020–2024 · Dhaka");
+  await expect(printButton).toBeDisabled();
+  await page.getByRole("button", { name: "ডিজাইন তৈরি করুন", exact: true }).click();
+  await expect(printButton).toBeEnabled();
+  await expect(page.locator('[data-element-id="social-cv-education-heading"]')).toHaveText("শিক্ষা");
+  expect(await page.locator('[data-element-id="social-cv-education"]').textContent()).toBe("• BSc · University\n• 2020–2024 · Dhaka");
+  await expect(page.locator('[data-element-id="social-details"]')).toHaveCSS("height", "200px");
+  await expect(page.locator('[data-element-id="social-cv-skills"]')).toHaveCSS("height", "180px");
+  await expect(page.locator('[data-element-id="social-cv-experience"]')).toHaveCSS("height", "140px");
+  await expect(page.locator('[data-element-id="social-cv-education"]')).toHaveCSS("height", "110px");
+
+  const downloadPromise = page.waitForEvent("download");
+  await page.getByRole("button", { name: "PNG ডাউনলোড", exact: true }).click();
+  const download = await downloadPromise;
+  const path = await download.path();
+  expect(path).not.toBeNull();
+  const png = readFileSync(path!);
+  expect(png.readUInt32BE(16)).toBe(1240);
+  expect(png.readUInt32BE(20)).toBe(1754);
+
+  await page.getByRole("button", { name: "English", exact: true }).click();
+  const englishEducation = page.getByRole("textbox", { name: /^Education/ });
+  await expect(englishEducation).toHaveValue("BSc · University\n2020–2024 · Dhaka");
+  await englishEducation.fill("One\nTwo\nThree");
+  await page.getByRole("button", { name: "Create design", exact: true }).click();
+  await expect(page.locator(".form-error[role='alert']")).toHaveText("Add up to two education entries, each no more than 60 characters and 120 characters total");
+  await expect(page.getByRole("button", { name: "Download PNG", exact: true })).toBeDisabled();
+  expect(await page.locator('[data-element-id="social-cv-education"]').textContent()).toBe("• BSc · University\n• 2020–2024 · Dhaka");
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
 });
