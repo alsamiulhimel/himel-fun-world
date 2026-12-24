@@ -22,7 +22,7 @@ export const SOCIAL_EMOJIS = ["😎", "🎨", "💼", "🚀", "😂", "🌟", "�
 
 export type SocialPresetId = (typeof SOCIAL_PRESETS)[number]["id"];
 export type SocialChartDatum = { label: string; value: number };
-export type SocialChartType = "bar" | "line" | "horizontal-bar" | "lollipop" | "dot";
+export type SocialChartType = "bar" | "line" | "horizontal-bar" | "lollipop" | "dot" | "step";
 export const DEFAULT_SOCIAL_CHART = [
   { label: "A", value: 65 },
   { label: "B", value: 45 },
@@ -142,6 +142,24 @@ function createInfographicChart(chart: readonly SocialChartDatum[] | undefined, 
       }),
     ];
   }
+  if (chartType === "step") {
+    const points = normalized.map((datum, index) => ({ x: width * (0.25 + index * 0.25), y: baselineY - datum.value / 100 * maximumBarHeight, datum }));
+    return [
+      baseline,
+      ...points.slice(1).flatMap((point, index): PosterElement[] => {
+        const previous = points[index];
+        return [
+          { id: `social-chart-step-horizontal-${index}`, type: "shape", x: (previous.x + point.x) / 2, y: previous.y, width: point.x - previous.x, height: 8, rotation: 0, backgroundColor: accent, borderRadius: 4, opacity: 0.9 },
+          { id: `social-chart-step-vertical-${index}`, type: "shape", x: point.x, y: (previous.y + point.y) / 2, width: 8, height: Math.abs(point.y - previous.y), rotation: 0, backgroundColor: accent, borderRadius: 4, opacity: 0.9 },
+        ];
+      }),
+      ...points.flatMap((point, index): PosterElement[] => [
+        { id: `social-chart-step-point-${index}`, type: "shape", x: point.x, y: point.y, width: 24, height: 24, rotation: 0, backgroundColor: accent, borderRadius: 12, opacity: 1 },
+        { id: `social-chart-value-${index}`, type: "text", x: point.x, y: point.y - 42, width: width * 0.18, height: 48, rotation: 0, text: `${point.datum.value}%`, fontSize: 34, fontFamily: "Arial, 'Hind Siliguri', sans-serif", fontWeight: 800, color: "#ffffff", align: "center" },
+        { id: `social-chart-label-${index}`, type: "text", x: point.x, y: 1810, width: width * 0.2, height: 56, rotation: 0, text: point.datum.label, fontSize: 30, fontFamily: "Arial, 'Hind Siliguri', sans-serif", fontWeight: 700, color: "#ffffff", align: "center" },
+      ]),
+    ];
+  }
   if (chartType === "line") {
     const points = normalized.map((datum, index) => ({ x: width * (0.25 + index * 0.25), y: baselineY - datum.value / 100 * maximumBarHeight, datum }));
     return [
@@ -180,7 +198,7 @@ export function createSocialCardDesign(input: SocialCardInput): PosterDesign {
   const preset = SOCIAL_PRESETS.find((item) => item.id === input.presetId);
   if (!preset) throw new Error("invalid_social_preset");
   const chartType = input.chartType ?? "bar";
-  if (preset.id === "infographic" && chartType !== "bar" && chartType !== "line" && chartType !== "horizontal-bar" && chartType !== "lollipop" && chartType !== "dot") throw new Error("invalid_social_chart");
+  if (preset.id === "infographic" && chartType !== "bar" && chartType !== "line" && chartType !== "horizontal-bar" && chartType !== "lollipop" && chartType !== "dot" && chartType !== "step") throw new Error("invalid_social_chart");
   if (!SOCIAL_EMOJIS.includes(input.emoji as (typeof SOCIAL_EMOJIS)[number])) throw new Error("invalid_social_emoji");
   const color = MEME_COLORS.find((item) => item.id === input.colorId);
   if (!color) throw new Error("invalid_social_color");

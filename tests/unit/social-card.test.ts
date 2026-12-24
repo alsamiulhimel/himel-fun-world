@@ -187,6 +187,39 @@ describe("infographic charts", () => {
     expect([0, 1, 2].map((index) => design.elements.find((element) => element.id === `social-chart-value-${index}`)?.text)).toEqual(["0%", "100%", "50%"]);
   });
 
+  it("creates orthogonal step segments and points from the same validated data", () => {
+    const design = createSocialCardDesign({ ...input([
+      { label: "First", value: 0 },
+      { label: "Second", value: 100 },
+      { label: "Third", value: 50 },
+    ]), chartType: "step" });
+    const horizontal = [0, 1].map((index) => design.elements.find((element) => element.id === `social-chart-step-horizontal-${index}`)!);
+    const vertical = [0, 1].map((index) => design.elements.find((element) => element.id === `social-chart-step-vertical-${index}`)!);
+    expect(horizontal.map((segment) => [segment.x, segment.y, segment.width, segment.height])).toEqual([
+      [405, 1750, 270, 8],
+      [675, 1490, 270, 8],
+    ]);
+    expect(vertical.map((segment) => [segment.x, segment.y, segment.width, segment.height])).toEqual([
+      [540, 1620, 8, 260],
+      [810, 1555, 8, 130],
+    ]);
+    const points = [0, 1, 2].map((index) => design.elements.find((element) => element.id === `social-chart-step-point-${index}`)!);
+    expect(points.map((point) => point.y)).toEqual([1750, 1490, 1620]);
+    expect(design.elements.filter((element) => element.id.startsWith("social-chart-line-"))).toHaveLength(0);
+    expect(design.elements.filter((element) => element.id.startsWith("social-chart-bar-"))).toHaveLength(0);
+    expect(design.elements.filter((element) => element.id.startsWith("social-chart-dot-"))).toHaveLength(0);
+    expect(design.elements.filter((element) => element.id.startsWith("social-chart-lollipop-"))).toHaveLength(0);
+    expect([0, 1, 2].map((index) => design.elements.find((element) => element.id === `social-chart-label-${index}`)?.text)).toEqual(["First", "Second", "Third"]);
+    expect([0, 1, 2].map((index) => design.elements.find((element) => element.id === `social-chart-value-${index}`)?.text)).toEqual(["0%", "100%", "50%"]);
+
+    const flat = createSocialCardDesign({ ...input([
+      { label: "A", value: 50 },
+      { label: "B", value: 50 },
+      { label: "C", value: 50 },
+    ]), chartType: "step" });
+    expect([0, 1].map((index) => flat.elements.find((element) => element.id === `social-chart-step-vertical-${index}`)?.height)).toEqual([0, 0]);
+  });
+
   it("creates proportional lollipop stems and dots from the same validated data", () => {
     const design = createSocialCardDesign({ ...input([
       { label: "First", value: 0 },
