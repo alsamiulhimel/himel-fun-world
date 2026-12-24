@@ -93,3 +93,13 @@ test("social design tools expose self-referencing canonical links", async ({ pag
     await expect(page.locator('link[rel="alternate"][hreflang]')).toHaveCount(0);
   }
 });
+
+test("document design tools expose self-referencing canonical links", async ({ page }) => {
+  for (const path of ["/tools/book-cover", "/tools/certificate-maker", "/tools/invitation-maker", "/tools/slide-maker", "/tools/t-shirt-design"]) {
+    await page.goto(`${path}?utm_source=share`);
+    const canonical = page.locator('link[rel="canonical"]');
+    await expect(canonical).toHaveCount(1);
+    await expect(canonical).toHaveAttribute("href", `http://127.0.0.1:3000${path}`);
+    await expect(page.locator('link[rel="alternate"][hreflang]')).toHaveCount(0);
+  }
+});
