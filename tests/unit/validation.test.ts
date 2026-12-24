@@ -1,0 +1,31 @@
+import { describe, expect, it } from "vitest";
+import { isRecord, normalizeEmail, validateAsset, validateDownloadFormat, validateEmail, validateName, validatePassword, validateProjectName, validateTemplateId } from "@/lib/validation";
+
+describe("validation", () => {
+  it("accepts a valid email", () => expect(validateEmail("user@example.com").success).toBe(true));
+  it("rejects a malformed email", () => expect(validateEmail("not-an-email").success).toBe(false));
+  it("rejects a non-string email", () => expect(validateEmail(42).success).toBe(false));
+  it("rejects an overly long email", () => expect(validateEmail(`${"a".repeat(250)}@example.com`).success).toBe(false));
+  it("normalizes email case and whitespace", () => expect(normalizeEmail("  User@Example.COM ")).toBe("user@example.com"));
+  it("accepts a trimmed valid name", () => expect(validateName("  Himel  ").success).toBe(true));
+  it("rejects a one-character name", () => expect(validateName("H").success).toBe(false));
+  it("rejects a name over 80 characters", () => expect(validateName("a".repeat(81)).success).toBe(false));
+  it("accepts a password with letters and digits", () => expect(validatePassword("funworld1").success).toBe(true));
+  it("rejects a short password", () => expect(validatePassword("fun1").success).toBe(false));
+  it("rejects a password over 128 characters", () => expect(validatePassword(`a1${"a".repeat(127)}`).success).toBe(false));
+  it("rejects a password without a digit", () => expect(validatePassword("funworld").success).toBe(false));
+  it("rejects a password without a letter", () => expect(validatePassword("12345678").success).toBe(false));
+  it("accepts a project name", () => expect(validateProjectName("My poster").success).toBe(true));
+  it("rejects a blank project name", () => expect(validateProjectName("   ").success).toBe(false));
+  it("accepts a template slug", () => expect(validateTemplateId("funny-face").success).toBe(true));
+  it("rejects an uppercase template slug", () => expect(validateTemplateId("Funny-Face").success).toBe(false));
+  it("accepts PNG downloads", () => expect(validateDownloadFormat("png").success).toBe(true));
+  it("accepts JPG downloads", () => expect(validateDownloadFormat("jpg").success).toBe(true));
+  it("rejects GIF downloads", () => expect(validateDownloadFormat("gif").success).toBe(false));
+  it("recognizes records", () => expect(isRecord({ id: 1 })).toBe(true));
+  it("does not recognize arrays as records", () => expect(isRecord([])).toBe(false));
+  it("does not recognize null as a record", () => expect(isRecord(null)).toBe(false));
+  it("accepts a valid image asset", () => expect(validateAsset({ name: "pixel.png", type: "image/png", data: "data:image/png;base64,aGVsbG8=" }).success).toBe(true));
+  it("rejects an invalid asset type", () => expect(validateAsset({ name: "pixel.png", type: "image/gif", data: "data:image/png;base64,aGVsbG8=" }).success).toBe(false));
+  it("rejects invalid asset data", () => expect(validateAsset({ name: "pixel.png", type: "image/png", data: "not-base64" }).success).toBe(false));
+});

@@ -1,0 +1,21 @@
+import type { Metadata, Viewport } from "next";
+import type { ReactNode } from "react";
+import { LanguageProvider } from "@/components/language-provider";
+import { SiteHeader } from "@/components/site-header";
+import { SiteFooter } from "@/components/site-footer";
+import "./globals.css";
+
+export const metadata: Metadata = {
+  metadataBase: new URL(process.env.APP_URL ?? "http://127.0.0.1:3000"),
+  title: { default: "Himel Fun World · AI Funny Poster Studio", template: "%s" },
+  description: "Create funny posters, memes and social media designs in Bangla and English with Himel Fun World.",
+  applicationName: "Himel Fun World",
+  keywords: ["funny poster", "Bangla poster", "meme maker", "poster editor"],
+  openGraph: { title: "Himel Fun World", description: "AI Funny Poster Studio", type: "website", locale: "en_US", alternateLocale: "bn_BD" },
+};
+
+export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#c1121f" };
+
+export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
+  return <html lang="bn" data-scroll-behavior="smooth"><body><LanguageProvider><SiteHeader />{children}<SiteFooter /></LanguageProvider></body></html>;
+}
