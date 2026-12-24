@@ -40,3 +40,14 @@ test("home page exposes valid WebApplication JSON-LD", async ({ page }) => {
   expect(data.name).toBe("Himel Fun World");
   expect(data.url).toBe("http://127.0.0.1:3000/");
 });
+
+test("home and tools index expose stable self-referencing canonical links", async ({ page }) => {
+  for (const [requestPath, canonicalPath] of [["/", "/"], ["/tools", "/tools"], ["/tools?utm_source=share", "/tools"]]) {
+    await page.goto(requestPath);
+    const canonical = page.locator('link[rel="canonical"]');
+    await expect(canonical).toHaveCount(1);
+    const expectedHref = canonicalPath === "/" ? "http://127.0.0.1:3000" : `http://127.0.0.1:3000${canonicalPath}`;
+    await expect(canonical).toHaveAttribute("href", expectedHref);
+    await expect(page.locator('link[rel="alternate"][hreflang]')).toHaveCount(0);
+  }
+});
