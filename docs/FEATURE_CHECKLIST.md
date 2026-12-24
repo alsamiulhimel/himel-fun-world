@@ -30,7 +30,7 @@ Status reflects the live `master` branch only; draft PRs are not counted. `Done`
 | 24 | Push notifications | Pending | No push infrastructure |
 | 25 | AI chat assistant | Pending | No chat assistant on master |
 | 26 | Video and animated posters | Pending | No video/animation export |
-| 27 | QR maker | Pending | No QR tool |
+| 27 | QR maker | Done | Local MIT-licensed QR generation with text, size, margin, error correction and PNG download tests |
 | 28 | SEO | Partial | Basic metadata exists; full technical SEO is pending |
 | 29 | Analytics | Pending | No analytics module |
 | 30 | Multi-admin roles | Partial | Role enum exists; no role management or admin UI |
@@ -67,7 +67,7 @@ Status reflects the live `master` branch only; draft PRs are not counted. `Done`
 | 61 | AI video maker | Pending | No AI video module |
 | 62 | AI voice | Pending | No AI voice module |
 | 63 | Free music library | Pending | No music library; licenses must be verified |
-| 64 | Game section | Pending | No playable games |
+| 64 | Game section | Partial | A playable bilingual quiz exists; a broader multi-game section is pending |
 | 65 | CV, invoice, and certificate maker | Pending | No document makers |
 | 66 | Courses and tutorials | Pending | No course module |
 | 67 | Freelance job board | Pending | No job board |

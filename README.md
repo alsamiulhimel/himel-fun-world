@@ -2,7 +2,7 @@
 
 Bilingual funny poster studio built with Next.js, React, Prisma and PostgreSQL. Phase 1 includes credential authentication, 18 original poster templates with 19 gallery filters, a drag-and-drop editor, PNG/JPG export, saved projects, assets, favorites, download history, and Bangla/English UI.
 
-Free tools currently include a local cryptographic password generator at `/tools/password-generator`, age/BMI calculators at `/tools/age-bmi-calculator`, a loan/EMI calculator at `/tools/emi-calculator`, a persistent Dua/Zikr counter at `/tools/zikir-counter`, a color palette generator at `/tools/color-palette`, an image compressor/converter at `/tools/image-compressor`, and a bilingual general-knowledge quiz at `/tools/quiz-game`. The complete 101-point implementation status is tracked in [docs/FEATURE_CHECKLIST.md](docs/FEATURE_CHECKLIST.md); partial and pending points remain open until all their sub-requirements are complete.
+Free tools currently include a local cryptographic password generator at `/tools/password-generator`, age/BMI calculators at `/tools/age-bmi-calculator`, a loan/EMI calculator at `/tools/emi-calculator`, a persistent Dua/Zikr counter at `/tools/zikir-counter`, a color palette generator at `/tools/color-palette`, an image compressor/converter at `/tools/image-compressor`, a bilingual general-knowledge quiz at `/tools/quiz-game`, and a local QR code maker at `/tools/qr-maker`. The complete 101-point implementation status is tracked in [docs/FEATURE_CHECKLIST.md](docs/FEATURE_CHECKLIST.md); partial and pending points remain open until all their sub-requirements are complete.
 
 ## Run locally
 
@@ -35,4 +35,4 @@ The app is compatible with Vercel. Provision a PostgreSQL database, set `DATABAS
 
 ## Source and licensing
 
-Phase 1 is an original implementation for this repository. No AGPL-licensed or unlicensed third-party source code is copied. Add third-party MIT/Apache code only with its license and attribution preserved.
+Phase 1 is an original implementation for this repository. No AGPL-licensed or unlicensed third-party source code is copied. Add third-party MIT/Apache code only with its license and attribution preserved. Direct dependency notices are recorded in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
