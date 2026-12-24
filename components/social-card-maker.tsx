@@ -140,7 +140,7 @@ export function SocialCardMaker({ initialPreset, variant = "profile" }: SocialCa
           {dirty && <p className="meme-dirty" role="status">{t("memeDirty")}</p>}
           <div className="meme-downloads">
             <button className="button" type="button" disabled={dirty || pending} onClick={() => download("png")}>{t("downloadPng")}</button>
-            <button className="button button-secondary" type="button" disabled={dirty || pending} onClick={() => download("jpg")}>{t("downloadJpg")}</button>
+            {variant !== "stream" && <button className="button button-secondary" type="button" disabled={dirty || pending} onClick={() => download("jpg")}>{t("downloadJpg")}</button>}
           </div>
         </section>
       </div>

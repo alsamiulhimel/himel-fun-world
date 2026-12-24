@@ -67,14 +67,16 @@ export async function renderPoster(design: PosterDesign, format: "png" | "jpg"):
   canvas.height = design.height;
   const ctx = canvas.getContext("2d");
   if (!ctx) throw new Error("canvas_unavailable");
-  const angle = design.background.angle * Math.PI / 180;
-  const x = Math.cos(angle) * design.width / 2;
-  const y = Math.sin(angle) * design.height / 2;
-  const gradient = ctx.createLinearGradient(design.width / 2 - x, design.height / 2 - y, design.width / 2 + x, design.height / 2 + y);
-  gradient.addColorStop(0, design.background.from);
-  gradient.addColorStop(1, design.background.to);
-  ctx.fillStyle = gradient;
-  ctx.fillRect(0, 0, design.width, design.height);
+  if (!(format === "png" && design.background.transparent)) {
+    const angle = design.background.angle * Math.PI / 180;
+    const x = Math.cos(angle) * design.width / 2;
+    const y = Math.sin(angle) * design.height / 2;
+    const gradient = ctx.createLinearGradient(design.width / 2 - x, design.height / 2 - y, design.width / 2 + x, design.height / 2 + y);
+    gradient.addColorStop(0, design.background.from);
+    gradient.addColorStop(1, design.background.to);
+    ctx.fillStyle = gradient;
+    ctx.fillRect(0, 0, design.width, design.height);
+  }
   for (const element of design.elements) await drawElement(ctx, element);
   return new Promise((resolve, reject) => {
     canvas.toBlob((blob) => blob ? resolve(blob) : reject(new Error("export_failed")), format === "png" ? "image/png" : "image/jpeg", 0.92);

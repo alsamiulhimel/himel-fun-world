@@ -47,7 +47,7 @@ export function createSocialCardDesign(input: SocialCardInput): PosterDesign {
   return {
     width,
     height,
-    background: { from: color.from, to: color.to, angle: 135 },
+    background: { from: color.from, to: color.to, angle: 135, transparent: input.presetId === "stream-overlay" },
     elements: [
       { id: "social-halo", type: "shape", x: width * (landscape ? 0.8 : 0.74), y: height * (landscape ? 0.5 : 0.32), width: haloSize, height: haloSize, rotation: 0, backgroundColor: color.accent, borderRadius: haloSize / 2, opacity: 0.96 },
       { id: "social-emoji", type: "emoji", x: width * (landscape ? 0.8 : 0.74), y: height * (landscape ? 0.5 : 0.32), width: haloSize * 0.7, height: haloSize * 0.7, rotation: -5, text: input.emoji, fontSize: haloSize * 0.55 },

@@ -110,6 +110,7 @@ img { max-width: 100%; }
 .edit-link { color: var(--red); font-size: 12px; font-weight: 800; display: flex; justify-content: space-between; }
 
 .poster-outer { position: relative; width: 100%; overflow: hidden; container-type: inline-size; }
+.poster-outer.poster-transparent { background: repeating-conic-gradient(var(--surface-muted) 0% 25%, var(--surface) 0% 50%) 50% / 24px 24px; }
 .poster-canvas { position: absolute; left: 0; top: 0; transform-origin: left top; overflow: hidden; }
 .poster-element { position: absolute; display: flex; align-items: center; line-height: 1.12; white-space: pre-wrap; overflow-wrap: anywhere; user-select: none; touch-action: none; }
 .poster-text { padding: 8px; }

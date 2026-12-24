@@ -33,6 +33,13 @@ describe("social card presets", () => {
     }
   });
 
+  it("makes only the stream overlay background transparent", () => {
+    for (const preset of SOCIAL_PRESETS) {
+      const design = createSocialCardDesign({ ...valid, presetId: preset.id });
+      expect(design.background.transparent).toBe(preset.id === "stream-overlay");
+    }
+  });
+
   it("separates text and emoji in landscape covers", () => {
     const design = createSocialCardDesign({ ...valid, presetId: "facebook-cover" });
     const title = design.elements.find((element) => element.id === "social-title")!;

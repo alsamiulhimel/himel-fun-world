@@ -24,7 +24,7 @@ export type PosterElement = {
 export type PosterDesign = {
   width: number;
   height: number;
-  background: { from: string; to: string; angle: number };
+  background: { from: string; to: string; angle: number; transparent?: boolean };
   elements: PosterElement[];
 };
 

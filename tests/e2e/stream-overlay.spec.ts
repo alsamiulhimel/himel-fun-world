@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { test, expect } from "@playwright/test";
 
-test("creates and downloads an exact 1920×1080 stream overlay foundation", async ({ page }) => {
+test("creates and downloads an exact 1920×1080 transparent stream overlay", async ({ page }) => {
   await page.route("**/api/auth/me", (route) => route.fulfill({ contentType: "application/json", body: JSON.stringify({ user: null }) }));
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/tools");
@@ -10,6 +10,9 @@ test("creates and downloads an exact 1920×1080 stream overlay foundation", asyn
   await expect(page.getByRole("heading", { name: "লাইভ স্ট্রিম ওভারলে মেকার", exact: true })).toBeVisible();
   await expect(page.getByLabel("ডিজাইনের আকার", { exact: true })).toHaveValue("stream-overlay");
   await expect(page.getByLabel("ডিজাইনের আকার", { exact: true }).locator("option")).toHaveCount(1);
+  await expect(page.locator(".poster-outer")).toHaveClass(/poster-transparent/);
+  await expect(page.locator(".poster-canvas")).toHaveCSS("background-image", "none");
+  await expect(page.getByRole("button", { name: "JPG ডাউনলোড", exact: true })).toHaveCount(0);
   await page.getByLabel("নাম বা শিরোনাম", { exact: true }).fill("আমার লাইভ শো");
   await page.getByRole("button", { name: "ডিজাইন তৈরি করুন", exact: true }).click();
   await expect(page.locator('[data-element-id="social-title"]')).toHaveText("আমার লাইভ শো");
@@ -22,6 +25,24 @@ test("creates and downloads an exact 1920×1080 stream overlay foundation", asyn
   const png = readFileSync(path!);
   expect(png.readUInt32BE(16)).toBe(1920);
   expect(png.readUInt32BE(20)).toBe(1080);
+  expect(png[25]).toBe(6);
+  const alpha = await page.evaluate(async (base64) => {
+    const image = new Image();
+    image.src = `data:image/png;base64,${base64}`;
+    await image.decode();
+    const canvas = document.createElement("canvas");
+    canvas.width = image.width;
+    canvas.height = image.height;
+    const context = canvas.getContext("2d");
+    if (!context) throw new Error("canvas_unavailable");
+    context.drawImage(image, 0, 0);
+    return {
+      corners: [[0, 0], [1919, 0], [0, 1079], [1919, 1079]].map(([x, y]) => context.getImageData(x, y, 1, 1).data[3]),
+      halo: context.getImageData(1536, 540, 1, 1).data[3],
+    };
+  }, png.toString("base64"));
+  expect(alpha.corners).toEqual([0, 0, 0, 0]);
+  expect(alpha.halo).toBeGreaterThan(0);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
   await page.getByRole("button", { name: "English", exact: true }).click();
   await expect(page.getByRole("heading", { name: "Live-stream overlay maker", exact: true })).toBeVisible();

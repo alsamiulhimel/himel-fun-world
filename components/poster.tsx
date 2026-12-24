@@ -44,14 +44,14 @@ export function Poster({ design, selectedId, onSelect, onMove, className = "" }:
   }
 
   return (
-    <div ref={outerRef} className={`poster-outer ${className}`} style={{ aspectRatio: `${design.width} / ${design.height}` }} onClick={() => onSelect?.("")}>
+    <div ref={outerRef} className={`poster-outer ${design.background.transparent ? "poster-transparent" : ""} ${className}`} style={{ aspectRatio: `${design.width} / ${design.height}` }} onClick={() => onSelect?.("")}>
       <div
         className="poster-canvas"
         style={{
           width: design.width,
           height: design.height,
           transform: `scale(${scale})`,
-          background: `linear-gradient(${design.background.angle}deg, ${design.background.from}, ${design.background.to})`,
+          background: design.background.transparent ? "transparent" : `linear-gradient(${design.background.angle}deg, ${design.background.from}, ${design.background.to})`,
         }}
       >
         {design.elements.map((element) => {
