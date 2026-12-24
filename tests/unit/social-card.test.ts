@@ -155,6 +155,37 @@ describe("infographic charts", () => {
     expect([0, 1, 2].map((index) => design.elements.find((element) => element.id === `social-chart-value-${index}`)?.text)).toEqual(["0%", "100%", "50%"]);
   });
 
+  it("creates proportional horizontal bars from the same validated data", () => {
+    const design = createSocialCardDesign({ ...input([
+      { label: "First", value: 0 },
+      { label: "Second", value: 100 },
+      { label: "Third", value: 50 },
+    ]), chartType: "horizontal-bar" });
+    const trackWidth = 1080 * 0.44;
+    const startX = 1080 * 0.38;
+    expect(design.elements.filter((element) => element.id.startsWith("social-chart-horizontal-track-"))).toHaveLength(3);
+    expect(design.elements.filter((element) => element.id.startsWith("social-chart-bar-"))).toHaveLength(0);
+    expect(design.elements.filter((element) => element.id.startsWith("social-chart-line-"))).toHaveLength(0);
+    const bars = [0, 1, 2].map((index) => design.elements.find((element) => element.id === `social-chart-horizontal-bar-${index}`)!);
+    expect(bars[0].width).toBe(0);
+    expect(bars[1].width).toBeCloseTo(trackWidth);
+    expect(bars[2].width).toBeCloseTo(trackWidth / 2);
+    expect(bars[0].x).toBeCloseTo(startX);
+    expect(bars[1].x).toBeCloseTo(startX + trackWidth / 2);
+    expect(bars[2].x).toBeCloseTo(startX + trackWidth / 4);
+    expect(bars.map((bar) => bar.y)).toEqual([1560, 1650, 1740]);
+    const tagline = design.elements.find((element) => element.id === "social-tagline")!;
+    const firstTrack = design.elements.find((element) => element.id === "social-chart-horizontal-track-0")!;
+    expect(firstTrack.y - firstTrack.height / 2).toBeGreaterThan(tagline.y + tagline.height / 2);
+    for (const bar of bars) {
+      expect(bar.x - bar.width / 2).toBeGreaterThanOrEqual(0);
+      expect(bar.x + bar.width / 2).toBeLessThanOrEqual(design.width);
+      expect(bar.y + bar.height / 2).toBeLessThanOrEqual(design.height);
+    }
+    expect([0, 1, 2].map((index) => design.elements.find((element) => element.id === `social-chart-label-${index}`)?.text)).toEqual(["First", "Second", "Third"]);
+    expect([0, 1, 2].map((index) => design.elements.find((element) => element.id === `social-chart-value-${index}`)?.text)).toEqual(["0%", "100%", "50%"]);
+  });
+
   it("rejects invalid chart rows, labels, values and types", () => {
     const validChart = [{ label: "A", value: 10 }, { label: "B", value: 20 }, { label: "C", value: 30 }];
     expect(() => createSocialCardDesign(input(validChart.slice(0, 2)))).toThrow("invalid_social_chart");

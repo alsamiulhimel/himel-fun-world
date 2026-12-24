@@ -284,6 +284,7 @@ export function SocialCardMaker({ initialPreset, variant = "profile" }: SocialCa
                 <select id="infographic-chart-type" aria-label={t("infographicChartType")} value={chartType} onChange={(event) => { setChartType(event.target.value as SocialChartType); edit(); }}>
                   <option value="bar">{t("infographicBarChart")}</option>
                   <option value="line">{t("infographicLineChart")}</option>
+                  <option value="horizontal-bar">{t("infographicHorizontalBarChart")}</option>
                 </select>
               </label>
               {chart.map((datum, index) => <div className="social-chart-row" key={index}>

@@ -133,3 +133,41 @@ test("uses the same CSV data for line and bar chart exports", async ({ page }) =
   await expect(page.getByRole("combobox", { name: "Chart type", exact: true })).toHaveValue("bar");
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
 });
+
+test("uses the same CSV data for horizontal bar chart export", async ({ page }) => {
+  await page.route("**/api/auth/me", (route) => route.fulfill({ contentType: "application/json", body: JSON.stringify({ user: null }) }));
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/tools/infographic");
+  const chartType = page.getByRole("combobox", { name: "চার্টের ধরন", exact: true });
+  const pngButton = page.getByRole("button", { name: "PNG ডাউনলোড", exact: true });
+  await chartType.selectOption("horizontal-bar");
+  await page.getByRole("textbox", { name: "CSV ডেটা (তিনটি label,value সারি)", exact: true }).fill("Alpha,0\nBeta,100\nGamma,50");
+  await page.getByRole("button", { name: "CSV ফর্মে বসান", exact: true }).click();
+  await expect(pngButton).toBeDisabled();
+  await page.getByRole("button", { name: "ডিজাইন তৈরি করুন", exact: true }).click();
+  await expect(page.locator('[data-element-id^="social-chart-horizontal-track-"]')).toHaveCount(3);
+  await expect(page.locator('[data-element-id^="social-chart-horizontal-bar-"]')).toHaveCount(3);
+  await expect(page.locator('[data-element-id^="social-chart-bar-"]')).toHaveCount(0);
+  await expect(page.locator('[data-element-id^="social-chart-line-"]')).toHaveCount(0);
+  await expect(page.locator('[data-element-id="social-chart-label-0"]')).toHaveText("Alpha");
+  await expect(page.locator('[data-element-id="social-chart-value-1"]')).toHaveText("100%");
+  const widths = await page.locator('[data-element-id^="social-chart-horizontal-bar-"]').evaluateAll((elements) => elements.map((element) => Number.parseFloat(getComputedStyle(element).width)));
+  expect(widths[0]).toBe(0);
+  expect(Math.abs(widths[1] - 1080 * 0.44)).toBeLessThan(0.02);
+  expect(Math.abs(widths[2] - 1080 * 0.44 / 2)).toBeLessThan(0.02);
+
+  const downloadPromise = page.waitForEvent("download");
+  await pngButton.click();
+  const download = await downloadPromise;
+  expect(download.suggestedFilename()).toBe("himel-infographic.png");
+  const path = await download.path();
+  expect(path).not.toBeNull();
+  const png = readFileSync(path!);
+  expect(png.readUInt32BE(16)).toBe(1080);
+  expect(png.readUInt32BE(20)).toBe(1920);
+
+  await page.getByRole("button", { name: "English", exact: true }).click();
+  await expect(page.getByRole("combobox", { name: "Chart type", exact: true })).toHaveValue("horizontal-bar");
+  await expect(page.locator('option[value="horizontal-bar"]')).toHaveText("Horizontal bar chart");
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+});
