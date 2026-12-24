@@ -3,7 +3,7 @@ import { tutorials } from "@/lib/tutorials";
 
 describe("original tutorials", () => {
   it("contains one complete five-minute bilingual editor tutorial", () => {
-    expect(tutorials).toHaveLength(8);
+    expect(tutorials).toHaveLength(9);
     const tutorial = tutorials[0];
     expect(tutorial.id).toBe("first-funny-poster");
     expect(tutorial.href).toBe("/editor/funny-face");
@@ -112,6 +112,22 @@ describe("original tutorials", () => {
     expect(tutorial.steps[1].body.en).toContain("Blank rows are ignored");
     expect(tutorial.steps[1].body.en).toContain("BDT total");
     expect(tutorial.steps[2].body.en).toContain("not uploaded or saved to a server");
+  });
+
+  it("contains a four-step bilingual local CV-maker tutorial", () => {
+    const tutorial = tutorials[8];
+    expect(tutorial.id).toBe("local-cv-maker");
+    expect(tutorial.href).toBe("/tools/cv-maker");
+    expect(tutorial.minutes).toBe(4);
+    expect(tutorial.steps).toHaveLength(4);
+    const localizedValues = [tutorial.title, tutorial.description, ...tutorial.steps.flatMap((step) => [step.title, step.body])];
+    for (const value of localizedValues) {
+      expect(value.en.trim()).toBeTruthy();
+      expect(value.bn.trim()).toBeTruthy();
+    }
+    expect(tutorial.steps[1].body.en).toContain("up to five skills and three experience entries");
+    expect(tutorial.steps[2].body.en).toContain("compact layout");
+    expect(tutorial.steps[3].body.en).toContain("single A4-portrait document");
   });
 
   it("uses unique IDs and steps with local action URLs and no external content", () => {

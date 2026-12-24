@@ -184,4 +184,29 @@ export const tutorials = [
       },
     ],
   },
+  {
+    id: "local-cv-maker",
+    href: "/tools/cv-maker",
+    title: { en: "Build a one-page CV with education", bn: "শিক্ষাসহ এক পৃষ্ঠার সিভি তৈরি করুন" },
+    description: { en: "A four-minute guide to profile details, validated skills and experience, optional education and A4 document export.", bn: "প্রোফাইলের তথ্য, যাচাই করা দক্ষতা ও অভিজ্ঞতা, ঐচ্ছিক শিক্ষা এবং A4 ডকুমেন্ট এক্সপোর্টের চার মিনিটের গাইড।" },
+    minutes: 4,
+    steps: [
+      {
+        title: { en: "Add your profile and summary", bn: "আপনার প্রোফাইল ও সারসংক্ষেপ যোগ করুন" },
+        body: { en: "Choose Start creating below. Enter your name, role and contact details, then write a professional summary of up to 160 characters.", bn: "নিচের ‘তৈরি শুরু করুন’ বাটনে ক্লিক করুন। নাম, পদবি ও যোগাযোগের তথ্য দিন, তারপর সর্বোচ্চ ১৬০ অক্ষরের পেশাদার সারসংক্ষেপ লিখুন।" },
+      },
+      {
+        title: { en: "Add validated skills and experience", bn: "যাচাই করা দক্ষতা ও অভিজ্ঞতা যোগ করুন" },
+        body: { en: "Add up to five skills and three experience entries. Use commas or new lines for skills and one new line per experience entry; the form explains the character limits.", bn: "সর্বোচ্চ পাঁচটি দক্ষতা ও তিনটি অভিজ্ঞতার তথ্য যোগ করুন। দক্ষতার জন্য কমা বা নতুন লাইন এবং প্রতিটি অভিজ্ঞতার জন্য একটি নতুন লাইন ব্যবহার করুন; ফর্মে অক্ষরের সীমা দেওয়া আছে।" },
+      },
+      {
+        title: { en: "Include optional education", bn: "ঐচ্ছিক শিক্ষার তথ্য দিন" },
+        body: { en: "Add up to two education entries, one per line. When education is present, the CV switches to a compact layout so the sections fit on one A4 page.", bn: "সর্বোচ্চ দুটি শিক্ষার তথ্য দিন, প্রতি লাইনে একটি। শিক্ষা যোগ করলে সিভিটি সংকুচিত বিন্যাসে যায়, যাতে সব বিভাগ এক A4 পৃষ্ঠায় ধরে।" },
+      },
+      {
+        title: { en: "Create, download or print", bn: "তৈরি করুন, ডাউনলোড বা প্রিন্ট করুন" },
+        body: { en: "Choose Create design and review the preview. Download PNG or JPG, or choose Print / Save PDF for a single A4-portrait document.", bn: "ডিজাইন তৈরি করুন চেপে প্রিভিউ দেখুন। PNG বা JPG ডাউনলোড করুন অথবা এক পৃষ্ঠার A4 পোর্ট্রেইট ডকুমেন্টের জন্য প্রিন্ট / PDF সংরক্ষণ বেছে নিন।" },
+      },
+    ],
+  },
 ] as const satisfies readonly Tutorial[];
