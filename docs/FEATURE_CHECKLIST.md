@@ -1,0 +1,107 @@
+# 101-point feature checklist
+
+Status reflects the live `master` branch only; draft PRs are not counted. `Done` means the full point is implemented and tested. `Partial` means a foundation exists but the point remains open until every sub-requirement is complete. `Pending` means implementation has not started on `master`.
+
+| # | Feature | Status | Notes |
+|---:|---|---|---|
+| 1 | Beautiful Pinterest-style funny poster | Partial | Funny templates and editor exist; no Pinterest-style feed |
+| 2 | One-click AI auto poster, PNG/JPG, Facebook size | Partial | PNG/JPG export exists; AI generation and Facebook sizing are pending |
+| 3 | Template gallery with categories | Done | 18 original templates and categorized filters |
+| 4 | Canva-style editor with background removal | Partial | Editor exists; background removal is pending |
+| 5 | Bangla caption and hashtag generator | Pending | Bilingual UI is not a caption/hashtag generator |
+| 6 | Daily auto poster and one-click Facebook posting | Pending | No scheduler or Facebook integration |
+| 7 | Meme maker | Partial | Meme template exists; no dedicated meme workflow |
+| 8 | Profile and cover maker | Partial | Templates exist; dedicated sizes and workflow are pending |
+| 9 | Login and saved designs | Done | Credential sessions and owner-scoped project APIs |
+| 10 | Admin panel, offers, and coupons | Pending | No admin UI, offers, or coupons |
+| 11 | Mobile-friendly Bangla and English | Done | Responsive UI and persisted language toggle |
+| 12 | Facebook, WhatsApp, and Telegram sharing | Pending | No share integrations |
+| 13 | Abhi design style | Pending | Original implementation only; no third-party code copying |
+| 14 | Creative funny poster | Partial | Funny templates exist; collection and workflows can expand |
+| 15 | Reproduce a shown design exactly | Pending | Requires a supplied reference and asset/license review |
+| 16 | Red gradient, large yellow/white text, laughing cut-out style | Partial | Gradient/text/emoji foundation exists; real cut-outs are pending |
+| 17 | Creative design collection | Done | Original template collection included |
+| 18 | GitHub open-source library | Partial | Public source exists; explicit project license is still needed |
+| 19 | Admin-managed offers section | Pending | No offers module |
+| 20 | Free and premium tiers, watermark, and HD | Partial | Labels and export exist; entitlement, watermark, and HD rules are pending |
+| 21 | Referral system | Pending | No referral module |
+| 22 | Trending, search, likes, and comments | Partial | Popular templates and search exist; likes/comments are pending |
+| 23 | PWA | Pending | No manifest or service worker |
+| 24 | Push notifications | Pending | No push infrastructure |
+| 25 | AI chat assistant | Pending | No chat assistant on master |
+| 26 | Video and animated posters | Pending | No video/animation export |
+| 27 | QR maker | Pending | No QR tool |
+| 28 | SEO | Partial | Basic metadata exists; full technical SEO is pending |
+| 29 | Analytics | Pending | No analytics module |
+| 30 | Multi-admin roles | Partial | Role enum exists; no role management or admin UI |
+| 31 | BrowseryTools-style tools without copying AGPL code | Pending | Original tools only; no AGPL code copied |
+| 32 | Vanity-style tools | Pending | No Vanity-style module |
+| 33 | ViNano AI (MIT) | Pending | Verify license and attribution before any reuse |
+| 34 | Gemini free API with server-side key | Pending | Provider exists only in draft PR #1, not on master |
+| 35 | Defensive security tools, not hacking | Done | Defensive password tool added; no hacking functionality |
+| 36 | Add free tools | Partial | Tools index and password generator added; more tools planned |
+| 37 | Upscaler: upscale, colorize, and text behind people | Pending | Verify Apache license and attribution before reuse |
+| 38 | Fizzdoc-style video/photo/sticker/collage tools | Pending | Verify Apache license and attribution before reuse |
+| 39 | Xenkio-style tools | Pending | No Xenkio-style module |
+| 40 | Bangla fonts, TTS, and stickers | Pending | Bangla UI exists; font/TTS/sticker libraries are pending |
+| 41 | Jokes and quotes | Pending | No content module; sources and licenses must be reviewed |
+| 42 | Prayer times and Islamic posters | Partial | Islamic templates exist; prayer times are pending |
+| 43 | Weather | Pending | No weather integration |
+| 44 | Currency converter | Pending | No rates integration |
+| 45 | Bangla translation | Pending | No translation tool |
+| 46 | Quiz game | Pending | A quiz template is not a playable game |
+| 47 | News | Pending | No news integration; sources and licenses must be reviewed |
+| 48 | Crypto prices | Pending | No market-data integration |
+| 49 | Holiday calendar and poster suggestions | Pending | No calendar module |
+| 50 | Brand kit | Pending | No brand-kit module |
+| 51 | Team workspace | Pending | No team workspace |
+| 52 | Points and leaderboard | Pending | No gamification module |
+| 53 | Design competitions | Pending | No competition module |
+| 54 | bKash and Nagad payments | Pending | No payment integration |
+| 55 | Advertising revenue | Pending | No advertising module |
+| 56 | Affiliate system | Pending | No affiliate module |
+| 57 | Developer API | Partial | Internal APIs exist; public developer API, auth, and docs are pending |
+| 58 | Version history and backup | Pending | No version history or backup module |
+| 59 | Dark mode and fast loading | Partial | Next.js production build exists; dark mode and performance budget are pending |
+| 60 | Support chat, FAQ, privacy, and terms | Pending | No support/legal pages or chat |
+| 61 | AI video maker | Pending | No AI video module |
+| 62 | AI voice | Pending | No AI voice module |
+| 63 | Free music library | Pending | No music library; licenses must be verified |
+| 64 | Game section | Pending | No playable games |
+| 65 | CV, invoice, and certificate maker | Pending | No document makers |
+| 66 | Courses and tutorials | Pending | No course module |
+| 67 | Freelance job board | Pending | No job board |
+| 68 | Digital shop | Pending | No shop module |
+| 69 | Live chat community | Pending | No community chat |
+| 70 | Event reminders | Pending | No reminder module |
+| 71 | AI logo maker | Pending | No AI logo module |
+| 72 | YouTube thumbnail maker | Partial | Editor/export exists; dedicated 1280×720 workflow is pending |
+| 73 | Slide maker | Pending | No slide editor |
+| 74 | Infographic maker | Pending | No infographic workflow |
+| 75 | Book cover maker | Pending | No book-cover workflow |
+| 76 | T-shirt designer | Pending | No apparel designer |
+| 77 | Wedding and invitation cards | Partial | Wedding template exists; full invitation workflow is pending |
+| 78 | Eid and Ramadan pack | Partial | Eid/Ramadan templates exist; full pack is pending |
+| 79 | Ayat and Hadith cards | Pending | Verified content, sources, and card workflow are required |
+| 80 | Dua and Zikr counter | Pending | No counter module |
+| 81 | Age and BMI calculator | Pending | No calculator |
+| 82 | Loan and EMI calculator | Pending | No calculator |
+| 83 | Password generator | Done | Local cryptographic generator with options, copy, unit and browser tests |
+| 84 | Link shortener with QR tracking | Pending | No shortener or tracking |
+| 85 | Image compression and format conversion | Pending | No image tool |
+| 86 | PDF editor | Pending | No PDF tool; library license must be reviewed |
+| 87 | Screenshot and mockup tools | Pending | No screenshot/mockup tool |
+| 88 | Color palette tool | Pending | No palette tool |
+| 89 | Font pairing and Bangla fonts | Pending | No font-pairing tool or licensed font library |
+| 90 | Stock photos and icons | Pending | No stock library; asset licenses must be verified |
+| 91 | GIF and sticker packs | Pending | No GIF/sticker pack |
+| 92 | Audio editor | Pending | No audio editor |
+| 93 | Video compression and Bangla subtitles | Pending | No video/subtitle tool |
+| 94 | Live-stream overlays | Pending | No stream-overlay tool |
+| 95 | Social-media scheduler | Pending | No scheduler |
+| 96 | Trending hashtags | Pending | No hashtag trends integration |
+| 97 | Profile analytics | Pending | No profile analytics |
+| 98 | Badges and achievements | Pending | No achievement module |
+| 99 | Bangla, English, Hindi, and Arabic | Partial | Bangla and English exist; Hindi and Arabic are pending |
+| 100 | Offline mode | Pending | No offline data/service-worker support |
+| 101 | Windows exe desktop app, installer, auto-update, and sync | Pending | Tauri app, signed installer, updater, and sync are pending |

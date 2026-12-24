@@ -2,6 +2,8 @@
 
 Bilingual funny poster studio built with Next.js, React, Prisma and PostgreSQL. Phase 1 includes credential authentication, 18 original poster templates with 19 gallery filters, a drag-and-drop editor, PNG/JPG export, saved projects, assets, favorites, download history, and Bangla/English UI.
 
+Free tools currently include a local cryptographic password generator at `/tools/password-generator`. The complete 101-point implementation status is tracked in [docs/FEATURE_CHECKLIST.md](docs/FEATURE_CHECKLIST.md); partial and pending points remain open until all their sub-requirements are complete.
+
 ## Run locally
 
 Requirements: Node.js 22+ and PostgreSQL 15+.

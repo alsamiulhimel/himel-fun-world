@@ -36,6 +36,7 @@ export function SiteHeader() {
         <nav className={open ? "nav open" : "nav"} aria-label="Main navigation">
           <Link href="/" onClick={() => setOpen(false)}>{t("home")}</Link>
           <Link href="/templates" onClick={() => setOpen(false)}>{t("templates")}</Link>
+          <Link href="/tools" onClick={() => setOpen(false)}>{t("tools")}</Link>
           {user && <Link href="/dashboard" onClick={() => setOpen(false)}>{t("dashboard")}</Link>}
         </nav>
         <div className="header-actions">

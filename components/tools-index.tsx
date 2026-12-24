@@ -1,0 +1,16 @@
+"use client";
+
+import Link from "next/link";
+import { useLanguage } from "@/components/language-provider";
+
+export function ToolsIndex() {
+  const { t } = useLanguage();
+  return (
+    <main className="simple-page">
+      <div className="page-heading"><div><span className="eyebrow">{t("freeTools")}</span><h1>{t("tools")}</h1><p>{t("toolsDescription")}</p></div></div>
+      <div className="tools-grid">
+        <Link className="tool-link-card" href="/tools/password-generator"><span aria-hidden="true">🔐</span><div><h2>{t("passwordGenerator")}</h2><p>{t("passwordGeneratorDescription")}</p><strong>{t("open")} →</strong></div></Link>
+      </div>
+    </main>
+  );
+}
