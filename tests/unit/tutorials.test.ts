@@ -3,7 +3,7 @@ import { tutorials } from "@/lib/tutorials";
 
 describe("original tutorials", () => {
   it("contains one complete five-minute bilingual editor tutorial", () => {
-    expect(tutorials).toHaveLength(2);
+    expect(tutorials).toHaveLength(3);
     const tutorial = tutorials[0];
     expect(tutorial.id).toBe("first-funny-poster");
     expect(tutorial.href).toBe("/editor/funny-face");
@@ -20,6 +20,19 @@ describe("original tutorials", () => {
     const tutorial = tutorials[1];
     expect(tutorial.id).toBe("facebook-profile-poster");
     expect(tutorial.href).toBe("/tools/profile-cover-maker");
+    expect(tutorial.minutes).toBe(3);
+    expect(tutorial.steps).toHaveLength(3);
+    const localizedValues = [tutorial.title, tutorial.description, ...tutorial.steps.flatMap((step) => [step.title, step.body])];
+    for (const value of localizedValues) {
+      expect(value.en.trim()).toBeTruthy();
+      expect(value.bn.trim()).toBeTruthy();
+    }
+  });
+
+  it("contains a three-step bilingual local meme-maker tutorial", () => {
+    const tutorial = tutorials[2];
+    expect(tutorial.id).toBe("local-meme-maker");
+    expect(tutorial.href).toBe("/tools/meme-maker");
     expect(tutorial.minutes).toBe(3);
     expect(tutorial.steps).toHaveLength(3);
     const localizedValues = [tutorial.title, tutorial.description, ...tutorial.steps.flatMap((step) => [step.title, step.body])];
