@@ -13,6 +13,7 @@ export function ToolsIndex() {
         <Link className="tool-link-card" href="/tools/age-bmi-calculator"><span aria-hidden="true">🧮</span><div><h2>{t("ageBmiCalculator")}</h2><p>{t("ageBmiDescription")}</p><strong>{t("open")} →</strong></div></Link>
         <Link className="tool-link-card" href="/tools/emi-calculator"><span aria-hidden="true">💳</span><div><h2>{t("emiCalculator")}</h2><p>{t("emiDescription")}</p><strong>{t("open")} →</strong></div></Link>
         <Link className="tool-link-card" href="/tools/zikir-counter"><span aria-hidden="true">📿</span><div><h2>{t("zikirCounter")}</h2><p>{t("zikirCounterDescription")}</p><strong>{t("open")} →</strong></div></Link>
+        <Link className="tool-link-card" href="/tools/color-palette"><span aria-hidden="true">🎨</span><div><h2>{t("colorPalette")}</h2><p>{t("colorPaletteDescription")}</p><strong>{t("open")} →</strong></div></Link>
       </div>
     </main>
   );

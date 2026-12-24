@@ -91,7 +91,7 @@ Status reflects the live `master` branch only; draft PRs are not counted. `Done`
 | 85 | Image compression and format conversion | Pending | No image tool |
 | 86 | PDF editor | Pending | No PDF tool; library license must be reviewed |
 | 87 | Screenshot and mockup tools | Pending | No screenshot/mockup tool |
-| 88 | Color palette tool | Pending | No palette tool |
+| 88 | Color palette tool | Done | HEX/HSL conversion, four harmonies, contrast and copy with tests |
 | 89 | Font pairing and Bangla fonts | Pending | No font-pairing tool or licensed font library |
 | 90 | Stock photos and icons | Pending | No stock library; asset licenses must be verified |
 | 91 | GIF and sticker packs | Pending | No GIF/sticker pack |

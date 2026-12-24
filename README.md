@@ -2,7 +2,7 @@
 
 Bilingual funny poster studio built with Next.js, React, Prisma and PostgreSQL. Phase 1 includes credential authentication, 18 original poster templates with 19 gallery filters, a drag-and-drop editor, PNG/JPG export, saved projects, assets, favorites, download history, and Bangla/English UI.
 
-Free tools currently include a local cryptographic password generator at `/tools/password-generator`, age/BMI calculators at `/tools/age-bmi-calculator`, a loan/EMI calculator at `/tools/emi-calculator`, and a persistent Dua/Zikr counter at `/tools/zikir-counter`. The complete 101-point implementation status is tracked in [docs/FEATURE_CHECKLIST.md](docs/FEATURE_CHECKLIST.md); partial and pending points remain open until all their sub-requirements are complete.
+Free tools currently include a local cryptographic password generator at `/tools/password-generator`, age/BMI calculators at `/tools/age-bmi-calculator`, a loan/EMI calculator at `/tools/emi-calculator`, a persistent Dua/Zikr counter at `/tools/zikir-counter`, and a color palette generator at `/tools/color-palette`. The complete 101-point implementation status is tracked in [docs/FEATURE_CHECKLIST.md](docs/FEATURE_CHECKLIST.md); partial and pending points remain open until all their sub-requirements are complete.
 
 ## Run locally
 
