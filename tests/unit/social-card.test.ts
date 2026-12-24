@@ -20,6 +20,7 @@ describe("social card presets", () => {
       ["infographic", 1080, 1920],
       ["stream-overlay", 1920, 1080],
       ["certificate", 1754, 1240],
+      ["cv", 1240, 1754],
     ]);
   });
 
@@ -67,6 +68,26 @@ describe("social card presets", () => {
     expect(() => createSocialCardDesign({ ...valid, presetId: "unknown" })).toThrow("invalid_social_preset");
     expect(() => createSocialCardDesign({ ...valid, emoji: "🦖" })).toThrow("invalid_social_emoji");
     expect(() => createSocialCardDesign({ ...valid, colorId: "unknown" })).toThrow("invalid_social_color");
+  });
+});
+
+describe("CV maker", () => {
+  it("creates an A4-portrait layout with normalized name, role and summary", () => {
+    const design = createSocialCardDesign({ ...valid, presetId: "cv", title: "  Ayesha   Rahman ", tagline: "  Product   designer ", details: "  Builds   useful tools. " });
+    expect(design.width).toBe(1240);
+    expect(design.height).toBe(1754);
+    expect(design.elements.find((element) => element.id === "social-title")?.text).toBe("Ayesha Rahman");
+    expect(design.elements.find((element) => element.id === "social-tagline")?.text).toBe("Product designer");
+    expect(design.elements.find((element) => element.id === "social-details")?.text).toBe("Builds useful tools.");
+    expect(design.elements.find((element) => element.id === "social-title")!.y).toBeLessThan(design.elements.find((element) => element.id === "social-details")!.y);
+    expect(design.elements.some((element) => element.id === "social-cv-divider")).toBe(true);
+    const longName = createSocialCardDesign({ ...valid, presetId: "cv", title: "x".repeat(60) });
+    expect(longName.elements.find((element) => element.id === "social-title")?.fontSize).toBeLessThan(design.elements.find((element) => element.id === "social-title")?.fontSize ?? 0);
+  });
+
+  it("enforces the 160-character summary limit", () => {
+    expect(() => createSocialCardDesign({ ...valid, presetId: "cv", details: "x".repeat(161) })).toThrow("invalid_social_details");
+    expect(() => createSocialCardDesign({ ...valid, presetId: "cv", details: "x".repeat(160) })).not.toThrow();
   });
 });
 

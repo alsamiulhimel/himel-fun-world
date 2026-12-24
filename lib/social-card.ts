@@ -16,6 +16,7 @@ export const SOCIAL_PRESETS = [
   { id: "infographic", width: 1080, height: 1920, name: { en: "Infographic · 1080×1920", bn: "ইনফোগ্রাফিক · 1080×1920" } },
   { id: "stream-overlay", width: 1920, height: 1080, name: { en: "Stream overlay · 1920×1080", bn: "স্ট্রিম ওভারলে · 1920×1080" } },
   { id: "certificate", width: 1754, height: 1240, name: { en: "Certificate · 1754×1240", bn: "সার্টিফিকেট · 1754×1240" } },
+  { id: "cv", width: 1240, height: 1754, name: { en: "CV · A4 portrait 1240×1754", bn: "সিভি · A4 পোর্ট্রেইট 1240×1754" } },
 ] as const;
 export const SOCIAL_EMOJIS = ["😎", "🎨", "💼", "🚀", "😂", "🌟", "😱", "💍", "🌙", "🕌", "👕", "🔴"] as const;
 
@@ -27,11 +28,17 @@ export const DEFAULT_SOCIAL_CHART = [
   { label: "B", value: 45 },
   { label: "C", value: 80 },
 ] as const satisfies readonly SocialChartDatum[];
-export type SocialCardInput = { title: string; tagline: string; presetId: string; emoji: string; colorId: string; chart?: readonly SocialChartDatum[]; chartType?: SocialChartType };
+export type SocialCardInput = { title: string; tagline: string; presetId: string; emoji: string; colorId: string; details?: string; chart?: readonly SocialChartDatum[]; chartType?: SocialChartType };
 
 function normalizedText(value: string, maximum: number, required: boolean): string {
   const text = value.trim().replace(/[ \t]+/g, " ");
   if ((required && !text) || Array.from(text).length > maximum) throw new Error(required ? "invalid_social_title" : "invalid_social_tagline");
+  return text;
+}
+
+function normalizedDetails(value: string | undefined): string {
+  const text = (value ?? "").trim().replace(/[ \t]+/g, " ");
+  if (Array.from(text).length > 160) throw new Error("invalid_social_details");
   return text;
 }
 
@@ -101,6 +108,7 @@ function createInfographicChart(chart: readonly SocialChartDatum[] | undefined, 
 export function createSocialCardDesign(input: SocialCardInput): PosterDesign {
   const title = normalizedText(input.title, 60, true);
   const tagline = normalizedText(input.tagline, 100, false);
+  const details = normalizedDetails(input.details);
   const preset = SOCIAL_PRESETS.find((item) => item.id === input.presetId);
   if (!preset) throw new Error("invalid_social_preset");
   const chartType = input.chartType ?? "bar";
@@ -111,20 +119,28 @@ export function createSocialCardDesign(input: SocialCardInput): PosterDesign {
   const { width, height } = preset;
   const minimum = Math.min(width, height);
   const landscape = width > height;
-  const haloSize = minimum * (landscape ? 0.72 : 0.46);
-  const textWidth = width * (landscape ? 0.58 : 0.84);
-  const titleSize = Math.max(36, Math.min(100, minimum * (landscape ? 0.11 : 0.09))) * (Array.from(title).length > 40 ? 0.75 : 1);
-  const taglineSize = Math.max(22, Math.min(46, minimum * 0.045)) * (Array.from(tagline).length > 70 ? 0.8 : 1);
-  const titleY = height * (landscape ? 0.38 : 0.67);
+  const cv = preset.id === "cv";
+  const haloSize = minimum * (cv ? 0.28 : landscape ? 0.72 : 0.46);
+  const haloX = width * (cv ? 0.82 : landscape ? 0.8 : 0.74);
+  const haloY = height * (cv ? 0.16 : landscape ? 0.5 : 0.32);
+  const textWidth = width * (cv ? 0.65 : landscape ? 0.58 : 0.84);
+  const titleSize = cv ? 64 * (Array.from(title).length > 40 ? 0.75 : 1) : Math.max(36, Math.min(100, minimum * (landscape ? 0.11 : 0.09))) * (Array.from(title).length > 40 ? 0.75 : 1);
+  const taglineSize = cv ? 30 : Math.max(22, Math.min(46, minimum * 0.045)) * (Array.from(tagline).length > 70 ? 0.8 : 1);
+  const titleY = height * (cv ? 0.3 : landscape ? 0.38 : 0.67);
+  const taglineY = titleY + (cv ? 90 : Math.max(50, minimum * 0.16));
   return {
     width,
     height,
     background: { from: color.from, to: color.to, angle: 135, transparent: input.presetId === "stream-overlay" },
     elements: [
-      { id: "social-halo", type: "shape", x: width * (landscape ? 0.8 : 0.74), y: height * (landscape ? 0.5 : 0.32), width: haloSize, height: haloSize, rotation: 0, backgroundColor: color.accent, borderRadius: haloSize / 2, opacity: 0.96 },
-      { id: "social-emoji", type: "emoji", x: width * (landscape ? 0.8 : 0.74), y: height * (landscape ? 0.5 : 0.32), width: haloSize * 0.7, height: haloSize * 0.7, rotation: -5, text: input.emoji, fontSize: haloSize * 0.55 },
+      { id: "social-halo", type: "shape", x: haloX, y: haloY, width: haloSize, height: haloSize, rotation: 0, backgroundColor: color.accent, borderRadius: haloSize / 2, opacity: 0.96 },
+      { id: "social-emoji", type: "emoji", x: haloX, y: haloY, width: haloSize * 0.7, height: haloSize * 0.7, rotation: -5, text: input.emoji, fontSize: haloSize * 0.55 },
       { id: "social-title", type: "text", x: width * 0.07 + textWidth / 2, y: titleY, width: textWidth, height: titleSize * 2.2, rotation: 0, text: title, fontSize: titleSize, fontFamily: "Arial, 'Hind Siliguri', sans-serif", fontWeight: 900, color: color.accent, align: "left" },
-      { id: "social-tagline", type: "text", x: width * 0.07 + textWidth / 2, y: titleY + Math.max(50, minimum * 0.16), width: textWidth, height: taglineSize * 2.2, rotation: 0, text: tagline, fontSize: taglineSize, fontFamily: "Arial, 'Hind Siliguri', sans-serif", fontWeight: 600, color: "#ffffff", align: "left" },
+      { id: "social-tagline", type: "text", x: width * 0.07 + textWidth / 2, y: taglineY, width: textWidth, height: taglineSize * 2.2, rotation: 0, text: tagline, fontSize: taglineSize, fontFamily: "Arial, 'Hind Siliguri', sans-serif", fontWeight: 600, color: "#ffffff", align: "left" },
+      ...(cv ? [
+        { id: "social-cv-divider", type: "shape" as const, x: width / 2, y: height * 0.4, width: width * 0.84, height: 4, rotation: 0, backgroundColor: color.accent, borderRadius: 2, opacity: 0.65 },
+        { id: "social-details", type: "text" as const, x: width / 2, y: height * 0.52, width: width * 0.84, height: 240, rotation: 0, text: details, fontSize: 30, fontFamily: "Arial, 'Hind Siliguri', sans-serif", fontWeight: 500, color: "#ffffff", align: "left" as const },
+      ] : []),
       ...(preset.id === "infographic" ? createInfographicChart(input.chart, width, color.accent, chartType) : []),
     ],
   };

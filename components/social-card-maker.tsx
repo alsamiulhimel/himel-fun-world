@@ -15,7 +15,7 @@ function formatChartCsv(chart: readonly SocialChartDatum[]): string {
   return chart.map((datum) => `${datum.label},${datum.value}`).join("\n");
 }
 
-type SocialCardVariant = "profile" | "thumbnail" | "book" | "invitation" | "eid" | "ramadan" | "tshirt" | "slide" | "infographic" | "stream" | "certificate";
+type SocialCardVariant = "profile" | "thumbnail" | "book" | "invitation" | "eid" | "ramadan" | "tshirt" | "slide" | "infographic" | "stream" | "certificate" | "cv";
 type SocialCardMakerProps = { initialPreset?: SocialPresetId; variant?: SocialCardVariant };
 type SlideEntry = { input: typeof initialInput; design: PosterDesign };
 
@@ -23,7 +23,8 @@ function copySlideEntry(entry: SlideEntry): SlideEntry {
   return { input: { ...entry.input }, design: JSON.parse(JSON.stringify(entry.design)) as PosterDesign };
 }
 
-function getInitialInput(presetId: SocialPresetId, variant: SocialCardVariant): typeof initialInput {
+function getInitialInput(presetId: SocialPresetId, variant: SocialCardVariant): typeof initialInput & { details?: string } {
+  if (variant === "cv") return { ...initialInput, presetId, title: "YOUR NAME", tagline: "Your role · Your city · your@email.com", details: "Short professional summary with skills, experience and goals.", emoji: "💼", colorId: "midnight" };
   if (variant === "certificate") return { ...initialInput, presetId, title: "CERTIFICATE OF ACHIEVEMENT", tagline: "Proudly presented to Ayesha Rahman", emoji: "🌟", colorId: "purple" };
   if (variant === "stream") return { ...initialInput, presetId, title: "LIVE WITH HIMEL", tagline: "Funny moments · Every Friday", emoji: "🔴", colorId: "classic" };
   if (variant === "infographic") return { ...initialInput, presetId, title: "YOUR DATA", tagline: "A clear story · One poster", emoji: "🌟", colorId: "purple" };
@@ -39,9 +40,10 @@ function getInitialInput(presetId: SocialPresetId, variant: SocialCardVariant): 
 
 export function SocialCardMaker({ initialPreset, variant = "profile" }: SocialCardMakerProps) {
   const { t, language } = useLanguage();
-  const defaultPreset = variant === "certificate" ? "certificate" : variant === "stream" ? "stream-overlay" : variant === "infographic" ? "infographic" : variant === "slide" ? "slide" : variant === "tshirt" ? "t-shirt" : variant === "thumbnail" ? "youtube-thumbnail" : variant === "book" ? "book-cover" : variant === "invitation" ? "invitation-card" : variant === "eid" ? "eid-card" : variant === "ramadan" ? "ramadan-card" : "facebook-profile";
+  const defaultPreset = variant === "cv" ? "cv" : variant === "certificate" ? "certificate" : variant === "stream" ? "stream-overlay" : variant === "infographic" ? "infographic" : variant === "slide" ? "slide" : variant === "tshirt" ? "t-shirt" : variant === "thumbnail" ? "youtube-thumbnail" : variant === "book" ? "book-cover" : variant === "invitation" ? "invitation-card" : variant === "eid" ? "eid-card" : variant === "ramadan" ? "ramadan-card" : "facebook-profile";
   const firstInput = getInitialInput(initialPreset ?? defaultPreset, variant);
   const availablePresets = SOCIAL_PRESETS.filter((preset) => {
+    if (variant === "cv") return preset.id === "cv";
     if (variant === "certificate") return preset.id === "certificate";
     if (variant === "stream") return preset.id === "stream-overlay";
     if (variant === "infographic") return preset.id === "infographic";
@@ -52,12 +54,15 @@ export function SocialCardMaker({ initialPreset, variant = "profile" }: SocialCa
     if (variant === "invitation") return preset.id === "invitation-card";
     if (variant === "eid") return preset.id === "eid-card";
     if (variant === "ramadan") return preset.id === "ramadan-card";
-    return preset.id !== "youtube-thumbnail" && preset.id !== "book-cover" && preset.id !== "invitation-card" && preset.id !== "eid-card" && preset.id !== "ramadan-card" && preset.id !== "t-shirt" && preset.id !== "slide" && preset.id !== "infographic" && preset.id !== "stream-overlay" && preset.id !== "certificate";
+    return preset.id !== "youtube-thumbnail" && preset.id !== "book-cover" && preset.id !== "invitation-card" && preset.id !== "eid-card" && preset.id !== "ramadan-card" && preset.id !== "t-shirt" && preset.id !== "slide" && preset.id !== "infographic" && preset.id !== "stream-overlay" && preset.id !== "certificate" && preset.id !== "cv";
   });
-  const headingKey = variant === "certificate" ? "certificateMaker" : variant === "stream" ? "streamOverlayMaker" : variant === "infographic" ? "infographicMaker" : variant === "slide" ? "slideMaker" : variant === "tshirt" ? "tshirtMaker" : variant === "thumbnail" ? "youtubeThumbnailMaker" : variant === "book" ? "bookCoverMaker" : variant === "invitation" ? "invitationMaker" : variant === "eid" ? "eidCardMaker" : variant === "ramadan" ? "ramadanCardMaker" : "profileCoverMaker";
-  const descriptionKey = variant === "certificate" ? "certificateMakerDescription" : variant === "stream" ? "streamOverlayMakerDescription" : variant === "infographic" ? "infographicMakerDescription" : variant === "slide" ? "slideMakerDescription" : variant === "tshirt" ? "tshirtMakerDescription" : variant === "thumbnail" ? "youtubeThumbnailMakerDescription" : variant === "book" ? "bookCoverMakerDescription" : variant === "invitation" ? "invitationMakerDescription" : variant === "eid" ? "eidCardMakerDescription" : variant === "ramadan" ? "ramadanCardMakerDescription" : "profileCoverMakerDescription";
+  const headingKey = variant === "cv" ? "cvMaker" : variant === "certificate" ? "certificateMaker" : variant === "stream" ? "streamOverlayMaker" : variant === "infographic" ? "infographicMaker" : variant === "slide" ? "slideMaker" : variant === "tshirt" ? "tshirtMaker" : variant === "thumbnail" ? "youtubeThumbnailMaker" : variant === "book" ? "bookCoverMaker" : variant === "invitation" ? "invitationMaker" : variant === "eid" ? "eidCardMaker" : variant === "ramadan" ? "ramadanCardMaker" : "profileCoverMaker";
+  const descriptionKey = variant === "cv" ? "cvMakerDescription" : variant === "certificate" ? "certificateMakerDescription" : variant === "stream" ? "streamOverlayMakerDescription" : variant === "infographic" ? "infographicMakerDescription" : variant === "slide" ? "slideMakerDescription" : variant === "tshirt" ? "tshirtMakerDescription" : variant === "thumbnail" ? "youtubeThumbnailMakerDescription" : variant === "book" ? "bookCoverMakerDescription" : variant === "invitation" ? "invitationMakerDescription" : variant === "eid" ? "eidCardMakerDescription" : variant === "ramadan" ? "ramadanCardMakerDescription" : "profileCoverMakerDescription";
+  const titleLabelKey = variant === "cv" ? "cvNameLabel" : "socialTitle";
+  const taglineLabelKey = variant === "cv" ? "cvRoleLabel" : "socialTagline";
   const [title, setTitle] = useState(firstInput.title);
   const [tagline, setTagline] = useState(firstInput.tagline);
+  const [details, setDetails] = useState(firstInput.details ?? "");
   const [presetId, setPresetId] = useState<SocialPresetId>(firstInput.presetId);
   const [emoji, setEmoji] = useState(firstInput.emoji);
   const [colorId, setColorId] = useState<MemeColorId>(firstInput.colorId);
@@ -101,11 +106,12 @@ export function SocialCardMaker({ initialPreset, variant = "profile" }: SocialCa
   function generate(event: FormEvent) {
     event.preventDefault();
     try {
-      const next = createSocialCardDesign({ title, tagline, presetId, emoji, colorId, chart: variant === "infographic" ? chart : undefined, chartType: variant === "infographic" ? chartType : undefined });
+      const next = createSocialCardDesign({ title, tagline, presetId, emoji, colorId, details: variant === "cv" ? details : undefined, chart: variant === "infographic" ? chart : undefined, chartType: variant === "infographic" ? chartType : undefined });
       const nextTitle = next.elements.find((element) => element.id === "social-title")?.text ?? "";
       const nextTagline = next.elements.find((element) => element.id === "social-tagline")?.text ?? "";
       setTitle(nextTitle);
       setTagline(nextTagline);
+      if (variant === "cv") setDetails(next.elements.find((element) => element.id === "social-details")?.text ?? "");
       if (variant === "infographic") {
         const normalizedChart = chart.map((datum, index) => ({ ...datum, label: next.elements.find((element) => element.id === `social-chart-label-${index}`)?.text ?? datum.label }));
         setChart(normalizedChart);
@@ -121,10 +127,11 @@ export function SocialCardMaker({ initialPreset, variant = "profile" }: SocialCa
     } catch (cause) {
       const code = cause instanceof Error ? cause.message : "";
       const key = code === "invalid_social_tagline" ? "invalidSocialTagline"
-        : code === "invalid_social_preset" ? "invalidSocialPreset"
-          : code === "invalid_social_emoji" ? "invalidSocialEmoji"
-            : code === "invalid_social_color" ? "invalidSocialColor"
-              : code === "invalid_social_chart" ? "invalidSocialChart" : "invalidSocialTitle";
+        : code === "invalid_social_details" ? "invalidSocialDetails"
+          : code === "invalid_social_preset" ? "invalidSocialPreset"
+            : code === "invalid_social_emoji" ? "invalidSocialEmoji"
+              : code === "invalid_social_color" ? "invalidSocialColor"
+                : code === "invalid_social_chart" ? "invalidSocialChart" : "invalidSocialTitle";
       setDirty(true);
       setMessage("");
       setError(t(key));
@@ -236,12 +243,15 @@ export function SocialCardMaker({ initialPreset, variant = "profile" }: SocialCa
                 {availablePresets.map((preset) => <option key={preset.id} value={preset.id}>{preset.name[language]}</option>)}
               </select>
             </label>
-            <label className="field-label" htmlFor="social-title">{t("socialTitle")}
+            <label className="field-label" htmlFor="social-title">{t(titleLabelKey)}
               <input id="social-title" maxLength={60} value={title} onChange={(event) => { setTitle(event.target.value); edit(); }} required />
             </label>
-            <label className="field-label" htmlFor="social-tagline">{t("socialTagline")}
+            <label className="field-label" htmlFor="social-tagline">{t(taglineLabelKey)}
               <textarea id="social-tagline" rows={3} maxLength={100} value={tagline} onChange={(event) => { setTagline(event.target.value); edit(); }} />
             </label>
+            {variant === "cv" && <label className="field-label" htmlFor="social-details">{t("cvSummaryLabel")}
+              <textarea id="social-details" aria-label={t("cvSummaryLabel")} rows={5} maxLength={160} value={details} onChange={(event) => { setDetails(event.target.value); edit(); }} />
+            </label>}
             <label className="field-label" htmlFor="social-emoji">{t("memeEmoji")}
               <select id="social-emoji" aria-label={t("memeEmoji")} value={emoji} onChange={(event) => { setEmoji(event.target.value); edit(); }}>
                 {SOCIAL_EMOJIS.map((value) => <option key={value} value={value}>{value}</option>)}

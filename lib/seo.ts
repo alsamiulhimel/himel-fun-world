@@ -8,6 +8,7 @@ export const PUBLIC_TOOL_PATHS = [
   "/tools/certificate-maker",
   "/tools/color-palette",
   "/tools/currency-converter",
+  "/tools/cv-maker",
   "/tools/eid-card",
   "/tools/emi-calculator",
   "/tools/event-reminders",

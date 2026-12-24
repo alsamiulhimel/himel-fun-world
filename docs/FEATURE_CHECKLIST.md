@@ -68,7 +68,7 @@ Status reflects the live `master` branch only; draft PRs are not counted. `Done`
 | 62 | AI voice | Pending | No AI voice module |
 | 63 | Free music library | Pending | No music library; licenses must be verified |
 | 64 | Game section | Done | Public game index with bilingual quiz and local two-player tic-tac-toe, including win/draw/score/reset tests |
-| 65 | CV, invoice, and certificate maker | Partial | Dedicated A4-landscape 1754×1240 certificate workflow with verified PNG and single-page A4-landscape native Print / Save PDF export; CV and invoice makers remain pending |
+| 65 | CV, invoice, and certificate maker | Partial | Dedicated A4-landscape certificate with verified PNG/Print PDF and an A4-portrait 1240×1754 CV foundation with editable name, role, contact, summary and verified PNG; invoice maker, structured CV sections and CV print export remain pending |
 | 66 | Courses and tutorials | Pending | No course module |
 | 67 | Freelance job board | Pending | No job board |
 | 68 | Digital shop | Pending | No shop module |
