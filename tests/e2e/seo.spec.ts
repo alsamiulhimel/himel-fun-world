@@ -113,3 +113,13 @@ test("social card and sticker tools expose self-referencing canonical links", as
     await expect(page.locator('link[rel="alternate"][hreflang]')).toHaveCount(0);
   }
 });
+
+test("local productivity tools expose self-referencing canonical links", async ({ page }) => {
+  for (const path of ["/tools/brand-kit", "/tools/caption-generator", "/tools/event-reminders", "/tools/font-pairing", "/tools/image-compressor"]) {
+    await page.goto(`${path}?utm_source=share`);
+    const canonical = page.locator('link[rel="canonical"]');
+    await expect(canonical).toHaveCount(1);
+    await expect(canonical).toHaveAttribute("href", `http://127.0.0.1:3000${path}`);
+    await expect(page.locator('link[rel="alternate"][hreflang]')).toHaveCount(0);
+  }
+});

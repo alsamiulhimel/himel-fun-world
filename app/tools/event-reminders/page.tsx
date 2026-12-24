@@ -4,6 +4,7 @@ import { EventReminders } from "@/components/event-reminders";
 export const metadata: Metadata = {
   title: "Local event reminders · Himel Fun World",
   description: "Save private event reminders in your browser with optional on-page notifications.",
+  alternates: { canonical: "/tools/event-reminders" },
 };
 
 export default function EventRemindersPage() {
