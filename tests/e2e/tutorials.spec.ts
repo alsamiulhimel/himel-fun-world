@@ -7,7 +7,7 @@ test("shows an original bilingual editor tutorial from the tools index", async (
   await page.locator('.tool-link-card[href="/tools/tutorials"]').click();
   await expect(page).toHaveURL(/\/tools\/tutorials$/);
   await expect(page.getByRole("heading", { name: "কোর্স ও টিউটোরিয়াল", exact: true })).toBeVisible();
-  await expect(page.locator(".tutorial-card")).toHaveCount(21);
+  await expect(page.locator(".tutorial-card")).toHaveCount(22);
   const firstTutorial = page.locator(".tutorial-card").first();
   const secondTutorial = page.locator(".tutorial-card").nth(1);
   const thirdTutorial = page.locator(".tutorial-card").nth(2);
@@ -29,6 +29,7 @@ test("shows an original bilingual editor tutorial from the tools index", async (
   const nineteenthTutorial = page.locator(".tutorial-card").nth(18);
   const twentiethTutorial = page.locator(".tutorial-card").nth(19);
   const twentyFirstTutorial = page.locator(".tutorial-card").nth(20);
+  const twentySecondTutorial = page.locator(".tutorial-card").nth(21);
   await expect(firstTutorial.locator(".tutorial-steps li")).toHaveCount(4);
   await expect(firstTutorial.locator(".tutorial-steps h3").first()).toHaveText("funny-face টেমপ্লেটটি খুলুন");
   await expect(firstTutorial.locator(".tutorial-meta")).toContainText("5 মিনিট");
@@ -91,6 +92,9 @@ test("shows an original bilingual editor tutorial from the tools index", async (
   await expect(twentyFirstTutorial.locator("h2")).toHaveText("স্থানীয় দুই খেলোয়াড়ের টিক-ট্যাক-টো খেলুন");
   await expect(twentyFirstTutorial.locator(".tutorial-steps li")).toHaveCount(3);
   await expect(twentyFirstTutorial.locator(".tutorial-meta")).toContainText("2 মিনিট");
+  await expect(twentySecondTutorial.locator("h2")).toHaveText("স্থানীয়ভাবে লোনের EMI বের করুন");
+  await expect(twentySecondTutorial.locator(".tutorial-steps li")).toHaveCount(3);
+  await expect(twentySecondTutorial.locator(".tutorial-meta")).toContainText("2 মিনিট");
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", "http://127.0.0.1:3000/tools/tutorials");
 
   await page.getByRole("button", { name: "English", exact: true }).click();
@@ -195,5 +199,10 @@ test("shows an original bilingual editor tutorial from the tools index", async (
   await expect(twentyFirstTutorial.locator(".tutorial-steps h3").nth(1)).toHaveText("Finish a win or draw");
   await expect(twentyFirstTutorial.locator(".tutorial-steps h3").last()).toHaveText("Start a round or reset the score");
   await expect(twentyFirstTutorial.getByRole("link", { name: /Start creating/ })).toHaveAttribute("href", "/games/tic-tac-toe");
+  await expect(twentySecondTutorial.locator("h2")).toHaveText("Calculate a loan EMI locally");
+  await expect(twentySecondTutorial.locator(".tutorial-steps h3").first()).toHaveText("Enter the loan details");
+  await expect(twentySecondTutorial.locator(".tutorial-steps h3").nth(1)).toHaveText("Review EMI and total repayment");
+  await expect(twentySecondTutorial.locator(".tutorial-steps h3").last()).toHaveText("Review validation and the estimate notice");
+  await expect(twentySecondTutorial.getByRole("link", { name: /Start creating/ })).toHaveAttribute("href", "/tools/emi-calculator");
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
 });

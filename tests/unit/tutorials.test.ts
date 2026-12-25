@@ -3,7 +3,7 @@ import { tutorials } from "@/lib/tutorials";
 
 describe("original tutorials", () => {
   it("contains one complete five-minute bilingual editor tutorial", () => {
-    expect(tutorials).toHaveLength(21);
+    expect(tutorials).toHaveLength(22);
     const tutorial = tutorials[0];
     expect(tutorial.id).toBe("first-funny-poster");
     expect(tutorial.href).toBe("/editor/funny-face");
@@ -350,6 +350,28 @@ describe("original tutorials", () => {
     expect(tutorial.steps[2].body.en).toContain("preserving scores");
     expect(tutorial.steps[2].body.en).toContain("Reset score");
     expect(tutorial.steps[2].body.en).toContain("this visit only");
+  });
+
+  it("contains a three-step bilingual local EMI-calculator tutorial", () => {
+    const tutorial = tutorials[21];
+    expect(tutorial.id).toBe("local-emi-calculator");
+    expect(tutorial.href).toBe("/tools/emi-calculator");
+    expect(tutorial.minutes).toBe(2);
+    expect(tutorial.steps).toHaveLength(3);
+    const localizedValues = [tutorial.title, tutorial.description, ...tutorial.steps.flatMap((step) => [step.title, step.body])];
+    for (const value of localizedValues) {
+      expect(value.en.trim()).toBeTruthy();
+      expect(value.bn.trim()).toBeTruthy();
+    }
+    expect(tutorial.steps[0].body.en).toContain("positive loan amount");
+    expect(tutorial.steps[0].body.en).toContain("non-negative annual interest rate");
+    expect(tutorial.steps[0].body.en).toContain("whole-number term in months greater than zero");
+    expect(tutorial.steps[1].body.en).toContain("reducing-balance estimate");
+    expect(tutorial.steps[1].body.en).toContain("two decimal places");
+    expect(tutorial.steps[1].body.en).toContain("At zero interest");
+    expect(tutorial.steps[2].body.en).toContain("Invalid input clears the result");
+    expect(tutorial.steps[2].body.en).toContain("runs locally without an account");
+    expect(tutorial.steps[2].body.en).toContain("actual lender rates, fees and final rounding may differ");
   });
 
   it("uses unique IDs and steps with local action URLs and no external content", () => {

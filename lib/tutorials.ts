@@ -461,4 +461,25 @@ export const tutorials = [
       },
     ],
   },
+  {
+    id: "local-emi-calculator",
+    href: "/tools/emi-calculator",
+    title: { en: "Calculate a loan EMI locally", bn: "স্থানীয়ভাবে লোনের EMI বের করুন" },
+    description: { en: "A two-minute guide to reducing-balance EMI, zero-interest loans, validation and local BDT results.", bn: "Reducing-balance EMI, শূন্য সুদের লোন, যাচাইকরণ ও স্থানীয় BDT ফলাফলের দুই মিনিটের গাইড।" },
+    minutes: 2,
+    steps: [
+      {
+        title: { en: "Enter the loan details", bn: "লোনের তথ্য দিন" },
+        body: { en: "Choose Start creating below. Enter a positive loan amount, a non-negative annual interest rate and a whole-number term in months greater than zero, then choose Calculate EMI.", bn: "নিচের ‘তৈরি শুরু করুন’ বাটনে ক্লিক করুন। ধনাত্মক লোনের পরিমাণ, শূন্য বা তার বেশি বার্ষিক সুদের হার ও শূন্যের বেশি পূর্ণ সংখ্যার মেয়াদ মাসে দিয়ে EMI বের করুন বেছে নিন।" },
+      },
+      {
+        title: { en: "Review EMI and total repayment", bn: "EMI ও মোট পরিশোধ দেখুন" },
+        body: { en: "The reducing-balance estimate shows monthly EMI, total interest and total payment in BDT with two decimal places. At zero interest, the principal is divided by the months and total interest is zero.", bn: "Reducing-balance পদ্ধতির অনুমানে মাসিক EMI, মোট সুদ ও মোট পরিশোধ BDT-তে দশমিকের পর দুই ঘরসহ দেখা যাবে। শূন্য সুদে লোনের পরিমাণকে মাস দিয়ে ভাগ করা হয় এবং মোট সুদ শূন্য হয়।" },
+      },
+      {
+        title: { en: "Review validation and the estimate notice", bn: "যাচাইকরণ ও অনুমানের নোটিশ দেখুন" },
+        body: { en: "Invalid input clears the result and shows a specific error. The calculation runs locally without an account and sends no loan details to a server; actual lender rates, fees and final rounding may differ.", bn: "ভুল ইনপুট দিলে আগের ফলাফল মুছে যায় এবং নির্দিষ্ট ত্রুটি দেখা যায়। হিসাবটি অ্যাকাউন্ট ছাড়াই স্থানীয়ভাবে হয় এবং কোনো লোনের তথ্য সার্ভারে পাঠানো হয় না; প্রকৃত লেন্ডারের হার, ফি ও চূড়ান্ত rounding আলাদা হতে পারে।" },
+      },
+    ],
+  },
 ] as const satisfies readonly Tutorial[];
