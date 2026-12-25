@@ -4,7 +4,7 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { collectCssBytes, evaluatePerformanceBudget, PERFORMANCE_BUDGET } from "../../scripts/check-performance-budget.mjs";
 
-const stats = (bytes = 560_629, toolsBytes = 572_845, qrMakerBytes = 580_000, memeMakerBytes = 576_000, faqBytes = 587_257, invoiceMakerBytes = 579_911, brandKitBytes = 579_220, stickerPackBytes = 575_224, eventRemindersBytes = 572_226, quizGameBytes = 572_212, captionGeneratorBytes = 571_951, imageCompressorBytes = 570_328, currencyConverterBytes = 570_242, fontPairingBytes = 570_224) => [
+const stats = (bytes = 560_629, toolsBytes = 572_845, qrMakerBytes = 580_000, memeMakerBytes = 576_000, faqBytes = 587_257, invoiceMakerBytes = 579_911, brandKitBytes = 579_220, stickerPackBytes = 575_224, eventRemindersBytes = 572_226, quizGameBytes = 572_212, captionGeneratorBytes = 571_951, imageCompressorBytes = 570_328, currencyConverterBytes = 570_242, fontPairingBytes = 570_224, jokesQuotesBytes = 570_146) => [
   { route: "/", firstLoadUncompressedJsBytes: bytes },
   { route: "/tools", firstLoadUncompressedJsBytes: toolsBytes },
   { route: "/tools/qr-maker", firstLoadUncompressedJsBytes: qrMakerBytes },
@@ -19,10 +19,11 @@ const stats = (bytes = 560_629, toolsBytes = 572_845, qrMakerBytes = 580_000, me
   { route: "/tools/image-compressor", firstLoadUncompressedJsBytes: imageCompressorBytes },
   { route: "/tools/currency-converter", firstLoadUncompressedJsBytes: currencyConverterBytes },
   { route: "/tools/font-pairing", firstLoadUncompressedJsBytes: fontPairingBytes },
+  { route: "/tools/jokes-quotes", firstLoadUncompressedJsBytes: jokesQuotesBytes },
 ];
 
 describe("performance budget", () => {
-  it("accepts measurements exactly at all fifteen limits", () => {
+  it("accepts measurements exactly at all sixteen limits", () => {
     const result = evaluatePerformanceBudget(
       stats(
         PERFORMANCE_BUDGET.homeInitialJsBytes,
@@ -39,6 +40,7 @@ describe("performance budget", () => {
         PERFORMANCE_BUDGET.imageCompressorInitialJsBytes,
         PERFORMANCE_BUDGET.currencyConverterInitialJsBytes,
         PERFORMANCE_BUDGET.fontPairingInitialJsBytes,
+        PERFORMANCE_BUDGET.jokesQuotesInitialJsBytes,
       ),
       PERFORMANCE_BUDGET.totalCssBytes,
     );
@@ -57,6 +59,7 @@ describe("performance budget", () => {
     expect(result.imageCompressorInitialJsBytes).toBe(PERFORMANCE_BUDGET.imageCompressorInitialJsBytes);
     expect(result.currencyConverterInitialJsBytes).toBe(PERFORMANCE_BUDGET.currencyConverterInitialJsBytes);
     expect(result.fontPairingInitialJsBytes).toBe(PERFORMANCE_BUDGET.fontPairingInitialJsBytes);
+    expect(result.jokesQuotesInitialJsBytes).toBe(PERFORMANCE_BUDGET.jokesQuotesInitialJsBytes);
     expect(result.totalCssBytes).toBe(PERFORMANCE_BUDGET.totalCssBytes);
   });
 
@@ -144,6 +147,12 @@ describe("performance budget", () => {
     expect(result.failures[0]).toContain("Font pairing initial JavaScript");
   });
 
+  it("reports excessive jokes and quotes JavaScript", () => {
+    const result = evaluatePerformanceBudget(stats(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, PERFORMANCE_BUDGET.jokesQuotesInitialJsBytes + 1), 1);
+    expect(result.failures).toHaveLength(1);
+    expect(result.failures[0]).toContain("Jokes and quotes initial JavaScript");
+  });
+
   it("reports excessive CSS", () => {
     const result = evaluatePerformanceBudget(stats(1), PERFORMANCE_BUDGET.totalCssBytes + 1);
     expect(result.failures).toHaveLength(1);
@@ -167,10 +176,11 @@ describe("performance budget", () => {
         PERFORMANCE_BUDGET.imageCompressorInitialJsBytes + 1,
         PERFORMANCE_BUDGET.currencyConverterInitialJsBytes + 1,
         PERFORMANCE_BUDGET.fontPairingInitialJsBytes + 1,
+        PERFORMANCE_BUDGET.jokesQuotesInitialJsBytes + 1,
       ),
       PERFORMANCE_BUDGET.totalCssBytes + 1,
     );
-    expect(result.failures).toHaveLength(15);
+    expect(result.failures).toHaveLength(16);
     expect(result.failures.join("\n")).toContain("Home initial JavaScript");
     expect(result.failures.join("\n")).toContain("Tools index initial JavaScript");
     expect(result.failures.join("\n")).toContain("QR maker initial JavaScript");
@@ -185,6 +195,7 @@ describe("performance budget", () => {
     expect(result.failures.join("\n")).toContain("Image compressor initial JavaScript");
     expect(result.failures.join("\n")).toContain("Currency converter initial JavaScript");
     expect(result.failures.join("\n")).toContain("Font pairing initial JavaScript");
+    expect(result.failures.join("\n")).toContain("Jokes and quotes initial JavaScript");
     expect(result.failures.join("\n")).toContain("Total CSS");
   });
 
@@ -217,6 +228,8 @@ describe("performance budget", () => {
     expect(() => evaluatePerformanceBudget(stats(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, Number.NaN), 0)).toThrow("Currency converter route first-load JavaScript statistics are missing or invalid");
     expect(() => evaluatePerformanceBudget(stats(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1).slice(0, 13), 0)).toThrow("Font pairing route first-load JavaScript statistics are missing or invalid");
     expect(() => evaluatePerformanceBudget(stats(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, Number.NaN), 0)).toThrow("Font pairing route first-load JavaScript statistics are missing or invalid");
+    expect(() => evaluatePerformanceBudget(stats(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1).slice(0, 14), 0)).toThrow("Jokes and quotes route first-load JavaScript statistics are missing or invalid");
+    expect(() => evaluatePerformanceBudget(stats(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, Number.NaN), 0)).toThrow("Jokes and quotes route first-load JavaScript statistics are missing or invalid");
   });
 
   it("rejects invalid CSS measurements", () => {
