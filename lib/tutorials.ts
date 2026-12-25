@@ -482,4 +482,25 @@ export const tutorials = [
       },
     ],
   },
+  {
+    id: "local-image-compressor",
+    href: "/tools/image-compressor",
+    title: { en: "Convert and resize an image locally", bn: "স্থানীয়ভাবে ছবির ফরম্যাট ও আকার বদলান" },
+    description: { en: "A two-minute guide to local PNG/JPEG/WebP conversion, quality, resizing and downloads.", bn: "স্থানীয় PNG/JPEG/WebP রূপান্তর, কোয়ালিটি, রিসাইজ ও ডাউনলোডের দুই মিনিটের গাইড।" },
+    minutes: 2,
+    steps: [
+      {
+        title: { en: "Choose the image and output format", bn: "ছবি ও আউটপুট ফরম্যাট বাছুন" },
+        body: { en: "Choose Start creating below, then select a PNG, JPEG or WebP file up to 10 MB and an output format. Quality from 10–100% applies to JPEG/WebP; PNG ignores it. Choosing a file does not upload it.", bn: "নিচের ‘তৈরি শুরু করুন’ বাটনে ক্লিক করে সর্বোচ্চ ১০ MB-এর PNG, JPEG বা WebP ফাইল ও আউটপুট ফরম্যাট বাছুন। ১০–১০০% কোয়ালিটি JPEG/WebP-তে প্রযোজ্য; PNG-তে নয়। ফাইল বাছাই করলেই তা আপলোড হয় না।" },
+      },
+      {
+        title: { en: "Resize and convert", bn: "আকার বদলে রূপান্তর করুন" },
+        body: { en: "Set a maximum dimension from 16 to 4096 pixels; the tool never enlarges the image. Choose Convert image and review the output dimensions, format and byte size. A smaller file is not guaranteed, and JPEG uses a white background for transparency.", bn: "সর্বোচ্চ ডাইমেনশন ১৬ থেকে ৪০৯৬ পিক্সেলের মধ্যে দিন; টুলটি ছবিটি বড় করে না। ছবি রূপান্তর করুন বেছে আউটপুটের ডাইমেনশন, ফরম্যাট ও বাইট আকার দেখুন। ফাইল ছোট হবে তার নিশ্চয়তা নেই, এবং স্বচ্ছতার জন্য JPEG-এ সাদা ব্যাকগ্রাউন্ড ব্যবহৃত হয়।" },
+      },
+      {
+        title: { en: "Download the converted image", bn: "রূপান্তরিত ছবিটি ডাউনলোড করুন" },
+        body: { en: "Choose Download image to save himel-image.png, himel-image.jpg or himel-image.webp. The original is not overwritten, and conversion runs locally without an account.", bn: "himel-image.png, himel-image.jpg বা himel-image.webp সংরক্ষণ করতে ছবি ডাউনলোড করুন বেছে নিন। মূল ফাইলটি বদলায় না এবং অ্যাকাউন্ট ছাড়াই রূপান্তর স্থানীয়ভাবে হয়।" },
+      },
+    ],
+  },
 ] as const satisfies readonly Tutorial[];

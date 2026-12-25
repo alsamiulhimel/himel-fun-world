@@ -3,7 +3,7 @@ import { tutorials } from "@/lib/tutorials";
 
 describe("original tutorials", () => {
   it("contains one complete five-minute bilingual editor tutorial", () => {
-    expect(tutorials).toHaveLength(22);
+    expect(tutorials).toHaveLength(23);
     const tutorial = tutorials[0];
     expect(tutorial.id).toBe("first-funny-poster");
     expect(tutorial.href).toBe("/editor/funny-face");
@@ -372,6 +372,30 @@ describe("original tutorials", () => {
     expect(tutorial.steps[2].body.en).toContain("Invalid input clears the result");
     expect(tutorial.steps[2].body.en).toContain("runs locally without an account");
     expect(tutorial.steps[2].body.en).toContain("actual lender rates, fees and final rounding may differ");
+  });
+
+  it("contains a three-step bilingual local image-compressor tutorial", () => {
+    const tutorial = tutorials[22];
+    expect(tutorial.id).toBe("local-image-compressor");
+    expect(tutorial.href).toBe("/tools/image-compressor");
+    expect(tutorial.minutes).toBe(2);
+    expect(tutorial.steps).toHaveLength(3);
+    const localizedValues = [tutorial.title, tutorial.description, ...tutorial.steps.flatMap((step) => [step.title, step.body])];
+    for (const value of localizedValues) {
+      expect(value.en.trim()).toBeTruthy();
+      expect(value.bn.trim()).toBeTruthy();
+    }
+    expect(tutorial.steps[0].body.en).toContain("up to 10 MB");
+    expect(tutorial.steps[0].body.en).toContain("Quality from 10–100%");
+    expect(tutorial.steps[0].body.en).toContain("PNG ignores it");
+    expect(tutorial.steps[0].body.en).toContain("does not upload it");
+    expect(tutorial.steps[1].body.en).toContain("16 to 4096 pixels");
+    expect(tutorial.steps[1].body.en).toContain("never enlarges the image");
+    expect(tutorial.steps[1].body.en).toContain("A smaller file is not guaranteed");
+    expect(tutorial.steps[1].body.en).toContain("JPEG uses a white background for transparency");
+    expect(tutorial.steps[2].body.en).toContain("himel-image.webp");
+    expect(tutorial.steps[2].body.en).toContain("original is not overwritten");
+    expect(tutorial.steps[2].body.en).toContain("without an account");
   });
 
   it("uses unique IDs and steps with local action URLs and no external content", () => {
