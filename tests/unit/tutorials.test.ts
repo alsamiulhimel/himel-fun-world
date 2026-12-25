@@ -3,7 +3,7 @@ import { tutorials } from "@/lib/tutorials";
 
 describe("original tutorials", () => {
   it("contains one complete five-minute bilingual editor tutorial", () => {
-    expect(tutorials).toHaveLength(27);
+    expect(tutorials).toHaveLength(28);
     const tutorial = tutorials[0];
     expect(tutorial.id).toBe("first-funny-poster");
     expect(tutorial.href).toBe("/editor/funny-face");
@@ -494,6 +494,30 @@ describe("original tutorials", () => {
     expect(tutorial.steps[2].body.en).toContain("without the display’s decorative quotation marks");
     expect(tutorial.steps[2].body.en).toContain("clipboard failure shows an error");
     expect(tutorial.steps[2].body.en).toContain("no external content feed is used");
+  });
+
+  it("contains a three-step bilingual local text-to-speech tutorial", () => {
+    const tutorial = tutorials[27];
+    expect(tutorial.id).toBe("local-text-to-speech");
+    expect(tutorial.href).toBe("/tools/text-to-speech");
+    expect(tutorial.minutes).toBe(2);
+    expect(tutorial.steps).toHaveLength(3);
+    const localizedValues = [tutorial.title, tutorial.description, ...tutorial.steps.flatMap((step) => [step.title, step.body])];
+    for (const value of localizedValues) {
+      expect(value.en.trim()).toBeTruthy();
+      expect(value.bn.trim()).toBeTruthy();
+    }
+    expect(tutorial.steps[0].body.en).toContain("1–500 characters");
+    expect(tutorial.steps[0].body.en).toContain("changing the speech language stops active playback");
+    expect(tutorial.steps[0].body.en).toContain("resets the selected voice");
+    expect(tutorial.steps[1].body.en).toContain("System default voice");
+    expect(tutorial.steps[1].body.en).toContain("0.5× to 2× in 0.1× steps");
+    expect(tutorial.steps[1].body.en).toContain("filtered by language");
+    expect(tutorial.steps[1].body.en).toContain("Bangla pronunciation can vary");
+    expect(tutorial.steps[2].body.en).toContain("Choose Speak");
+    expect(tutorial.steps[2].body.en).toContain("Unsupported browsers show an error");
+    expect(tutorial.steps[2].body.en).toContain("no audio file is exported");
+    expect(tutorial.steps[2].body.en).toContain("No text or audio is uploaded");
   });
 
   it("uses unique IDs and steps with local action URLs and no external content", () => {

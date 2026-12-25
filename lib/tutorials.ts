@@ -587,4 +587,25 @@ export const tutorials = [
       },
     ],
   },
+  {
+    id: "local-text-to-speech",
+    href: "/tools/text-to-speech",
+    title: { en: "Read Bangla or English text aloud", bn: "বাংলা বা ইংরেজি লেখা শুনে নিন" },
+    description: { en: "A two-minute guide to browser-installed voices, 1–500 character text, 0.5–2× speech rate, and playback limits.", bn: "ব্রাউজারে ইনস্টল করা কণ্ঠ, ১–৫০০ অক্ষরের লেখা, ০.৫–২× স্পিচের গতি ও প্লেব্যাকের সীমাবদ্ধতার দুই মিনিটের গাইড।" },
+    minutes: 2,
+    steps: [
+      {
+        title: { en: "Enter text and choose a language", bn: "লেখা দিন এবং ভাষা বাছুন" },
+        body: { en: "Choose Start creating below. Enter 1–500 characters, then select Bangla (Bangladesh) or English (United States). Leading/trailing whitespace and repeated spaces or tabs are normalized when you speak; changing the speech language stops active playback and resets the selected voice.", bn: "নিচের ‘তৈরি শুরু করুন’ বাটনে ক্লিক করুন। ১–৫০০ অক্ষরের মধ্যে লেখা দিন, তারপর বাংলা (বাংলাদেশ) বা ইংরেজি (মার্কিন যুক্তরাষ্ট্র) বাছুন। শোনানোর সময় শুরু ও শেষের ফাঁকা স্থান এবং বারবার আসা স্পেস বা ট্যাব স্বাভাবিক হয়; স্পিচের ভাষা বদলালে চলমান প্লেব্যাক থামে এবং নির্বাচিত কণ্ঠ রিসেট হয়।" },
+      },
+      {
+        title: { en: "Choose a voice and speech rate", bn: "কণ্ঠ ও স্পিচের গতি বাছুন" },
+        body: { en: "Pick a matching installed voice or keep System default voice, then set the rate from 0.5× to 2× in 0.1× steps. Voice choices are filtered by language and depend on the device and browser; Bangla pronunciation can vary.", bn: "মিলে এমন ইনস্টল করা কণ্ঠ বাছুন অথবা সিস্টেমের ডিফল্ট কণ্ঠ রাখুন, তারপর ০.১× ধাপে ০.৫× থেকে ২× পর্যন্ত গতি দিন। কণ্ঠের তালিকা ভাষা অনুযায়ী ফিল্টার হয় এবং ডিভাইস ও ব্রাউজারের উপর নির্ভর করে; বাংলা উচ্চারণ ভিন্ন হতে পারে।" },
+      },
+      {
+        title: { en: "Speak, stop, and review support limits", bn: "শোনান, থামান এবং সমর্থনের সীমাবদ্ধতা দেখুন" },
+        body: { en: "Choose Speak to synthesize locally, or Stop during playback. Unsupported browsers show an error, and no audio file is exported. No text or audio is uploaded; no account is required.", bn: "স্থানীয়ভাবে অডিও তৈরি করতে শোনান বেছে নিন অথবা প্লেব্যাকের সময় থামান চাপুন। असमर्थিত ব্রাউজারে ত্রুটি দেখা যায় এবং কোনো অডিও ফাইল এক্সপোর্ট হয় না। কোনো লেখা বা অডিও আপলোড হয় না; অ্যাকাউন্টের প্রয়োজন নেই।" },
+      },
+    ],
+  },
 ] as const satisfies readonly Tutorial[];
