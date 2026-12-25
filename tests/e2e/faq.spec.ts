@@ -7,7 +7,7 @@ test("opens, closes and translates current-product FAQ answers", async ({ page }
   await page.locator('.tool-link-card[href="/tools/faq"]').click();
   await expect(page).toHaveURL(/\/tools\/faq$/);
   await expect(page.getByRole("heading", { name: "সচরাচর জিজ্ঞাসিত প্রশ্ন", exact: true })).toBeVisible();
-  await expect(page.locator(".faq-item")).toHaveCount(8);
+  await expect(page.locator(".faq-item")).toHaveCount(9);
   await expect(page.locator(".faq-item[open]")).toHaveCount(0);
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", "http://127.0.0.1:3000/tools/faq");
 
@@ -15,6 +15,7 @@ test("opens, closes and translates current-product FAQ answers", async ({ page }
   const sixth = page.locator(".faq-item").nth(5);
   const seventh = page.locator(".faq-item").nth(6);
   const eighth = page.locator(".faq-item").nth(7);
+  const ninth = page.locator(".faq-item").nth(8);
   await expect(first.locator("summary")).toContainText("টুলগুলো ব্যবহার করতে কি অ্যাকাউন্ট লাগবে?");
   await first.locator("summary").click();
   await expect(first).toHaveJSProperty("open", true);
@@ -42,6 +43,13 @@ test("opens, closes and translates current-product FAQ answers", async ({ page }
   await expect(eighth.locator(".faq-answer")).toContainText("নিশ্চয়তা নেই");
   await eighth.locator("summary").click();
   await expect(eighth).toHaveJSProperty("open", false);
+  await expect(ninth.locator("summary")).toContainText("মুদ্রা কনভার্টার কীভাবে বাহ্যিক রেট ব্যবহার করে?");
+  await ninth.locator("summary").click();
+  await expect(ninth).toHaveJSProperty("open", true);
+  await expect(ninth.locator(".faq-answer")).toContainText("২৪ ঘণ্টা");
+  await expect(ninth.locator(".faq-answer")).toContainText("কাঁচা রেটের তালিকা");
+  await ninth.locator("summary").click();
+  await expect(ninth).toHaveJSProperty("open", false);
 
   await page.getByRole("button", { name: "English", exact: true }).click();
   await expect(page.getByRole("heading", { name: "Frequently asked questions", exact: true })).toBeVisible();
@@ -60,6 +68,11 @@ test("opens, closes and translates current-product FAQ answers", async ({ page }
   await eighth.locator("summary").click();
   await expect(eighth.locator(".faq-answer")).toContainText("choosing a file does not upload it");
   await expect(eighth.locator(".faq-answer")).toContainText("A smaller output size is not guaranteed");
+  await expect(ninth.locator("summary")).toContainText("How does the currency converter use external rates?");
+  await ninth.locator("summary").click();
+  await expect(ninth.locator(".faq-answer")).toContainText("using the source currency");
+  await expect(ninth.locator(".faq-answer")).toContainText("24 hours");
+  await expect(ninth.locator(".faq-answer")).toContainText("not the provider's raw rates map");
   await expect(page.locator(".faq-note")).toContainText("not a privacy policy or terms of service");
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
 });

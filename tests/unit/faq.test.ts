@@ -2,8 +2,8 @@ import { describe, expect, it } from "vitest";
 import { faqEntries } from "@/lib/faq";
 
 describe("frequently asked questions", () => {
-  it("contains eight complete bilingual entries for the current product scope", () => {
-    expect(faqEntries.map((entry) => entry.id)).toEqual(["account-required", "local-processing", "export-formats", "offline-use", "browser-storage", "infographic-csv", "local-game-scores", "image-compression"]);
+  it("contains nine complete bilingual entries for the current product scope", () => {
+    expect(faqEntries.map((entry) => entry.id)).toEqual(["account-required", "local-processing", "export-formats", "offline-use", "browser-storage", "infographic-csv", "local-game-scores", "image-compression", "currency-rates"]);
     for (const entry of faqEntries) {
       expect(entry.question.en.trim()).toBeTruthy();
       expect(entry.question.bn.trim()).toBeTruthy();
@@ -56,5 +56,19 @@ describe("frequently asked questions", () => {
     expect(entry?.answer.bn).toContain("রিলোড করলে রিসেট হয়");
     expect(entry?.answer.bn).toContain("localStorage");
     expect(entry?.answer.bn).toContain("শেয়ার্ড লিডারবোর্ডে সিঙ্ক হয় না");
+  });
+
+  it("explains currency API and provider data flow", () => {
+    const entry = faqEntries.find((item) => item.id === "currency-rates");
+    expect(entry?.answer.en).toContain("amount and currency codes go to this site's conversion API");
+    expect(entry?.answer.en).toContain("using the source currency");
+    expect(entry?.answer.en).toContain("caches provider responses for 24 hours");
+    expect(entry?.answer.en).toContain("Identical currencies use a rate of 1 without a provider request");
+    expect(entry?.answer.en).toContain("not the provider's raw rates map");
+    expect(entry?.answer.en).toContain("for information only");
+    expect(entry?.answer.en).toContain("verify the current rate before a real financial transaction");
+    expect(entry?.answer.bn).toContain("২৪ ঘণ্টা");
+    expect(entry?.answer.bn).toContain("কাঁচা রেটের তালিকা");
+    expect(entry?.answer.bn).toContain("বর্তমান রেট যাচাই করুন");
   });
 });
