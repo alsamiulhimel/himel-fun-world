@@ -276,7 +276,7 @@ export const tutorials = [
     id: "local-youtube-thumbnail",
     href: "/tools/youtube-thumbnail",
     title: { en: "Design a YouTube thumbnail", bn: "ইউটিউব থাম্বনেইল ডিজাইন করুন" },
-    description: { en: "A three-minute guide to bold editable content, the exact 1280×720 preview and local PNG/JPG export.", bn: "বড় সম্পাদনযোগ্য লেখা, ঠিক 1280×720 প্রিভিউ ও স্থানীয় PNG/JPG এক্সপোর্টের তিন মিনিটের গাইড।" },
+    description: { en: "A three-minute guide to bold editable content, the exact 1280×720 preview and local PNG/JPG/PDF export.", bn: "বড় সম্পাদনযোগ্য লেখা, ঠিক 1280×720 প্রিভিউ ও স্থানীয় PNG/JPG/PDF এক্সপোর্টের তিন মিনিটের গাইড।" },
     minutes: 3,
     steps: [
       {
@@ -288,8 +288,8 @@ export const tutorials = [
         body: { en: "Choose Create design to update the exact 1280×720 landscape preview. If you edit again, regenerate the design before exporting.", bn: "ঠিক 1280×720 ল্যান্ডস্কেপ প্রিভিউ আপডেট করতে ডিজাইন তৈরি করুন চাপুন। আবার বদলালে এক্সপোর্টের আগে ডিজাইনটি পুনরায় তৈরি করুন।" },
       },
       {
-        title: { en: "Download the thumbnail", bn: "থাম্বনেইলটি ডাউনলোড করুন" },
-        body: { en: "Download the finished thumbnail as PNG or JPG. The export is 1280×720 pixels and runs locally without an image upload.", bn: "সমাপ্ত থাম্বনেইলটি PNG বা JPG হিসেবে ডাউনলোড করুন। এক্সপোর্টটি 1280×720 পিক্সেলের হবে এবং ছবি আপলোড ছাড়াই স্থানীয়ভাবে তৈরি হবে।" },
+        title: { en: "Download or print the thumbnail", bn: "থাম্বনেইল ডাউনলোড বা প্রিন্ট করুন" },
+        body: { en: "Download the finished thumbnail as PNG or JPG, or choose Print / Save PDF for a custom-size page. The export is 1280×720 pixels and runs locally without an image upload.", bn: "সমাপ্ত থাম্বনেইলটি PNG বা JPG হিসেবে ডাউনলোড করুন অথবা কাস্টম আকারের পৃষ্ঠার জন্য প্রিন্ট / PDF সংরক্ষণ বেছে নিন। এক্সপোর্টটি 1280×720 পিক্সেলের হবে এবং ছবি আপলোড ছাড়াই স্থানীয়ভাবে তৈরি হবে।" },
       },
     ],
   },

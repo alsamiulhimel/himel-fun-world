@@ -736,6 +736,7 @@ img { max-width: 100%; }
   @page invoice { size: A4 portrait; margin: 0; }
   @page infographic { size: 1080px 1920px; margin: 0; }
   @page book { size: 1600px 2560px; margin: 0; }
+  @page thumbnail { size: 1280px 720px; margin: 0; }
   body:has(.certificate-page, .cv-page, .invoice-page) { background: #ffffff; }
   body:has(.cv-page) { page: cv; }
   body:has(.invoice-page) { page: invoice; }
@@ -783,4 +784,18 @@ img { max-width: 100%; }
   body:has(.book-page) .social-preview { max-width: none; margin: 0; padding: 0; border: 0; border-radius: 0; box-shadow: none; background: #ffffff; }
   body:has(.book-page) .social-preview .poster-outer { width: 1600px; height: 2560px; overflow: hidden; box-shadow: none; }
   body:has(.book-page) .poster-canvas { transform: scale(1) !important; transform-origin: left top; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body:has(.thumbnail-page) { page: thumbnail; background: #ffffff; }
+  body:has(.thumbnail-page) .site-header,
+  body:has(.thumbnail-page) .site-footer,
+  body:has(.thumbnail-page) .pwa-install-banner,
+  body:has(.thumbnail-page) .page-heading,
+  body:has(.thumbnail-page) .meme-controls,
+  body:has(.thumbnail-page) .social-preview > h2,
+  body:has(.thumbnail-page) .meme-downloads,
+  body:has(.thumbnail-page) .meme-dirty { display: none !important; }
+  body:has(.thumbnail-page) .thumbnail-page { max-width: none; min-height: 0; margin: 0; padding: 0; }
+  body:has(.thumbnail-page) .meme-builder { display: block; }
+  body:has(.thumbnail-page) .social-preview { max-width: none; margin: 0; padding: 0; border: 0; border-radius: 0; box-shadow: none; background: #ffffff; }
+  body:has(.thumbnail-page) .social-preview .poster-outer { width: 1280px; height: 720px; overflow: hidden; box-shadow: none; }
+  body:has(.thumbnail-page) .poster-canvas { transform: scale(1) !important; transform-origin: left top; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }

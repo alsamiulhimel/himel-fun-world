@@ -6,8 +6,17 @@ test("creates and downloads an exact 1280×720 YouTube thumbnail", async ({ page
   await page.goto("/tools/youtube-thumbnail");
   await expect(page.getByRole("heading", { name: "ইউটিউব থাম্বনেইল মেকার", exact: true })).toBeVisible();
   await expect(page.getByLabel("ডিজাইনের আকার", { exact: true })).toHaveValue("youtube-thumbnail");
+  const printButton = page.getByRole("button", { name: "প্রিন্ট / PDF সংরক্ষণ", exact: true });
+  await page.getByLabel("নাম বা শিরোনাম", { exact: true }).fill("MY PRINT READY THUMBNAIL");
+  await expect(printButton).toBeDisabled();
   await page.getByRole("button", { name: "ডিজাইন তৈরি করুন", exact: true }).click();
-  await expect(page.locator('[data-element-id="social-title"]')).toHaveText("I TRIED THIS!");
+  await expect(page.locator('[data-element-id="social-title"]')).toHaveText("MY PRINT READY THUMBNAIL");
+  await expect(printButton).toBeEnabled();
+  await page.evaluate(() => {
+    window.print = () => { document.documentElement.dataset.printInvoked = "true"; };
+  });
+  await printButton.click();
+  expect(await page.evaluate(() => document.documentElement.dataset.printInvoked)).toBe("true");
   const downloadPromise = page.waitForEvent("download");
   await page.getByRole("button", { name: "PNG ডাউনলোড", exact: true }).click();
   const download = await downloadPromise;
@@ -17,4 +26,38 @@ test("creates and downloads an exact 1280×720 YouTube thumbnail", async ({ page
   const png = readFileSync(path!);
   expect(png.readUInt32BE(16)).toBe(1280);
   expect(png.readUInt32BE(20)).toBe(720);
+  await page.getByRole("button", { name: "English", exact: true }).click();
+  await expect(page.getByRole("heading", { name: "YouTube thumbnail maker", exact: true })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Print / Save PDF", exact: true })).toBeVisible();
+});
+
+test("prints only the YouTube thumbnail as one custom-size PDF", async ({ page }) => {
+  await page.route("**/api/auth/me", (route) => route.fulfill({ contentType: "application/json", body: JSON.stringify({ user: null }) }));
+  await page.goto("/tools/youtube-thumbnail");
+  await page.getByLabel("নাম বা শিরোনাম", { exact: true }).fill("PRINT READY THUMBNAIL");
+  await page.getByRole("button", { name: "ডিজাইন তৈরি করুন", exact: true }).click();
+  await page.emulateMedia({ media: "print" });
+  await expect(page.locator(".site-header")).toBeHidden();
+  await expect(page.locator(".site-footer")).toBeHidden();
+  await expect(page.locator(".page-heading")).toBeHidden();
+  await expect(page.locator(".meme-controls")).toBeHidden();
+  await expect(page.locator(".meme-downloads")).toBeHidden();
+  await expect(page.locator(".social-preview > h2")).toBeHidden();
+  await expect(page.locator(".social-preview")).toBeVisible();
+  await expect(page.locator('[data-element-id="social-title"]')).toHaveText("PRINT READY THUMBNAIL");
+  await expect(page.locator('[data-element-id="social-title"]')).toBeVisible();
+  await expect(page.locator(".social-preview .poster-outer")).toHaveCSS("width", "1280px");
+  await expect(page.locator(".social-preview .poster-outer")).toHaveCSS("height", "720px");
+  await expect(page.locator(".poster-canvas")).toHaveCSS("transform", "matrix(1, 0, 0, 1, 0, 0)");
+
+  const pdf = await page.pdf({ preferCSSPageSize: true, printBackground: true });
+  expect(pdf.subarray(0, 5).toString()).toBe("%PDF-");
+  const source = pdf.toString("latin1");
+  expect(source.match(/\/Type\s*\/Page\b/g) ?? []).toHaveLength(1);
+  const mediaBoxes = [...source.matchAll(/\/MediaBox\s*\[\s*0\s+0\s+([\d.]+)\s+([\d.]+)\s*\]/g)];
+  expect(mediaBoxes).toHaveLength(1);
+  const width = Number(mediaBoxes[0][1]);
+  const height = Number(mediaBoxes[0][2]);
+  expect(Math.abs(width - 960)).toBeLessThan(2);
+  expect(Math.abs(height - 540)).toBeLessThan(2);
 });
