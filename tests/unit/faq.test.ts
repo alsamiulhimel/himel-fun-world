@@ -2,8 +2,8 @@ import { describe, expect, it } from "vitest";
 import { faqEntries } from "@/lib/faq";
 
 describe("frequently asked questions", () => {
-  it("contains fifteen complete bilingual entries for the current product scope", () => {
-    expect(faqEntries.map((entry) => entry.id)).toEqual(["account-required", "local-processing", "export-formats", "offline-use", "browser-storage", "infographic-csv", "local-game-scores", "image-compression", "currency-rates", "text-to-speech", "reminder-notifications", "animated-exports", "password-privacy", "qr-privacy", "caption-privacy"]);
+  it("contains sixteen complete bilingual entries for the current product scope", () => {
+    expect(faqEntries.map((entry) => entry.id)).toEqual(["account-required", "local-processing", "export-formats", "offline-use", "browser-storage", "infographic-csv", "local-game-scores", "image-compression", "currency-rates", "text-to-speech", "reminder-notifications", "animated-exports", "password-privacy", "qr-privacy", "caption-privacy", "font-privacy"]);
     for (const entry of faqEntries) {
       expect(entry.question.en.trim()).toBeTruthy();
       expect(entry.question.bn.trim()).toBeTruthy();
@@ -154,5 +154,21 @@ describe("frequently asked questions", () => {
     expect(entry?.answer.bn).toContain("হ্যাশট্যাগ তৈরি করে");
     expect(entry?.answer.bn).toContain("কোনো বিষয় AI বা বাহ্যিক সার্ভিসে পাঠানো হয় না");
     expect(entry?.answer.bn).toContain("অ্যাকাউন্টের প্রয়োজন নেই");
+  });
+
+  it("explains system-font previews without downloads or uploads", () => {
+    const entry = faqEntries.find((item) => item.id === "font-privacy");
+    expect(entry?.answer.en).toContain("four pairings use system font stacks");
+    expect(entry?.answer.en).toContain("headings, body text and Bangla");
+    expect(entry?.answer.en).toContain("does not bundle or download font files");
+    expect(entry?.answer.en).toContain("sample text stays in your browser");
+    expect(entry?.answer.en).toContain("Availability varies by device");
+    expect(entry?.answer.en).toContain("CSS copying uses your clipboard");
+    expect(entry?.answer.bn).toContain("চারটি পেয়ারিং");
+    expect(entry?.answer.bn).toContain("সিস্টেম ফন্ট স্ট্যাক");
+    expect(entry?.answer.bn).toContain("কোনো ফন্ট ফাইল বান্ডল বা ডাউনলোড করে না");
+    expect(entry?.answer.bn).toContain("নমুনা লেখা আপনার ব্রাউজারেই থাকে");
+    expect(entry?.answer.bn).toContain("প্রাপ্যতা ডিভাইসভেদে ভিন্ন হয়");
+    expect(entry?.answer.bn).toContain("ক্লিপবোর্ড ব্যবহৃত হয়");
   });
 });

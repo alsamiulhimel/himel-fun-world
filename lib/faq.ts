@@ -79,4 +79,9 @@ export const faqEntries = [
     question: { en: "Does the caption generator use AI or upload my topic?", bn: "ক্যাপশন জেনারেটর কি AI ব্যবহার করে বা আমার বিষয় আপলোড করে?" },
     answer: { en: "No. It fills three original local templates for the selected tone and Bangla/English output, then builds hashtags on your device. No topic is sent to an AI or external service, and no account is required.", bn: "না। নির্বাচিত ধরন ও বাংলা/ইংরেজি আউটপুটের জন্য এটি আপনার ডিভাইসে তিনটি মৌলিক স্থানীয় টেমপ্লেট পূরণ করে এবং হ্যাশট্যাগ তৈরি করে। কোনো বিষয় AI বা বাহ্যিক সার্ভিসে পাঠানো হয় না এবং অ্যাকাউন্টের প্রয়োজন নেই।" },
   },
+  {
+    id: "font-privacy",
+    question: { en: "Does font pairing download font files or upload sample text?", bn: "ফন্ট পেয়ারিং কি ফন্ট ফাইল ডাউনলোড করে বা নমুনা লেখা আপলোড করে?" },
+    answer: { en: "No. The tool’s four pairings use system font stacks for headings, body text and Bangla; it does not bundle or download font files, and sample text stays in your browser. Availability varies by device, and CSS copying uses your clipboard.", bn: "না। টুলটির চারটি পেয়ারিং শিরোনাম, বডি ও বাংলার জন্য সিস্টেম ফন্ট স্ট্যাক ব্যবহার করে; এটি কোনো ফন্ট ফাইল বান্ডল বা ডাউনলোড করে না এবং নমুনা লেখা আপনার ব্রাউজারেই থাকে। প্রাপ্যতা ডিভাইসভেদে ভিন্ন হয় এবং CSS কপি করতে ক্লিপবোর্ড ব্যবহৃত হয়।" },
+  },
 ] as const satisfies readonly FaqEntry[];
