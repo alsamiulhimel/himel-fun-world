@@ -69,4 +69,9 @@ export const faqEntries = [
     question: { en: "Are generated passwords saved or sent to a server?", bn: "তৈরি করা পাসওয়ার্ড কি সেভ বা সার্ভারে পাঠানো হয়?" },
     answer: { en: "No. Passwords are generated locally with crypto.getRandomValues using 8–64 characters and your selected character sets. Nothing is persisted or sent to a server; clipboard access is used only when you choose Copy, and no account is required.", bn: "না। crypto.getRandomValues দিয়ে ৮–৬৪ অক্ষরের এবং আপনার নির্বাচিত অক্ষর সেট ব্যবহার করে পাসওয়ার্ড স্থানীয়ভাবে তৈরি হয়। কিছু স্থায়ীভাবে সেভ বা সার্ভারে পাঠানো হয় না; কপি করুন বাছলেই কেবল ক্লিপবোর্ড অ্যাক্সেস ব্যবহৃত হয় এবং অ্যাকাউন্টের প্রয়োজন নেই।" },
   },
+  {
+    id: "qr-privacy",
+    question: { en: "Does the QR maker upload my text?", bn: "QR মেকার কি আমার লেখা আপলোড করে?" },
+    answer: { en: "No. QR codes are generated locally in your browser with the qrcode library; your text is not uploaded. Size, margin, error-correction and PNG download options also run locally, and no account is required.", bn: "না। আপনার ব্রাউজারে qrcode লাইব্রেরি দিয়ে QR কোড স্থানীয়ভাবে তৈরি হয়; আপনার লেখা আপলোড হয় না। আকার, মার্জিন, এরর কারেকশন ও PNG ডাউনলোডের অপশনও স্থানীয়ভাবে কাজ করে এবং অ্যাকাউন্টের প্রয়োজন নেই।" },
+  },
 ] as const satisfies readonly FaqEntry[];

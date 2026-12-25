@@ -2,8 +2,8 @@ import { describe, expect, it } from "vitest";
 import { faqEntries } from "@/lib/faq";
 
 describe("frequently asked questions", () => {
-  it("contains thirteen complete bilingual entries for the current product scope", () => {
-    expect(faqEntries.map((entry) => entry.id)).toEqual(["account-required", "local-processing", "export-formats", "offline-use", "browser-storage", "infographic-csv", "local-game-scores", "image-compression", "currency-rates", "text-to-speech", "reminder-notifications", "animated-exports", "password-privacy"]);
+  it("contains fourteen complete bilingual entries for the current product scope", () => {
+    expect(faqEntries.map((entry) => entry.id)).toEqual(["account-required", "local-processing", "export-formats", "offline-use", "browser-storage", "infographic-csv", "local-game-scores", "image-compression", "currency-rates", "text-to-speech", "reminder-notifications", "animated-exports", "password-privacy", "qr-privacy"]);
     for (const entry of faqEntries) {
       expect(entry.question.en.trim()).toBeTruthy();
       expect(entry.question.bn.trim()).toBeTruthy();
@@ -127,6 +127,18 @@ describe("frequently asked questions", () => {
     expect(entry?.answer.bn).toContain("৮–৬৪ অক্ষর");
     expect(entry?.answer.bn).toContain("স্থায়ীভাবে সেভ বা সার্ভারে পাঠানো হয় না");
     expect(entry?.answer.bn).toContain("ক্লিপবোর্ড অ্যাক্সেস");
+    expect(entry?.answer.bn).toContain("অ্যাকাউন্টের প্রয়োজন নেই");
+  });
+
+  it("explains local QR generation and text privacy", () => {
+    const entry = faqEntries.find((item) => item.id === "qr-privacy");
+    expect(entry?.answer.en).toContain("generated locally in your browser with the qrcode library");
+    expect(entry?.answer.en).toContain("your text is not uploaded");
+    expect(entry?.answer.en).toContain("Size, margin, error-correction and PNG download options also run locally");
+    expect(entry?.answer.en).toContain("no account is required");
+    expect(entry?.answer.bn).toContain("qrcode লাইব্রেরি দিয়ে QR কোড স্থানীয়ভাবে তৈরি হয়");
+    expect(entry?.answer.bn).toContain("আপনার লেখা আপলোড হয় না");
+    expect(entry?.answer.bn).toContain("আকার, মার্জিন, এরর কারেকশন ও PNG ডাউনলোড");
     expect(entry?.answer.bn).toContain("অ্যাকাউন্টের প্রয়োজন নেই");
   });
 });

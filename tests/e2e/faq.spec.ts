@@ -7,7 +7,7 @@ test("opens, closes and translates current-product FAQ answers", async ({ page }
   await page.locator('.tool-link-card[href="/tools/faq"]').click();
   await expect(page).toHaveURL(/\/tools\/faq$/);
   await expect(page.getByRole("heading", { name: "সচরাচর জিজ্ঞাসিত প্রশ্ন", exact: true })).toBeVisible();
-  await expect(page.locator(".faq-item")).toHaveCount(13);
+  await expect(page.locator(".faq-item")).toHaveCount(14);
   await expect(page.locator(".faq-item[open]")).toHaveCount(0);
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", "http://127.0.0.1:3000/tools/faq");
 
@@ -20,6 +20,7 @@ test("opens, closes and translates current-product FAQ answers", async ({ page }
   const eleventh = page.locator(".faq-item").nth(10);
   const twelfth = page.locator(".faq-item").nth(11);
   const thirteenth = page.locator(".faq-item").nth(12);
+  const fourteenth = page.locator(".faq-item").nth(13);
   await expect(first.locator("summary")).toContainText("টুলগুলো ব্যবহার করতে কি অ্যাকাউন্ট লাগবে?");
   await first.locator("summary").click();
   await expect(first).toHaveJSProperty("open", true);
@@ -85,6 +86,14 @@ test("opens, closes and translates current-product FAQ answers", async ({ page }
   await expect(thirteenth.locator(".faq-answer")).toContainText("স্থায়ীভাবে সেভ বা সার্ভারে পাঠানো হয় না");
   await thirteenth.locator("summary").click();
   await expect(thirteenth).toHaveJSProperty("open", false);
+  await expect(fourteenth.locator("summary")).toContainText("QR মেকার কি আমার লেখা আপলোড করে?");
+  await fourteenth.locator("summary").click();
+  await expect(fourteenth).toHaveJSProperty("open", true);
+  await expect(fourteenth.locator(".faq-answer")).toContainText("qrcode লাইব্রেরি");
+  await expect(fourteenth.locator(".faq-answer")).toContainText("আপনার লেখা আপলোড হয় না");
+  await expect(fourteenth.locator(".faq-answer")).toContainText("PNG ডাউনলোড");
+  await fourteenth.locator("summary").click();
+  await expect(fourteenth).toHaveJSProperty("open", false);
 
   await page.getByRole("button", { name: "English", exact: true }).click();
   await expect(page.getByRole("heading", { name: "Frequently asked questions", exact: true })).toBeVisible();
@@ -128,6 +137,11 @@ test("opens, closes and translates current-product FAQ answers", async ({ page }
   await expect(thirteenth.locator(".faq-answer")).toContainText("crypto.getRandomValues");
   await expect(thirteenth.locator(".faq-answer")).toContainText("Nothing is persisted or sent to a server");
   await expect(thirteenth.locator(".faq-answer")).toContainText("clipboard access is used only when you choose Copy");
+  await expect(fourteenth.locator("summary")).toContainText("Does the QR maker upload my text?");
+  await fourteenth.locator("summary").click();
+  await expect(fourteenth.locator(".faq-answer")).toContainText("generated locally in your browser with the qrcode library");
+  await expect(fourteenth.locator(".faq-answer")).toContainText("your text is not uploaded");
+  await expect(fourteenth.locator(".faq-answer")).toContainText("PNG download options also run locally");
   await expect(page.locator(".faq-note")).toContainText("not a privacy policy or terms of service");
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
 });
