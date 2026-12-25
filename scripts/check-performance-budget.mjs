@@ -4,14 +4,20 @@ import { fileURLToPath } from "node:url";
 
 export const PERFORMANCE_BUDGET = Object.freeze({
   homeInitialJsBytes: 600_000,
+  toolsInitialJsBytes: 600_000,
   totalCssBytes: 65_536,
 });
 
 export function evaluatePerformanceBudget(routeStats, totalCssBytes, budget = PERFORMANCE_BUDGET) {
   const home = Array.isArray(routeStats) ? routeStats.find((entry) => entry?.route === "/") : undefined;
+  const tools = Array.isArray(routeStats) ? routeStats.find((entry) => entry?.route === "/tools") : undefined;
   const homeInitialJsBytes = home?.firstLoadUncompressedJsBytes;
+  const toolsInitialJsBytes = tools?.firstLoadUncompressedJsBytes;
   if (!Number.isFinite(homeInitialJsBytes) || homeInitialJsBytes < 0) {
     throw new Error("Home route first-load JavaScript statistics are missing or invalid");
+  }
+  if (!Number.isFinite(toolsInitialJsBytes) || toolsInitialJsBytes < 0) {
+    throw new Error("Tools index route first-load JavaScript statistics are missing or invalid");
   }
   if (!Number.isFinite(totalCssBytes) || totalCssBytes < 0) {
     throw new Error("Total CSS bytes are invalid");
@@ -20,10 +26,13 @@ export function evaluatePerformanceBudget(routeStats, totalCssBytes, budget = PE
   if (homeInitialJsBytes > budget.homeInitialJsBytes) {
     failures.push(`Home initial JavaScript is ${homeInitialJsBytes} bytes; limit is ${budget.homeInitialJsBytes} bytes`);
   }
+  if (toolsInitialJsBytes > budget.toolsInitialJsBytes) {
+    failures.push(`Tools index initial JavaScript is ${toolsInitialJsBytes} bytes; limit is ${budget.toolsInitialJsBytes} bytes`);
+  }
   if (totalCssBytes > budget.totalCssBytes) {
     failures.push(`Total CSS is ${totalCssBytes} bytes; limit is ${budget.totalCssBytes} bytes`);
   }
-  return { homeInitialJsBytes, totalCssBytes, failures };
+  return { homeInitialJsBytes, toolsInitialJsBytes, totalCssBytes, failures };
 }
 
 export function collectCssBytes(directory) {
@@ -46,7 +55,7 @@ function main() {
       process.exitCode = 1;
       return;
     }
-    console.log(`Performance budget passed: home initial JS ${result.homeInitialJsBytes}/${PERFORMANCE_BUDGET.homeInitialJsBytes} bytes; total CSS ${result.totalCssBytes}/${PERFORMANCE_BUDGET.totalCssBytes} bytes (uncompressed)`);
+    console.log(`Performance budget passed: home initial JS ${result.homeInitialJsBytes}/${PERFORMANCE_BUDGET.homeInitialJsBytes} bytes; tools index initial JS ${result.toolsInitialJsBytes}/${PERFORMANCE_BUDGET.toolsInitialJsBytes} bytes; total CSS ${result.totalCssBytes}/${PERFORMANCE_BUDGET.totalCssBytes} bytes (uncompressed)`);
   } catch (cause) {
     console.error(`Performance budget could not run: ${cause instanceof Error ? cause.message : String(cause)}`);
     process.exitCode = 1;

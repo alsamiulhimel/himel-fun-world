@@ -5,11 +5,13 @@ export type RouteBundleStat = {
 
 export type PerformanceBudget = {
   homeInitialJsBytes: number;
+  toolsInitialJsBytes: number;
   totalCssBytes: number;
 };
 
 export type PerformanceBudgetResult = {
   homeInitialJsBytes: number;
+  toolsInitialJsBytes: number;
   totalCssBytes: number;
   failures: string[];
 };

@@ -4,13 +4,17 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { collectCssBytes, evaluatePerformanceBudget, PERFORMANCE_BUDGET } from "../../scripts/check-performance-budget.mjs";
 
-const stats = (bytes = 560_629) => [{ route: "/", firstLoadUncompressedJsBytes: bytes }];
+const stats = (bytes = 560_629, toolsBytes = 572_845) => [
+  { route: "/", firstLoadUncompressedJsBytes: bytes },
+  { route: "/tools", firstLoadUncompressedJsBytes: toolsBytes },
+];
 
 describe("performance budget", () => {
-  it("accepts measurements exactly at both limits", () => {
-    const result = evaluatePerformanceBudget(stats(PERFORMANCE_BUDGET.homeInitialJsBytes), PERFORMANCE_BUDGET.totalCssBytes);
+  it("accepts measurements exactly at all three limits", () => {
+    const result = evaluatePerformanceBudget(stats(PERFORMANCE_BUDGET.homeInitialJsBytes, PERFORMANCE_BUDGET.toolsInitialJsBytes), PERFORMANCE_BUDGET.totalCssBytes);
     expect(result.failures).toEqual([]);
     expect(result.homeInitialJsBytes).toBe(PERFORMANCE_BUDGET.homeInitialJsBytes);
+    expect(result.toolsInitialJsBytes).toBe(PERFORMANCE_BUDGET.toolsInitialJsBytes);
     expect(result.totalCssBytes).toBe(PERFORMANCE_BUDGET.totalCssBytes);
   });
 
@@ -20,20 +24,31 @@ describe("performance budget", () => {
     expect(result.failures[0]).toContain("Home initial JavaScript");
   });
 
+  it("reports excessive tools-index JavaScript", () => {
+    const result = evaluatePerformanceBudget(stats(1, PERFORMANCE_BUDGET.toolsInitialJsBytes + 1), 1);
+    expect(result.failures).toHaveLength(1);
+    expect(result.failures[0]).toContain("Tools index initial JavaScript");
+  });
+
   it("reports excessive CSS", () => {
     const result = evaluatePerformanceBudget(stats(1), PERFORMANCE_BUDGET.totalCssBytes + 1);
     expect(result.failures).toHaveLength(1);
     expect(result.failures[0]).toContain("Total CSS");
   });
 
-  it("reports both failures together", () => {
-    const result = evaluatePerformanceBudget(stats(PERFORMANCE_BUDGET.homeInitialJsBytes + 1), PERFORMANCE_BUDGET.totalCssBytes + 1);
-    expect(result.failures).toHaveLength(2);
+  it("reports all failures together", () => {
+    const result = evaluatePerformanceBudget(stats(PERFORMANCE_BUDGET.homeInitialJsBytes + 1, PERFORMANCE_BUDGET.toolsInitialJsBytes + 1), PERFORMANCE_BUDGET.totalCssBytes + 1);
+    expect(result.failures).toHaveLength(3);
+    expect(result.failures.join("\n")).toContain("Home initial JavaScript");
+    expect(result.failures.join("\n")).toContain("Tools index initial JavaScript");
+    expect(result.failures.join("\n")).toContain("Total CSS");
   });
 
   it("rejects missing or invalid route statistics", () => {
     expect(() => evaluatePerformanceBudget([], 0)).toThrow("Home route first-load JavaScript statistics are missing or invalid");
     expect(() => evaluatePerformanceBudget(stats(Number.NaN), 0)).toThrow("Home route first-load JavaScript statistics are missing or invalid");
+    expect(() => evaluatePerformanceBudget([{ route: "/", firstLoadUncompressedJsBytes: 1 }], 0)).toThrow("Tools index route first-load JavaScript statistics are missing or invalid");
+    expect(() => evaluatePerformanceBudget(stats(1, Number.NaN), 0)).toThrow("Tools index route first-load JavaScript statistics are missing or invalid");
   });
 
   it("rejects invalid CSS measurements", () => {
