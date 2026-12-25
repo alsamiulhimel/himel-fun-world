@@ -19,6 +19,21 @@ describe("PWA manifest", () => {
     expect(manifest.description).toContain("English");
   });
 
+  it("provides same-origin shortcuts to public tools", () => {
+    const { shortcuts } = createPwaManifest();
+    expect(shortcuts).toEqual([
+      { name: "Free tools · ফ্রি টুলস", short_name: "Tools", url: "/tools?source=pwa" },
+      { name: "Meme maker · মিম মেকার", short_name: "Meme", url: "/tools/meme-maker?source=pwa" },
+      { name: "QR maker · QR কোড মেকার", short_name: "QR", url: "/tools/qr-maker?source=pwa" },
+    ]);
+    expect(new Set(shortcuts?.map((shortcut) => shortcut.url)).size).toBe(shortcuts?.length);
+    for (const shortcut of shortcuts ?? []) {
+      expect(shortcut.url.startsWith("/")).toBe(true);
+      expect(shortcut.url.startsWith("//")).toBe(false);
+      expect(shortcut.url).toContain("source=pwa");
+    }
+  });
+
   it("ships local any and maskable icons at the required sizes", () => {
     const manifest = createPwaManifest();
     expect(manifest.icons).toEqual([

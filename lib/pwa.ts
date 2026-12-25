@@ -14,6 +14,11 @@ export function createPwaManifest(): MetadataRoute.Manifest {
     background_color: "#fff9ef",
     theme_color: "#c1121f",
     categories: ["design", "utilities", "entertainment"],
+    shortcuts: [
+      { name: "Free tools · ফ্রি টুলস", short_name: "Tools", url: "/tools?source=pwa" },
+      { name: "Meme maker · মিম মেকার", short_name: "Meme", url: "/tools/meme-maker?source=pwa" },
+      { name: "QR maker · QR কোড মেকার", short_name: "QR", url: "/tools/qr-maker?source=pwa" },
+    ],
     icons: [
       { src: "/icons/icon-192.png", sizes: "192x192", type: "image/png", purpose: "any" },
       { src: "/icons/icon-512.png", sizes: "512x512", type: "image/png", purpose: "any" },

@@ -28,6 +28,17 @@ test("serves a Chromium-valid manifest and real PWA icons", async ({ page, reque
     theme_color: "#c1121f",
   });
 
+  expect(manifest.shortcuts.map((shortcut: { url: string }) => shortcut.url)).toEqual([
+    "/tools?source=pwa",
+    "/tools/meme-maker?source=pwa",
+    "/tools/qr-maker?source=pwa",
+  ]);
+  for (const shortcut of manifest.shortcuts) {
+    const response = await request.get(shortcut.url);
+    expect(response.ok()).toBe(true);
+    expect(response.headers()["content-type"]).toContain("text/html");
+  }
+
   const manifestResponse = await request.get("/manifest.webmanifest");
   expect(manifestResponse.ok()).toBe(true);
   expect(manifestResponse.headers()["content-type"]).toContain("application/manifest+json");
