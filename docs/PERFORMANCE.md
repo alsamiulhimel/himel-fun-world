@@ -13,6 +13,7 @@
 | Brand kit first-load JavaScript | 600,000 bytes | Next.js route bundle statistics for `/tools/brand-kit` |
 | Sticker pack first-load JavaScript | 600,000 bytes | Next.js route bundle statistics for `/tools/sticker-pack` |
 | Event reminders first-load JavaScript | 600,000 bytes | Next.js route bundle statistics for `/tools/event-reminders` |
+| Quiz game first-load JavaScript | 600,000 bytes | Next.js route bundle statistics for `/tools/quiz-game` |
 | All generated CSS files | 65,536 bytes | Recursive total of `.css` files under `.next/static` |
 
 These limits are regression guards, not Lighthouse scores, compressed transfer sizes, or real-device Core Web Vitals measurements. A failure prints the actual and allowed bytes and stops the build. Changes to a limit must be deliberate and reviewed with the feature that requires the additional bytes.

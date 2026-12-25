@@ -13,6 +13,7 @@ export type PerformanceBudget = {
   brandKitInitialJsBytes: number;
   stickerPackInitialJsBytes: number;
   eventRemindersInitialJsBytes: number;
+  quizGameInitialJsBytes: number;
   totalCssBytes: number;
 };
 
@@ -26,6 +27,7 @@ export type PerformanceBudgetResult = {
   brandKitInitialJsBytes: number;
   stickerPackInitialJsBytes: number;
   eventRemindersInitialJsBytes: number;
+  quizGameInitialJsBytes: number;
   totalCssBytes: number;
   failures: string[];
 };
