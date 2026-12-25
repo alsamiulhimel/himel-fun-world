@@ -194,7 +194,7 @@ test("shows an original bilingual editor tutorial from the tools index", async (
   await expect(fourteenthTutorial.locator("h2")).toHaveText("Create a custom T-shirt design");
   await expect(fourteenthTutorial.locator(".tutorial-steps h3").first()).toHaveText("Edit the print design");
   await expect(fourteenthTutorial.locator(".tutorial-steps h3").nth(1)).toHaveText("Review the T-shirt preview");
-  await expect(fourteenthTutorial.locator(".tutorial-steps h3").last()).toHaveText("Download the print design");
+  await expect(fourteenthTutorial.locator(".tutorial-steps h3").last()).toHaveText("Download or print the design");
   await expect(fourteenthTutorial.getByRole("link", { name: /Start creating/ })).toHaveAttribute("href", "/tools/t-shirt-design");
   await expect(fifteenthTutorial.locator("h2")).toHaveText("Create a wedding or event invitation");
   await expect(fifteenthTutorial.locator(".tutorial-steps h3").first()).toHaveText("Edit names and event details");

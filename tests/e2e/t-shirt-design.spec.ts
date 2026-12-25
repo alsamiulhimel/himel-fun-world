@@ -10,12 +10,20 @@ test("creates and downloads an exact 1200×1600 T-shirt design on mobile", async
   await expect(page.getByRole("heading", { name: "টি-শার্ট ডিজাইনার", exact: true })).toBeVisible();
   await expect(page.getByLabel("ডিজাইনের আকার", { exact: true })).toHaveValue("t-shirt");
   await expect(page.getByLabel("ডিজাইনের আকার", { exact: true }).locator("option")).toHaveCount(1);
+  const printButton = page.getByRole("button", { name: "প্রিন্ট / PDF সংরক্ষণ", exact: true });
   await page.getByLabel("নাম বা শিরোনাম", { exact: true }).fill("আমার টি-শার্ট");
+  await expect(printButton).toBeDisabled();
   await page.getByLabel("ইমোজি", { exact: true }).selectOption("👕");
   await page.getByLabel("রঙের থিম", { exact: true }).selectOption("forest");
   await page.getByRole("button", { name: "ডিজাইন তৈরি করুন", exact: true }).click();
   await expect(page.locator('[data-element-id="social-title"]')).toHaveText("আমার টি-শার্ট");
   await expect(page.locator('[data-element-id="social-emoji"]')).toHaveText("👕");
+  await expect(printButton).toBeEnabled();
+  await page.evaluate(() => {
+    window.print = () => { document.documentElement.dataset.printInvoked = "true"; };
+  });
+  await printButton.click();
+  expect(await page.evaluate(() => document.documentElement.dataset.printInvoked)).toBe("true");
   const downloadPromise = page.waitForEvent("download");
   await page.getByRole("button", { name: "PNG ডাউনলোড", exact: true }).click();
   const download = await downloadPromise;
@@ -28,4 +36,36 @@ test("creates and downloads an exact 1200×1600 T-shirt design on mobile", async
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
   await page.getByRole("button", { name: "English", exact: true }).click();
   await expect(page.getByRole("heading", { name: "T-shirt designer", exact: true })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Print / Save PDF", exact: true })).toBeVisible();
+});
+
+test("prints only the T-shirt design as one custom-size PDF", async ({ page }) => {
+  await page.route("**/api/auth/me", (route) => route.fulfill({ contentType: "application/json", body: JSON.stringify({ user: null }) }));
+  await page.goto("/tools/t-shirt-design");
+  await page.getByLabel("নাম বা শিরোনাম", { exact: true }).fill("PRINT READY T-SHIRT");
+  await page.getByRole("button", { name: "ডিজাইন তৈরি করুন", exact: true }).click();
+  await page.emulateMedia({ media: "print" });
+  await expect(page.locator(".site-header")).toBeHidden();
+  await expect(page.locator(".site-footer")).toBeHidden();
+  await expect(page.locator(".page-heading")).toBeHidden();
+  await expect(page.locator(".meme-controls")).toBeHidden();
+  await expect(page.locator(".meme-downloads")).toBeHidden();
+  await expect(page.locator(".social-preview > h2")).toBeHidden();
+  await expect(page.locator(".social-preview")).toBeVisible();
+  await expect(page.locator('[data-element-id="social-title"]')).toHaveText("PRINT READY T-SHIRT");
+  await expect(page.locator('[data-element-id="social-title"]')).toBeVisible();
+  await expect(page.locator(".social-preview .poster-outer")).toHaveCSS("width", "1200px");
+  await expect(page.locator(".social-preview .poster-outer")).toHaveCSS("height", "1600px");
+  await expect(page.locator(".poster-canvas")).toHaveCSS("transform", "matrix(1, 0, 0, 1, 0, 0)");
+
+  const pdf = await page.pdf({ preferCSSPageSize: true, printBackground: true });
+  expect(pdf.subarray(0, 5).toString()).toBe("%PDF-");
+  const source = pdf.toString("latin1");
+  expect(source.match(/\/Type\s*\/Page\b/g) ?? []).toHaveLength(1);
+  const mediaBoxes = [...source.matchAll(/\/MediaBox\s*\[\s*0\s+0\s+([\d.]+)\s+([\d.]+)\s*\]/g)];
+  expect(mediaBoxes).toHaveLength(1);
+  const width = Number(mediaBoxes[0][1]);
+  const height = Number(mediaBoxes[0][2]);
+  expect(Math.abs(width - 900)).toBeLessThan(2);
+  expect(Math.abs(height - 1200)).toBeLessThan(2);
 });
