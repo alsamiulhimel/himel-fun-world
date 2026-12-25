@@ -608,4 +608,25 @@ export const tutorials = [
       },
     ],
   },
+  {
+    id: "local-event-reminders",
+    href: "/tools/event-reminders",
+    title: { en: "Save private event reminders", bn: "ব্যক্তিগত ইভেন্টের রিমাইন্ডার সংরক্ষণ করুন" },
+    description: { en: "A two-minute guide to 50 browser-local reminders, a sorted list with upcoming/due counts, and optional notifications while the page is open.", bn: "৫০টি ব্রাউজার-স্থানীয় রিমাইন্ডার, আসন্ন/সময় হয়েছে সংখ্যাসহ সাজানো তালিকা এবং পেজ খোলা থাকাকালীন ঐচ্ছিক নোটিফিকেশনের দুই মিনিটের গাইড।" },
+    minutes: 2,
+    steps: [
+      {
+        title: { en: "Add a future event", bn: "ভবিষ্যতের ইভেন্ট যোগ করুন" },
+        body: { en: "Choose Start creating below. Enter a 1–80 character title with at least one letter or number, select a valid future date and time, then choose Add reminder. Past or incomplete date/time values show an error.", bn: "নিচের ‘তৈরি শুরু করুন’ বাটনে ক্লিক করুন। অন্তত একটি অক্ষর বা সংখ্যাসহ ১–৮০ অক্ষরের শিরোনাম দিন, সঠিক ভবিষ্যতের তারিখ ও সময় বাছুন, তারপর রিমাইন্ডার যোগ করুন বেছে নিন। অতীতের বা অসম্পূর্ণ তারিখ ও সময়ে ত্রুটি দেখা যায়।" },
+      },
+      {
+        title: { en: "Review, reload, or delete reminders", bn: "রিমাইন্ডার পর্যালোচনা, রিলোড বা মুছুন" },
+        body: { en: "Reminders are sorted by date and time, with separate Upcoming and Due counts; an event becomes due at its selected time. They persist in this browser across reloads, up to 50, and Delete removes one. Clearing browser data deletes them.", bn: "রিমাইন্ডারগুলো তারিখ ও সময় অনুযায়ী সাজানো থাকে এবং আলাদা আসন্ন ও সময় হয়েছে সংখ্যা দেখা যায়; নির্বাচিত সময়ে ইভেন্টটির সময় হয়েছে বলে ধরা হয়। সেগুলো এই ব্রাউজারে রিলোডের পরও সর্বোচ্চ ৫০টি পর্যন্ত থাকে এবং মুছুন বেছে একটি বাদ দেওয়া যায়। ব্রাউজার ডেটা মুছলে রিমাইন্ডারগুলো মুছে যায়।" },
+      },
+      {
+        title: { en: "Opt in to page-open notifications", bn: "পেজ খোলা থাকাকালীন নোটিফিকেশনের অনুমতি দিন" },
+        body: { en: "Choose Enable notifications to explicitly request browser permission. Notifications fire only while this page is open; no background push or external service is used. Denied or unsupported browsers show their status, and no account is required.", bn: "ব্রাউজারের কাছে স্পষ্টভাবে অনুমতি চাইতে নোটিফিকেশন চালু করুন বেছে নিন। নোটিফিকেশন শুধু এই পেজ খোলা থাকাকালীন কাজ করে; কোনো ব্যাকগ্রাউন্ড পুশ বা বাহ্যিক সার্ভিস ব্যবহৃত হয় না। অনুমতি প্রত্যাখ্যাত বা অসমর্থিত ব্রাউজারে তাদের অবস্থা দেখা যায় এবং অ্যাকাউন্টের প্রয়োজন নেই।" },
+      },
+    ],
+  },
 ] as const satisfies readonly Tutorial[];

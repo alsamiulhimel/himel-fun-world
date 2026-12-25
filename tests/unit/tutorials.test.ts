@@ -3,7 +3,7 @@ import { tutorials } from "@/lib/tutorials";
 
 describe("original tutorials", () => {
   it("contains one complete five-minute bilingual editor tutorial", () => {
-    expect(tutorials).toHaveLength(28);
+    expect(tutorials).toHaveLength(29);
     const tutorial = tutorials[0];
     expect(tutorial.id).toBe("first-funny-poster");
     expect(tutorial.href).toBe("/editor/funny-face");
@@ -518,6 +518,33 @@ describe("original tutorials", () => {
     expect(tutorial.steps[2].body.en).toContain("Unsupported browsers show an error");
     expect(tutorial.steps[2].body.en).toContain("no audio file is exported");
     expect(tutorial.steps[2].body.en).toContain("No text or audio is uploaded");
+  });
+
+  it("contains a three-step bilingual local event-reminders tutorial", () => {
+    const tutorial = tutorials[28];
+    expect(tutorial.id).toBe("local-event-reminders");
+    expect(tutorial.href).toBe("/tools/event-reminders");
+    expect(tutorial.minutes).toBe(2);
+    expect(tutorial.steps).toHaveLength(3);
+    const localizedValues = [tutorial.title, tutorial.description, ...tutorial.steps.flatMap((step) => [step.title, step.body])];
+    for (const value of localizedValues) {
+      expect(value.en.trim()).toBeTruthy();
+      expect(value.bn.trim()).toBeTruthy();
+    }
+    expect(tutorial.steps[0].body.en).toContain("1–80 character title");
+    expect(tutorial.steps[0].body.en).toContain("at least one letter or number");
+    expect(tutorial.steps[0].body.en).toContain("valid future date and time");
+    expect(tutorial.steps[0].body.en).toContain("Past or incomplete date/time values show an error");
+    expect(tutorial.steps[1].body.en).toContain("sorted by date and time");
+    expect(tutorial.steps[1].body.en).toContain("separate Upcoming and Due counts");
+    expect(tutorial.steps[1].body.en).toContain("persist in this browser across reloads");
+    expect(tutorial.steps[1].body.en).toContain("up to 50");
+    expect(tutorial.steps[1].body.en).toContain("Clearing browser data deletes them");
+    expect(tutorial.steps[2].body.en).toContain("Enable notifications");
+    expect(tutorial.steps[2].body.en).toContain("explicitly request browser permission");
+    expect(tutorial.steps[2].body.en).toContain("only while this page is open");
+    expect(tutorial.steps[2].body.en).toContain("no background push or external service is used");
+    expect(tutorial.steps[2].body.en).toContain("no account is required");
   });
 
   it("uses unique IDs and steps with local action URLs and no external content", () => {
