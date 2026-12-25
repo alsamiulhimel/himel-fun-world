@@ -1,4 +1,5 @@
 import type { Language } from "@/lib/i18n/dictionaries";
+import { encodeAnimatedGif, quantizeGifFrame, type GifFrame } from "@/lib/gif";
 
 export type Sticker = {
   readonly id: string;
@@ -33,12 +34,11 @@ export function stickerFilename(id: string): string {
   return `himel-sticker-${getSticker(id).id}.png`;
 }
 
-export async function renderSticker(sticker: Sticker, language: Language): Promise<Blob> {
-  const canvas = document.createElement("canvas");
-  canvas.width = 512;
-  canvas.height = 512;
-  const context = canvas.getContext("2d");
-  if (!context) throw new Error("sticker_export_failed");
+export function stickerGifFilename(id: string): string {
+  return `himel-sticker-${getSticker(id).id}.gif`;
+}
+
+function drawSticker(context: CanvasRenderingContext2D, sticker: Sticker, language: Language, emojiOffsetY = 0): void {
   const gradient = context.createLinearGradient(0, 0, 512, 512);
   gradient.addColorStop(0, sticker.from);
   gradient.addColorStop(1, sticker.to);
@@ -52,13 +52,38 @@ export async function renderSticker(sticker: Sticker, language: Language): Promi
   context.textAlign = "center";
   context.textBaseline = "middle";
   context.font = '200px "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif';
-  context.fillText(sticker.emoji, 256, 215, 360);
+  context.fillText(sticker.emoji, 256, 215 + emojiOffsetY, 360);
   context.font = "800 34px Arial, 'Hind Siliguri', sans-serif";
   context.fillStyle = "#ffffff";
   context.shadowColor = "rgba(0, 0, 0, 0.35)";
   context.shadowBlur = 8;
   context.fillText(sticker.label[language], 256, 410, 400);
+}
+
+function stickerCanvas(size: number, sticker: Sticker, language: Language, emojiOffsetY = 0): HTMLCanvasElement {
+  const canvas = document.createElement("canvas");
+  canvas.width = size;
+  canvas.height = size;
+  const context = canvas.getContext("2d");
+  if (!context) throw new Error("sticker_export_failed");
+  context.scale(size / 512, size / 512);
+  drawSticker(context, sticker, language, emojiOffsetY);
+  return canvas;
+}
+
+export async function renderSticker(sticker: Sticker, language: Language): Promise<Blob> {
+  const canvas = stickerCanvas(512, sticker, language);
   return new Promise((resolve, reject) => {
     canvas.toBlob((blob) => blob ? resolve(blob) : reject(new Error("sticker_export_failed")), "image/png");
   });
+}
+
+export function renderStickerGif(sticker: Sticker, language: Language): Blob {
+  const frames: GifFrame[] = [0, -12, -20, -12].map((emojiOffsetY) => {
+    const canvas = stickerCanvas(256, sticker, language, emojiOffsetY);
+    const context = canvas.getContext("2d");
+    if (!context) throw new Error("sticker_export_failed");
+    return { indices: quantizeGifFrame(context.getImageData(0, 0, 256, 256).data), delayHundredths: 40 };
+  });
+  return encodeAnimatedGif(256, 256, frames);
 }

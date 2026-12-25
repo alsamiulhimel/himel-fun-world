@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { useLanguage } from "@/components/language-provider";
 import { downloadBlob } from "@/lib/export-poster";
-import { renderSticker, STICKERS, stickerFilename, type Sticker } from "@/lib/sticker";
+import { renderSticker, renderStickerGif, STICKERS, stickerFilename, stickerGifFilename, type Sticker } from "@/lib/sticker";
 
 export function StickerPack() {
   const { t, language } = useLanguage();
@@ -11,14 +11,15 @@ export function StickerPack() {
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
 
-  async function download(sticker: Sticker) {
-    setPendingId(sticker.id);
+  async function download(sticker: Sticker, format: "png" | "gif" = "png") {
+    const pendingKey = format === "gif" ? `gif-${sticker.id}` : sticker.id;
+    setPendingId(pendingKey);
     setMessage("");
     setError("");
     try {
-      const blob = await renderSticker(sticker, language);
-      downloadBlob(blob, stickerFilename(sticker.id));
-      setMessage(t("stickerDownloaded"));
+      const blob = format === "gif" ? renderStickerGif(sticker, language) : await renderSticker(sticker, language);
+      downloadBlob(blob, format === "gif" ? stickerGifFilename(sticker.id) : stickerFilename(sticker.id));
+      setMessage(t(format === "gif" ? "stickerGifDownloaded" : "stickerDownloaded"));
     } catch {
       setError(t("stickerExportFailed"));
     } finally {
@@ -39,6 +40,9 @@ export function StickerPack() {
           <button className="button button-secondary" type="button" disabled={Boolean(pendingId)} aria-label={`${t("downloadSticker")} ${sticker.label[language]}`} onClick={() => download(sticker)}>
             {pendingId === sticker.id ? t("stickerDownloading") : t("downloadSticker")}
           </button>
+          {sticker.id === "lol" && <button className="button button-secondary" type="button" disabled={Boolean(pendingId)} aria-label={`${t("downloadStickerGif")} ${sticker.label[language]}`} onClick={() => download(sticker, "gif")}>
+            {pendingId === `gif-${sticker.id}` ? t("stickerGifDownloading") : t("downloadStickerGif")}
+          </button>}
         </article>)}
       </div>
       {message && <p className="brand-kit-status sticker-status" role="status">{message}</p>}

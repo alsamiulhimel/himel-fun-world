@@ -1,6 +1,38 @@
 import { readFileSync } from "node:fs";
 import { test, expect } from "@playwright/test";
 
+function gifFrameCount(gif: Buffer): number {
+  let offset = 13;
+  const packed = gif[10];
+  if (packed & 0x80) offset += 3 * (2 ** ((packed & 7) + 1));
+  let frames = 0;
+  while (offset < gif.length) {
+    const marker = gif[offset++];
+    if (marker === 0x3b) break;
+    if (marker === 0x21) {
+      offset += 1;
+      while (true) {
+        const size = gif[offset++];
+        if (size === 0) break;
+        offset += size;
+      }
+      continue;
+    }
+    if (marker !== 0x2c) throw new Error("invalid_gif_block");
+    const localPacked = gif[offset + 8];
+    offset += 9;
+    if (localPacked & 0x80) offset += 3 * (2 ** ((localPacked & 7) + 1));
+    offset += 1;
+    while (true) {
+      const size = gif[offset++];
+      if (size === 0) break;
+      offset += size;
+    }
+    frames += 1;
+  }
+  return frames;
+}
+
 test.beforeEach(async ({ page }) => {
   await page.route("**/api/auth/me", (route) => route.fulfill({ contentType: "application/json", body: JSON.stringify({ user: null }) }));
   await page.emulateMedia({ colorScheme: "light" });
@@ -39,6 +71,46 @@ test("downloads a real 512×512 RGBA sticker with transparent corners", async ({
   await expect(page.locator(".sticker-status[role='status']")).toHaveText("স্টিকার PNG ডাউনলোড হয়েছে");
 });
 
+test("downloads a looping four-frame transparent LOL GIF", async ({ page }) => {
+  await page.goto("/tools/sticker-pack");
+  const downloadPromise = page.waitForEvent("download");
+  await page.getByRole("button", { name: "অ্যানিমেটেড GIF ডাউনলোড করুন হাসি", exact: true }).click();
+  const download = await downloadPromise;
+  expect(download.suggestedFilename()).toBe("himel-sticker-lol.gif");
+  const path = await download.path();
+  expect(path).not.toBeNull();
+  const gif = readFileSync(path!);
+  expect(gif.subarray(0, 6).toString("ascii")).toBe("GIF89a");
+  expect(gif.readUInt16LE(6)).toBe(256);
+  expect(gif.readUInt16LE(8)).toBe(256);
+  expect(gif.includes(Buffer.from("NETSCAPE2.0"))).toBe(true);
+  expect(gifFrameCount(gif)).toBe(4);
+  expect(gif[gif.length - 1]).toBe(0x3b);
+  const decoded = await page.evaluate(async (base64) => {
+    const image = new Image();
+    image.src = `data:image/gif;base64,${base64}`;
+    await image.decode();
+    const canvas = document.createElement("canvas");
+    canvas.width = image.naturalWidth;
+    canvas.height = image.naturalHeight;
+    const context = canvas.getContext("2d");
+    if (!context) throw new Error("canvas_unavailable");
+    context.drawImage(image, 0, 0);
+    return {
+      width: image.naturalWidth,
+      height: image.naturalHeight,
+      corners: [[0, 0], [255, 0], [0, 255], [255, 255]].map(([x, y]) => context.getImageData(x, y, 1, 1).data[3]),
+      center: context.getImageData(128, 128, 1, 1).data[3],
+    };
+  }, gif.toString("base64"));
+  expect(decoded.width).toBe(256);
+  expect(decoded.height).toBe(256);
+  expect(decoded.corners).toEqual([0, 0, 0, 0]);
+  expect(decoded.center).toBe(255);
+  await expect(page.locator(".sticker-status[role='status']")).toHaveText("অ্যানিমেটেড GIF ডাউনলোড হয়েছে");
+  await expect(page.getByRole("button", { name: /অ্যানিমেটেড GIF ডাউনলোড করুন/ })).toHaveCount(1);
+});
+
 test("animates only the LOL preview and respects reduced motion", async ({ page }) => {
   await page.goto("/tools/sticker-pack");
   const lolEmoji = page.locator('[data-sticker-id="lol"] .sticker-preview span');
@@ -49,7 +121,7 @@ test("animates only the LOL preview and respects reduced motion", async ({ page 
   await page.emulateMedia({ reducedMotion: "reduce" });
   await expect(lolEmoji).toHaveCSS("animation-name", "none");
   await page.getByRole("button", { name: "English", exact: true }).click();
-  await expect(page.locator(".sticker-page > .tool-note")).toContainText("animated GIF export is not included yet");
+  await expect(page.locator(".sticker-page > .tool-note")).toContainText("Other animated GIF exports are not included yet");
 });
 
 test("opens from the tools index and fits the bilingual grid on mobile", async ({ page }) => {

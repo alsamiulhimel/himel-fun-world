@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { parseHex } from "@/lib/color";
-import { getSticker, STICKERS, stickerFilename } from "@/lib/sticker";
+import { getSticker, STICKERS, stickerFilename, stickerGifFilename } from "@/lib/sticker";
 
 describe("original sticker catalog", () => {
   it("contains twelve unique original emoji designs", () => {
@@ -23,10 +23,12 @@ describe("original sticker catalog", () => {
     expect(getSticker("lol").label.bn).toBe("হাসি");
     expect(stickerFilename("lol")).toBe("himel-sticker-lol.png");
     expect(stickerFilename("thumbs")).toBe("himel-sticker-thumbs.png");
+    expect(stickerGifFilename("lol")).toBe("himel-sticker-lol.gif");
   });
 
   it.each(["", "unknown", "../secret", "LOL"])("rejects unknown sticker ID %j", (id) => {
     expect(() => getSticker(id)).toThrow("invalid_sticker");
     expect(() => stickerFilename(id)).toThrow("invalid_sticker");
+    expect(() => stickerGifFilename(id)).toThrow("invalid_sticker");
   });
 });
