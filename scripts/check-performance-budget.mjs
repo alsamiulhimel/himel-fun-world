@@ -8,6 +8,7 @@ export const PERFORMANCE_BUDGET = Object.freeze({
   qrMakerInitialJsBytes: 600_000,
   memeMakerInitialJsBytes: 600_000,
   faqInitialJsBytes: 600_000,
+  invoiceMakerInitialJsBytes: 600_000,
   totalCssBytes: 65_536,
 });
 
@@ -17,11 +18,13 @@ export function evaluatePerformanceBudget(routeStats, totalCssBytes, budget = PE
   const qrMaker = Array.isArray(routeStats) ? routeStats.find((entry) => entry?.route === "/tools/qr-maker") : undefined;
   const memeMaker = Array.isArray(routeStats) ? routeStats.find((entry) => entry?.route === "/tools/meme-maker") : undefined;
   const faq = Array.isArray(routeStats) ? routeStats.find((entry) => entry?.route === "/tools/faq") : undefined;
+  const invoiceMaker = Array.isArray(routeStats) ? routeStats.find((entry) => entry?.route === "/tools/invoice-maker") : undefined;
   const homeInitialJsBytes = home?.firstLoadUncompressedJsBytes;
   const toolsInitialJsBytes = tools?.firstLoadUncompressedJsBytes;
   const qrMakerInitialJsBytes = qrMaker?.firstLoadUncompressedJsBytes;
   const memeMakerInitialJsBytes = memeMaker?.firstLoadUncompressedJsBytes;
   const faqInitialJsBytes = faq?.firstLoadUncompressedJsBytes;
+  const invoiceMakerInitialJsBytes = invoiceMaker?.firstLoadUncompressedJsBytes;
   if (!Number.isFinite(homeInitialJsBytes) || homeInitialJsBytes < 0) {
     throw new Error("Home route first-load JavaScript statistics are missing or invalid");
   }
@@ -36,6 +39,9 @@ export function evaluatePerformanceBudget(routeStats, totalCssBytes, budget = PE
   }
   if (!Number.isFinite(faqInitialJsBytes) || faqInitialJsBytes < 0) {
     throw new Error("FAQ route first-load JavaScript statistics are missing or invalid");
+  }
+  if (!Number.isFinite(invoiceMakerInitialJsBytes) || invoiceMakerInitialJsBytes < 0) {
+    throw new Error("Invoice maker route first-load JavaScript statistics are missing or invalid");
   }
   if (!Number.isFinite(totalCssBytes) || totalCssBytes < 0) {
     throw new Error("Total CSS bytes are invalid");
@@ -56,10 +62,13 @@ export function evaluatePerformanceBudget(routeStats, totalCssBytes, budget = PE
   if (faqInitialJsBytes > budget.faqInitialJsBytes) {
     failures.push(`FAQ initial JavaScript is ${faqInitialJsBytes} bytes; limit is ${budget.faqInitialJsBytes} bytes`);
   }
+  if (invoiceMakerInitialJsBytes > budget.invoiceMakerInitialJsBytes) {
+    failures.push(`Invoice maker initial JavaScript is ${invoiceMakerInitialJsBytes} bytes; limit is ${budget.invoiceMakerInitialJsBytes} bytes`);
+  }
   if (totalCssBytes > budget.totalCssBytes) {
     failures.push(`Total CSS is ${totalCssBytes} bytes; limit is ${budget.totalCssBytes} bytes`);
   }
-  return { homeInitialJsBytes, toolsInitialJsBytes, qrMakerInitialJsBytes, memeMakerInitialJsBytes, faqInitialJsBytes, totalCssBytes, failures };
+  return { homeInitialJsBytes, toolsInitialJsBytes, qrMakerInitialJsBytes, memeMakerInitialJsBytes, faqInitialJsBytes, invoiceMakerInitialJsBytes, totalCssBytes, failures };
 }
 
 export function collectCssBytes(directory) {
@@ -82,7 +91,7 @@ function main() {
       process.exitCode = 1;
       return;
     }
-    console.log(`Performance budget passed: home initial JS ${result.homeInitialJsBytes}/${PERFORMANCE_BUDGET.homeInitialJsBytes} bytes; tools index initial JS ${result.toolsInitialJsBytes}/${PERFORMANCE_BUDGET.toolsInitialJsBytes} bytes; QR maker initial JS ${result.qrMakerInitialJsBytes}/${PERFORMANCE_BUDGET.qrMakerInitialJsBytes} bytes; meme maker initial JS ${result.memeMakerInitialJsBytes}/${PERFORMANCE_BUDGET.memeMakerInitialJsBytes} bytes; FAQ initial JS ${result.faqInitialJsBytes}/${PERFORMANCE_BUDGET.faqInitialJsBytes} bytes; total CSS ${result.totalCssBytes}/${PERFORMANCE_BUDGET.totalCssBytes} bytes (uncompressed)`);
+    console.log(`Performance budget passed: home initial JS ${result.homeInitialJsBytes}/${PERFORMANCE_BUDGET.homeInitialJsBytes} bytes; tools index initial JS ${result.toolsInitialJsBytes}/${PERFORMANCE_BUDGET.toolsInitialJsBytes} bytes; QR maker initial JS ${result.qrMakerInitialJsBytes}/${PERFORMANCE_BUDGET.qrMakerInitialJsBytes} bytes; meme maker initial JS ${result.memeMakerInitialJsBytes}/${PERFORMANCE_BUDGET.memeMakerInitialJsBytes} bytes; FAQ initial JS ${result.faqInitialJsBytes}/${PERFORMANCE_BUDGET.faqInitialJsBytes} bytes; invoice maker initial JS ${result.invoiceMakerInitialJsBytes}/${PERFORMANCE_BUDGET.invoiceMakerInitialJsBytes} bytes; total CSS ${result.totalCssBytes}/${PERFORMANCE_BUDGET.totalCssBytes} bytes (uncompressed)`);
   } catch (cause) {
     console.error(`Performance budget could not run: ${cause instanceof Error ? cause.message : String(cause)}`);
     process.exitCode = 1;
