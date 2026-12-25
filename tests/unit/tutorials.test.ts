@@ -232,6 +232,7 @@ describe("original tutorials", () => {
     expect(tutorial.steps[1].body.en).toContain("regenerate the design before exporting");
     expect(tutorial.steps[2].body.en).toContain("1080×1350 pixels");
     expect(tutorial.steps[2].body.en).toContain("without an image upload");
+    expect(tutorial.steps[2].body.en).toContain("Print / Save PDF");
   });
 
   it("contains a three-step bilingual local color-palette tutorial", () => {

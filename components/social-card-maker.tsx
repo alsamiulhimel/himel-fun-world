@@ -290,7 +290,7 @@ export function SocialCardMaker({ initialPreset, variant = "profile" }: SocialCa
   }
 
   return (
-    <main className={`simple-page tool-page meme-page social-card-page ${variant === "certificate" ? "certificate-page" : variant === "cv" ? "cv-page" : variant === "infographic" ? "infographic-page" : variant === "book" ? "book-page" : variant === "thumbnail" ? "thumbnail-page" : ""}`}>
+    <main className={`simple-page tool-page meme-page social-card-page ${variant === "certificate" ? "certificate-page" : variant === "cv" ? "cv-page" : variant === "infographic" ? "infographic-page" : variant === "book" ? "book-page" : variant === "thumbnail" ? "thumbnail-page" : variant === "invitation" ? "invitation-page" : ""}`}>
       <div className="page-heading"><div><span className="eyebrow">{t("freeTools")}</span><h1>{t(headingKey)}</h1><p>{t(descriptionKey)}</p></div></div>
       <div className="meme-builder">
         <section className="tool-card meme-controls">
@@ -406,6 +406,7 @@ export function SocialCardMaker({ initialPreset, variant = "profile" }: SocialCa
             {variant === "infographic" && <button className="button button-secondary" type="button" disabled={dirty || pending} onClick={() => window.print()}>{t("printInfographic")}</button>}
             {variant === "book" && <button className="button button-secondary" type="button" disabled={dirty || pending} onClick={() => window.print()}>{t("printBook")}</button>}
             {variant === "thumbnail" && <button className="button button-secondary" type="button" disabled={dirty || pending} onClick={() => window.print()}>{t("printThumbnail")}</button>}
+            {variant === "invitation" && <button className="button button-secondary" type="button" disabled={dirty || pending} onClick={() => window.print()}>{t("printInvitation")}</button>}
           </div>
         </section>
       </div>

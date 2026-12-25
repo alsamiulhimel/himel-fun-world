@@ -148,7 +148,7 @@ test("shows an original bilingual editor tutorial from the tools index", async (
   await expect(fifthTutorial.locator("h2")).toHaveText("Turn three rows into an infographic");
   await expect(fifthTutorial.locator(".tutorial-steps h3").first()).toHaveText("Open the infographic maker");
   await expect(fifthTutorial.locator(".tutorial-steps h3").nth(1)).toHaveText("Load CSV and choose a chart");
-  await expect(fifthTutorial.locator(".tutorial-steps h3").last()).toHaveText("Create and download the infographic");
+  await expect(fifthTutorial.locator(".tutorial-steps h3").last()).toHaveText("Create, download or print the infographic");
   await expect(fifthTutorial.getByRole("link", { name: /Start creating/ })).toHaveAttribute("href", "/tools/infographic");
   await expect(sixthTutorial.locator("h2")).toHaveText("Save and restore a slide deck");
   await expect(sixthTutorial.locator(".tutorial-steps h3").first()).toHaveText("Create a deck in the slide maker");
@@ -184,12 +184,12 @@ test("shows an original bilingual editor tutorial from the tools index", async (
   await expect(twelfthTutorial.locator("h2")).toHaveText("Design a portrait book cover");
   await expect(twelfthTutorial.locator(".tutorial-steps h3").first()).toHaveText("Edit the title and author line");
   await expect(twelfthTutorial.locator(".tutorial-steps h3").nth(1)).toHaveText("Create and review the portrait preview");
-  await expect(twelfthTutorial.locator(".tutorial-steps h3").last()).toHaveText("Download PNG or JPG");
+  await expect(twelfthTutorial.locator(".tutorial-steps h3").last()).toHaveText("Download or print the cover");
   await expect(twelfthTutorial.getByRole("link", { name: /Start creating/ })).toHaveAttribute("href", "/tools/book-cover");
   await expect(thirteenthTutorial.locator("h2")).toHaveText("Design a YouTube thumbnail");
   await expect(thirteenthTutorial.locator(".tutorial-steps h3").first()).toHaveText("Edit the thumbnail message");
   await expect(thirteenthTutorial.locator(".tutorial-steps h3").nth(1)).toHaveText("Create and review the landscape preview");
-  await expect(thirteenthTutorial.locator(".tutorial-steps h3").last()).toHaveText("Download the thumbnail");
+  await expect(thirteenthTutorial.locator(".tutorial-steps h3").last()).toHaveText("Download or print the thumbnail");
   await expect(thirteenthTutorial.getByRole("link", { name: /Start creating/ })).toHaveAttribute("href", "/tools/youtube-thumbnail");
   await expect(fourteenthTutorial.locator("h2")).toHaveText("Create a custom T-shirt design");
   await expect(fourteenthTutorial.locator(".tutorial-steps h3").first()).toHaveText("Edit the print design");
@@ -199,7 +199,7 @@ test("shows an original bilingual editor tutorial from the tools index", async (
   await expect(fifteenthTutorial.locator("h2")).toHaveText("Create a wedding or event invitation");
   await expect(fifteenthTutorial.locator(".tutorial-steps h3").first()).toHaveText("Edit names and event details");
   await expect(fifteenthTutorial.locator(".tutorial-steps h3").nth(1)).toHaveText("Review the invitation preview");
-  await expect(fifteenthTutorial.locator(".tutorial-steps h3").last()).toHaveText("Download the invitation");
+  await expect(fifteenthTutorial.locator(".tutorial-steps h3").last()).toHaveText("Download or print the invitation");
   await expect(fifteenthTutorial.getByRole("link", { name: /Start creating/ })).toHaveAttribute("href", "/tools/invitation-maker");
   await expect(sixteenthTutorial.locator("h2")).toHaveText("Generate a five-color palette");
   await expect(sixteenthTutorial.locator(".tutorial-steps h3").first()).toHaveText("Choose a base color and harmony");
