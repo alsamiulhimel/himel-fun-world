@@ -419,4 +419,25 @@ export const tutorials = [
       },
     ],
   },
+  {
+    id: "local-quiz-game",
+    href: "/tools/quiz-game",
+    title: { en: "Play the five-question bilingual quiz", bn: "পাঁচ প্রশ্নের দ্বিভাষিক কুইজ খেলুন" },
+    description: { en: "A two-minute guide to answer locking, instant feedback, scoring, final percentage and restart.", bn: "উত্তর লক, তাৎক্ষণিক ফিডব্যাক, স্কোর, চূড়ান্ত শতাংশ ও পুনরায় শুরুর দুই মিনিটের গাইড।" },
+    minutes: 2,
+    steps: [
+      {
+        title: { en: "Answer one question at a time", bn: "একবারে একটি প্রশ্নের উত্তর দিন" },
+        body: { en: "Choose Start creating below and answer the five original Bangla or English questions. Options lock after selection; a correct answer adds one point, while a wrong answer reveals the correct option without adding a point.", bn: "নিচের ‘তৈরি শুরু করুন’ বাটনে ক্লিক করে পাঁচটি মৌলিক বাংলা বা ইংরেজি প্রশ্নের উত্তর দিন। উত্তর বাছার পর অপশনগুলো লক হয়ে যায়; সঠিক উত্তরে এক পয়েন্ট যোগ হয়, আর ভুল উত্তরে সঠিক অপশনটি দেখায় কিন্তু পয়েন্ট যোগ হয় না।" },
+      },
+      {
+        title: { en: "Advance and review your score", bn: "এগিয়ে যান ও স্কোর দেখুন" },
+        body: { en: "Read the feedback, then choose Next question. On the fifth question choose See results to view your score out of five and the rounded percentage.", bn: "ফিডব্যাক পড়ে পরের প্রশ্ন বেছে নিন। পঞ্চম প্রশ্নে ফলাফল দেখুন বেছে নিয়ে পাঁচের মধ্যে আপনার স্কোর ও নিকটতম পূর্ণসংখ্যায় শতাংশ দেখুন।" },
+      },
+      {
+        title: { en: "Restart after finishing", bn: "শেষ করার পর আবার শুরু করুন" },
+        body: { en: "On the results screen choose Play again to return to question one with a zero score. You can also switch between Bangla and English; all questions are original local content with no external feed.", bn: "ফলাফলের পর্দায় আবার খেলুন বেছে নিয়ে শূন্য স্কোর নিয়ে প্রথম প্রশ্নে ফিরে যান। বাংলা ও ইংরেজির মধ্যেও বদলাতে পারেন; সব প্রশ্নই মৌলিক স্থানীয় কনটেন্ট, কোনো বাহ্যিক ফিড নেই।" },
+      },
+    ],
+  },
 ] as const satisfies readonly Tutorial[];
