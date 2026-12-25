@@ -29,4 +29,9 @@ export const faqEntries = [
     question: { en: "Where are my brand kit, slide snapshots, reminders and preferences stored?", bn: "আমার ব্র্যান্ড কিট, স্লাইড স্ন্যাপশট, রিমাইন্ডার ও পছন্দগুলো কোথায় সংরক্ষিত থাকে?" },
     answer: { en: "Brand kits, up to five manual slide-deck snapshots, reminders, the Zikr counter, achievements, language and theme use this browser's localStorage. Clearing site data removes them, and they do not sync across devices. Download deck JSON for a separate slide backup.", bn: "ব্র্যান্ড কিট, সর্বোচ্চ পাঁচটি ম্যানুয়াল স্লাইড-ডেক স্ন্যাপশট, রিমাইন্ডার, জিকির কাউন্টার, অ্যাচিভমেন্ট, ভাষা ও থিম এই ব্রাউজারের localStorage-এ থাকে। সাইট ডেটা মুছলে এগুলোও মুছে যায় এবং ডিভাইসগুলোর মধ্যে সিঙ্ক হয় না। আলাদা স্লাইড ব্যাকআপের জন্য ডেক JSON ডাউনলোড করুন।" },
   },
+  {
+    id: "infographic-csv",
+    question: { en: "How does infographic CSV import work?", bn: "ইনফোগ্রাফিকের CSV ইমপোর্ট কীভাবে কাজ করে?" },
+    answer: { en: "Paste exactly three label,value rows with labels up to 12 characters and values from 0 to 100, then choose Load CSV into form. Seven chart types are available: vertical bar, horizontal bar, line, lollipop, dot plot, step and combo. No file is uploaded; choose Create design after loading or editing data to update the preview.", bn: "ঠিক তিনটি label,value সারি পেস্ট করুন—লেবেল সর্বোচ্চ ১২ অক্ষরের এবং মান ০–১০০-এর মধ্যে হতে হবে—তারপর CSV ফর্মে বসান বেছে নিন। উল্লম্ব বার, অনুভূমিক বার, লাইন, ললিপপ, ডট প্লট, স্টেপ ও কম্বো—সাত ধরনের চার্ট রয়েছে। কোনো ফাইল আপলোড হয় না; ডেটা বসানো বা বদলানোর পর প্রিভিউ আপডেট করতে ডিজাইন তৈরি করুন চাপুন।" },
+  },
 ] as const satisfies readonly FaqEntry[];
