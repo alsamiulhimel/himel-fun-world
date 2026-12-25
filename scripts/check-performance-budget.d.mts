@@ -23,6 +23,7 @@ export type PerformanceBudget = {
   ageBmiCalculatorInitialJsBytes: number;
   colorPaletteInitialJsBytes: number;
   passwordGeneratorInitialJsBytes: number;
+  emiCalculatorInitialJsBytes: number;
   totalCssBytes: number;
 };
 
@@ -46,6 +47,7 @@ export type PerformanceBudgetResult = {
   ageBmiCalculatorInitialJsBytes: number;
   colorPaletteInitialJsBytes: number;
   passwordGeneratorInitialJsBytes: number;
+  emiCalculatorInitialJsBytes: number;
   totalCssBytes: number;
   failures: string[];
 };
