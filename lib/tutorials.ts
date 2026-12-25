@@ -255,7 +255,7 @@ export const tutorials = [
     id: "local-book-cover",
     href: "/tools/book-cover",
     title: { en: "Design a portrait book cover", bn: "পোর্ট্রেইট বইয়ের প্রচ্ছদ ডিজাইন করুন" },
-    description: { en: "A three-minute guide to editable title and author content, exact-size previews and local PNG/JPG export.", bn: "সম্পাদনযোগ্য শিরোনাম ও লেখকের তথ্য, সঠিক মাপের প্রিভিউ ও স্থানীয় PNG/JPG এক্সপোর্টের তিন মিনিটের গাইড।" },
+    description: { en: "A three-minute guide to editable title and author content, exact-size previews and local PNG/JPG/PDF export.", bn: "সম্পাদনযোগ্য শিরোনাম ও লেখকের তথ্য, সঠিক মাপের প্রিভিউ ও স্থানীয় PNG/JPG/PDF এক্সপোর্টের তিন মিনিটের গাইড।" },
     minutes: 3,
     steps: [
       {
@@ -267,8 +267,8 @@ export const tutorials = [
         body: { en: "Choose Create design to update the exact 1600×2560 portrait preview. If you edit again, regenerate the design before exporting.", bn: "ঠিক 1600×2560 পোর্ট্রেইট প্রিভিউ আপডেট করতে ডিজাইন তৈরি করুন চাপুন। আবার বদলালে এক্সপোর্টের আগে ডিজাইনটি পুনরায় তৈরি করুন।" },
       },
       {
-        title: { en: "Download PNG or JPG", bn: "PNG বা JPG ডাউনলোড করুন" },
-        body: { en: "Download the finished cover as PNG or JPG. Export runs locally in your browser and needs no image upload.", bn: "সমাপ্ত প্রচ্ছদটি PNG বা JPG হিসেবে ডাউনলোড করুন। এক্সপোর্ট আপনার ব্রাউজারেই স্থানীয়ভাবে হয়, তাই ছবি আপলোডের প্রয়োজন নেই।" },
+        title: { en: "Download or print the cover", bn: "প্রচ্ছদ ডাউনলোড বা প্রিন্ট করুন" },
+        body: { en: "Download the finished cover as PNG or JPG, or choose Print / Save PDF for a custom-size page. Export runs locally in your browser and needs no image upload.", bn: "সমাপ্ত প্রচ্ছদটি PNG বা JPG হিসেবে ডাউনলোড করুন অথবা কাস্টম আকারের পৃষ্ঠার জন্য প্রিন্ট / PDF সংরক্ষণ বেছে নিন। এক্সপোর্ট আপনার ব্রাউজারেই স্থানীয়ভাবে হয়, তাই ছবি আপলোডের প্রয়োজন নেই।" },
       },
     ],
   },

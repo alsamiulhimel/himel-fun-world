@@ -19,9 +19,9 @@ describe("frequently asked questions", () => {
 
   it("describes current print and export formats", () => {
     const entry = faqEntries.find((item) => item.id === "export-formats");
-    expect(entry?.answer.en).toContain("Certificate, CV, invoice and infographic makers");
+    expect(entry?.answer.en).toContain("Certificate, CV, invoice, infographic and book-cover makers");
     expect(entry?.answer.en).toContain("Print / Save PDF");
-    expect(entry?.answer.bn).toContain("ইনভয়েস ও ইনফোগ্রাফিক");
+    expect(entry?.answer.bn).toContain("ইনভয়েস, ইনফোগ্রাফিক ও বইয়ের প্রচ্ছদ");
   });
 
   it("keeps server-processing and offline limitations explicit", () => {
