@@ -19,6 +19,7 @@
 | Currency converter first-load JavaScript | 600,000 bytes | Next.js route bundle statistics for `/tools/currency-converter` |
 | Font pairing first-load JavaScript | 600,000 bytes | Next.js route bundle statistics for `/tools/font-pairing` |
 | Jokes and quotes first-load JavaScript | 600,000 bytes | Next.js route bundle statistics for `/tools/jokes-quotes` |
+| Text to speech first-load JavaScript | 600,000 bytes | Next.js route bundle statistics for `/tools/text-to-speech` |
 | All generated CSS files | 65,536 bytes | Recursive total of `.css` files under `.next/static` |
 
 These limits are regression guards, not Lighthouse scores, compressed transfer sizes, or real-device Core Web Vitals measurements. A failure prints the actual and allowed bytes and stops the build. Changes to a limit must be deliberate and reviewed with the feature that requires the additional bytes.
