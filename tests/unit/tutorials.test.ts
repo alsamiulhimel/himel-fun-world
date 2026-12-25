@@ -3,7 +3,7 @@ import { tutorials } from "@/lib/tutorials";
 
 describe("original tutorials", () => {
   it("contains one complete five-minute bilingual editor tutorial", () => {
-    expect(tutorials).toHaveLength(16);
+    expect(tutorials).toHaveLength(17);
     const tutorial = tutorials[0];
     expect(tutorial.id).toBe("first-funny-poster");
     expect(tutorial.href).toBe("/editor/funny-face");
@@ -248,6 +248,24 @@ describe("original tutorials", () => {
     expect(tutorial.steps[1].body.en).toContain("five colors locally");
     expect(tutorial.steps[1].body.en).toContain("Invalid HEX");
     expect(tutorial.steps[2].body.en).toContain("browser's clipboard");
+  });
+
+  it("contains a three-step bilingual local font-pairing tutorial", () => {
+    const tutorial = tutorials[16];
+    expect(tutorial.id).toBe("local-font-pairing");
+    expect(tutorial.href).toBe("/tools/font-pairing");
+    expect(tutorial.minutes).toBe(2);
+    expect(tutorial.steps).toHaveLength(3);
+    const localizedValues = [tutorial.title, tutorial.description, ...tutorial.steps.flatMap((step) => [step.title, step.body])];
+    for (const value of localizedValues) {
+      expect(value.en.trim()).toBeTruthy();
+      expect(value.bn.trim()).toBeTruthy();
+    }
+    expect(tutorial.steps[0].body.en).toContain("up to 120 characters");
+    expect(tutorial.steps[0].body.en).toContain("four font pairings");
+    expect(tutorial.steps[1].body.en).toContain("heading, body and Bangla previews");
+    expect(tutorial.steps[1].body.en).toContain("no font files are downloaded");
+    expect(tutorial.steps[2].body.en).toContain(".poster-heading, .poster-body and .poster-bangla");
   });
 
   it("uses unique IDs and steps with local action URLs and no external content", () => {

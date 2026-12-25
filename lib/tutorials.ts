@@ -356,4 +356,25 @@ export const tutorials = [
       },
     ],
   },
+  {
+    id: "local-font-pairing",
+    href: "/tools/font-pairing",
+    title: { en: "Pair heading, body and Bangla fonts", bn: "হেডিং, বডি ও বাংলা ফন্টের পেয়ারিং করুন" },
+    description: { en: "A two-minute guide to four system-font pairings, editable sample text and copyable CSS without downloading font files.", bn: "চারটি সিস্টেম-ফন্ট পেয়ারিং, সম্পাদনযোগ্য নমুনা লেখা ও ফন্ট ফাইল ডাউনলোড ছাড়াই CSS কপির দুই মিনিটের গাইড।" },
+    minutes: 2,
+    steps: [
+      {
+        title: { en: "Enter sample text and choose a pairing", bn: "নমুনা লেখা দিন ও পেয়ারিং বেছে নিন" },
+        body: { en: "Choose Start creating below. Enter up to 120 characters of Bangla or English sample text, then select one of the four font pairings.", bn: "নিচের ‘তৈরি শুরু করুন’ বাটনে ক্লিক করুন। সর্বোচ্চ ১২০ অক্ষরের বাংলা বা ইংরেজি নমুনা লেখা দিন, তারপর চারটি ফন্ট পেয়ারিং থেকে একটি বেছে নিন।" },
+      },
+      {
+        title: { en: "Compare the three font stacks", bn: "তিনটি ফন্ট স্ট্যাক তুলনা করুন" },
+        body: { en: "Review the heading, body and Bangla previews with the selected stacks. Appearance depends on installed system fonts and fallbacks; no font files are downloaded.", bn: "নির্বাচিত স্ট্যাকসহ হেডিং, বডি ও বাংলার প্রিভিউ দেখুন। ডিভাইসে ইনস্টল করা সিস্টেম ফন্ট ও ফলব্যাকের উপর চেহারা নির্ভর করে; কোনো ফন্ট ফাইল ডাউনলোড হয় না।" },
+      },
+      {
+        title: { en: "Copy the CSS", bn: "CSS কপি করুন" },
+        body: { en: "Choose Copy font CSS to copy the selected pairing's .poster-heading, .poster-body and .poster-bangla rules. Clipboard failures are shown as an error.", bn: "নির্বাচিত পেয়ারিংয়ের .poster-heading, .poster-body ও .poster-bangla নিয়ম কপি করতে ফন্ট CSS কপি করুন বেছে নিন। ক্লিপবোর্ড ব্যর্থ হলে ত্রুটি দেখা যাবে।" },
+      },
+    ],
+  },
 ] as const satisfies readonly Tutorial[];
