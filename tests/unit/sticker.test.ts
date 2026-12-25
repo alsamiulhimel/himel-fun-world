@@ -26,6 +26,7 @@ describe("original sticker catalog", () => {
     expect(stickerGifFilename("lol")).toBe("himel-sticker-lol.gif");
     expect(stickerGifFilename("wow")).toBe("himel-sticker-wow.gif");
     expect(stickerGifFilename("cool")).toBe("himel-sticker-cool.gif");
+    expect(stickerGifFilename("love")).toBe("himel-sticker-love.gif");
   });
 
   it.each(["", "unknown", "../secret", "LOL"])("rejects unknown sticker ID %j", (id) => {

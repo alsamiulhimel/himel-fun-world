@@ -294,10 +294,10 @@ img { max-width: 100%; }
 .sticker-card { display: grid; min-width: 0; gap: 12px; padding: 16px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); }
 .sticker-preview { display: grid; place-content: center; gap: 5px; width: min(100%, 180px); aspect-ratio: 1; margin: auto; border-radius: 50%; box-shadow: 0 8px 24px rgb(0 0 0 / 14%); text-align: center; }
 .sticker-preview span { font-size: 76px; line-height: 1; }
-.sticker-card:is([data-sticker-id="lol"], [data-sticker-id="wow"], [data-sticker-id="cool"]) .sticker-preview span { animation: sticker-preview-bob 1.6s ease-in-out infinite; }
+.sticker-card:is([data-sticker-id="lol"], [data-sticker-id="wow"], [data-sticker-id="cool"], [data-sticker-id="love"]) .sticker-preview span { animation: sticker-preview-bob 1.6s ease-in-out infinite; }
 @keyframes sticker-preview-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
 @media (prefers-reduced-motion: reduce) {
-  .sticker-card:is([data-sticker-id="lol"], [data-sticker-id="wow"], [data-sticker-id="cool"]) .sticker-preview span { animation: none; }
+  .sticker-card:is([data-sticker-id="lol"], [data-sticker-id="wow"], [data-sticker-id="cool"], [data-sticker-id="love"]) .sticker-preview span { animation: none; }
 }
 .sticker-preview strong { color: #fff; font-size: 13px; text-shadow: 0 2px 8px rgb(0 0 0 / 40%); }
 .sticker-card h2 { margin: 0; font-size: 15px; }
