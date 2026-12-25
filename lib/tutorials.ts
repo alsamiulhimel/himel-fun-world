@@ -377,4 +377,25 @@ export const tutorials = [
       },
     ],
   },
+  {
+    id: "local-age-bmi-calculator",
+    href: "/tools/age-bmi-calculator",
+    title: { en: "Calculate calendar age and BMI locally", bn: "স্থানীয়ভাবে বয়স ও BMI বের করুন" },
+    description: { en: "A three-minute guide to calendar-aware age, BMI categories, validation and the general screening disclaimer.", bn: "ক্যালেন্ডার-ভিত্তিক বয়স, BMI বিভাগ, যাচাইকরণ ও সাধারণ স্ক্রিনিং ডিসক্লেমারের তিন মিনিটের গাইড।" },
+    minutes: 3,
+    steps: [
+      {
+        title: { en: "Calculate your calendar age", bn: "আপনার ক্যালেন্ডার বয়স বের করুন" },
+        body: { en: "Choose Start creating below. Enter your birth date and calculation date, then choose Calculate age. The result shows years, months and days plus total days; a future birth date relative to the calculation date is rejected.", bn: "নিচের ‘তৈরি শুরু করুন’ বাটনে ক্লিক করুন। জন্মতারিখ ও হিসাবের তারিখ দিয়ে বয়স বের করুন বেছে নিন। ফলাফলে বছর, মাস ও দিনের সঙ্গে মোট দিন দেখা যাবে; হিসাবের তারিখের পরের জন্মতারিখ গ্রহণ করা হয় না।" },
+      },
+      {
+        title: { en: "Calculate BMI and its category", bn: "BMI ও তার বিভাগ বের করুন" },
+        body: { en: "Enter weight in kilograms and height in centimetres, then choose Calculate BMI. The tool rounds to one decimal place and labels the result Underweight, Normal, Overweight or Obese.", bn: "কিলোগ্রামে ওজন ও সেন্টিমিটারে উচ্চতা দিয়ে BMI বের করুন বেছে নিন। টুলটি দশমিকের পর এক ঘর পর্যন্ত মান দেখায় এবং কম ওজন, স্বাভাবিক, অতিরিক্ত ওজন বা স্থূলতা বিভাগ দেয়।" },
+      },
+      {
+        title: { en: "Review validation and the BMI notice", bn: "যাচাইকরণ ও BMI নোটিশটি দেখুন" },
+        body: { en: "Weight and height must be positive numbers. BMI is a general screening indicator, not medical advice. Both calculations run locally without an account.", bn: "ওজন ও উচ্চতা ধনাত্মক সংখ্যা হতে হবে। BMI একটি সাধারণ স্ক্রিনিং সূচক, চিকিৎসা পরামর্শ নয়। দুটো হিসাবই অ্যাকাউন্ট ছাড়াই স্থানীয়ভাবে হয়।" },
+      },
+    ],
+  },
 ] as const satisfies readonly Tutorial[];

@@ -7,7 +7,7 @@ test("shows an original bilingual editor tutorial from the tools index", async (
   await page.locator('.tool-link-card[href="/tools/tutorials"]').click();
   await expect(page).toHaveURL(/\/tools\/tutorials$/);
   await expect(page.getByRole("heading", { name: "কোর্স ও টিউটোরিয়াল", exact: true })).toBeVisible();
-  await expect(page.locator(".tutorial-card")).toHaveCount(17);
+  await expect(page.locator(".tutorial-card")).toHaveCount(18);
   const firstTutorial = page.locator(".tutorial-card").first();
   const secondTutorial = page.locator(".tutorial-card").nth(1);
   const thirdTutorial = page.locator(".tutorial-card").nth(2);
@@ -25,6 +25,7 @@ test("shows an original bilingual editor tutorial from the tools index", async (
   const fifteenthTutorial = page.locator(".tutorial-card").nth(14);
   const sixteenthTutorial = page.locator(".tutorial-card").nth(15);
   const seventeenthTutorial = page.locator(".tutorial-card").nth(16);
+  const eighteenthTutorial = page.locator(".tutorial-card").nth(17);
   await expect(firstTutorial.locator(".tutorial-steps li")).toHaveCount(4);
   await expect(firstTutorial.locator(".tutorial-steps h3").first()).toHaveText("funny-face টেমপ্লেটটি খুলুন");
   await expect(firstTutorial.locator(".tutorial-meta")).toContainText("5 মিনিট");
@@ -75,6 +76,9 @@ test("shows an original bilingual editor tutorial from the tools index", async (
   await expect(seventeenthTutorial.locator("h2")).toHaveText("হেডিং, বডি ও বাংলা ফন্টের পেয়ারিং করুন");
   await expect(seventeenthTutorial.locator(".tutorial-steps li")).toHaveCount(3);
   await expect(seventeenthTutorial.locator(".tutorial-meta")).toContainText("2 মিনিট");
+  await expect(eighteenthTutorial.locator("h2")).toHaveText("স্থানীয়ভাবে বয়স ও BMI বের করুন");
+  await expect(eighteenthTutorial.locator(".tutorial-steps li")).toHaveCount(3);
+  await expect(eighteenthTutorial.locator(".tutorial-meta")).toContainText("3 মিনিট");
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", "http://127.0.0.1:3000/tools/tutorials");
 
   await page.getByRole("button", { name: "English", exact: true }).click();
@@ -159,5 +163,10 @@ test("shows an original bilingual editor tutorial from the tools index", async (
   await expect(seventeenthTutorial.locator(".tutorial-steps h3").nth(1)).toHaveText("Compare the three font stacks");
   await expect(seventeenthTutorial.locator(".tutorial-steps h3").last()).toHaveText("Copy the CSS");
   await expect(seventeenthTutorial.getByRole("link", { name: /Start creating/ })).toHaveAttribute("href", "/tools/font-pairing");
+  await expect(eighteenthTutorial.locator("h2")).toHaveText("Calculate calendar age and BMI locally");
+  await expect(eighteenthTutorial.locator(".tutorial-steps h3").first()).toHaveText("Calculate your calendar age");
+  await expect(eighteenthTutorial.locator(".tutorial-steps h3").nth(1)).toHaveText("Calculate BMI and its category");
+  await expect(eighteenthTutorial.locator(".tutorial-steps h3").last()).toHaveText("Review validation and the BMI notice");
+  await expect(eighteenthTutorial.getByRole("link", { name: /Start creating/ })).toHaveAttribute("href", "/tools/age-bmi-calculator");
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
 });

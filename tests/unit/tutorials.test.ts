@@ -3,7 +3,7 @@ import { tutorials } from "@/lib/tutorials";
 
 describe("original tutorials", () => {
   it("contains one complete five-minute bilingual editor tutorial", () => {
-    expect(tutorials).toHaveLength(17);
+    expect(tutorials).toHaveLength(18);
     const tutorial = tutorials[0];
     expect(tutorial.id).toBe("first-funny-poster");
     expect(tutorial.href).toBe("/editor/funny-face");
@@ -266,6 +266,26 @@ describe("original tutorials", () => {
     expect(tutorial.steps[1].body.en).toContain("heading, body and Bangla previews");
     expect(tutorial.steps[1].body.en).toContain("no font files are downloaded");
     expect(tutorial.steps[2].body.en).toContain(".poster-heading, .poster-body and .poster-bangla");
+  });
+
+  it("contains a three-step bilingual local age/BMI-calculator tutorial", () => {
+    const tutorial = tutorials[17];
+    expect(tutorial.id).toBe("local-age-bmi-calculator");
+    expect(tutorial.href).toBe("/tools/age-bmi-calculator");
+    expect(tutorial.minutes).toBe(3);
+    expect(tutorial.steps).toHaveLength(3);
+    const localizedValues = [tutorial.title, tutorial.description, ...tutorial.steps.flatMap((step) => [step.title, step.body])];
+    for (const value of localizedValues) {
+      expect(value.en.trim()).toBeTruthy();
+      expect(value.bn.trim()).toBeTruthy();
+    }
+    expect(tutorial.steps[0].body.en).toContain("years, months and days plus total days");
+    expect(tutorial.steps[0].body.en).toContain("future birth date");
+    expect(tutorial.steps[1].body.en).toContain("one decimal place");
+    expect(tutorial.steps[1].body.en).toContain("Underweight, Normal, Overweight or Obese");
+    expect(tutorial.steps[2].body.en).toContain("positive numbers");
+    expect(tutorial.steps[2].body.en).toContain("not medical advice");
+    expect(tutorial.steps[2].body.en).toContain("run locally without an account");
   });
 
   it("uses unique IDs and steps with local action URLs and no external content", () => {
