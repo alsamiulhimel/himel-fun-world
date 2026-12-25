@@ -3,7 +3,7 @@ import { StickerPack } from "@/components/sticker-pack";
 
 export const metadata: Metadata = {
   title: "Original emoji sticker pack · Himel Fun World",
-  description: "Download original transparent PNG emoji stickers and looping 256×256 LOL, WOW, COOL, LOVE, THINK, SLEEPY, PARTY, WIN, FUNNY, HEART and STAR GIFs rendered locally in your browser.",
+  description: "Download original transparent PNG emoji stickers and looping 256×256 LOL, WOW, COOL, LOVE, THINK, SLEEPY, PARTY, WIN, FUNNY, HEART, STAR and LIKE GIFs rendered locally in your browser.",
   alternates: { canonical: "/tools/sticker-pack" },
 };
 

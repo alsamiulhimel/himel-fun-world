@@ -229,7 +229,7 @@ test("shows an original bilingual editor tutorial from the tools index", async (
   await expect(twentyFifthTutorial.locator("h2")).toHaveText("Download transparent stickers and looping GIFs");
   await expect(twentyFifthTutorial.locator(".tutorial-steps h3").first()).toHaveText("Choose a sticker and language");
   await expect(twentyFifthTutorial.locator(".tutorial-steps h3").nth(1)).toHaveText("Download a transparent PNG");
-  await expect(twentyFifthTutorial.locator(".tutorial-steps h3").last()).toHaveText("Export the looping LOL, WOW, COOL, LOVE, THINK, SLEEPY, PARTY, WIN, FUNNY, HEART and STAR GIFs");
+  await expect(twentyFifthTutorial.locator(".tutorial-steps h3").last()).toHaveText("Export the looping LOL, WOW, COOL, LOVE, THINK, SLEEPY, PARTY, WIN, FUNNY, HEART, STAR and LIKE GIFs");
   await expect(twentyFifthTutorial.getByRole("link", { name: /Start creating/ })).toHaveAttribute("href", "/tools/sticker-pack");
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
 });
