@@ -2,8 +2,8 @@ import { describe, expect, it } from "vitest";
 import { faqEntries } from "@/lib/faq";
 
 describe("frequently asked questions", () => {
-  it("contains fourteen complete bilingual entries for the current product scope", () => {
-    expect(faqEntries.map((entry) => entry.id)).toEqual(["account-required", "local-processing", "export-formats", "offline-use", "browser-storage", "infographic-csv", "local-game-scores", "image-compression", "currency-rates", "text-to-speech", "reminder-notifications", "animated-exports", "password-privacy", "qr-privacy"]);
+  it("contains fifteen complete bilingual entries for the current product scope", () => {
+    expect(faqEntries.map((entry) => entry.id)).toEqual(["account-required", "local-processing", "export-formats", "offline-use", "browser-storage", "infographic-csv", "local-game-scores", "image-compression", "currency-rates", "text-to-speech", "reminder-notifications", "animated-exports", "password-privacy", "qr-privacy", "caption-privacy"]);
     for (const entry of faqEntries) {
       expect(entry.question.en.trim()).toBeTruthy();
       expect(entry.question.bn.trim()).toBeTruthy();
@@ -139,6 +139,20 @@ describe("frequently asked questions", () => {
     expect(entry?.answer.bn).toContain("qrcode লাইব্রেরি দিয়ে QR কোড স্থানীয়ভাবে তৈরি হয়");
     expect(entry?.answer.bn).toContain("আপনার লেখা আপলোড হয় না");
     expect(entry?.answer.bn).toContain("আকার, মার্জিন, এরর কারেকশন ও PNG ডাউনলোড");
+    expect(entry?.answer.bn).toContain("অ্যাকাউন্টের প্রয়োজন নেই");
+  });
+
+  it("explains local caption generation without AI or uploads", () => {
+    const entry = faqEntries.find((item) => item.id === "caption-privacy");
+    expect(entry?.answer.en).toContain("three original local templates");
+    expect(entry?.answer.en).toContain("selected tone and Bangla/English output");
+    expect(entry?.answer.en).toContain("builds hashtags on your device");
+    expect(entry?.answer.en).toContain("No topic is sent to an AI or external service");
+    expect(entry?.answer.en).toContain("no account is required");
+    expect(entry?.answer.bn).toContain("তিনটি মৌলিক স্থানীয় টেমপ্লেট");
+    expect(entry?.answer.bn).toContain("বাংলা/ইংরেজি আউটপুট");
+    expect(entry?.answer.bn).toContain("হ্যাশট্যাগ তৈরি করে");
+    expect(entry?.answer.bn).toContain("কোনো বিষয় AI বা বাহ্যিক সার্ভিসে পাঠানো হয় না");
     expect(entry?.answer.bn).toContain("অ্যাকাউন্টের প্রয়োজন নেই");
   });
 });

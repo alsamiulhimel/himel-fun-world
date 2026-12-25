@@ -74,4 +74,9 @@ export const faqEntries = [
     question: { en: "Does the QR maker upload my text?", bn: "QR মেকার কি আমার লেখা আপলোড করে?" },
     answer: { en: "No. QR codes are generated locally in your browser with the qrcode library; your text is not uploaded. Size, margin, error-correction and PNG download options also run locally, and no account is required.", bn: "না। আপনার ব্রাউজারে qrcode লাইব্রেরি দিয়ে QR কোড স্থানীয়ভাবে তৈরি হয়; আপনার লেখা আপলোড হয় না। আকার, মার্জিন, এরর কারেকশন ও PNG ডাউনলোডের অপশনও স্থানীয়ভাবে কাজ করে এবং অ্যাকাউন্টের প্রয়োজন নেই।" },
   },
+  {
+    id: "caption-privacy",
+    question: { en: "Does the caption generator use AI or upload my topic?", bn: "ক্যাপশন জেনারেটর কি AI ব্যবহার করে বা আমার বিষয় আপলোড করে?" },
+    answer: { en: "No. It fills three original local templates for the selected tone and Bangla/English output, then builds hashtags on your device. No topic is sent to an AI or external service, and no account is required.", bn: "না। নির্বাচিত ধরন ও বাংলা/ইংরেজি আউটপুটের জন্য এটি আপনার ডিভাইসে তিনটি মৌলিক স্থানীয় টেমপ্লেট পূরণ করে এবং হ্যাশট্যাগ তৈরি করে। কোনো বিষয় AI বা বাহ্যিক সার্ভিসে পাঠানো হয় না এবং অ্যাকাউন্টের প্রয়োজন নেই।" },
+  },
 ] as const satisfies readonly FaqEntry[];

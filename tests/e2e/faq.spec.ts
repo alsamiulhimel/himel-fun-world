@@ -7,7 +7,7 @@ test("opens, closes and translates current-product FAQ answers", async ({ page }
   await page.locator('.tool-link-card[href="/tools/faq"]').click();
   await expect(page).toHaveURL(/\/tools\/faq$/);
   await expect(page.getByRole("heading", { name: "সচরাচর জিজ্ঞাসিত প্রশ্ন", exact: true })).toBeVisible();
-  await expect(page.locator(".faq-item")).toHaveCount(14);
+  await expect(page.locator(".faq-item")).toHaveCount(15);
   await expect(page.locator(".faq-item[open]")).toHaveCount(0);
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", "http://127.0.0.1:3000/tools/faq");
 
@@ -21,6 +21,7 @@ test("opens, closes and translates current-product FAQ answers", async ({ page }
   const twelfth = page.locator(".faq-item").nth(11);
   const thirteenth = page.locator(".faq-item").nth(12);
   const fourteenth = page.locator(".faq-item").nth(13);
+  const fifteenth = page.locator(".faq-item").nth(14);
   await expect(first.locator("summary")).toContainText("টুলগুলো ব্যবহার করতে কি অ্যাকাউন্ট লাগবে?");
   await first.locator("summary").click();
   await expect(first).toHaveJSProperty("open", true);
@@ -94,6 +95,14 @@ test("opens, closes and translates current-product FAQ answers", async ({ page }
   await expect(fourteenth.locator(".faq-answer")).toContainText("PNG ডাউনলোড");
   await fourteenth.locator("summary").click();
   await expect(fourteenth).toHaveJSProperty("open", false);
+  await expect(fifteenth.locator("summary")).toContainText("ক্যাপশন জেনারেটর কি AI ব্যবহার করে বা আমার বিষয় আপলোড করে?");
+  await fifteenth.locator("summary").click();
+  await expect(fifteenth).toHaveJSProperty("open", true);
+  await expect(fifteenth.locator(".faq-answer")).toContainText("তিনটি মৌলিক স্থানীয় টেমপ্লেট");
+  await expect(fifteenth.locator(".faq-answer")).toContainText("কোনো বিষয় AI বা বাহ্যিক সার্ভিসে পাঠানো হয় না");
+  await expect(fifteenth.locator(".faq-answer")).toContainText("হ্যাশট্যাগ তৈরি করে");
+  await fifteenth.locator("summary").click();
+  await expect(fifteenth).toHaveJSProperty("open", false);
 
   await page.getByRole("button", { name: "English", exact: true }).click();
   await expect(page.getByRole("heading", { name: "Frequently asked questions", exact: true })).toBeVisible();
@@ -142,6 +151,11 @@ test("opens, closes and translates current-product FAQ answers", async ({ page }
   await expect(fourteenth.locator(".faq-answer")).toContainText("generated locally in your browser with the qrcode library");
   await expect(fourteenth.locator(".faq-answer")).toContainText("your text is not uploaded");
   await expect(fourteenth.locator(".faq-answer")).toContainText("PNG download options also run locally");
+  await expect(fifteenth.locator("summary")).toContainText("Does the caption generator use AI or upload my topic?");
+  await fifteenth.locator("summary").click();
+  await expect(fifteenth.locator(".faq-answer")).toContainText("three original local templates");
+  await expect(fifteenth.locator(".faq-answer")).toContainText("No topic is sent to an AI or external service");
+  await expect(fifteenth.locator(".faq-answer")).toContainText("builds hashtags on your device");
   await expect(page.locator(".faq-note")).toContainText("not a privacy policy or terms of service");
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
 });
