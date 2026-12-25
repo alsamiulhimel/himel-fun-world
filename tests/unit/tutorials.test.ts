@@ -3,7 +3,7 @@ import { tutorials } from "@/lib/tutorials";
 
 describe("original tutorials", () => {
   it("contains one complete five-minute bilingual editor tutorial", () => {
-    expect(tutorials).toHaveLength(15);
+    expect(tutorials).toHaveLength(16);
     const tutorial = tutorials[0];
     expect(tutorial.id).toBe("first-funny-poster");
     expect(tutorial.href).toBe("/editor/funny-face");
@@ -230,6 +230,24 @@ describe("original tutorials", () => {
     expect(tutorial.steps[1].body.en).toContain("regenerate the design before exporting");
     expect(tutorial.steps[2].body.en).toContain("1080×1350 pixels");
     expect(tutorial.steps[2].body.en).toContain("without an image upload");
+  });
+
+  it("contains a three-step bilingual local color-palette tutorial", () => {
+    const tutorial = tutorials[15];
+    expect(tutorial.id).toBe("local-color-palette");
+    expect(tutorial.href).toBe("/tools/color-palette");
+    expect(tutorial.minutes).toBe(2);
+    expect(tutorial.steps).toHaveLength(3);
+    const localizedValues = [tutorial.title, tutorial.description, ...tutorial.steps.flatMap((step) => [step.title, step.body])];
+    for (const value of localizedValues) {
+      expect(value.en.trim()).toBeTruthy();
+      expect(value.bn.trim()).toBeTruthy();
+    }
+    expect(tutorial.steps[0].body.en).toContain("three- or six-digit HEX");
+    expect(tutorial.steps[0].body.en).toContain("analogous, complementary, triadic or monochromatic");
+    expect(tutorial.steps[1].body.en).toContain("five colors locally");
+    expect(tutorial.steps[1].body.en).toContain("Invalid HEX");
+    expect(tutorial.steps[2].body.en).toContain("browser's clipboard");
   });
 
   it("uses unique IDs and steps with local action URLs and no external content", () => {

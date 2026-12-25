@@ -335,4 +335,25 @@ export const tutorials = [
       },
     ],
   },
+  {
+    id: "local-color-palette",
+    href: "/tools/color-palette",
+    title: { en: "Generate a five-color palette", bn: "পাঁচ রঙের প্যালেট তৈরি করুন" },
+    description: { en: "A two-minute guide to HEX input, four harmonies, five local swatches and click-to-copy colors.", bn: "HEX ইনপুট, চার ধরনের হারমনি, পাঁচটি স্থানীয় রঙের সোয়াচ ও ক্লিক করে রঙ কপির দুই মিনিটের গাইড।" },
+    minutes: 2,
+    steps: [
+      {
+        title: { en: "Choose a base color and harmony", bn: "বেস রঙ ও হারমনি বেছে নিন" },
+        body: { en: "Choose Start creating below. Enter a valid three- or six-digit HEX color, with or without #, or use the color picker. Then choose analogous, complementary, triadic or monochromatic harmony.", bn: "নিচের ‘তৈরি শুরু করুন’ বাটনে ক্লিক করুন। # সহ বা ছাড়া সঠিক তিন বা ছয় অঙ্কের HEX রঙ দিন অথবা কালার পিকার ব্যবহার করুন। তারপর অ্যানালগাস, কমপ্লিমেন্টারি, ট্রায়াডিক বা মনোক্রোমেটিক হারমনি বেছে নিন।" },
+      },
+      {
+        title: { en: "Generate five swatches", bn: "পাঁচটি সোয়াচ তৈরি করুন" },
+        body: { en: "Choose Generate palette to create five colors locally. Invalid HEX shows an error and keeps the previous palette; no account or upload is needed.", bn: "স্থানীয়ভাবে পাঁচটি রঙ তৈরি করতে প্যালেট তৈরি করুন বেছে নিন। ভুল HEX থাকলে ত্রুটি দেখা যাবে এবং আগের প্যালেটটি থাকবে; অ্যাকাউন্ট বা আপলোডের প্রয়োজন নেই।" },
+      },
+      {
+        title: { en: "Copy a color", bn: "একটি রঙ কপি করুন" },
+        body: { en: "Select any swatch to copy its HEX value with your browser's clipboard. If clipboard access is unavailable, the tool shows an error.", bn: "ব্রাউজারের ক্লিপবোর্ড দিয়ে HEX মান কপি করতে যেকোনো সোয়াচ নির্বাচন করুন। ক্লিপবোর্ড ব্যবহার করা না গেলে টুলটি ত্রুটি দেখাবে।" },
+      },
+    ],
+  },
 ] as const satisfies readonly Tutorial[];
