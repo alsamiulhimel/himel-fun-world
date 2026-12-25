@@ -39,4 +39,9 @@ export const faqEntries = [
     question: { en: "Are quiz and tic-tac-toe scores saved to my account?", bn: "কুইজ ও টিক-ট্যাক-টো স্কোর কি আমার অ্যাকাউন্টে সংরক্ষিত হয়?" },
     answer: { en: "No. Quiz progress and tic-tac-toe round scores last only for the current page visit and reset on reload. Achievement counters are stored separately in this browser's localStorage; they do not sync to an account or a shared leaderboard.", bn: "না। কুইজের অগ্রগতি ও টিক-ট্যাক-টো রাউন্ডের স্কোর শুধু বর্তমান পেজ ভিজিটে থাকে এবং রিলোড করলে রিসেট হয়। অ্যাচিভমেন্ট কাউন্টার আলাদাভাবে এই ব্রাউজারের localStorage-এ সংরক্ষিত হয়; এগুলো অ্যাকাউন্ট বা শেয়ার্ড লিডারবোর্ডে সিঙ্ক হয় না।" },
   },
+  {
+    id: "image-compression",
+    question: { en: "How does the image compressor handle my file?", bn: "ইমেজ কমপ্রেসর আমার ফাইলটি কীভাবে প্রক্রিয়া করে?" },
+    answer: { en: "PNG, JPEG and WebP files up to 10 MB are converted locally in your browser; choosing a file does not upload it. Output can be PNG, JPEG or WebP, with a 16–4096 pixel maximum dimension that never enlarges the image. Quality from 10–100% applies to JPEG/WebP, PNG ignores quality, and JPEG uses a white background for transparency. A smaller output size is not guaranteed.", bn: "PNG, JPEG ও WebP ফাইল—সর্বোচ্চ ১০ MB—আপনার ব্রাউজারেই স্থানীয়ভাবে রূপান্তরিত হয়; ফাইল বাছাই করলেই তা আপলোড হয় না। আউটপুট PNG, JPEG বা WebP হতে পারে এবং সর্বোচ্চ ডাইমেনশন ১৬–৪০৯৬ পিক্সেল; ছবিটি বড় করা হয় না। ১০–১০০% কোয়ালিটি JPEG/WebP-তে প্রযোজ্য, PNG-তে নয়, এবং স্বচ্ছতার জন্য JPEG-এ সাদা ব্যাকগ্রাউন্ড ব্যবহৃত হয়। আউটপুটের আকার ছোট হবে তার নিশ্চয়তা নেই।" },
+  },
 ] as const satisfies readonly FaqEntry[];

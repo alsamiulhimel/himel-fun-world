@@ -7,13 +7,14 @@ test("opens, closes and translates current-product FAQ answers", async ({ page }
   await page.locator('.tool-link-card[href="/tools/faq"]').click();
   await expect(page).toHaveURL(/\/tools\/faq$/);
   await expect(page.getByRole("heading", { name: "সচরাচর জিজ্ঞাসিত প্রশ্ন", exact: true })).toBeVisible();
-  await expect(page.locator(".faq-item")).toHaveCount(7);
+  await expect(page.locator(".faq-item")).toHaveCount(8);
   await expect(page.locator(".faq-item[open]")).toHaveCount(0);
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", "http://127.0.0.1:3000/tools/faq");
 
   const first = page.locator(".faq-item").first();
   const sixth = page.locator(".faq-item").nth(5);
   const seventh = page.locator(".faq-item").nth(6);
+  const eighth = page.locator(".faq-item").nth(7);
   await expect(first.locator("summary")).toContainText("টুলগুলো ব্যবহার করতে কি অ্যাকাউন্ট লাগবে?");
   await first.locator("summary").click();
   await expect(first).toHaveJSProperty("open", true);
@@ -35,6 +36,12 @@ test("opens, closes and translates current-product FAQ answers", async ({ page }
   await expect(seventh.locator(".faq-answer")).toContainText("শেয়ার্ড লিডারবোর্ডে সিঙ্ক হয় না");
   await seventh.locator("summary").click();
   await expect(seventh).toHaveJSProperty("open", false);
+  await expect(eighth.locator("summary")).toContainText("ইমেজ কমপ্রেসর আমার ফাইলটি কীভাবে প্রক্রিয়া করে?");
+  await eighth.locator("summary").click();
+  await expect(eighth.locator(".faq-answer")).toContainText("আপলোড হয় না");
+  await expect(eighth.locator(".faq-answer")).toContainText("নিশ্চয়তা নেই");
+  await eighth.locator("summary").click();
+  await expect(eighth).toHaveJSProperty("open", false);
 
   await page.getByRole("button", { name: "English", exact: true }).click();
   await expect(page.getByRole("heading", { name: "Frequently asked questions", exact: true })).toBeVisible();
@@ -49,6 +56,10 @@ test("opens, closes and translates current-product FAQ answers", async ({ page }
   await seventh.locator("summary").click();
   await expect(seventh.locator(".faq-answer")).toContainText("reset on reload");
   await expect(seventh.locator(".faq-answer")).toContainText("do not sync to an account or a shared leaderboard");
+  await expect(eighth.locator("summary")).toContainText("How does the image compressor handle my file?");
+  await eighth.locator("summary").click();
+  await expect(eighth.locator(".faq-answer")).toContainText("choosing a file does not upload it");
+  await expect(eighth.locator(".faq-answer")).toContainText("A smaller output size is not guaranteed");
   await expect(page.locator(".faq-note")).toContainText("not a privacy policy or terms of service");
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
 });
