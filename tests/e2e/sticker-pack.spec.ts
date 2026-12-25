@@ -39,6 +39,19 @@ test("downloads a real 512×512 RGBA sticker with transparent corners", async ({
   await expect(page.locator(".sticker-status[role='status']")).toHaveText("স্টিকার PNG ডাউনলোড হয়েছে");
 });
 
+test("animates only the LOL preview and respects reduced motion", async ({ page }) => {
+  await page.goto("/tools/sticker-pack");
+  const lolEmoji = page.locator('[data-sticker-id="lol"] .sticker-preview span');
+  const wowEmoji = page.locator('[data-sticker-id="wow"] .sticker-preview span');
+  await expect(lolEmoji).toHaveCSS("animation-name", "sticker-preview-bob");
+  await expect(lolEmoji).toHaveCSS("animation-duration", "1.6s");
+  await expect(wowEmoji).toHaveCSS("animation-name", "none");
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await expect(lolEmoji).toHaveCSS("animation-name", "none");
+  await page.getByRole("button", { name: "English", exact: true }).click();
+  await expect(page.locator(".sticker-page > .tool-note")).toContainText("animated GIF export is not included yet");
+});
+
 test("opens from the tools index and fits the bilingual grid on mobile", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/tools");
