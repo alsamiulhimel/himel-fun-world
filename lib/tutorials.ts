@@ -314,4 +314,25 @@ export const tutorials = [
       },
     ],
   },
+  {
+    id: "local-invitation-maker",
+    href: "/tools/invitation-maker",
+    title: { en: "Create a wedding or event invitation", bn: "বিয়ে বা অনুষ্ঠানের আমন্ত্রণপত্র তৈরি করুন" },
+    description: { en: "A three-minute guide to editable names and event details, the locked 1080×1350 preset and local PNG/JPG export.", bn: "সম্পাদনযোগ্য নাম ও অনুষ্ঠানের তথ্য, নির্দিষ্ট 1080×1350 প্রিসেট ও স্থানীয় PNG/JPG এক্সপোর্টের তিন মিনিটের গাইড।" },
+    minutes: 3,
+    steps: [
+      {
+        title: { en: "Edit names and event details", bn: "নাম ও অনুষ্ঠানের তথ্য বদলান" },
+        body: { en: "Choose Start creating below. Keep the locked Invitation card · 1080×1350 preset selected, then edit the names, date and venue line and pick an emoji and color theme.", bn: "নিচের ‘তৈরি শুরু করুন’ বাটনে ক্লিক করুন। নির্দিষ্ট Invitation card · 1080×1350 প্রিসেটটি নির্বাচিত রাখুন, তারপর নাম, তারিখ ও ভেন্যুর লাইন বদলে ইমোজি ও রঙের থিম বাছুন।" },
+      },
+      {
+        title: { en: "Review the invitation preview", bn: "আমন্ত্রণপত্রের প্রিভিউ দেখুন" },
+        body: { en: "Choose Create design to update the exact 1080×1350 portrait preview. If you edit again, regenerate the design before exporting.", bn: "ঠিক 1080×1350 পোর্ট্রেইট প্রিভিউ আপডেট করতে ডিজাইন তৈরি করুন চাপুন। আবার বদলালে এক্সপোর্টের আগে ডিজাইনটি পুনরায় তৈরি করুন।" },
+      },
+      {
+        title: { en: "Download the invitation", bn: "আমন্ত্রণপত্রটি ডাউনলোড করুন" },
+        body: { en: "Download the finished invitation as PNG or JPG. The export is 1080×1350 pixels and runs locally without an image upload.", bn: "সমাপ্ত আমন্ত্রণপত্রটি PNG বা JPG হিসেবে ডাউনলোড করুন। এক্সপোর্টটি 1080×1350 পিক্সেলের হবে এবং ছবি আপলোড ছাড়াই স্থানীয়ভাবে তৈরি হবে।" },
+      },
+    ],
+  },
 ] as const satisfies readonly Tutorial[];

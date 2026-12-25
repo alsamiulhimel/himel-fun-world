@@ -3,7 +3,7 @@ import { tutorials } from "@/lib/tutorials";
 
 describe("original tutorials", () => {
   it("contains one complete five-minute bilingual editor tutorial", () => {
-    expect(tutorials).toHaveLength(14);
+    expect(tutorials).toHaveLength(15);
     const tutorial = tutorials[0];
     expect(tutorial.id).toBe("first-funny-poster");
     expect(tutorial.href).toBe("/editor/funny-face");
@@ -211,6 +211,24 @@ describe("original tutorials", () => {
     expect(tutorial.steps[1].body.en).toContain("exact 1200×1600 portrait preview");
     expect(tutorial.steps[1].body.en).toContain("regenerate the design before exporting");
     expect(tutorial.steps[2].body.en).toContain("1200×1600 pixels");
+    expect(tutorial.steps[2].body.en).toContain("without an image upload");
+  });
+
+  it("contains a three-step bilingual local invitation-maker tutorial", () => {
+    const tutorial = tutorials[14];
+    expect(tutorial.id).toBe("local-invitation-maker");
+    expect(tutorial.href).toBe("/tools/invitation-maker");
+    expect(tutorial.minutes).toBe(3);
+    expect(tutorial.steps).toHaveLength(3);
+    const localizedValues = [tutorial.title, tutorial.description, ...tutorial.steps.flatMap((step) => [step.title, step.body])];
+    for (const value of localizedValues) {
+      expect(value.en.trim()).toBeTruthy();
+      expect(value.bn.trim()).toBeTruthy();
+    }
+    expect(tutorial.steps[0].body.en).toContain("locked Invitation card · 1080×1350 preset");
+    expect(tutorial.steps[1].body.en).toContain("exact 1080×1350 portrait preview");
+    expect(tutorial.steps[1].body.en).toContain("regenerate the design before exporting");
+    expect(tutorial.steps[2].body.en).toContain("1080×1350 pixels");
     expect(tutorial.steps[2].body.en).toContain("without an image upload");
   });
 
