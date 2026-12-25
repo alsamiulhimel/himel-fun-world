@@ -94,7 +94,7 @@ Status reflects the live `master` branch only; draft PRs are not counted. `Done`
 | 88 | Color palette tool | Done | HEX/HSL conversion, four harmonies, contrast and copy with tests |
 | 89 | Font pairing and Bangla fonts | Done | Four bilingual system-font pairings include heading, body and Bangla stacks, editable previews and copyable CSS; no unverified font files are bundled |
 | 90 | Stock photos and icons | Pending | No stock library; asset licenses must be verified |
-| 91 | GIF and sticker packs | Partial | Twelve original Unicode-emoji stickers with bilingual labels, reduced-motion-aware LOL, WOW, COOL, LOVE, THINK, SLEEPY and PARTY bounce previews, verified transparent 512×512 PNG downloads and looping four-frame 256×256 transparent LOL, WOW, COOL, LOVE, THINK, SLEEPY and PARTY GIFs; the other five animated GIF exports remain pending |
+| 91 | GIF and sticker packs | Partial | Twelve original Unicode-emoji stickers with bilingual labels, reduced-motion-aware LOL, WOW, COOL, LOVE, THINK, SLEEPY, PARTY and WIN bounce previews, verified transparent 512×512 PNG downloads and looping four-frame 256×256 transparent LOL, WOW, COOL, LOVE, THINK, SLEEPY, PARTY and WIN GIFs; the other four animated GIF exports remain pending |
 | 92 | Audio editor | Pending | No audio editor |
 | 93 | Video compression and Bangla subtitles | Pending | No video/subtitle tool |
 | 94 | Live-stream overlays | Partial | Dedicated 1920×1080 workflow with checkerboard preview, verified transparent RGBA PNG, preview-only safe-zone guides and an optional reduced-motion-aware brightness-pulse preview proven byte-identical in PNG export; animated export remains pending |
