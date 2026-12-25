@@ -545,4 +545,25 @@ export const tutorials = [
       },
     ],
   },
+  {
+    id: "local-caption-generator",
+    href: "/tools/caption-generator",
+    title: { en: "Generate captions and hashtags in Bangla or English", bn: "বাংলা বা ইংরেজিতে ক্যাপশন ও হ্যাশট্যাগ তৈরি করুন" },
+    description: { en: "A two-minute guide to three local caption templates, selectable Bangla/English output and platform-specific hashtags.", bn: "তিনটি স্থানীয় ক্যাপশন টেমপ্লেট, বাংলা/ইংরেজি আউটপুট ও প্ল্যাটফর্মভিত্তিক হ্যাশট্যাগের দুই মিনিটের গাইড।" },
+    minutes: 2,
+    steps: [
+      {
+        title: { en: "Choose the topic, tone and platform", bn: "বিষয়, ধরন ও প্ল্যাটফর্ম বাছুন" },
+        body: { en: "Choose Start creating below. Enter a 2–80 character topic, then select Funny, Inspirational or Promotional, Facebook, Instagram or YouTube, and Bangla or English caption output. Editing any option clears the previous result.", bn: "নিচের ‘তৈরি শুরু করুন’ বাটনে ক্লিক করুন। ২–৮০ অক্ষরের বিষয় লিখুন, তারপর মজার, অনুপ্রেরণামূলক বা প্রচারমূলক ধরন, Facebook, Instagram বা YouTube প্ল্যাটফর্ম এবং বাংলা বা ইংরেজি ক্যাপশনের ভাষা বাছুন। কোনো অপশন বদলালে আগের ফলাফল মুছে যায়।" },
+      },
+      {
+        title: { en: "Generate three captions and hashtags", bn: "তিনটি ক্যাপশন ও হ্যাশট্যাগ তৈরি করুন" },
+        body: { en: "Choose Generate captions. The tool returns three original templates in the selected language, plus a topic hashtag, HimelFunWorld and three platform-specific tags. It runs locally and sends no text to an AI or external service.", bn: "ক্যাপশন তৈরি করুন বেছে নিন। টুলটি নির্বাচিত ভাষায় তিনটি মৌলিক টেমপ্লেট, বিষয়ভিত্তিক একটি হ্যাশট্যাগ, HimelFunWorld ও তিনটি প্ল্যাটফর্মভিত্তিক ট্যাগ দেখাবে। এটি স্থানীয়ভাবে কাজ করে এবং কোনো লেখা AI বা বাহ্যিক সার্ভিসে পাঠায় না।" },
+      },
+      {
+        title: { en: "Copy and review each result", bn: "প্রতিটি ফলাফল কপি ও পর্যালোচনা করুন" },
+        body: { en: "Review the character counts and wording, then use Copy caption under any option or Copy hashtags for the full tag list. If clipboard access fails, select and copy the text manually. No account or upload is required.", bn: "অক্ষরের সংখ্যা ও ভাষা পর্যালোচনা করুন, তারপর যেকোনো অপশনের নিচে ক্যাপশন কপি করুন বা সম্পূর্ণ ট্যাগতালিকার জন্য হ্যাশট্যাগ কপি করুন বেছে নিন। ক্লিপবোর্ড অ্যাক্সেস ব্যর্থ হলে লেখাটি নির্বাচন করে নিজে কপি করুন। অ্যাকাউন্ট বা আপলোডের প্রয়োজন নেই।" },
+      },
+    ],
+  },
 ] as const satisfies readonly Tutorial[];

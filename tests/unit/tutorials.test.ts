@@ -3,7 +3,7 @@ import { tutorials } from "@/lib/tutorials";
 
 describe("original tutorials", () => {
   it("contains one complete five-minute bilingual editor tutorial", () => {
-    expect(tutorials).toHaveLength(25);
+    expect(tutorials).toHaveLength(26);
     const tutorial = tutorials[0];
     expect(tutorial.id).toBe("first-funny-poster");
     expect(tutorial.href).toBe("/editor/funny-face");
@@ -451,6 +451,27 @@ describe("original tutorials", () => {
     expect(tutorial.steps[2].body.en).toContain("256×256, four-frame looping GIFs");
     expect(tutorial.steps[2].body.en).toContain("Reduced motion disables only the preview bounce");
     expect(tutorial.steps[2].body.en).not.toContain("other animated GIF exports are not included yet");
+  });
+
+  it("contains a three-step bilingual local caption-generator tutorial", () => {
+    const tutorial = tutorials[25];
+    expect(tutorial.id).toBe("local-caption-generator");
+    expect(tutorial.href).toBe("/tools/caption-generator");
+    expect(tutorial.minutes).toBe(2);
+    expect(tutorial.steps).toHaveLength(3);
+    const localizedValues = [tutorial.title, tutorial.description, ...tutorial.steps.flatMap((step) => [step.title, step.body])];
+    for (const value of localizedValues) {
+      expect(value.en.trim()).toBeTruthy();
+      expect(value.bn.trim()).toBeTruthy();
+    }
+    expect(tutorial.steps[0].body.en).toContain("2–80 character topic");
+    expect(tutorial.steps[0].body.en).toContain("Editing any option clears the previous result");
+    expect(tutorial.steps[1].body.en).toContain("three original templates");
+    expect(tutorial.steps[1].body.en).toContain("three platform-specific tags");
+    expect(tutorial.steps[1].body.en).toContain("sends no text to an AI or external service");
+    expect(tutorial.steps[2].body.en).toContain("Copy hashtags");
+    expect(tutorial.steps[2].body.en).toContain("If clipboard access fails");
+    expect(tutorial.steps[2].body.en).toContain("No account or upload is required");
   });
 
   it("uses unique IDs and steps with local action URLs and no external content", () => {
