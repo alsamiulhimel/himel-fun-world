@@ -4,17 +4,26 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { collectCssBytes, evaluatePerformanceBudget, PERFORMANCE_BUDGET } from "../../scripts/check-performance-budget.mjs";
 
-const stats = (bytes = 560_629, toolsBytes = 572_845) => [
+const stats = (bytes = 560_629, toolsBytes = 572_845, qrMakerBytes = 580_000) => [
   { route: "/", firstLoadUncompressedJsBytes: bytes },
   { route: "/tools", firstLoadUncompressedJsBytes: toolsBytes },
+  { route: "/tools/qr-maker", firstLoadUncompressedJsBytes: qrMakerBytes },
 ];
 
 describe("performance budget", () => {
-  it("accepts measurements exactly at all three limits", () => {
-    const result = evaluatePerformanceBudget(stats(PERFORMANCE_BUDGET.homeInitialJsBytes, PERFORMANCE_BUDGET.toolsInitialJsBytes), PERFORMANCE_BUDGET.totalCssBytes);
+  it("accepts measurements exactly at all four limits", () => {
+    const result = evaluatePerformanceBudget(
+      stats(
+        PERFORMANCE_BUDGET.homeInitialJsBytes,
+        PERFORMANCE_BUDGET.toolsInitialJsBytes,
+        PERFORMANCE_BUDGET.qrMakerInitialJsBytes,
+      ),
+      PERFORMANCE_BUDGET.totalCssBytes,
+    );
     expect(result.failures).toEqual([]);
     expect(result.homeInitialJsBytes).toBe(PERFORMANCE_BUDGET.homeInitialJsBytes);
     expect(result.toolsInitialJsBytes).toBe(PERFORMANCE_BUDGET.toolsInitialJsBytes);
+    expect(result.qrMakerInitialJsBytes).toBe(PERFORMANCE_BUDGET.qrMakerInitialJsBytes);
     expect(result.totalCssBytes).toBe(PERFORMANCE_BUDGET.totalCssBytes);
   });
 
@@ -30,6 +39,12 @@ describe("performance budget", () => {
     expect(result.failures[0]).toContain("Tools index initial JavaScript");
   });
 
+  it("reports excessive QR maker JavaScript", () => {
+    const result = evaluatePerformanceBudget(stats(1, 1, PERFORMANCE_BUDGET.qrMakerInitialJsBytes + 1), 1);
+    expect(result.failures).toHaveLength(1);
+    expect(result.failures[0]).toContain("QR maker initial JavaScript");
+  });
+
   it("reports excessive CSS", () => {
     const result = evaluatePerformanceBudget(stats(1), PERFORMANCE_BUDGET.totalCssBytes + 1);
     expect(result.failures).toHaveLength(1);
@@ -37,10 +52,18 @@ describe("performance budget", () => {
   });
 
   it("reports all failures together", () => {
-    const result = evaluatePerformanceBudget(stats(PERFORMANCE_BUDGET.homeInitialJsBytes + 1, PERFORMANCE_BUDGET.toolsInitialJsBytes + 1), PERFORMANCE_BUDGET.totalCssBytes + 1);
-    expect(result.failures).toHaveLength(3);
+    const result = evaluatePerformanceBudget(
+      stats(
+        PERFORMANCE_BUDGET.homeInitialJsBytes + 1,
+        PERFORMANCE_BUDGET.toolsInitialJsBytes + 1,
+        PERFORMANCE_BUDGET.qrMakerInitialJsBytes + 1,
+      ),
+      PERFORMANCE_BUDGET.totalCssBytes + 1,
+    );
+    expect(result.failures).toHaveLength(4);
     expect(result.failures.join("\n")).toContain("Home initial JavaScript");
     expect(result.failures.join("\n")).toContain("Tools index initial JavaScript");
+    expect(result.failures.join("\n")).toContain("QR maker initial JavaScript");
     expect(result.failures.join("\n")).toContain("Total CSS");
   });
 
@@ -49,6 +72,8 @@ describe("performance budget", () => {
     expect(() => evaluatePerformanceBudget(stats(Number.NaN), 0)).toThrow("Home route first-load JavaScript statistics are missing or invalid");
     expect(() => evaluatePerformanceBudget([{ route: "/", firstLoadUncompressedJsBytes: 1 }], 0)).toThrow("Tools index route first-load JavaScript statistics are missing or invalid");
     expect(() => evaluatePerformanceBudget(stats(1, Number.NaN), 0)).toThrow("Tools index route first-load JavaScript statistics are missing or invalid");
+    expect(() => evaluatePerformanceBudget(stats(1, 1).slice(0, 2), 0)).toThrow("QR maker route first-load JavaScript statistics are missing or invalid");
+    expect(() => evaluatePerformanceBudget(stats(1, 1, Number.NaN), 0)).toThrow("QR maker route first-load JavaScript statistics are missing or invalid");
   });
 
   it("rejects invalid CSS measurements", () => {
