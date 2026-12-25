@@ -19,9 +19,9 @@ describe("frequently asked questions", () => {
 
   it("describes current print and export formats", () => {
     const entry = faqEntries.find((item) => item.id === "export-formats");
-    expect(entry?.answer.en).toContain("Certificate, CV, invoice, infographic, book-cover, YouTube-thumbnail, invitation-card, T-shirt design and Eid-card tools");
+    expect(entry?.answer.en).toContain("Certificate, CV, invoice, infographic, book-cover, YouTube-thumbnail, invitation-card, T-shirt design, Eid-card and Ramadan-card tools");
     expect(entry?.answer.en).toContain("Print / Save PDF");
-    expect(entry?.answer.bn).toContain("টি-শার্ট ডিজাইন ও ঈদের কার্ড");
+    expect(entry?.answer.bn).toContain("ঈদের কার্ড ও রমজানের কার্ড");
   });
 
   it("keeps server-processing and offline limitations explicit", () => {

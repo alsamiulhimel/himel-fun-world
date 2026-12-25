@@ -3,7 +3,7 @@ import { SocialCardMaker } from "@/components/social-card-maker";
 
 export const metadata: Metadata = {
   title: "Ramadan card maker · Himel Fun World",
-  description: "Create a custom 1080×1350 Ramadan greeting card and download it as PNG or JPG.",
+  description: "Create a custom 1080×1350 Ramadan greeting card with PNG, JPG or native Print / Save PDF export.",
   alternates: { canonical: "/tools/ramadan-card" },
 };
 

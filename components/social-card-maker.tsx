@@ -290,7 +290,7 @@ export function SocialCardMaker({ initialPreset, variant = "profile" }: SocialCa
   }
 
   return (
-    <main className={`simple-page tool-page meme-page social-card-page ${variant === "certificate" ? "certificate-page" : variant === "cv" ? "cv-page" : variant === "infographic" ? "infographic-page" : variant === "book" ? "book-page" : variant === "thumbnail" ? "thumbnail-page" : variant === "invitation" ? "invitation-page" : variant === "tshirt" ? "tshirt-page" : variant === "eid" ? "eid-page" : ""}`}>
+    <main className={`simple-page tool-page meme-page social-card-page ${variant === "certificate" ? "certificate-page" : variant === "cv" ? "cv-page" : variant === "infographic" ? "infographic-page" : variant === "book" ? "book-page" : variant === "thumbnail" ? "thumbnail-page" : variant === "invitation" ? "invitation-page" : variant === "tshirt" ? "tshirt-page" : variant === "eid" ? "eid-page" : variant === "ramadan" ? "ramadan-page" : ""}`}>
       <div className="page-heading"><div><span className="eyebrow">{t("freeTools")}</span><h1>{t(headingKey)}</h1><p>{t(descriptionKey)}</p></div></div>
       <div className="meme-builder">
         <section className="tool-card meme-controls">
@@ -409,6 +409,7 @@ export function SocialCardMaker({ initialPreset, variant = "profile" }: SocialCa
             {variant === "invitation" && <button className="button button-secondary" type="button" disabled={dirty || pending} onClick={() => window.print()}>{t("printInvitation")}</button>}
             {variant === "tshirt" && <button className="button button-secondary" type="button" disabled={dirty || pending} onClick={() => window.print()}>{t("printTshirt")}</button>}
             {variant === "eid" && <button className="button button-secondary" type="button" disabled={dirty || pending} onClick={() => window.print()}>{t("printEid")}</button>}
+            {variant === "ramadan" && <button className="button button-secondary" type="button" disabled={dirty || pending} onClick={() => window.print()}>{t("printRamadan")}</button>}
           </div>
         </section>
       </div>

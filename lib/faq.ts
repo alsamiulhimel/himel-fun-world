@@ -17,7 +17,7 @@ export const faqEntries = [
   {
     id: "export-formats",
     question: { en: "Which export formats are available?", bn: "কোন কোন এক্সপোর্ট ফরম্যাট রয়েছে?" },
-    answer: { en: "Poster tools offer PNG and JPG. Certificate, CV, invoice, infographic, book-cover, YouTube-thumbnail, invitation-card, T-shirt design and Eid-card tools also support Print / Save PDF. Slide decks export as JSON, and brand kits export as CSS or JSON.", bn: "পোস্টার টুলে PNG ও JPG রয়েছে। সার্টিফিকেট, সিভি, ইনভয়েস, ইনফোগ্রাফিক, বইয়ের প্রচ্ছদ, ইউটিউব থাম্বনেইল, আমন্ত্রণপত্র, টি-শার্ট ডিজাইন ও ঈদের কার্ড টুলে Print / Save PDF-ও রয়েছে। স্লাইড ডেক JSON এবং ব্র্যান্ড কিট CSS বা JSON হিসেবে এক্সপোর্ট হয়।" },
+    answer: { en: "Poster tools offer PNG and JPG. Certificate, CV, invoice, infographic, book-cover, YouTube-thumbnail, invitation-card, T-shirt design, Eid-card and Ramadan-card tools also support Print / Save PDF. Slide decks export as JSON, and brand kits export as CSS or JSON.", bn: "পোস্টার টুলে PNG ও JPG রয়েছে। সার্টিফিকেট, সিভি, ইনভয়েস, ইনফোগ্রাফিক, বইয়ের প্রচ্ছদ, ইউটিউব থাম্বনেইল, আমন্ত্রণপত্র, টি-শার্ট ডিজাইন, ঈদের কার্ড ও রমজানের কার্ড টুলে Print / Save PDF-ও রয়েছে। স্লাইড ডেক JSON এবং ব্র্যান্ড কিট CSS বা JSON হিসেবে এক্সপোর্ট হয়।" },
   },
   {
     id: "offline-use",
