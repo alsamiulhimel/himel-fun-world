@@ -3,7 +3,7 @@ import { tutorials } from "@/lib/tutorials";
 
 describe("original tutorials", () => {
   it("contains one complete five-minute bilingual editor tutorial", () => {
-    expect(tutorials).toHaveLength(18);
+    expect(tutorials).toHaveLength(19);
     const tutorial = tutorials[0];
     expect(tutorial.id).toBe("first-funny-poster");
     expect(tutorial.href).toBe("/editor/funny-face");
@@ -286,6 +286,25 @@ describe("original tutorials", () => {
     expect(tutorial.steps[2].body.en).toContain("positive numbers");
     expect(tutorial.steps[2].body.en).toContain("not medical advice");
     expect(tutorial.steps[2].body.en).toContain("run locally without an account");
+  });
+
+  it("contains a three-step bilingual local password-generator tutorial", () => {
+    const tutorial = tutorials[18];
+    expect(tutorial.id).toBe("local-password-generator");
+    expect(tutorial.href).toBe("/tools/password-generator");
+    expect(tutorial.minutes).toBe(2);
+    expect(tutorial.steps).toHaveLength(3);
+    const localizedValues = [tutorial.title, tutorial.description, ...tutorial.steps.flatMap((step) => [step.title, step.body])];
+    for (const value of localizedValues) {
+      expect(value.en.trim()).toBeTruthy();
+      expect(value.bn.trim()).toBeTruthy();
+    }
+    expect(tutorial.steps[0].body.en).toContain("from 8 to 64");
+    expect(tutorial.steps[0].body.en).toContain("at least one");
+    expect(tutorial.steps[1].body.en).toContain("crypto.getRandomValues");
+    expect(tutorial.steps[1].body.en).toContain("nothing is saved or sent to a server");
+    expect(tutorial.steps[2].body.en).toContain("clears the output and shows an error");
+    expect(tutorial.steps[2].body.en).toContain("clipboard");
   });
 
   it("uses unique IDs and steps with local action URLs and no external content", () => {

@@ -398,4 +398,25 @@ export const tutorials = [
       },
     ],
   },
+  {
+    id: "local-password-generator",
+    href: "/tools/password-generator",
+    title: { en: "Generate a strong password locally", bn: "স্থানীয়ভাবে শক্ত পাসওয়ার্ড তৈরি করুন" },
+    description: { en: "A two-minute guide to length and character options, cryptographic local generation, validation and clipboard copying.", bn: "দৈর্ঘ্য ও অক্ষরের বিকল্প, ক্রিপ্টোগ্রাফিক স্থানীয় তৈরি, যাচাইকরণ ও ক্লিপবোর্ডে কপির দুই মিনিটের গাইড।" },
+    minutes: 2,
+    steps: [
+      {
+        title: { en: "Choose length and character sets", bn: "দৈর্ঘ্য ও অক্ষরের সেট বেছে নিন" },
+        body: { en: "Choose Start creating below. Enter a whole-number length from 8 to 64 and select at least one of uppercase letters, lowercase letters, numbers or symbols.", bn: "নিচের ‘তৈরি শুরু করুন’ বাটনে ক্লিক করুন। ৮ থেকে ৬৪-এর মধ্যে পূর্ণসংখ্যার দৈর্ঘ্য দিন এবং বড় হাতের অক্ষর, ছোট হাতের অক্ষর, সংখ্যা বা প্রতীকের মধ্যে অন্তত একটি সেট বাছুন।" },
+      },
+      {
+        title: { en: "Generate with local cryptography", bn: "স্থানীয় ক্রিপ্টোগ্রাফি দিয়ে তৈরি করুন" },
+        body: { en: "Choose Generate password. The generator uses crypto.getRandomValues in your browser; nothing is saved or sent to a server.", bn: "পাসওয়ার্ড তৈরি করুন বেছে নিন। জেনারেটরটি আপনার ব্রাউজারে crypto.getRandomValues ব্যবহার করে; কিছু সংরক্ষণ বা সার্ভারে পাঠানো হয় না।" },
+      },
+      {
+        title: { en: "Copy and review validation", bn: "কপি করুন ও যাচাইকরণ দেখুন" },
+        body: { en: "An invalid length or no selected character set clears the output and shows an error. For a valid result, use Copy to place it on your browser's clipboard; clipboard failures are shown as an error.", bn: "ভুল দৈর্ঘ্য বা কোনো অক্ষরের সেট বাছা না থাকলে আউটপুট মুছে যায় এবং ত্রুটি দেখা যায়। সঠিক ফলাফলের জন্য ব্রাউজারের ক্লিপবোর্ডে রাখতে কপি করুন ব্যবহার করুন; ক্লিপবোর্ড ব্যর্থ হলে ত্রুটি দেখা যাবে।" },
+      },
+    ],
+  },
 ] as const satisfies readonly Tutorial[];
