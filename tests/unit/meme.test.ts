@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { isPosterDesign } from "@/lib/design";
 import { createMemeDesign, MEME_COLORS, MEME_EMOJIS, validateMemeText } from "@/lib/meme";
+import { posterAnimationFrame } from "@/lib/export-poster";
 
 const valid = { topText: "When the Wi-Fi dies", bottomText: "Me: offline", emoji: "🙃", colorId: "classic" };
 
@@ -46,6 +47,19 @@ describe("meme design", () => {
     const long = createMemeDesign({ ...valid, topText: "x".repeat(80), bottomText: "y".repeat(80) });
     expect(long.elements.find((element) => element.id === "meme-top")?.fontSize).toBeLessThan(short.elements.find((element) => element.id === "meme-top")?.fontSize ?? 0);
     expect(long.elements.find((element) => element.id === "meme-bottom")?.fontSize).toBeLessThan(short.elements.find((element) => element.id === "meme-bottom")?.fontSize ?? 0);
+  });
+
+  it("animates only the emoji and supports a clean loop boundary", () => {
+    const design = createMemeDesign(valid);
+    const original = design.elements.find((element) => element.id === "meme-emoji")!;
+    const frame = posterAnimationFrame(design, "meme-emoji", 24);
+    const animated = frame.elements.find((element) => element.id === "meme-emoji")!;
+    expect(animated.y).toBe(original.y + 24);
+    expect(animated.rotation).toBe(original.rotation + 8);
+    expect(frame.elements.find((element) => element.id === "meme-top")).toEqual(design.elements.find((element) => element.id === "meme-top"));
+    expect(posterAnimationFrame(design, "meme-emoji", 0)).toEqual(design);
+    expect(() => posterAnimationFrame(design, "missing", 1)).toThrow("invalid_animation_element");
+    expect(() => posterAnimationFrame(design, "meme-emoji", Number.NaN)).toThrow("invalid_animation_offset");
   });
 
   it("rejects invalid options", () => {

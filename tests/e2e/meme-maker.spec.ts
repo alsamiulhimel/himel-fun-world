@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { test, expect } from "@playwright/test";
 
 test.beforeEach(async ({ page }) => {
@@ -28,6 +29,40 @@ test("downloads JPG from the generated preview", async ({ page }) => {
   const downloadPromise = page.waitForEvent("download");
   await page.getByRole("button", { name: "JPG ডাউনলোড", exact: true }).click();
   expect((await downloadPromise).suggestedFilename()).toBe("himel-meme.jpg");
+});
+
+test("downloads and plays a local silent WebM animation", async ({ page }) => {
+  await page.goto("/tools/meme-maker");
+  await page.getByRole("button", { name: "মিম তৈরি করুন", exact: true }).click();
+  const downloadPromise = page.waitForEvent("download");
+  await page.getByRole("button", { name: "অ্যানিমেটেড WebM ডাউনলোড", exact: true }).click();
+  const download = await downloadPromise;
+  expect(download.suggestedFilename()).toBe("himel-meme.webm");
+  const path = await download.path();
+  expect(path).not.toBeNull();
+  const webm = readFileSync(path!);
+  expect(webm.readUInt32BE(0)).toBe(0x1a45dfa3);
+  expect(webm.length).toBeGreaterThan(1000);
+  const playback = await page.evaluate(async (base64) => {
+    const video = document.createElement("video");
+    video.muted = true;
+    const metadata = new Promise<void>((resolve, reject) => {
+      video.addEventListener("loadedmetadata", () => resolve(), { once: true });
+      video.addEventListener("error", () => reject(new Error("video_decode_failed")), { once: true });
+    });
+    video.src = `data:video/webm;base64,${base64}`;
+    await metadata;
+    await video.play();
+    await new Promise((resolve) => setTimeout(resolve, 300));
+    const result = { width: video.videoWidth, height: video.videoHeight, currentTime: video.currentTime, paused: video.paused };
+    video.pause();
+    return result;
+  }, webm.toString("base64"));
+  expect(playback.width).toBe(1080);
+  expect(playback.height).toBe(1080);
+  expect(playback.currentTime).toBeGreaterThan(0);
+  expect(playback.paused).toBe(false);
+  await expect(page.locator(".meme-message[role='status']")).toHaveText("অ্যানিমেটেড WebM ডাউনলোড হয়েছে");
 });
 
 test("validates empty text and prevents stale exports after edits", async ({ page }) => {

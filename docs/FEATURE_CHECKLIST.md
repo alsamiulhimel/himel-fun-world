@@ -10,7 +10,7 @@ Status reflects the live `master` branch only; draft PRs are not counted. `Done`
 | 4 | Canva-style editor with background removal | Partial | Editor exists; background removal is pending |
 | 5 | Bangla caption and hashtag generator | Done | Three local captions per tone, independent Bangla/English output, Unicode hashtags, platform options and copy tests |
 | 6 | Daily auto poster and one-click Facebook posting | Pending | No scheduler or Facebook integration |
-| 7 | Meme maker | Done | Dedicated bilingual top/bottom text, emoji and color workflow with dirty-preview protection and PNG/JPG tests |
+| 7 | Meme maker | Done | Dedicated bilingual top/bottom text, emoji and color workflow with dirty-preview protection, PNG/JPG tests and a local short silent WebM export |
 | 8 | Profile and cover maker | Done | Exact Facebook/YouTube profile and cover presets with custom content, responsive previews and PNG/JPG tests |
 | 9 | Login and saved designs | Done | Credential sessions and owner-scoped project APIs |
 | 10 | Admin panel, offers, and coupons | Pending | No admin UI, offers, or coupons |
@@ -29,7 +29,7 @@ Status reflects the live `master` branch only; draft PRs are not counted. `Done`
 | 23 | PWA | Partial | Chromium-valid manifest, original icons, public-only offline worker, mocked install UX and controller-guarded update-ready refresh banner; real-device installation/update verification and advanced caching strategies remain pending |
 | 24 | Push notifications | Pending | No push infrastructure |
 | 25 | AI chat assistant | Pending | No chat assistant on master |
-| 26 | Video and animated posters | Pending | No video/animation export |
+| 26 | Video and animated posters | Partial | Meme maker exports a local 1.6-second silent 1080×1080 WebM with a looping emoji bounce and verified download/playback; timelines, other poster animations and additional video formats remain pending |
 | 27 | QR maker | Done | Local MIT-licensed QR generation with text, size, margin, error correction and PNG download tests |
 | 28 | SEO | Partial | Public-only sitemap, robots rules, safe WebApplication JSON-LD, shared APP_URL/Vercel production-origin fallback and tested self-referencing canonical links for all registered public static pages, all 31 public tool pages and all 18 template editors; URL-based language alternates remain pending |
 | 29 | Analytics | Pending | No analytics module |

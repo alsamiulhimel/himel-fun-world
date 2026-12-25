@@ -4,7 +4,7 @@ import { useState, type FormEvent } from "react";
 import { Poster } from "@/components/poster";
 import { useLanguage } from "@/components/language-provider";
 import { recordAchievementEvent } from "@/components/achievement-recorder";
-import { downloadBlob, renderPoster } from "@/lib/export-poster";
+import { downloadBlob, renderPoster, renderPosterAnimation } from "@/lib/export-poster";
 import { createMemeDesign, MEME_COLORS, MEME_EMOJIS, validateMemeText, type MemeColorId } from "@/lib/meme";
 import type { PosterDesign } from "@/lib/design";
 
@@ -46,15 +46,15 @@ export function MemeMaker() {
     }
   }
 
-  async function download(format: "png" | "jpg") {
+  async function download(format: "png" | "jpg" | "webm") {
     if (dirty) return;
     setPending(true);
     setError("");
     try {
-      const blob = await renderPoster(design, format);
+      const blob = format === "webm" ? await renderPosterAnimation(design, "meme-emoji") : await renderPoster(design, format);
       downloadBlob(blob, `himel-meme.${format}`);
-      recordAchievementEvent({ type: "meme-export" });
-      setMessage(t("memeDownloaded"));
+      if (format !== "webm") recordAchievementEvent({ type: "meme-export" });
+      setMessage(t(format === "webm" ? "memeVideoDownloaded" : "memeDownloaded"));
     } catch {
       setMessage("");
       setError(t("memeExportFailed"));
@@ -98,6 +98,7 @@ export function MemeMaker() {
           <div className="meme-downloads">
             <button className="button" type="button" disabled={dirty || pending} onClick={() => download("png")}>{t("downloadPng")}</button>
             <button className="button button-secondary" type="button" disabled={dirty || pending} onClick={() => download("jpg")}>{t("downloadJpg")}</button>
+            <button className="button button-secondary" type="button" disabled={dirty || pending} onClick={() => download("webm")}>{t("downloadWebm")}</button>
           </div>
         </section>
       </div>
