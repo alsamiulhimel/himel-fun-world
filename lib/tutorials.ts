@@ -524,4 +524,25 @@ export const tutorials = [
       },
     ],
   },
+  {
+    id: "local-sticker-pack",
+    href: "/tools/sticker-pack",
+    title: { en: "Download transparent stickers and a looping GIF", bn: "স্বচ্ছ স্টিকার ও লুপিং GIF ডাউনলোড করুন" },
+    description: { en: "A two-minute guide to 12 transparent PNG stickers and the LOL card’s reduced-motion-aware preview and four-frame GIF export.", bn: "১২টি স্বচ্ছ PNG স্টিকার এবং LOL কার্ডের মোশন-সচেতন প্রিভিউ ও চার ফ্রেমের GIF এক্সপোর্টের দুই মিনিটের গাইড।" },
+    minutes: 2,
+    steps: [
+      {
+        title: { en: "Choose a sticker and language", bn: "স্টিকার ও ভাষা বেছে নিন" },
+        body: { en: "Choose Start creating below. Review the 12 original emoji designs and switch between Bangla and English; the selected language is used for the sticker label. The LOL card also has a separate animated GIF button.", bn: "নিচের ‘তৈরি শুরু করুন’ বাটনে ক্লিক করুন। ১২টি মৌলিক ইমোজি ডিজাইন দেখুন এবং বাংলা ও ইংরেজির মধ্যে বদলান; নির্বাচিত ভাষাটি স্টিকারের লেবেলে ব্যবহৃত হবে। LOL কার্ডে আলাদা অ্যানিমেটেড GIF বাটনও রয়েছে।" },
+      },
+      {
+        title: { en: "Download a transparent PNG", bn: "স্বচ্ছ PNG ডাউনলোড করুন" },
+        body: { en: "Choose Download sticker under any design to save a 512×512 PNG with transparent corners. For example, LOL saves as himel-sticker-lol.png. Rendering is local and needs no account or image upload.", bn: "যেকোনো ডিজাইনের নিচে স্টিকার ডাউনলোড করুন বেছে 512×512 PNG সংরক্ষণ করুন, যার কোণগুলো স্বচ্ছ। যেমন, LOL ফাইলটি himel-sticker-lol.png নামে সংরক্ষিত হবে। রেন্ডারিং স্থানীয়ভাবে হয় এবং অ্যাকাউন্ট বা ছবি আপলোডের প্রয়োজন নেই।" },
+      },
+      {
+        title: { en: "Export the looping LOL GIF", bn: "লুপিং LOL GIF এক্সপোর্ট করুন" },
+        body: { en: "On the LOL card, choose Download animated GIF to save himel-sticker-lol.gif: a 256×256, four-frame looping GIF with transparent corners. Reduced motion disables only the preview bounce; other animated GIF exports are not included yet.", bn: "LOL কার্ডে অ্যানিমেটেড GIF ডাউনলোড করুন বেছে himel-sticker-lol.gif সংরক্ষণ করুন—কোণ স্বচ্ছ এমন 256×256, চার ফ্রেমের লুপিং GIF। মোশন কমানোর সেটিং শুধু প্রিভিউর লাফানো বন্ধ করে; অন্যান্য অ্যানিমেটেড GIF এক্সপোর্ট এখনো নেই।" },
+      },
+    ],
+  },
 ] as const satisfies readonly Tutorial[];

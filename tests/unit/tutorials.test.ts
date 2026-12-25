@@ -3,7 +3,7 @@ import { tutorials } from "@/lib/tutorials";
 
 describe("original tutorials", () => {
   it("contains one complete five-minute bilingual editor tutorial", () => {
-    expect(tutorials).toHaveLength(24);
+    expect(tutorials).toHaveLength(25);
     const tutorial = tutorials[0];
     expect(tutorial.id).toBe("first-funny-poster");
     expect(tutorial.href).toBe("/editor/funny-face");
@@ -417,6 +417,29 @@ describe("original tutorials", () => {
     expect(tutorial.steps[1].body.en).toContain("without uploading text or images");
     expect(tutorial.steps[2].body.en).toContain("himel-meme.webm");
     expect(tutorial.steps[2].body.en).toContain("no audio or timeline editor");
+  });
+
+  it("contains a three-step bilingual local sticker-pack tutorial", () => {
+    const tutorial = tutorials[24];
+    expect(tutorial.id).toBe("local-sticker-pack");
+    expect(tutorial.href).toBe("/tools/sticker-pack");
+    expect(tutorial.minutes).toBe(2);
+    expect(tutorial.steps).toHaveLength(3);
+    const localizedValues = [tutorial.title, tutorial.description, ...tutorial.steps.flatMap((step) => [step.title, step.body])];
+    for (const value of localizedValues) {
+      expect(value.en.trim()).toBeTruthy();
+      expect(value.bn.trim()).toBeTruthy();
+    }
+    expect(tutorial.steps[0].body.en).toContain("12 original emoji designs");
+    expect(tutorial.steps[0].body.en).toContain("selected language is used for the sticker label");
+    expect(tutorial.steps[0].body.en).toContain("separate animated GIF button");
+    expect(tutorial.steps[1].body.en).toContain("512×512 PNG with transparent corners");
+    expect(tutorial.steps[1].body.en).toContain("himel-sticker-lol.png");
+    expect(tutorial.steps[1].body.en).toContain("no account or image upload");
+    expect(tutorial.steps[2].body.en).toContain("himel-sticker-lol.gif");
+    expect(tutorial.steps[2].body.en).toContain("256×256, four-frame looping GIF");
+    expect(tutorial.steps[2].body.en).toContain("Reduced motion disables only the preview bounce");
+    expect(tutorial.steps[2].body.en).toContain("other animated GIF exports are not included yet");
   });
 
   it("uses unique IDs and steps with local action URLs and no external content", () => {
