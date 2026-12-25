@@ -49,4 +49,9 @@ export const faqEntries = [
     question: { en: "How does the currency converter use external rates?", bn: "মুদ্রা কনভার্টার কীভাবে বাহ্যিক রেট ব্যবহার করে?" },
     answer: { en: "For different currencies, your amount and currency codes go to this site's conversion API; the server then requests ExchangeRate-API using the source currency and caches provider responses for 24 hours. Identical currencies use a rate of 1 without a provider request. Only the requested conversion is returned, not the provider's raw rates map. Rates are for information only; verify the current rate before a real financial transaction.", bn: "ভিন্ন মুদ্রার ক্ষেত্রে আপনার পরিমাণ ও মুদ্রার কোড এই সাইটের কনভার্সন API-তে যায়; সার্ভার তখন উৎস মুদ্রা ব্যবহার করে ExchangeRate-API-কে অনুরোধ করে এবং প্রোভাইডারের সাড়া ২৪ ঘণ্টা ক্যাশ করে। একই মুদ্রার ক্ষেত্রে প্রোভাইডারকে অনুরোধ না করেই রেট ১ ব্যবহৃত হয়। প্রোভাইডারের কাঁচা রেটের তালিকা নয়, শুধু অনুরোধ করা রূপান্তরটি ফেরত দেওয়া হয়। রেট শুধু তথ্যের জন্য; বাস্তব আর্থিক লেনদেনের আগে বর্তমান রেট যাচাই করুন।" },
   },
+  {
+    id: "text-to-speech",
+    question: { en: "Does text to speech upload text or export an audio file?", bn: "টেক্সট টু স্পিচ কি লেখা আপলোড করে বা অডিও ফাইল এক্সপোর্ট করে?" },
+    answer: { en: "No. Audio is synthesized locally by your device and browser using installed voices; no text or audio is uploaded, and no audio file is exported. Voice availability and Bangla pronunciation vary by device, and unsupported browsers show an error.", bn: "না। আপনার ডিভাইস ও ব্রাউজার ইনস্টল করা কণ্ঠ ব্যবহার করে স্থানীয়ভাবে অডিও তৈরি করে; কোনো লেখা বা অডিও আপলোড হয় না এবং অডিও ফাইল এক্সপোর্ট হয় না। কণ্ঠের প্রাপ্যতা ও বাংলা উচ্চারণ ডিভাইসভেদে ভিন্ন হতে পারে এবং অসমর্থিত ব্রাউজারে ত্রুটি দেখা যায়।" },
+  },
 ] as const satisfies readonly FaqEntry[];

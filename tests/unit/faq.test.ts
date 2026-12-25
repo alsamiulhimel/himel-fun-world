@@ -2,8 +2,8 @@ import { describe, expect, it } from "vitest";
 import { faqEntries } from "@/lib/faq";
 
 describe("frequently asked questions", () => {
-  it("contains nine complete bilingual entries for the current product scope", () => {
-    expect(faqEntries.map((entry) => entry.id)).toEqual(["account-required", "local-processing", "export-formats", "offline-use", "browser-storage", "infographic-csv", "local-game-scores", "image-compression", "currency-rates"]);
+  it("contains ten complete bilingual entries for the current product scope", () => {
+    expect(faqEntries.map((entry) => entry.id)).toEqual(["account-required", "local-processing", "export-formats", "offline-use", "browser-storage", "infographic-csv", "local-game-scores", "image-compression", "currency-rates", "text-to-speech"]);
     for (const entry of faqEntries) {
       expect(entry.question.en.trim()).toBeTruthy();
       expect(entry.question.bn.trim()).toBeTruthy();
@@ -70,5 +70,18 @@ describe("frequently asked questions", () => {
     expect(entry?.answer.bn).toContain("২৪ ঘণ্টা");
     expect(entry?.answer.bn).toContain("কাঁচা রেটের তালিকা");
     expect(entry?.answer.bn).toContain("বর্তমান রেট যাচাই করুন");
+  });
+
+  it("explains local speech synthesis and export limits", () => {
+    const entry = faqEntries.find((item) => item.id === "text-to-speech");
+    expect(entry?.answer.en).toContain("synthesized locally by your device and browser");
+    expect(entry?.answer.en).toContain("no text or audio is uploaded");
+    expect(entry?.answer.en).toContain("no audio file is exported");
+    expect(entry?.answer.en).toContain("Voice availability and Bangla pronunciation vary by device");
+    expect(entry?.answer.en).toContain("unsupported browsers show an error");
+    expect(entry?.answer.bn).toContain("স্থানীয়ভাবে অডিও তৈরি করে");
+    expect(entry?.answer.bn).toContain("আপলোড হয় না");
+    expect(entry?.answer.bn).toContain("অডিও ফাইল এক্সপোর্ট হয় না");
+    expect(entry?.answer.bn).toContain("অসমর্থিত ব্রাউজারে ত্রুটি দেখা যায়");
   });
 });

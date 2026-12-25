@@ -7,7 +7,7 @@ test("opens, closes and translates current-product FAQ answers", async ({ page }
   await page.locator('.tool-link-card[href="/tools/faq"]').click();
   await expect(page).toHaveURL(/\/tools\/faq$/);
   await expect(page.getByRole("heading", { name: "সচরাচর জিজ্ঞাসিত প্রশ্ন", exact: true })).toBeVisible();
-  await expect(page.locator(".faq-item")).toHaveCount(9);
+  await expect(page.locator(".faq-item")).toHaveCount(10);
   await expect(page.locator(".faq-item[open]")).toHaveCount(0);
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", "http://127.0.0.1:3000/tools/faq");
 
@@ -16,6 +16,7 @@ test("opens, closes and translates current-product FAQ answers", async ({ page }
   const seventh = page.locator(".faq-item").nth(6);
   const eighth = page.locator(".faq-item").nth(7);
   const ninth = page.locator(".faq-item").nth(8);
+  const tenth = page.locator(".faq-item").nth(9);
   await expect(first.locator("summary")).toContainText("টুলগুলো ব্যবহার করতে কি অ্যাকাউন্ট লাগবে?");
   await first.locator("summary").click();
   await expect(first).toHaveJSProperty("open", true);
@@ -50,6 +51,13 @@ test("opens, closes and translates current-product FAQ answers", async ({ page }
   await expect(ninth.locator(".faq-answer")).toContainText("কাঁচা রেটের তালিকা");
   await ninth.locator("summary").click();
   await expect(ninth).toHaveJSProperty("open", false);
+  await expect(tenth.locator("summary")).toContainText("টেক্সট টু স্পিচ কি লেখা আপলোড করে বা অডিও ফাইল এক্সপোর্ট করে?");
+  await tenth.locator("summary").click();
+  await expect(tenth).toHaveJSProperty("open", true);
+  await expect(tenth.locator(".faq-answer")).toContainText("আপলোড হয় না");
+  await expect(tenth.locator(".faq-answer")).toContainText("অডিও ফাইল এক্সপোর্ট হয় না");
+  await tenth.locator("summary").click();
+  await expect(tenth).toHaveJSProperty("open", false);
 
   await page.getByRole("button", { name: "English", exact: true }).click();
   await expect(page.getByRole("heading", { name: "Frequently asked questions", exact: true })).toBeVisible();
@@ -73,6 +81,11 @@ test("opens, closes and translates current-product FAQ answers", async ({ page }
   await expect(ninth.locator(".faq-answer")).toContainText("using the source currency");
   await expect(ninth.locator(".faq-answer")).toContainText("24 hours");
   await expect(ninth.locator(".faq-answer")).toContainText("not the provider's raw rates map");
+  await expect(tenth.locator("summary")).toContainText("Does text to speech upload text or export an audio file?");
+  await tenth.locator("summary").click();
+  await expect(tenth.locator(".faq-answer")).toContainText("synthesized locally by your device and browser");
+  await expect(tenth.locator(".faq-answer")).toContainText("no audio file is exported");
+  await expect(tenth.locator(".faq-answer")).toContainText("unsupported browsers show an error");
   await expect(page.locator(".faq-note")).toContainText("not a privacy policy or terms of service");
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
 });
