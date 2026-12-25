@@ -209,4 +209,25 @@ export const tutorials = [
       },
     ],
   },
+  {
+    id: "local-certificate-maker",
+    href: "/tools/certificate-maker",
+    title: { en: "Design a printable achievement certificate", bn: "প্রিন্টযোগ্য অর্জনের সার্টিফিকেট ডিজাইন করুন" },
+    description: { en: "A three-minute guide to editable certificate content, exact-size image export and A4-landscape printing.", bn: "সম্পাদনযোগ্য সার্টিফিকেটের লেখা, সঠিক মাপের ছবি এক্সপোর্ট ও A4 ল্যান্ডস্কেপ প্রিন্টের তিন মিনিটের গাইড।" },
+    minutes: 3,
+    steps: [
+      {
+        title: { en: "Edit the certificate content", bn: "সার্টিফিকেটের লেখা বদলান" },
+        body: { en: "Choose Start creating below. Edit the certificate heading and recipient line, then pick an emoji and color theme.", bn: "নিচের ‘তৈরি শুরু করুন’ বাটনে ক্লিক করুন। সার্টিফিকেটের শিরোনাম ও প্রাপকের লাইন বদলান, তারপর ইমোজি ও রঙের থিম বাছুন।" },
+      },
+      {
+        title: { en: "Create and review the preview", bn: "তৈরি করুন ও প্রিভিউ দেখুন" },
+        body: { en: "Choose Create design to update the 1754×1240 A4-landscape preview. If you edit again, regenerate the design before exporting.", bn: "1754×1240 A4 ল্যান্ডস্কেপ প্রিভিউ আপডেট করতে ডিজাইন তৈরি করুন চাপুন। আবার বদলালে এক্সপোর্টের আগে ডিজাইনটি পুনরায় তৈরি করুন।" },
+      },
+      {
+        title: { en: "Download or print the certificate", bn: "সার্টিফিকেট ডাউনলোড বা প্রিন্ট করুন" },
+        body: { en: "Download PNG or JPG, or choose Print / Save PDF to produce a single A4-landscape document.", bn: "PNG বা JPG ডাউনলোড করুন অথবা এক পৃষ্ঠার A4 ল্যান্ডস্কেপ ডকুমেন্টের জন্য প্রিন্ট / PDF সংরক্ষণ বেছে নিন।" },
+      },
+    ],
+  },
 ] as const satisfies readonly Tutorial[];

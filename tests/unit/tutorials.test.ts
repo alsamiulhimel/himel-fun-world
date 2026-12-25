@@ -3,7 +3,7 @@ import { tutorials } from "@/lib/tutorials";
 
 describe("original tutorials", () => {
   it("contains one complete five-minute bilingual editor tutorial", () => {
-    expect(tutorials).toHaveLength(9);
+    expect(tutorials).toHaveLength(10);
     const tutorial = tutorials[0];
     expect(tutorial.id).toBe("first-funny-poster");
     expect(tutorial.href).toBe("/editor/funny-face");
@@ -128,6 +128,22 @@ describe("original tutorials", () => {
     expect(tutorial.steps[1].body.en).toContain("up to five skills and three experience entries");
     expect(tutorial.steps[2].body.en).toContain("compact layout");
     expect(tutorial.steps[3].body.en).toContain("single A4-portrait document");
+  });
+
+  it("contains a three-step bilingual local certificate-maker tutorial", () => {
+    const tutorial = tutorials[9];
+    expect(tutorial.id).toBe("local-certificate-maker");
+    expect(tutorial.href).toBe("/tools/certificate-maker");
+    expect(tutorial.minutes).toBe(3);
+    expect(tutorial.steps).toHaveLength(3);
+    const localizedValues = [tutorial.title, tutorial.description, ...tutorial.steps.flatMap((step) => [step.title, step.body])];
+    for (const value of localizedValues) {
+      expect(value.en.trim()).toBeTruthy();
+      expect(value.bn.trim()).toBeTruthy();
+    }
+    expect(tutorial.steps[1].body.en).toContain("1754×1240 A4-landscape preview");
+    expect(tutorial.steps[1].body.en).toContain("regenerate the design before exporting");
+    expect(tutorial.steps[2].body.en).toContain("single A4-landscape document");
   });
 
   it("uses unique IDs and steps with local action URLs and no external content", () => {
