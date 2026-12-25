@@ -566,4 +566,25 @@ export const tutorials = [
       },
     ],
   },
+  {
+    id: "local-jokes-quotes",
+    href: "/tools/jokes-quotes",
+    title: { en: "Browse original bilingual jokes and quotes", bn: "মৌলিক দ্বিভাষিক জোকস ও উক্তি দেখুন" },
+    description: { en: "A two-minute guide to six original jokes, six original quotes, wraparound navigation, language switching and copy controls.", bn: "ছয়টি মৌলিক জোকস, ছয়টি মৌলিক উক্তি, র‍্যাপঅ্যারাউন্ড নেভিগেশন, ভাষা বদল ও কপি কন্ট্রোলের দুই মিনিটের গাইড।" },
+    minutes: 2,
+    steps: [
+      {
+        title: { en: "Choose jokes or quotes", bn: "জোকস বা উক্তি বেছে নিন" },
+        body: { en: "Choose Start creating below, then select Jokes or Quotes. Each category contains six original bilingual entries and starts at item 1 / 6; switching category resets the counter and clears copy status.", bn: "নিচের ‘তৈরি শুরু করুন’ বাটনে ক্লিক করে জোকস বা উক্তি বাছুন। প্রতিটি বিভাগে মৌলিক দ্বিভাষিক ছয়টি এন্ট্রি রয়েছে এবং কাউন্টার 1 / 6 থেকে শুরু হয়; বিভাগ বদলালে কাউন্টার রিসেট হয় এবং কপির অবস্থা মুছে যায়।" },
+      },
+      {
+        title: { en: "Show another and switch languages", bn: "আরেকটি দেখুন এবং ভাষা বদলান" },
+        body: { en: "Choose Show another to move through the six entries; after item 6 / 6, the next click returns to item 1 / 6. Switch between Bangla and English to read the current entry in the selected language without changing its index.", bn: "ছয়টি এন্ট্রি দেখতে আরেকটি দেখুন বেছে নিন; 6 / 6-এর পরে পরবর্তী ক্লিকে আবার 1 / 6-এ ফিরে আসবে। বর্তমান এন্ট্রির ইনডেক্স না বদলে সেটি বাংলা বা ইংরেজিতে পড়তে ভাষা বদলান।" },
+      },
+      {
+        title: { en: "Copy the current text", bn: "বর্তমান লেখাটি কপি করুন" },
+        body: { en: "Choose Copy text to copy only the current entry in the selected language; quotes are copied without the display’s decorative quotation marks. A success status confirms copying, while clipboard failure shows an error. No account or upload is required, and no external content feed is used.", bn: "নির্বাচিত ভাষার বর্তমান এন্ট্রি কপি করতে লেখা কপি করুন বেছে নিন; উক্তির ক্ষেত্রে প্রদর্শনের আলংকারিক উদ্ধৃতিচিহ্ন কপি হয় না। কপি সফল হলে স্ট্যাটাস দেখা যায়, আর ক্লিপবোর্ড ব্যর্থ হলে ত্রুটি দেখায়। অ্যাকাউন্ট বা আপলোডের প্রয়োজন নেই এবং কোনো বাহ্যিক কন্টেন্ট ফিড ব্যবহৃত হয় না।" },
+      },
+    ],
+  },
 ] as const satisfies readonly Tutorial[];

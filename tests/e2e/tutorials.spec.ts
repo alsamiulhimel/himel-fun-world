@@ -7,7 +7,7 @@ test("shows an original bilingual editor tutorial from the tools index", async (
   await page.locator('.tool-link-card[href="/tools/tutorials"]').click();
   await expect(page).toHaveURL(/\/tools\/tutorials$/);
   await expect(page.getByRole("heading", { name: "কোর্স ও টিউটোরিয়াল", exact: true })).toBeVisible();
-  await expect(page.locator(".tutorial-card")).toHaveCount(26);
+  await expect(page.locator(".tutorial-card")).toHaveCount(27);
   const firstTutorial = page.locator(".tutorial-card").first();
   const secondTutorial = page.locator(".tutorial-card").nth(1);
   const thirdTutorial = page.locator(".tutorial-card").nth(2);
@@ -34,6 +34,7 @@ test("shows an original bilingual editor tutorial from the tools index", async (
   const twentyFourthTutorial = page.locator(".tutorial-card").nth(23);
   const twentyFifthTutorial = page.locator(".tutorial-card").nth(24);
   const twentySixthTutorial = page.locator(".tutorial-card").nth(25);
+  const twentySeventhTutorial = page.locator(".tutorial-card").nth(26);
   await expect(firstTutorial.locator(".tutorial-steps li")).toHaveCount(4);
   await expect(firstTutorial.locator(".tutorial-steps h3").first()).toHaveText("funny-face টেমপ্লেটটি খুলুন");
   await expect(firstTutorial.locator(".tutorial-meta")).toContainText("5 মিনিট");
@@ -111,6 +112,9 @@ test("shows an original bilingual editor tutorial from the tools index", async (
   await expect(twentySixthTutorial.locator("h2")).toHaveText("বাংলা বা ইংরেজিতে ক্যাপশন ও হ্যাশট্যাগ তৈরি করুন");
   await expect(twentySixthTutorial.locator(".tutorial-steps li")).toHaveCount(3);
   await expect(twentySixthTutorial.locator(".tutorial-meta")).toContainText("2 মিনিট");
+  await expect(twentySeventhTutorial.locator("h2")).toHaveText("মৌলিক দ্বিভাষিক জোকস ও উক্তি দেখুন");
+  await expect(twentySeventhTutorial.locator(".tutorial-steps li")).toHaveCount(3);
+  await expect(twentySeventhTutorial.locator(".tutorial-meta")).toContainText("2 মিনিট");
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", "http://127.0.0.1:3000/tools/tutorials");
 
   await page.getByRole("button", { name: "English", exact: true }).click();
@@ -240,5 +244,10 @@ test("shows an original bilingual editor tutorial from the tools index", async (
   await expect(twentySixthTutorial.locator(".tutorial-steps h3").nth(1)).toHaveText("Generate three captions and hashtags");
   await expect(twentySixthTutorial.locator(".tutorial-steps h3").last()).toHaveText("Copy and review each result");
   await expect(twentySixthTutorial.getByRole("link", { name: /Start creating/ })).toHaveAttribute("href", "/tools/caption-generator");
+  await expect(twentySeventhTutorial.locator("h2")).toHaveText("Browse original bilingual jokes and quotes");
+  await expect(twentySeventhTutorial.locator(".tutorial-steps h3").first()).toHaveText("Choose jokes or quotes");
+  await expect(twentySeventhTutorial.locator(".tutorial-steps h3").nth(1)).toHaveText("Show another and switch languages");
+  await expect(twentySeventhTutorial.locator(".tutorial-steps h3").last()).toHaveText("Copy the current text");
+  await expect(twentySeventhTutorial.getByRole("link", { name: /Start creating/ })).toHaveAttribute("href", "/tools/jokes-quotes");
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
 });
