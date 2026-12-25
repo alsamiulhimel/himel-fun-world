@@ -3,7 +3,7 @@ import { tutorials } from "@/lib/tutorials";
 
 describe("original tutorials", () => {
   it("contains one complete five-minute bilingual editor tutorial", () => {
-    expect(tutorials).toHaveLength(10);
+    expect(tutorials).toHaveLength(11);
     const tutorial = tutorials[0];
     expect(tutorial.id).toBe("first-funny-poster");
     expect(tutorial.href).toBe("/editor/funny-face");
@@ -144,6 +144,23 @@ describe("original tutorials", () => {
     expect(tutorial.steps[1].body.en).toContain("1754×1240 A4-landscape preview");
     expect(tutorial.steps[1].body.en).toContain("regenerate the design before exporting");
     expect(tutorial.steps[2].body.en).toContain("single A4-landscape document");
+  });
+
+  it("contains a three-step bilingual local stream-overlay tutorial", () => {
+    const tutorial = tutorials[10];
+    expect(tutorial.id).toBe("local-stream-overlay");
+    expect(tutorial.href).toBe("/tools/stream-overlay");
+    expect(tutorial.minutes).toBe(3);
+    expect(tutorial.steps).toHaveLength(3);
+    const localizedValues = [tutorial.title, tutorial.description, ...tutorial.steps.flatMap((step) => [step.title, step.body])];
+    for (const value of localizedValues) {
+      expect(value.en.trim()).toBeTruthy();
+      expect(value.bn.trim()).toBeTruthy();
+    }
+    expect(tutorial.steps[1].body.en).toContain("reduced-motion preferences disable the pulse");
+    expect(tutorial.steps[1].body.en).toContain("Neither changes PNG export");
+    expect(tutorial.steps[2].body.en).toContain("1920×1080");
+    expect(tutorial.steps[2].body.en).toContain("animated export are not included");
   });
 
   it("uses unique IDs and steps with local action URLs and no external content", () => {

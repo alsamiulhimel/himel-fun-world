@@ -230,4 +230,25 @@ export const tutorials = [
       },
     ],
   },
+  {
+    id: "local-stream-overlay",
+    href: "/tools/stream-overlay",
+    title: { en: "Create a transparent live-stream overlay", bn: "স্বচ্ছ লাইভ স্ট্রিম ওভারলে তৈরি করুন" },
+    description: { en: "A three-minute guide to editable overlay content, preview-only helpers and transparent PNG export.", bn: "সম্পাদনযোগ্য ওভারলে, শুধু প্রিভিউর সহায়ক ও স্বচ্ছ PNG এক্সপোর্টের তিন মিনিটের গাইড।" },
+    minutes: 3,
+    steps: [
+      {
+        title: { en: "Edit the overlay content", bn: "ওভারলের লেখা বদলান" },
+        body: { en: "Choose Start creating below. Edit the title and tagline, pick an emoji and color theme, then choose Create design to update the preview.", bn: "নিচের ‘তৈরি শুরু করুন’ বাটনে ক্লিক করুন। শিরোনাম ও ট্যাগলাইন বদলান, ইমোজি ও রঙের থিম বাছুন, তারপর প্রিভিউ আপডেট করতে ডিজাইন তৈরি করুন চাপুন।" },
+      },
+      {
+        title: { en: "Use preview-only helpers", bn: "শুধু প্রিভিউর সহায়কগুলো ব্যবহার করুন" },
+        body: { en: "Safe-zone guides and the optional brightness pulse appear only in the preview; reduced-motion preferences disable the pulse. Neither changes PNG export.", bn: "সেফ-জোন গাইড ও ঐচ্ছিক উজ্জ্বলতার পালস শুধু প্রিভিউতে দেখা যায়; মোশন কমানোর পছন্দ পালস বন্ধ করে। দুটোই PNG এক্সপোর্টে প্রভাব ফেলে না।" },
+      },
+      {
+        title: { en: "Download the transparent PNG", bn: "স্বচ্ছ PNG ডাউনলোড করুন" },
+        body: { en: "Download the 1920×1080 overlay as a transparent PNG. JPG and animated export are not included.", bn: "1920×1080 ওভারলেটি স্বচ্ছ PNG হিসেবে ডাউনলোড করুন। JPG ও অ্যানিমেটেড এক্সপোর্ট অন্তর্ভুক্ত নয়।" },
+      },
+    ],
+  },
 ] as const satisfies readonly Tutorial[];
