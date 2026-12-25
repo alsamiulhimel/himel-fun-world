@@ -5,12 +5,13 @@ import { templates } from "@/lib/templates";
 describe("inspiration feed filtering", () => {
   it("returns every original template for the all feed", () => {
     expect(filterInspirationTemplates("all")).toEqual(templates);
-    expect(filterInspirationTemplates("all")).toHaveLength(18);
+    expect(filterInspirationTemplates("all")).toHaveLength(19);
   });
 
-  it("filters Eid, Ramadan and meme templates", () => {
+  it("filters Eid, Ramadan, funny and meme templates", () => {
     expect(filterInspirationTemplates("eid").map((template) => template.id)).toEqual(["eid-mubarak"]);
     expect(filterInspirationTemplates("ramadan").map((template) => template.id)).toEqual(["ramadan-night"]);
+    expect(filterInspirationTemplates("funny").map((template) => template.id)).toEqual(["funny-face", "friday-feeling"]);
     expect(filterInspirationTemplates("meme").map((template) => template.id)).toEqual(["meme-classic"]);
   });
 

@@ -32,9 +32,17 @@ test("language toggle switches and persists English", async ({ page }) => {
   await expect(page.getByRole("button", { name: "বাংলা", exact: true })).toBeVisible();
 });
 
-test("gallery renders all 18 templates", async ({ page }) => {
+test("gallery renders all 19 templates", async ({ page }) => {
   await page.goto("/templates");
-  await expect(page.locator(".template-card")).toHaveCount(18);
+  await expect(page.locator(".template-card")).toHaveCount(19);
+});
+
+test("opens the original Friday Feeling template", async ({ page }) => {
+  await page.goto("/editor/friday-feeling");
+  await expect(page).toHaveTitle("FRIDAY FEELING · Himel Fun World");
+  await expect(page.locator('[data-element-id="title"]')).toHaveText("শুক্রবারের অনুভূতি");
+  await expect(page.locator('[data-element-id="subtitle"]')).toHaveText("উইকএন্ড লোড হচ্ছে...");
+  await expect(page.locator('[data-element-id="face"]')).toHaveText("🕺");
 });
 
 test("category filter shows only Eid templates", async ({ page }) => {
@@ -127,5 +135,5 @@ test("registration opens an empty dashboard", async ({ page }) => {
   await expect(page).toHaveURL(/\/dashboard$/);
   await expect(page.getByRole("heading", { name: "আমার সেভ করা ডিজাইন" })).toBeVisible();
   await expect(page.getByText("এখনও কোনো ডিজাইন সেভ করা নেই")).toBeVisible();
-  expect(templates).toHaveLength(18);
+  expect(templates).toHaveLength(19);
 });
