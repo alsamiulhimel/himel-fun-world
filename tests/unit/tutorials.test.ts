@@ -3,7 +3,7 @@ import { tutorials } from "@/lib/tutorials";
 
 describe("original tutorials", () => {
   it("contains one complete five-minute bilingual editor tutorial", () => {
-    expect(tutorials).toHaveLength(20);
+    expect(tutorials).toHaveLength(21);
     const tutorial = tutorials[0];
     expect(tutorial.id).toBe("first-funny-poster");
     expect(tutorial.href).toBe("/editor/funny-face");
@@ -327,6 +327,29 @@ describe("original tutorials", () => {
     expect(tutorial.steps[2].body.en).toContain("Play again");
     expect(tutorial.steps[2].body.en).toContain("zero score");
     expect(tutorial.steps[2].body.en).toContain("no external feed");
+  });
+
+  it("contains a three-step bilingual local tic-tac-toe tutorial", () => {
+    const tutorial = tutorials[20];
+    expect(tutorial.id).toBe("local-tic-tac-toe");
+    expect(tutorial.href).toBe("/games/tic-tac-toe");
+    expect(tutorial.minutes).toBe(2);
+    expect(tutorial.steps).toHaveLength(3);
+    const localizedValues = [tutorial.title, tutorial.description, ...tutorial.steps.flatMap((step) => [step.title, step.body])];
+    for (const value of localizedValues) {
+      expect(value.en.trim()).toBeTruthy();
+      expect(value.bn.trim()).toBeTruthy();
+    }
+    expect(tutorial.steps[0].body.en).toContain("X starts");
+    expect(tutorial.steps[0].body.en).toContain("alternate selecting empty cells");
+    expect(tutorial.steps[0].body.en).toContain("Occupied cells are disabled");
+    expect(tutorial.steps[1].body.en).toContain("eight rows, columns or diagonals");
+    expect(tutorial.steps[1].body.en).toContain("winning line");
+    expect(tutorial.steps[1].body.en).toContain("full board without a winner is a draw");
+    expect(tutorial.steps[2].body.en).toContain("Next round");
+    expect(tutorial.steps[2].body.en).toContain("preserving scores");
+    expect(tutorial.steps[2].body.en).toContain("Reset score");
+    expect(tutorial.steps[2].body.en).toContain("this visit only");
   });
 
   it("uses unique IDs and steps with local action URLs and no external content", () => {

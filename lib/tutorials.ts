@@ -440,4 +440,25 @@ export const tutorials = [
       },
     ],
   },
+  {
+    id: "local-tic-tac-toe",
+    href: "/games/tic-tac-toe",
+    title: { en: "Play local two-player tic-tac-toe", bn: "স্থানীয় দুই খেলোয়াড়ের টিক-ট্যাক-টো খেলুন" },
+    description: { en: "A two-minute guide to alternating turns, win and draw detection, score tracking and round controls.", bn: "পালাবদল, জয় ও ড্র শনাক্তকরণ, স্কোর ট্র্যাকিং ও রাউন্ড নিয়ন্ত্রণের দুই মিনিটের গাইড।" },
+    minutes: 2,
+    steps: [
+      {
+        title: { en: "Take turns on the nine-cell board", bn: "নয় ঘরের বোর্ডে পালা করে খেলুন" },
+        body: { en: "Choose Start creating below. X starts, then players alternate selecting empty cells. Occupied cells are disabled, and two players share the same device.", bn: "নিচের ‘তৈরি শুরু করুন’ বাটনে ক্লিক করুন। X দিয়ে শুরু হয়, তারপর খেলোয়াড়রা খালি ঘর বাছাই করে পালা বদলান। দখল করা ঘর বন্ধ থাকে এবং দুই খেলোয়াড় একই ডিভাইস ব্যবহার করেন।" },
+      },
+      {
+        title: { en: "Finish a win or draw", bn: "জয় বা ড্র দিয়ে রাউন্ড শেষ করুন" },
+        body: { en: "Complete any of the eight rows, columns or diagonals to win and highlight the winning line. A full board without a winner is a draw; the board locks and the appropriate score increases.", bn: "আটটি সারি, কলাম বা তির্যক রেখার যেকোনো একটি সম্পূর্ণ করে জিতুন এবং বিজয়ী রেখাটি হাইলাইট হবে। বিজয়ী ছাড়া বোর্ড পূর্ণ হলে ড্র হয়; বোর্ড লক হয় এবং সংশ্লিষ্ট স্কোর বাড়ে।" },
+      },
+      {
+        title: { en: "Start a round or reset the score", bn: "নতুন রাউন্ড শুরু করুন বা স্কোর রিসেট করুন" },
+        body: { en: "Choose Next round to clear the board and return to X while preserving scores. Reset score separately zeros X, O and draws. Scores last for this visit only.", bn: "বোর্ড খালি করে স্কোর অক্ষুণ্ণ রেখে X-এ ফিরতে পরের রাউন্ড বেছে নিন। X, O ও ড্র আলাদাভাবে শূন্য করতে স্কোর রিসেট ব্যবহার করুন। স্কোর শুধু এই ভিজিটের জন্য থাকে।" },
+      },
+    ],
+  },
 ] as const satisfies readonly Tutorial[];
