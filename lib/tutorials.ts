@@ -251,4 +251,25 @@ export const tutorials = [
       },
     ],
   },
+  {
+    id: "local-book-cover",
+    href: "/tools/book-cover",
+    title: { en: "Design a portrait book cover", bn: "পোর্ট্রেইট বইয়ের প্রচ্ছদ ডিজাইন করুন" },
+    description: { en: "A three-minute guide to editable title and author content, exact-size previews and local PNG/JPG export.", bn: "সম্পাদনযোগ্য শিরোনাম ও লেখকের তথ্য, সঠিক মাপের প্রিভিউ ও স্থানীয় PNG/JPG এক্সপোর্টের তিন মিনিটের গাইড।" },
+    minutes: 3,
+    steps: [
+      {
+        title: { en: "Edit the title and author line", bn: "শিরোনাম ও লেখকের লাইন বদলান" },
+        body: { en: "Choose Start creating below. Edit the book title and author line, then pick an emoji and color theme.", bn: "নিচের ‘তৈরি শুরু করুন’ বাটনে ক্লিক করুন। বইয়ের শিরোনাম ও লেখকের লাইন বদলান, তারপর ইমোজি ও রঙের থিম বাছুন।" },
+      },
+      {
+        title: { en: "Create and review the portrait preview", bn: "তৈরি করুন ও পোর্ট্রেইট প্রিভিউ দেখুন" },
+        body: { en: "Choose Create design to update the exact 1600×2560 portrait preview. If you edit again, regenerate the design before exporting.", bn: "ঠিক 1600×2560 পোর্ট্রেইট প্রিভিউ আপডেট করতে ডিজাইন তৈরি করুন চাপুন। আবার বদলালে এক্সপোর্টের আগে ডিজাইনটি পুনরায় তৈরি করুন।" },
+      },
+      {
+        title: { en: "Download PNG or JPG", bn: "PNG বা JPG ডাউনলোড করুন" },
+        body: { en: "Download the finished cover as PNG or JPG. Export runs locally in your browser and needs no image upload.", bn: "সমাপ্ত প্রচ্ছদটি PNG বা JPG হিসেবে ডাউনলোড করুন। এক্সপোর্ট আপনার ব্রাউজারেই স্থানীয়ভাবে হয়, তাই ছবি আপলোডের প্রয়োজন নেই।" },
+      },
+    ],
+  },
 ] as const satisfies readonly Tutorial[];

@@ -3,7 +3,7 @@ import { tutorials } from "@/lib/tutorials";
 
 describe("original tutorials", () => {
   it("contains one complete five-minute bilingual editor tutorial", () => {
-    expect(tutorials).toHaveLength(11);
+    expect(tutorials).toHaveLength(12);
     const tutorial = tutorials[0];
     expect(tutorial.id).toBe("first-funny-poster");
     expect(tutorial.href).toBe("/editor/funny-face");
@@ -161,6 +161,22 @@ describe("original tutorials", () => {
     expect(tutorial.steps[1].body.en).toContain("Neither changes PNG export");
     expect(tutorial.steps[2].body.en).toContain("1920×1080");
     expect(tutorial.steps[2].body.en).toContain("animated export are not included");
+  });
+
+  it("contains a three-step bilingual local book-cover tutorial", () => {
+    const tutorial = tutorials[11];
+    expect(tutorial.id).toBe("local-book-cover");
+    expect(tutorial.href).toBe("/tools/book-cover");
+    expect(tutorial.minutes).toBe(3);
+    expect(tutorial.steps).toHaveLength(3);
+    const localizedValues = [tutorial.title, tutorial.description, ...tutorial.steps.flatMap((step) => [step.title, step.body])];
+    for (const value of localizedValues) {
+      expect(value.en.trim()).toBeTruthy();
+      expect(value.bn.trim()).toBeTruthy();
+    }
+    expect(tutorial.steps[1].body.en).toContain("exact 1600×2560 portrait preview");
+    expect(tutorial.steps[1].body.en).toContain("regenerate the design before exporting");
+    expect(tutorial.steps[2].body.en).toContain("needs no image upload");
   });
 
   it("uses unique IDs and steps with local action URLs and no external content", () => {
