@@ -8,6 +8,7 @@ export type PerformanceBudget = {
   toolsInitialJsBytes: number;
   qrMakerInitialJsBytes: number;
   memeMakerInitialJsBytes: number;
+  faqInitialJsBytes: number;
   totalCssBytes: number;
 };
 
@@ -16,6 +17,7 @@ export type PerformanceBudgetResult = {
   toolsInitialJsBytes: number;
   qrMakerInitialJsBytes: number;
   memeMakerInitialJsBytes: number;
+  faqInitialJsBytes: number;
   totalCssBytes: number;
   failures: string[];
 };

@@ -4,21 +4,23 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { collectCssBytes, evaluatePerformanceBudget, PERFORMANCE_BUDGET } from "../../scripts/check-performance-budget.mjs";
 
-const stats = (bytes = 560_629, toolsBytes = 572_845, qrMakerBytes = 580_000, memeMakerBytes = 576_000) => [
+const stats = (bytes = 560_629, toolsBytes = 572_845, qrMakerBytes = 580_000, memeMakerBytes = 576_000, faqBytes = 587_257) => [
   { route: "/", firstLoadUncompressedJsBytes: bytes },
   { route: "/tools", firstLoadUncompressedJsBytes: toolsBytes },
   { route: "/tools/qr-maker", firstLoadUncompressedJsBytes: qrMakerBytes },
   { route: "/tools/meme-maker", firstLoadUncompressedJsBytes: memeMakerBytes },
+  { route: "/tools/faq", firstLoadUncompressedJsBytes: faqBytes },
 ];
 
 describe("performance budget", () => {
-  it("accepts measurements exactly at all five limits", () => {
+  it("accepts measurements exactly at all six limits", () => {
     const result = evaluatePerformanceBudget(
       stats(
         PERFORMANCE_BUDGET.homeInitialJsBytes,
         PERFORMANCE_BUDGET.toolsInitialJsBytes,
         PERFORMANCE_BUDGET.qrMakerInitialJsBytes,
         PERFORMANCE_BUDGET.memeMakerInitialJsBytes,
+        PERFORMANCE_BUDGET.faqInitialJsBytes,
       ),
       PERFORMANCE_BUDGET.totalCssBytes,
     );
@@ -27,6 +29,7 @@ describe("performance budget", () => {
     expect(result.toolsInitialJsBytes).toBe(PERFORMANCE_BUDGET.toolsInitialJsBytes);
     expect(result.qrMakerInitialJsBytes).toBe(PERFORMANCE_BUDGET.qrMakerInitialJsBytes);
     expect(result.memeMakerInitialJsBytes).toBe(PERFORMANCE_BUDGET.memeMakerInitialJsBytes);
+    expect(result.faqInitialJsBytes).toBe(PERFORMANCE_BUDGET.faqInitialJsBytes);
     expect(result.totalCssBytes).toBe(PERFORMANCE_BUDGET.totalCssBytes);
   });
 
@@ -54,6 +57,12 @@ describe("performance budget", () => {
     expect(result.failures[0]).toContain("Meme maker initial JavaScript");
   });
 
+  it("reports excessive FAQ JavaScript", () => {
+    const result = evaluatePerformanceBudget(stats(1, 1, 1, 1, PERFORMANCE_BUDGET.faqInitialJsBytes + 1), 1);
+    expect(result.failures).toHaveLength(1);
+    expect(result.failures[0]).toContain("FAQ initial JavaScript");
+  });
+
   it("reports excessive CSS", () => {
     const result = evaluatePerformanceBudget(stats(1), PERFORMANCE_BUDGET.totalCssBytes + 1);
     expect(result.failures).toHaveLength(1);
@@ -67,14 +76,16 @@ describe("performance budget", () => {
         PERFORMANCE_BUDGET.toolsInitialJsBytes + 1,
         PERFORMANCE_BUDGET.qrMakerInitialJsBytes + 1,
         PERFORMANCE_BUDGET.memeMakerInitialJsBytes + 1,
+        PERFORMANCE_BUDGET.faqInitialJsBytes + 1,
       ),
       PERFORMANCE_BUDGET.totalCssBytes + 1,
     );
-    expect(result.failures).toHaveLength(5);
+    expect(result.failures).toHaveLength(6);
     expect(result.failures.join("\n")).toContain("Home initial JavaScript");
     expect(result.failures.join("\n")).toContain("Tools index initial JavaScript");
     expect(result.failures.join("\n")).toContain("QR maker initial JavaScript");
     expect(result.failures.join("\n")).toContain("Meme maker initial JavaScript");
+    expect(result.failures.join("\n")).toContain("FAQ initial JavaScript");
     expect(result.failures.join("\n")).toContain("Total CSS");
   });
 
@@ -87,6 +98,8 @@ describe("performance budget", () => {
     expect(() => evaluatePerformanceBudget(stats(1, 1, Number.NaN), 0)).toThrow("QR maker route first-load JavaScript statistics are missing or invalid");
     expect(() => evaluatePerformanceBudget(stats(1, 1, 1).slice(0, 3), 0)).toThrow("Meme maker route first-load JavaScript statistics are missing or invalid");
     expect(() => evaluatePerformanceBudget(stats(1, 1, 1, Number.NaN), 0)).toThrow("Meme maker route first-load JavaScript statistics are missing or invalid");
+    expect(() => evaluatePerformanceBudget(stats(1, 1, 1, 1).slice(0, 4), 0)).toThrow("FAQ route first-load JavaScript statistics are missing or invalid");
+    expect(() => evaluatePerformanceBudget(stats(1, 1, 1, 1, Number.NaN), 0)).toThrow("FAQ route first-load JavaScript statistics are missing or invalid");
   });
 
   it("rejects invalid CSS measurements", () => {
