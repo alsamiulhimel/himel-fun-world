@@ -17,6 +17,7 @@ export type PerformanceBudget = {
   captionGeneratorInitialJsBytes: number;
   imageCompressorInitialJsBytes: number;
   currencyConverterInitialJsBytes: number;
+  fontPairingInitialJsBytes: number;
   totalCssBytes: number;
 };
 
@@ -34,6 +35,7 @@ export type PerformanceBudgetResult = {
   captionGeneratorInitialJsBytes: number;
   imageCompressorInitialJsBytes: number;
   currencyConverterInitialJsBytes: number;
+  fontPairingInitialJsBytes: number;
   totalCssBytes: number;
   failures: string[];
 };
