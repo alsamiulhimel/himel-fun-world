@@ -7,7 +7,7 @@ test("opens, closes and translates current-product FAQ answers", async ({ page }
   await page.locator('.tool-link-card[href="/tools/faq"]').click();
   await expect(page).toHaveURL(/\/tools\/faq$/);
   await expect(page.getByRole("heading", { name: "সচরাচর জিজ্ঞাসিত প্রশ্ন", exact: true })).toBeVisible();
-  await expect(page.locator(".faq-item")).toHaveCount(16);
+  await expect(page.locator(".faq-item")).toHaveCount(17);
   await expect(page.locator(".faq-item[open]")).toHaveCount(0);
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", "http://127.0.0.1:3000/tools/faq");
 
@@ -23,6 +23,7 @@ test("opens, closes and translates current-product FAQ answers", async ({ page }
   const fourteenth = page.locator(".faq-item").nth(13);
   const fifteenth = page.locator(".faq-item").nth(14);
   const sixteenth = page.locator(".faq-item").nth(15);
+  const seventeenth = page.locator(".faq-item").nth(16);
   await expect(first.locator("summary")).toContainText("টুলগুলো ব্যবহার করতে কি অ্যাকাউন্ট লাগবে?");
   await first.locator("summary").click();
   await expect(first).toHaveJSProperty("open", true);
@@ -112,6 +113,14 @@ test("opens, closes and translates current-product FAQ answers", async ({ page }
   await expect(sixteenth.locator(".faq-answer")).toContainText("নমুনা লেখা আপনার ব্রাউজারেই থাকে");
   await sixteenth.locator("summary").click();
   await expect(sixteenth).toHaveJSProperty("open", false);
+  await expect(seventeenth.locator("summary")).toContainText("জোকস ও উক্তিগুলো কি কোনো বাহ্যিক সার্ভিস থেকে আনা হয়?");
+  await seventeenth.locator("summary").click();
+  await expect(seventeenth).toHaveJSProperty("open", true);
+  await expect(seventeenth.locator(".faq-answer")).toContainText("ছয়টি মৌলিক জোকস ও ছয়টি মৌলিক উক্তি");
+  await expect(seventeenth.locator(".faq-answer")).toContainText("কোনো বাহ্যিক কন্টেন্ট ফিড ব্যবহৃত হয় না");
+  await expect(seventeenth.locator(".faq-answer")).toContainText("নেভিগেশন, ভাষা বদল ও কপি স্থানীয়ভাবে কাজ করে");
+  await seventeenth.locator("summary").click();
+  await expect(seventeenth).toHaveJSProperty("open", false);
 
   await page.getByRole("button", { name: "English", exact: true }).click();
   await expect(page.getByRole("heading", { name: "Frequently asked questions", exact: true })).toBeVisible();
@@ -170,6 +179,11 @@ test("opens, closes and translates current-product FAQ answers", async ({ page }
   await expect(sixteenth.locator(".faq-answer")).toContainText("four pairings use system font stacks");
   await expect(sixteenth.locator(".faq-answer")).toContainText("does not bundle or download font files");
   await expect(sixteenth.locator(".faq-answer")).toContainText("sample text stays in your browser");
+  await expect(seventeenth.locator("summary")).toContainText("Are jokes and quotes fetched from an external service?");
+  await seventeenth.locator("summary").click();
+  await expect(seventeenth.locator(".faq-answer")).toContainText("six original jokes and six original quotes");
+  await expect(seventeenth.locator(".faq-answer")).toContainText("no external content feed is used");
+  await expect(seventeenth.locator(".faq-answer")).toContainText("Navigation, language switching and copying work locally");
   await expect(page.locator(".faq-note")).toContainText("not a privacy policy or terms of service");
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
 });

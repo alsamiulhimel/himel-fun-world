@@ -84,4 +84,9 @@ export const faqEntries = [
     question: { en: "Does font pairing download font files or upload sample text?", bn: "ফন্ট পেয়ারিং কি ফন্ট ফাইল ডাউনলোড করে বা নমুনা লেখা আপলোড করে?" },
     answer: { en: "No. The tool’s four pairings use system font stacks for headings, body text and Bangla; it does not bundle or download font files, and sample text stays in your browser. Availability varies by device, and CSS copying uses your clipboard.", bn: "না। টুলটির চারটি পেয়ারিং শিরোনাম, বডি ও বাংলার জন্য সিস্টেম ফন্ট স্ট্যাক ব্যবহার করে; এটি কোনো ফন্ট ফাইল বান্ডল বা ডাউনলোড করে না এবং নমুনা লেখা আপনার ব্রাউজারেই থাকে। প্রাপ্যতা ডিভাইসভেদে ভিন্ন হয় এবং CSS কপি করতে ক্লিপবোর্ড ব্যবহৃত হয়।" },
   },
+  {
+    id: "jokes-quotes-source",
+    question: { en: "Are jokes and quotes fetched from an external service?", bn: "জোকস ও উক্তিগুলো কি কোনো বাহ্যিক সার্ভিস থেকে আনা হয়?" },
+    answer: { en: "No. The tool includes six original jokes and six original quotes with Bangla and English text. Navigation, language switching and copying work locally; no external content feed is used, and no account is required.", bn: "না। টুলটিতে বাংলা ও ইংরেজি লেখাসহ ছয়টি মৌলিক জোকস ও ছয়টি মৌলিক উক্তি রয়েছে। নেভিগেশন, ভাষা বদল ও কপি স্থানীয়ভাবে কাজ করে; কোনো বাহ্যিক কন্টেন্ট ফিড ব্যবহৃত হয় না এবং অ্যাকাউন্টের প্রয়োজন নেই।" },
+  },
 ] as const satisfies readonly FaqEntry[];
