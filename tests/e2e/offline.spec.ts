@@ -11,7 +11,9 @@ test("serves a noindex bilingual offline page and scoped worker", async ({ page,
   expect(response.ok()).toBe(true);
   expect(response.headers()["content-type"]).toContain("text/javascript");
   expect(response.headers()["service-worker-allowed"]).toBe("/");
-  expect(await response.text()).toContain("const PUBLIC_PATHS = new Set(");
+  const source = await response.text();
+  expect(source).toContain("const PUBLIC_PATHS = new Set(");
+  expect(source).toContain("const cachedImmutable = isImmutableAsset ? await caches.match(request) : undefined;");
 });
 
 test("falls back offline without caching dashboard or API responses", async ({ page, context }) => {

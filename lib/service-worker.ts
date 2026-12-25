@@ -2,7 +2,7 @@ export function createServiceWorkerSource(publicPaths: readonly string[]): strin
   const allowedPaths = JSON.stringify([...new Set(publicPaths)]);
   const precacheUrls = JSON.stringify(["/offline", "/manifest.webmanifest", "/icon.svg", "/apple-icon.png", "/icons/icon-192.png", "/icons/icon-512.png", "/icons/maskable-512.png"]);
   const staticPaths = JSON.stringify(["/manifest.webmanifest", "/icon.svg", "/apple-icon.png"]);
-  return `const CACHE_NAME = "himel-fun-world-v1";
+  return `const CACHE_NAME = "himel-fun-world-v2";
 const OFFLINE_URL = "/offline";
 const PUBLIC_PATHS = new Set(${allowedPaths});
 const PRECACHE_URLS = ${precacheUrls};
@@ -48,9 +48,12 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  const isStaticAsset = url.pathname.startsWith("/_next/static/") || url.pathname.startsWith("/icons/") || STATIC_PATHS.has(url.pathname);
+  const isImmutableAsset = url.pathname.startsWith("/_next/static/");
+  const isStaticAsset = isImmutableAsset || url.pathname.startsWith("/icons/") || STATIC_PATHS.has(url.pathname);
   if (!isStaticAsset) return;
   event.respondWith((async () => {
+    const cachedImmutable = isImmutableAsset ? await caches.match(request) : undefined;
+    if (cachedImmutable) return cachedImmutable;
     try {
       return await cacheResponse(request, await fetch(request));
     } catch (error) {

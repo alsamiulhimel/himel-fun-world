@@ -26,7 +26,7 @@ Status reflects the live `master` branch only; draft PRs are not counted. `Done`
 | 20 | Free and premium tiers, watermark, and HD | Partial | Labels and export exist; entitlement, watermark, and HD rules are pending |
 | 21 | Referral system | Pending | No referral module |
 | 22 | Trending, search, likes, and comments | Partial | Popular templates and search exist; likes/comments are pending |
-| 23 | PWA | Partial | Chromium-valid manifest with three same-origin Tools, Meme maker and QR maker shortcuts, original icons, public-only offline worker, mocked install UX and controller-guarded update-ready refresh banner; real-device installation/update verification and advanced caching strategies remain pending |
+| 23 | PWA | Partial | Chromium-valid manifest with three same-origin Tools, Meme maker and QR maker shortcuts, original icons, public-only worker with network-first HTML, cache-first versioned static assets and a precached offline fallback, mocked install UX and controller-guarded update-ready refresh banner; real-device installation/update verification and further advanced caching strategies remain pending |
 | 24 | Push notifications | Pending | No push infrastructure |
 | 25 | AI chat assistant | Pending | No chat assistant on master |
 | 26 | Video and animated posters | Partial | Meme maker exports a local 1.6-second silent 1080×1080 WebM with a looping emoji bounce and verified download/playback; timelines, other poster animations and additional video formats remain pending |
@@ -103,5 +103,5 @@ Status reflects the live `master` branch only; draft PRs are not counted. `Done`
 | 97 | Profile analytics | Pending | No profile analytics |
 | 98 | Badges and achievements | Done | Five local badges track quiz completion/perfect scores, tic-tac-toe wins and meme exports, with persistent progress, bilingual UI and browser tests |
 | 99 | Bangla, English, Hindi, and Arabic | Partial | Bangla and English exist; Hindi and Arabic are pending |
-| 100 | Offline mode | Partial | Public-only network-first service worker with a precached bilingual offline fallback and verified dashboard/API cache exclusion; offline editing, persistent offline data and background sync remain pending |
+| 100 | Offline mode | Partial | Public-only service worker with network-first HTML, cache-first versioned static assets, a precached bilingual offline fallback and verified dashboard/API cache exclusion; offline editing, persistent offline data and background sync remain pending |
 | 101 | Windows exe desktop app, installer, auto-update, and sync | Pending | Tauri app, signed installer, updater, and sync are pending |
