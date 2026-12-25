@@ -293,4 +293,25 @@ export const tutorials = [
       },
     ],
   },
+  {
+    id: "local-t-shirt-designer",
+    href: "/tools/t-shirt-design",
+    title: { en: "Create a custom T-shirt design", bn: "নিজস্ব টি-শার্টের ডিজাইন তৈরি করুন" },
+    description: { en: "A three-minute guide to editable print text, emoji and colors, the locked 1200×1600 preset and local PNG/JPG export.", bn: "সম্পাদনযোগ্য প্রিন্টের লেখা, ইমোজি ও রং, নির্দিষ্ট 1200×1600 প্রিসেট ও স্থানীয় PNG/JPG এক্সপোর্টের তিন মিনিটের গাইড।" },
+    minutes: 3,
+    steps: [
+      {
+        title: { en: "Edit the print design", bn: "প্রিন্টের ডিজাইনটি বদলান" },
+        body: { en: "Choose Start creating below. Keep the locked T-shirt design · 1200×1600 preset selected, then edit the title and tagline and pick an emoji and color theme.", bn: "নিচের ‘তৈরি শুরু করুন’ বাটনে ক্লিক করুন। নির্দিষ্ট T-shirt design · 1200×1600 প্রিসেটটি নির্বাচিত রাখুন, তারপর শিরোনাম ও ট্যাগলাইন বদলে ইমোজি ও রঙের থিম বাছুন।" },
+      },
+      {
+        title: { en: "Review the T-shirt preview", bn: "টি-শার্টের প্রিভিউ দেখুন" },
+        body: { en: "Choose Create design to update the exact 1200×1600 portrait preview. If you edit again, regenerate the design before exporting.", bn: "ঠিক 1200×1600 পোর্ট্রেইট প্রিভিউ আপডেট করতে ডিজাইন তৈরি করুন চাপুন। আবার বদলালে এক্সপোর্টের আগে ডিজাইনটি পুনরায় তৈরি করুন।" },
+      },
+      {
+        title: { en: "Download the print design", bn: "প্রিন্টের ডিজাইনটি ডাউনলোড করুন" },
+        body: { en: "Download the finished design as PNG or JPG. The export is 1200×1600 pixels and runs locally without an image upload.", bn: "সমাপ্ত ডিজাইনটি PNG বা JPG হিসেবে ডাউনলোড করুন। এক্সপোর্টটি 1200×1600 পিক্সেলের হবে এবং ছবি আপলোড ছাড়াই স্থানীয়ভাবে তৈরি হবে।" },
+      },
+    ],
+  },
 ] as const satisfies readonly Tutorial[];
