@@ -16,6 +16,7 @@ export type PerformanceBudget = {
   quizGameInitialJsBytes: number;
   captionGeneratorInitialJsBytes: number;
   imageCompressorInitialJsBytes: number;
+  currencyConverterInitialJsBytes: number;
   totalCssBytes: number;
 };
 
@@ -32,6 +33,7 @@ export type PerformanceBudgetResult = {
   quizGameInitialJsBytes: number;
   captionGeneratorInitialJsBytes: number;
   imageCompressorInitialJsBytes: number;
+  currencyConverterInitialJsBytes: number;
   totalCssBytes: number;
   failures: string[];
 };
