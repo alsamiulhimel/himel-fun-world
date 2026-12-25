@@ -2,8 +2,8 @@ import { describe, expect, it } from "vitest";
 import { faqEntries } from "@/lib/faq";
 
 describe("frequently asked questions", () => {
-  it("contains seventeen complete bilingual entries for the current product scope", () => {
-    expect(faqEntries.map((entry) => entry.id)).toEqual(["account-required", "local-processing", "export-formats", "offline-use", "browser-storage", "infographic-csv", "local-game-scores", "image-compression", "currency-rates", "text-to-speech", "reminder-notifications", "animated-exports", "password-privacy", "qr-privacy", "caption-privacy", "font-privacy", "jokes-quotes-source"]);
+  it("contains eighteen complete bilingual entries for the current product scope", () => {
+    expect(faqEntries.map((entry) => entry.id)).toEqual(["account-required", "local-processing", "export-formats", "offline-use", "browser-storage", "infographic-csv", "local-game-scores", "image-compression", "currency-rates", "text-to-speech", "reminder-notifications", "animated-exports", "password-privacy", "qr-privacy", "caption-privacy", "font-privacy", "jokes-quotes-source", "quiz-source"]);
     for (const entry of faqEntries) {
       expect(entry.question.en.trim()).toBeTruthy();
       expect(entry.question.bn.trim()).toBeTruthy();
@@ -183,6 +183,18 @@ describe("frequently asked questions", () => {
     expect(entry?.answer.bn).toContain("বাংলা ও ইংরেজি লেখা");
     expect(entry?.answer.bn).toContain("নেভিগেশন, ভাষা বদল ও কপি স্থানীয়ভাবে কাজ করে");
     expect(entry?.answer.bn).toContain("কোনো বাহ্যিক কন্টেন্ট ফিড ব্যবহৃত হয় না");
+    expect(entry?.answer.bn).toContain("অ্যাকাউন্টের প্রয়োজন নেই");
+  });
+
+  it("describes original bilingual quiz questions without an external feed", () => {
+    const entry = faqEntries.find((item) => item.id === "quiz-source");
+    expect(entry?.answer.en).toContain("Five original bilingual general-knowledge questions");
+    expect(entry?.answer.en).toContain("Answering, feedback, scoring and restart work locally");
+    expect(entry?.answer.en).toContain("no external question feed is used");
+    expect(entry?.answer.en).toContain("no account is required");
+    expect(entry?.answer.bn).toContain("পাঁচটি মৌলিক দ্বিভাষিক সাধারণ জ্ঞানের প্রশ্ন");
+    expect(entry?.answer.bn).toContain("উত্তর দেওয়া, ফিডব্যাক, স্কোরিং ও আবার খেলা স্থানীয়ভাবে কাজ করে");
+    expect(entry?.answer.bn).toContain("কোনো বাহ্যিক প্রশ্ন ফিড ব্যবহৃত হয় না");
     expect(entry?.answer.bn).toContain("অ্যাকাউন্টের প্রয়োজন নেই");
   });
 });

@@ -89,4 +89,9 @@ export const faqEntries = [
     question: { en: "Are jokes and quotes fetched from an external service?", bn: "জোকস ও উক্তিগুলো কি কোনো বাহ্যিক সার্ভিস থেকে আনা হয়?" },
     answer: { en: "No. The tool includes six original jokes and six original quotes with Bangla and English text. Navigation, language switching and copying work locally; no external content feed is used, and no account is required.", bn: "না। টুলটিতে বাংলা ও ইংরেজি লেখাসহ ছয়টি মৌলিক জোকস ও ছয়টি মৌলিক উক্তি রয়েছে। নেভিগেশন, ভাষা বদল ও কপি স্থানীয়ভাবে কাজ করে; কোনো বাহ্যিক কন্টেন্ট ফিড ব্যবহৃত হয় না এবং অ্যাকাউন্টের প্রয়োজন নেই।" },
   },
+  {
+    id: "quiz-source",
+    question: { en: "Are quiz questions fetched from an external service?", bn: "কুইজের প্রশ্নগুলো কি কোনো বাহ্যিক সার্ভিস থেকে আনা হয়?" },
+    answer: { en: "No. Five original bilingual general-knowledge questions are included in the app. Answering, feedback, scoring and restart work locally; no external question feed is used, and no account is required.", bn: "না। অ্যাপে পাঁচটি মৌলিক দ্বিভাষিক সাধারণ জ্ঞানের প্রশ্ন অন্তর্ভুক্ত রয়েছে। উত্তর দেওয়া, ফিডব্যাক, স্কোরিং ও আবার খেলা স্থানীয়ভাবে কাজ করে; কোনো বাহ্যিক প্রশ্ন ফিড ব্যবহৃত হয় না এবং অ্যাকাউন্টের প্রয়োজন নেই।" },
+  },
 ] as const satisfies readonly FaqEntry[];
