@@ -7,12 +7,13 @@ test("opens, closes and translates current-product FAQ answers", async ({ page }
   await page.locator('.tool-link-card[href="/tools/faq"]').click();
   await expect(page).toHaveURL(/\/tools\/faq$/);
   await expect(page.getByRole("heading", { name: "সচরাচর জিজ্ঞাসিত প্রশ্ন", exact: true })).toBeVisible();
-  await expect(page.locator(".faq-item")).toHaveCount(6);
+  await expect(page.locator(".faq-item")).toHaveCount(7);
   await expect(page.locator(".faq-item[open]")).toHaveCount(0);
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", "http://127.0.0.1:3000/tools/faq");
 
   const first = page.locator(".faq-item").first();
   const sixth = page.locator(".faq-item").nth(5);
+  const seventh = page.locator(".faq-item").nth(6);
   await expect(first.locator("summary")).toContainText("টুলগুলো ব্যবহার করতে কি অ্যাকাউন্ট লাগবে?");
   await first.locator("summary").click();
   await expect(first).toHaveJSProperty("open", true);
@@ -27,6 +28,13 @@ test("opens, closes and translates current-product FAQ answers", async ({ page }
   await expect(sixth.locator(".faq-answer")).toContainText("সাত ধরনের চার্ট");
   await sixth.locator("summary").click();
   await expect(sixth).toHaveJSProperty("open", false);
+  await expect(seventh.locator("summary")).toContainText("কুইজ ও টিক-ট্যাক-টো স্কোর কি আমার অ্যাকাউন্টে সংরক্ষিত হয়?");
+  await seventh.locator("summary").click();
+  await expect(seventh).toHaveJSProperty("open", true);
+  await expect(seventh.locator(".faq-answer")).toContainText("রিলোড করলে রিসেট হয়");
+  await expect(seventh.locator(".faq-answer")).toContainText("শেয়ার্ড লিডারবোর্ডে সিঙ্ক হয় না");
+  await seventh.locator("summary").click();
+  await expect(seventh).toHaveJSProperty("open", false);
 
   await page.getByRole("button", { name: "English", exact: true }).click();
   await expect(page.getByRole("heading", { name: "Frequently asked questions", exact: true })).toBeVisible();
@@ -37,6 +45,10 @@ test("opens, closes and translates current-product FAQ answers", async ({ page }
   await sixth.locator("summary").click();
   await expect(sixth.locator(".faq-answer")).toContainText("No file is uploaded");
   await expect(sixth.locator(".faq-answer")).toContainText("Seven chart types");
+  await expect(seventh.locator("summary")).toContainText("Are quiz and tic-tac-toe scores saved to my account?");
+  await seventh.locator("summary").click();
+  await expect(seventh.locator(".faq-answer")).toContainText("reset on reload");
+  await expect(seventh.locator(".faq-answer")).toContainText("do not sync to an account or a shared leaderboard");
   await expect(page.locator(".faq-note")).toContainText("not a privacy policy or terms of service");
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
 });

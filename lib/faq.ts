@@ -34,4 +34,9 @@ export const faqEntries = [
     question: { en: "How does infographic CSV import work?", bn: "ইনফোগ্রাফিকের CSV ইমপোর্ট কীভাবে কাজ করে?" },
     answer: { en: "Paste exactly three label,value rows with labels up to 12 characters and values from 0 to 100, then choose Load CSV into form. Seven chart types are available: vertical bar, horizontal bar, line, lollipop, dot plot, step and combo. No file is uploaded; choose Create design after loading or editing data to update the preview.", bn: "ঠিক তিনটি label,value সারি পেস্ট করুন—লেবেল সর্বোচ্চ ১২ অক্ষরের এবং মান ০–১০০-এর মধ্যে হতে হবে—তারপর CSV ফর্মে বসান বেছে নিন। উল্লম্ব বার, অনুভূমিক বার, লাইন, ললিপপ, ডট প্লট, স্টেপ ও কম্বো—সাত ধরনের চার্ট রয়েছে। কোনো ফাইল আপলোড হয় না; ডেটা বসানো বা বদলানোর পর প্রিভিউ আপডেট করতে ডিজাইন তৈরি করুন চাপুন।" },
   },
+  {
+    id: "local-game-scores",
+    question: { en: "Are quiz and tic-tac-toe scores saved to my account?", bn: "কুইজ ও টিক-ট্যাক-টো স্কোর কি আমার অ্যাকাউন্টে সংরক্ষিত হয়?" },
+    answer: { en: "No. Quiz progress and tic-tac-toe round scores last only for the current page visit and reset on reload. Achievement counters are stored separately in this browser's localStorage; they do not sync to an account or a shared leaderboard.", bn: "না। কুইজের অগ্রগতি ও টিক-ট্যাক-টো রাউন্ডের স্কোর শুধু বর্তমান পেজ ভিজিটে থাকে এবং রিলোড করলে রিসেট হয়। অ্যাচিভমেন্ট কাউন্টার আলাদাভাবে এই ব্রাউজারের localStorage-এ সংরক্ষিত হয়; এগুলো অ্যাকাউন্ট বা শেয়ার্ড লিডারবোর্ডে সিঙ্ক হয় না।" },
+  },
 ] as const satisfies readonly FaqEntry[];

@@ -2,8 +2,8 @@ import { describe, expect, it } from "vitest";
 import { faqEntries } from "@/lib/faq";
 
 describe("frequently asked questions", () => {
-  it("contains six complete bilingual entries for the current product scope", () => {
-    expect(faqEntries.map((entry) => entry.id)).toEqual(["account-required", "local-processing", "export-formats", "offline-use", "browser-storage", "infographic-csv"]);
+  it("contains seven complete bilingual entries for the current product scope", () => {
+    expect(faqEntries.map((entry) => entry.id)).toEqual(["account-required", "local-processing", "export-formats", "offline-use", "browser-storage", "infographic-csv", "local-game-scores"]);
     for (const entry of faqEntries) {
       expect(entry.question.en.trim()).toBeTruthy();
       expect(entry.question.bn.trim()).toBeTruthy();
@@ -32,5 +32,15 @@ describe("frequently asked questions", () => {
     expect(entry?.answer.en).toContain("Create design");
     expect(entry?.answer.bn).toContain("সাত ধরনের চার্ট");
     expect(entry?.answer.bn).toContain("কোনো ফাইল আপলোড হয় না");
+  });
+
+  it("distinguishes visit-local game scores from browser-local achievement counters", () => {
+    const entry = faqEntries.find((item) => item.id === "local-game-scores");
+    expect(entry?.answer.en).toContain("reset on reload");
+    expect(entry?.answer.en).toContain("localStorage");
+    expect(entry?.answer.en).toContain("do not sync to an account or a shared leaderboard");
+    expect(entry?.answer.bn).toContain("রিলোড করলে রিসেট হয়");
+    expect(entry?.answer.bn).toContain("localStorage");
+    expect(entry?.answer.bn).toContain("শেয়ার্ড লিডারবোর্ডে সিঙ্ক হয় না");
   });
 });
