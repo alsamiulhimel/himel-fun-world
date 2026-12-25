@@ -3,7 +3,7 @@ import { tutorials } from "@/lib/tutorials";
 
 describe("original tutorials", () => {
   it("contains one complete five-minute bilingual editor tutorial", () => {
-    expect(tutorials).toHaveLength(23);
+    expect(tutorials).toHaveLength(24);
     const tutorial = tutorials[0];
     expect(tutorial.id).toBe("first-funny-poster");
     expect(tutorial.href).toBe("/editor/funny-face");
@@ -396,6 +396,27 @@ describe("original tutorials", () => {
     expect(tutorial.steps[2].body.en).toContain("himel-image.webp");
     expect(tutorial.steps[2].body.en).toContain("original is not overwritten");
     expect(tutorial.steps[2].body.en).toContain("without an account");
+  });
+
+  it("contains a three-step bilingual animated meme WebM tutorial", () => {
+    const tutorial = tutorials[23];
+    expect(tutorial.id).toBe("animated-meme-webm");
+    expect(tutorial.href).toBe("/tools/meme-maker");
+    expect(tutorial.minutes).toBe(2);
+    expect(tutorial.steps).toHaveLength(3);
+    const localizedValues = [tutorial.title, tutorial.description, ...tutorial.steps.flatMap((step) => [step.title, step.body])];
+    for (const value of localizedValues) {
+      expect(value.en.trim()).toBeTruthy();
+      expect(value.bn.trim()).toBeTruthy();
+    }
+    expect(tutorial.steps[0].body.en).toContain("regenerate before exporting");
+    expect(tutorial.steps[0].body.en).toContain("stale preview");
+    expect(tutorial.steps[1].body.en).toContain("1080×1080 silent video");
+    expect(tutorial.steps[1].body.en).toContain("1.6 seconds");
+    expect(tutorial.steps[1].body.en).toContain("MediaRecorder support");
+    expect(tutorial.steps[1].body.en).toContain("without uploading text or images");
+    expect(tutorial.steps[2].body.en).toContain("himel-meme.webm");
+    expect(tutorial.steps[2].body.en).toContain("no audio or timeline editor");
   });
 
   it("uses unique IDs and steps with local action URLs and no external content", () => {

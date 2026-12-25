@@ -503,4 +503,25 @@ export const tutorials = [
       },
     ],
   },
+  {
+    id: "animated-meme-webm",
+    href: "/tools/meme-maker",
+    title: { en: "Export an animated meme as WebM", bn: "মিমটি অ্যানিমেটেড WebM হিসেবে এক্সপোর্ট করুন" },
+    description: { en: "A two-minute guide to a local 1.6-second silent WebM with a bouncing emoji and dirty-preview protection.", bn: "লাফানো ইমোজি ও পুরোনো প্রিভিউ রক্ষার সুবিধাসহ স্থানীয় ১.৬ সেকেন্ডের নীরব WebM-এর দুই মিনিটের গাইড।" },
+    minutes: 2,
+    steps: [
+      {
+        title: { en: "Create the current meme", bn: "বর্তমান মিমটি তৈরি করুন" },
+        body: { en: "Choose Start creating below. Edit the top and bottom text, emoji and color theme, then choose Create meme. After any later edit, regenerate before exporting so the download cannot use a stale preview.", bn: "নিচের ‘তৈরি শুরু করুন’ বাটনে ক্লিক করুন। উপরের ও নিচের লেখা, ইমোজি ও রঙের থিম বদলে মিম তৈরি করুন চাপুন। পরে কিছু বদলালে ডাউনলোডে পুরোনো প্রিভিউ যাতে না যায়, তার জন্য আবার তৈরি করুন।" },
+      },
+      {
+        title: { en: "Download the animated WebM", bn: "অ্যানিমেটেড WebM ডাউনলোড করুন" },
+        body: { en: "Choose Download animated WebM and wait about two seconds. The 1080×1080 silent video lasts 1.6 seconds and loops the emoji bounce. Export requires MediaRecorder support and runs locally without uploading text or images.", bn: "অ্যানিমেটেড WebM ডাউনলোড বেছে প্রায় দুই সেকেন্ড অপেক্ষা করুন। 1080×1080 নীরব ভিডিওটি ১.৬ সেকেন্ড স্থায়ী এবং ইমোজির লাফানো লুপ করে। এক্সপোর্টের জন্য MediaRecorder সমর্থন লাগবে এবং লেখা বা ছবি আপলোড ছাড়াই স্থানীয়ভাবে কাজ হবে।" },
+      },
+      {
+        title: { en: "Review the file and its limits", bn: "ফাইল ও তার সীমাবদ্ধতা দেখুন" },
+        body: { en: "The download is named himel-meme.webm and plays in compatible browsers and players. It has no audio or timeline editor; choose PNG or JPG when you need a still image.", bn: "ডাউনলোড করা ফাইলটির নাম himel-meme.webm এবং এটি সামঞ্জস্যপূর্ণ ব্রাউজার ও প্লেয়ারে চলে। এতে কোনো অডিও বা টাইমলাইন এডিটর নেই; স্থির ছবির জন্য PNG বা JPG বেছে নিন।" },
+      },
+    ],
+  },
 ] as const satisfies readonly Tutorial[];
