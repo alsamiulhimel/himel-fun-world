@@ -15,6 +15,7 @@ export type PerformanceBudget = {
   eventRemindersInitialJsBytes: number;
   quizGameInitialJsBytes: number;
   captionGeneratorInitialJsBytes: number;
+  imageCompressorInitialJsBytes: number;
   totalCssBytes: number;
 };
 
@@ -30,6 +31,7 @@ export type PerformanceBudgetResult = {
   eventRemindersInitialJsBytes: number;
   quizGameInitialJsBytes: number;
   captionGeneratorInitialJsBytes: number;
+  imageCompressorInitialJsBytes: number;
   totalCssBytes: number;
   failures: string[];
 };

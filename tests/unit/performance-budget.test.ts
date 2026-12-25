@@ -4,7 +4,7 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { collectCssBytes, evaluatePerformanceBudget, PERFORMANCE_BUDGET } from "../../scripts/check-performance-budget.mjs";
 
-const stats = (bytes = 560_629, toolsBytes = 572_845, qrMakerBytes = 580_000, memeMakerBytes = 576_000, faqBytes = 587_257, invoiceMakerBytes = 579_911, brandKitBytes = 579_220, stickerPackBytes = 575_224, eventRemindersBytes = 572_226, quizGameBytes = 572_212, captionGeneratorBytes = 571_951) => [
+const stats = (bytes = 560_629, toolsBytes = 572_845, qrMakerBytes = 580_000, memeMakerBytes = 576_000, faqBytes = 587_257, invoiceMakerBytes = 579_911, brandKitBytes = 579_220, stickerPackBytes = 575_224, eventRemindersBytes = 572_226, quizGameBytes = 572_212, captionGeneratorBytes = 571_951, imageCompressorBytes = 570_328) => [
   { route: "/", firstLoadUncompressedJsBytes: bytes },
   { route: "/tools", firstLoadUncompressedJsBytes: toolsBytes },
   { route: "/tools/qr-maker", firstLoadUncompressedJsBytes: qrMakerBytes },
@@ -16,10 +16,11 @@ const stats = (bytes = 560_629, toolsBytes = 572_845, qrMakerBytes = 580_000, me
   { route: "/tools/event-reminders", firstLoadUncompressedJsBytes: eventRemindersBytes },
   { route: "/tools/quiz-game", firstLoadUncompressedJsBytes: quizGameBytes },
   { route: "/tools/caption-generator", firstLoadUncompressedJsBytes: captionGeneratorBytes },
+  { route: "/tools/image-compressor", firstLoadUncompressedJsBytes: imageCompressorBytes },
 ];
 
 describe("performance budget", () => {
-  it("accepts measurements exactly at all twelve limits", () => {
+  it("accepts measurements exactly at all thirteen limits", () => {
     const result = evaluatePerformanceBudget(
       stats(
         PERFORMANCE_BUDGET.homeInitialJsBytes,
@@ -33,6 +34,7 @@ describe("performance budget", () => {
         PERFORMANCE_BUDGET.eventRemindersInitialJsBytes,
         PERFORMANCE_BUDGET.quizGameInitialJsBytes,
         PERFORMANCE_BUDGET.captionGeneratorInitialJsBytes,
+        PERFORMANCE_BUDGET.imageCompressorInitialJsBytes,
       ),
       PERFORMANCE_BUDGET.totalCssBytes,
     );
@@ -48,6 +50,7 @@ describe("performance budget", () => {
     expect(result.eventRemindersInitialJsBytes).toBe(PERFORMANCE_BUDGET.eventRemindersInitialJsBytes);
     expect(result.quizGameInitialJsBytes).toBe(PERFORMANCE_BUDGET.quizGameInitialJsBytes);
     expect(result.captionGeneratorInitialJsBytes).toBe(PERFORMANCE_BUDGET.captionGeneratorInitialJsBytes);
+    expect(result.imageCompressorInitialJsBytes).toBe(PERFORMANCE_BUDGET.imageCompressorInitialJsBytes);
     expect(result.totalCssBytes).toBe(PERFORMANCE_BUDGET.totalCssBytes);
   });
 
@@ -117,6 +120,12 @@ describe("performance budget", () => {
     expect(result.failures[0]).toContain("Caption generator initial JavaScript");
   });
 
+  it("reports excessive image compressor JavaScript", () => {
+    const result = evaluatePerformanceBudget(stats(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, PERFORMANCE_BUDGET.imageCompressorInitialJsBytes + 1), 1);
+    expect(result.failures).toHaveLength(1);
+    expect(result.failures[0]).toContain("Image compressor initial JavaScript");
+  });
+
   it("reports excessive CSS", () => {
     const result = evaluatePerformanceBudget(stats(1), PERFORMANCE_BUDGET.totalCssBytes + 1);
     expect(result.failures).toHaveLength(1);
@@ -137,10 +146,11 @@ describe("performance budget", () => {
         PERFORMANCE_BUDGET.eventRemindersInitialJsBytes + 1,
         PERFORMANCE_BUDGET.quizGameInitialJsBytes + 1,
         PERFORMANCE_BUDGET.captionGeneratorInitialJsBytes + 1,
+        PERFORMANCE_BUDGET.imageCompressorInitialJsBytes + 1,
       ),
       PERFORMANCE_BUDGET.totalCssBytes + 1,
     );
-    expect(result.failures).toHaveLength(12);
+    expect(result.failures).toHaveLength(13);
     expect(result.failures.join("\n")).toContain("Home initial JavaScript");
     expect(result.failures.join("\n")).toContain("Tools index initial JavaScript");
     expect(result.failures.join("\n")).toContain("QR maker initial JavaScript");
@@ -152,6 +162,7 @@ describe("performance budget", () => {
     expect(result.failures.join("\n")).toContain("Event reminders initial JavaScript");
     expect(result.failures.join("\n")).toContain("Quiz game initial JavaScript");
     expect(result.failures.join("\n")).toContain("Caption generator initial JavaScript");
+    expect(result.failures.join("\n")).toContain("Image compressor initial JavaScript");
     expect(result.failures.join("\n")).toContain("Total CSS");
   });
 
@@ -178,6 +189,8 @@ describe("performance budget", () => {
     expect(() => evaluatePerformanceBudget(stats(1, 1, 1, 1, 1, 1, 1, 1, 1, Number.NaN), 0)).toThrow("Quiz game route first-load JavaScript statistics are missing or invalid");
     expect(() => evaluatePerformanceBudget(stats(1, 1, 1, 1, 1, 1, 1, 1, 1, 1).slice(0, 10), 0)).toThrow("Caption generator route first-load JavaScript statistics are missing or invalid");
     expect(() => evaluatePerformanceBudget(stats(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, Number.NaN), 0)).toThrow("Caption generator route first-load JavaScript statistics are missing or invalid");
+    expect(() => evaluatePerformanceBudget(stats(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1).slice(0, 11), 0)).toThrow("Image compressor route first-load JavaScript statistics are missing or invalid");
+    expect(() => evaluatePerformanceBudget(stats(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, Number.NaN), 0)).toThrow("Image compressor route first-load JavaScript statistics are missing or invalid");
   });
 
   it("rejects invalid CSS measurements", () => {
