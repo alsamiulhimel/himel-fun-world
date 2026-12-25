@@ -4,7 +4,7 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { collectCssBytes, evaluatePerformanceBudget, PERFORMANCE_BUDGET } from "../../scripts/check-performance-budget.mjs";
 
-const stats = (bytes = 560_629, toolsBytes = 572_845, qrMakerBytes = 580_000, memeMakerBytes = 576_000, faqBytes = 587_257, invoiceMakerBytes = 579_911, brandKitBytes = 579_220, stickerPackBytes = 575_224) => [
+const stats = (bytes = 560_629, toolsBytes = 572_845, qrMakerBytes = 580_000, memeMakerBytes = 576_000, faqBytes = 587_257, invoiceMakerBytes = 579_911, brandKitBytes = 579_220, stickerPackBytes = 575_224, eventRemindersBytes = 572_226) => [
   { route: "/", firstLoadUncompressedJsBytes: bytes },
   { route: "/tools", firstLoadUncompressedJsBytes: toolsBytes },
   { route: "/tools/qr-maker", firstLoadUncompressedJsBytes: qrMakerBytes },
@@ -13,10 +13,11 @@ const stats = (bytes = 560_629, toolsBytes = 572_845, qrMakerBytes = 580_000, me
   { route: "/tools/invoice-maker", firstLoadUncompressedJsBytes: invoiceMakerBytes },
   { route: "/tools/brand-kit", firstLoadUncompressedJsBytes: brandKitBytes },
   { route: "/tools/sticker-pack", firstLoadUncompressedJsBytes: stickerPackBytes },
+  { route: "/tools/event-reminders", firstLoadUncompressedJsBytes: eventRemindersBytes },
 ];
 
 describe("performance budget", () => {
-  it("accepts measurements exactly at all nine limits", () => {
+  it("accepts measurements exactly at all ten limits", () => {
     const result = evaluatePerformanceBudget(
       stats(
         PERFORMANCE_BUDGET.homeInitialJsBytes,
@@ -27,6 +28,7 @@ describe("performance budget", () => {
         PERFORMANCE_BUDGET.invoiceMakerInitialJsBytes,
         PERFORMANCE_BUDGET.brandKitInitialJsBytes,
         PERFORMANCE_BUDGET.stickerPackInitialJsBytes,
+        PERFORMANCE_BUDGET.eventRemindersInitialJsBytes,
       ),
       PERFORMANCE_BUDGET.totalCssBytes,
     );
@@ -39,6 +41,7 @@ describe("performance budget", () => {
     expect(result.invoiceMakerInitialJsBytes).toBe(PERFORMANCE_BUDGET.invoiceMakerInitialJsBytes);
     expect(result.brandKitInitialJsBytes).toBe(PERFORMANCE_BUDGET.brandKitInitialJsBytes);
     expect(result.stickerPackInitialJsBytes).toBe(PERFORMANCE_BUDGET.stickerPackInitialJsBytes);
+    expect(result.eventRemindersInitialJsBytes).toBe(PERFORMANCE_BUDGET.eventRemindersInitialJsBytes);
     expect(result.totalCssBytes).toBe(PERFORMANCE_BUDGET.totalCssBytes);
   });
 
@@ -90,6 +93,12 @@ describe("performance budget", () => {
     expect(result.failures[0]).toContain("Sticker pack initial JavaScript");
   });
 
+  it("reports excessive event reminders JavaScript", () => {
+    const result = evaluatePerformanceBudget(stats(1, 1, 1, 1, 1, 1, 1, 1, PERFORMANCE_BUDGET.eventRemindersInitialJsBytes + 1), 1);
+    expect(result.failures).toHaveLength(1);
+    expect(result.failures[0]).toContain("Event reminders initial JavaScript");
+  });
+
   it("reports excessive CSS", () => {
     const result = evaluatePerformanceBudget(stats(1), PERFORMANCE_BUDGET.totalCssBytes + 1);
     expect(result.failures).toHaveLength(1);
@@ -107,10 +116,11 @@ describe("performance budget", () => {
         PERFORMANCE_BUDGET.invoiceMakerInitialJsBytes + 1,
         PERFORMANCE_BUDGET.brandKitInitialJsBytes + 1,
         PERFORMANCE_BUDGET.stickerPackInitialJsBytes + 1,
+        PERFORMANCE_BUDGET.eventRemindersInitialJsBytes + 1,
       ),
       PERFORMANCE_BUDGET.totalCssBytes + 1,
     );
-    expect(result.failures).toHaveLength(9);
+    expect(result.failures).toHaveLength(10);
     expect(result.failures.join("\n")).toContain("Home initial JavaScript");
     expect(result.failures.join("\n")).toContain("Tools index initial JavaScript");
     expect(result.failures.join("\n")).toContain("QR maker initial JavaScript");
@@ -119,6 +129,7 @@ describe("performance budget", () => {
     expect(result.failures.join("\n")).toContain("Invoice maker initial JavaScript");
     expect(result.failures.join("\n")).toContain("Brand kit initial JavaScript");
     expect(result.failures.join("\n")).toContain("Sticker pack initial JavaScript");
+    expect(result.failures.join("\n")).toContain("Event reminders initial JavaScript");
     expect(result.failures.join("\n")).toContain("Total CSS");
   });
 
@@ -139,6 +150,8 @@ describe("performance budget", () => {
     expect(() => evaluatePerformanceBudget(stats(1, 1, 1, 1, 1, 1, Number.NaN), 0)).toThrow("Brand kit route first-load JavaScript statistics are missing or invalid");
     expect(() => evaluatePerformanceBudget(stats(1, 1, 1, 1, 1, 1, 1).slice(0, 7), 0)).toThrow("Sticker pack route first-load JavaScript statistics are missing or invalid");
     expect(() => evaluatePerformanceBudget(stats(1, 1, 1, 1, 1, 1, 1, Number.NaN), 0)).toThrow("Sticker pack route first-load JavaScript statistics are missing or invalid");
+    expect(() => evaluatePerformanceBudget(stats(1, 1, 1, 1, 1, 1, 1, 1).slice(0, 8), 0)).toThrow("Event reminders route first-load JavaScript statistics are missing or invalid");
+    expect(() => evaluatePerformanceBudget(stats(1, 1, 1, 1, 1, 1, 1, 1, Number.NaN), 0)).toThrow("Event reminders route first-load JavaScript statistics are missing or invalid");
   });
 
   it("rejects invalid CSS measurements", () => {
