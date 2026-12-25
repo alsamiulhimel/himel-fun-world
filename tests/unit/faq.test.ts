@@ -2,8 +2,8 @@ import { describe, expect, it } from "vitest";
 import { faqEntries } from "@/lib/faq";
 
 describe("frequently asked questions", () => {
-  it("contains ten complete bilingual entries for the current product scope", () => {
-    expect(faqEntries.map((entry) => entry.id)).toEqual(["account-required", "local-processing", "export-formats", "offline-use", "browser-storage", "infographic-csv", "local-game-scores", "image-compression", "currency-rates", "text-to-speech"]);
+  it("contains eleven complete bilingual entries for the current product scope", () => {
+    expect(faqEntries.map((entry) => entry.id)).toEqual(["account-required", "local-processing", "export-formats", "offline-use", "browser-storage", "infographic-csv", "local-game-scores", "image-compression", "currency-rates", "text-to-speech", "reminder-notifications"]);
     for (const entry of faqEntries) {
       expect(entry.question.en.trim()).toBeTruthy();
       expect(entry.question.bn.trim()).toBeTruthy();
@@ -83,5 +83,19 @@ describe("frequently asked questions", () => {
     expect(entry?.answer.bn).toContain("আপলোড হয় না");
     expect(entry?.answer.bn).toContain("অডিও ফাইল এক্সপোর্ট হয় না");
     expect(entry?.answer.bn).toContain("অসমর্থিত ব্রাউজারে ত্রুটি দেখা যায়");
+  });
+
+  it("distinguishes page-open reminders from background push", () => {
+    const entry = faqEntries.find((item) => item.id === "reminder-notifications");
+    expect(entry?.answer.en).toContain("require your explicit browser permission");
+    expect(entry?.answer.en).toContain("only while the event-reminders page is open");
+    expect(entry?.answer.en).toContain("no background push or external service is used");
+    expect(entry?.answer.en).toContain("up to 50");
+    expect(entry?.answer.en).toContain("clearing site data deletes them");
+    expect(entry?.answer.bn).toContain("স্পষ্ট ব্রাউজার অনুমতি");
+    expect(entry?.answer.bn).toContain("পেজ খোলা থাকাকালীন");
+    expect(entry?.answer.bn).toContain("ব্যাকগ্রাউন্ড পুশ বা বাহ্যিক সার্ভিস ব্যবহৃত হয় না");
+    expect(entry?.answer.bn).toContain("সর্বোচ্চ ৫০টি");
+    expect(entry?.answer.bn).toContain("সাইট ডেটা মুছলে");
   });
 });

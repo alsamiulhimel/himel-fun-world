@@ -7,7 +7,7 @@ test("opens, closes and translates current-product FAQ answers", async ({ page }
   await page.locator('.tool-link-card[href="/tools/faq"]').click();
   await expect(page).toHaveURL(/\/tools\/faq$/);
   await expect(page.getByRole("heading", { name: "সচরাচর জিজ্ঞাসিত প্রশ্ন", exact: true })).toBeVisible();
-  await expect(page.locator(".faq-item")).toHaveCount(10);
+  await expect(page.locator(".faq-item")).toHaveCount(11);
   await expect(page.locator(".faq-item[open]")).toHaveCount(0);
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", "http://127.0.0.1:3000/tools/faq");
 
@@ -17,6 +17,7 @@ test("opens, closes and translates current-product FAQ answers", async ({ page }
   const eighth = page.locator(".faq-item").nth(7);
   const ninth = page.locator(".faq-item").nth(8);
   const tenth = page.locator(".faq-item").nth(9);
+  const eleventh = page.locator(".faq-item").nth(10);
   await expect(first.locator("summary")).toContainText("টুলগুলো ব্যবহার করতে কি অ্যাকাউন্ট লাগবে?");
   await first.locator("summary").click();
   await expect(first).toHaveJSProperty("open", true);
@@ -58,6 +59,14 @@ test("opens, closes and translates current-product FAQ answers", async ({ page }
   await expect(tenth.locator(".faq-answer")).toContainText("অডিও ফাইল এক্সপোর্ট হয় না");
   await tenth.locator("summary").click();
   await expect(tenth).toHaveJSProperty("open", false);
+  await expect(eleventh.locator("summary")).toContainText("ইভেন্ট রিমাইন্ডার কি ব্যাকগ্রাউন্ড পুশ নোটিফিকেশন হিসেবে কাজ করে?");
+  await eleventh.locator("summary").click();
+  await expect(eleventh).toHaveJSProperty("open", true);
+  await expect(eleventh.locator(".faq-answer")).toContainText("স্পষ্ট ব্রাউজার অনুমতি");
+  await expect(eleventh.locator(".faq-answer")).toContainText("ব্যাকগ্রাউন্ড পুশ বা বাহ্যিক সার্ভিস ব্যবহৃত হয় না");
+  await expect(eleventh.locator(".faq-answer")).toContainText("সর্বোচ্চ ৫০টি");
+  await eleventh.locator("summary").click();
+  await expect(eleventh).toHaveJSProperty("open", false);
 
   await page.getByRole("button", { name: "English", exact: true }).click();
   await expect(page.getByRole("heading", { name: "Frequently asked questions", exact: true })).toBeVisible();
@@ -86,6 +95,11 @@ test("opens, closes and translates current-product FAQ answers", async ({ page }
   await expect(tenth.locator(".faq-answer")).toContainText("synthesized locally by your device and browser");
   await expect(tenth.locator(".faq-answer")).toContainText("no audio file is exported");
   await expect(tenth.locator(".faq-answer")).toContainText("unsupported browsers show an error");
+  await expect(eleventh.locator("summary")).toContainText("Do event reminders work as background push notifications?");
+  await eleventh.locator("summary").click();
+  await expect(eleventh.locator(".faq-answer")).toContainText("require your explicit browser permission");
+  await expect(eleventh.locator(".faq-answer")).toContainText("only while the event-reminders page is open");
+  await expect(eleventh.locator(".faq-answer")).toContainText("no background push or external service is used");
   await expect(page.locator(".faq-note")).toContainText("not a privacy policy or terms of service");
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
 });

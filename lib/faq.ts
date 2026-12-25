@@ -54,4 +54,9 @@ export const faqEntries = [
     question: { en: "Does text to speech upload text or export an audio file?", bn: "টেক্সট টু স্পিচ কি লেখা আপলোড করে বা অডিও ফাইল এক্সপোর্ট করে?" },
     answer: { en: "No. Audio is synthesized locally by your device and browser using installed voices; no text or audio is uploaded, and no audio file is exported. Voice availability and Bangla pronunciation vary by device, and unsupported browsers show an error.", bn: "না। আপনার ডিভাইস ও ব্রাউজার ইনস্টল করা কণ্ঠ ব্যবহার করে স্থানীয়ভাবে অডিও তৈরি করে; কোনো লেখা বা অডিও আপলোড হয় না এবং অডিও ফাইল এক্সপোর্ট হয় না। কণ্ঠের প্রাপ্যতা ও বাংলা উচ্চারণ ডিভাইসভেদে ভিন্ন হতে পারে এবং অসমর্থিত ব্রাউজারে ত্রুটি দেখা যায়।" },
   },
+  {
+    id: "reminder-notifications",
+    question: { en: "Do event reminders work as background push notifications?", bn: "ইভেন্ট রিমাইন্ডার কি ব্যাকগ্রাউন্ড পুশ নোটিফিকেশন হিসেবে কাজ করে?" },
+    answer: { en: "No. Notifications require your explicit browser permission and work only while the event-reminders page is open; no background push or external service is used. Reminders stay in this browser, up to 50, and clearing site data deletes them.", bn: "না। নোটিফিকেশনের জন্য আপনার স্পষ্ট ব্রাউজার অনুমতি লাগে এবং শুধু ইভেন্ট-রিমাইন্ডার পেজ খোলা থাকাকালীন কাজ করে; কোনো ব্যাকগ্রাউন্ড পুশ বা বাহ্যিক সার্ভিস ব্যবহৃত হয় না। রিমাইন্ডার সর্বোচ্চ ৫০টি পর্যন্ত এই ব্রাউজারে থাকে এবং সাইট ডেটা মুছলে সেগুলো মুছে যায়।" },
+  },
 ] as const satisfies readonly FaqEntry[];
