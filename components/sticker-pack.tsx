@@ -40,7 +40,7 @@ export function StickerPack() {
           <button className="button button-secondary" type="button" disabled={Boolean(pendingId)} aria-label={`${t("downloadSticker")} ${sticker.label[language]}`} onClick={() => download(sticker)}>
             {pendingId === sticker.id ? t("stickerDownloading") : t("downloadSticker")}
           </button>
-          {(sticker.id === "lol" || sticker.id === "wow") && <button className="button button-secondary" type="button" disabled={Boolean(pendingId)} aria-label={`${t("downloadStickerGif")} ${sticker.label[language]}`} onClick={() => download(sticker, "gif")}>
+          {(sticker.id === "lol" || sticker.id === "wow" || sticker.id === "cool") && <button className="button button-secondary" type="button" disabled={Boolean(pendingId)} aria-label={`${t("downloadStickerGif")} ${sticker.label[language]}`} onClick={() => download(sticker, "gif")}>
             {pendingId === `gif-${sticker.id}` ? t("stickerGifDownloading") : t("downloadStickerGif")}
           </button>}
         </article>)}
