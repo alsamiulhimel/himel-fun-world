@@ -10,6 +10,7 @@ export type PerformanceBudget = {
   memeMakerInitialJsBytes: number;
   faqInitialJsBytes: number;
   invoiceMakerInitialJsBytes: number;
+  brandKitInitialJsBytes: number;
   totalCssBytes: number;
 };
 
@@ -20,6 +21,7 @@ export type PerformanceBudgetResult = {
   memeMakerInitialJsBytes: number;
   faqInitialJsBytes: number;
   invoiceMakerInitialJsBytes: number;
+  brandKitInitialJsBytes: number;
   totalCssBytes: number;
   failures: string[];
 };

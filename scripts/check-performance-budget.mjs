@@ -9,6 +9,7 @@ export const PERFORMANCE_BUDGET = Object.freeze({
   memeMakerInitialJsBytes: 600_000,
   faqInitialJsBytes: 600_000,
   invoiceMakerInitialJsBytes: 600_000,
+  brandKitInitialJsBytes: 600_000,
   totalCssBytes: 65_536,
 });
 
@@ -19,12 +20,14 @@ export function evaluatePerformanceBudget(routeStats, totalCssBytes, budget = PE
   const memeMaker = Array.isArray(routeStats) ? routeStats.find((entry) => entry?.route === "/tools/meme-maker") : undefined;
   const faq = Array.isArray(routeStats) ? routeStats.find((entry) => entry?.route === "/tools/faq") : undefined;
   const invoiceMaker = Array.isArray(routeStats) ? routeStats.find((entry) => entry?.route === "/tools/invoice-maker") : undefined;
+  const brandKit = Array.isArray(routeStats) ? routeStats.find((entry) => entry?.route === "/tools/brand-kit") : undefined;
   const homeInitialJsBytes = home?.firstLoadUncompressedJsBytes;
   const toolsInitialJsBytes = tools?.firstLoadUncompressedJsBytes;
   const qrMakerInitialJsBytes = qrMaker?.firstLoadUncompressedJsBytes;
   const memeMakerInitialJsBytes = memeMaker?.firstLoadUncompressedJsBytes;
   const faqInitialJsBytes = faq?.firstLoadUncompressedJsBytes;
   const invoiceMakerInitialJsBytes = invoiceMaker?.firstLoadUncompressedJsBytes;
+  const brandKitInitialJsBytes = brandKit?.firstLoadUncompressedJsBytes;
   if (!Number.isFinite(homeInitialJsBytes) || homeInitialJsBytes < 0) {
     throw new Error("Home route first-load JavaScript statistics are missing or invalid");
   }
@@ -42,6 +45,9 @@ export function evaluatePerformanceBudget(routeStats, totalCssBytes, budget = PE
   }
   if (!Number.isFinite(invoiceMakerInitialJsBytes) || invoiceMakerInitialJsBytes < 0) {
     throw new Error("Invoice maker route first-load JavaScript statistics are missing or invalid");
+  }
+  if (!Number.isFinite(brandKitInitialJsBytes) || brandKitInitialJsBytes < 0) {
+    throw new Error("Brand kit route first-load JavaScript statistics are missing or invalid");
   }
   if (!Number.isFinite(totalCssBytes) || totalCssBytes < 0) {
     throw new Error("Total CSS bytes are invalid");
@@ -65,10 +71,13 @@ export function evaluatePerformanceBudget(routeStats, totalCssBytes, budget = PE
   if (invoiceMakerInitialJsBytes > budget.invoiceMakerInitialJsBytes) {
     failures.push(`Invoice maker initial JavaScript is ${invoiceMakerInitialJsBytes} bytes; limit is ${budget.invoiceMakerInitialJsBytes} bytes`);
   }
+  if (brandKitInitialJsBytes > budget.brandKitInitialJsBytes) {
+    failures.push(`Brand kit initial JavaScript is ${brandKitInitialJsBytes} bytes; limit is ${budget.brandKitInitialJsBytes} bytes`);
+  }
   if (totalCssBytes > budget.totalCssBytes) {
     failures.push(`Total CSS is ${totalCssBytes} bytes; limit is ${budget.totalCssBytes} bytes`);
   }
-  return { homeInitialJsBytes, toolsInitialJsBytes, qrMakerInitialJsBytes, memeMakerInitialJsBytes, faqInitialJsBytes, invoiceMakerInitialJsBytes, totalCssBytes, failures };
+  return { homeInitialJsBytes, toolsInitialJsBytes, qrMakerInitialJsBytes, memeMakerInitialJsBytes, faqInitialJsBytes, invoiceMakerInitialJsBytes, brandKitInitialJsBytes, totalCssBytes, failures };
 }
 
 export function collectCssBytes(directory) {
@@ -91,7 +100,7 @@ function main() {
       process.exitCode = 1;
       return;
     }
-    console.log(`Performance budget passed: home initial JS ${result.homeInitialJsBytes}/${PERFORMANCE_BUDGET.homeInitialJsBytes} bytes; tools index initial JS ${result.toolsInitialJsBytes}/${PERFORMANCE_BUDGET.toolsInitialJsBytes} bytes; QR maker initial JS ${result.qrMakerInitialJsBytes}/${PERFORMANCE_BUDGET.qrMakerInitialJsBytes} bytes; meme maker initial JS ${result.memeMakerInitialJsBytes}/${PERFORMANCE_BUDGET.memeMakerInitialJsBytes} bytes; FAQ initial JS ${result.faqInitialJsBytes}/${PERFORMANCE_BUDGET.faqInitialJsBytes} bytes; invoice maker initial JS ${result.invoiceMakerInitialJsBytes}/${PERFORMANCE_BUDGET.invoiceMakerInitialJsBytes} bytes; total CSS ${result.totalCssBytes}/${PERFORMANCE_BUDGET.totalCssBytes} bytes (uncompressed)`);
+    console.log(`Performance budget passed: home initial JS ${result.homeInitialJsBytes}/${PERFORMANCE_BUDGET.homeInitialJsBytes} bytes; tools index initial JS ${result.toolsInitialJsBytes}/${PERFORMANCE_BUDGET.toolsInitialJsBytes} bytes; QR maker initial JS ${result.qrMakerInitialJsBytes}/${PERFORMANCE_BUDGET.qrMakerInitialJsBytes} bytes; meme maker initial JS ${result.memeMakerInitialJsBytes}/${PERFORMANCE_BUDGET.memeMakerInitialJsBytes} bytes; FAQ initial JS ${result.faqInitialJsBytes}/${PERFORMANCE_BUDGET.faqInitialJsBytes} bytes; invoice maker initial JS ${result.invoiceMakerInitialJsBytes}/${PERFORMANCE_BUDGET.invoiceMakerInitialJsBytes} bytes; brand kit initial JS ${result.brandKitInitialJsBytes}/${PERFORMANCE_BUDGET.brandKitInitialJsBytes} bytes; total CSS ${result.totalCssBytes}/${PERFORMANCE_BUDGET.totalCssBytes} bytes (uncompressed)`);
   } catch (cause) {
     console.error(`Performance budget could not run: ${cause instanceof Error ? cause.message : String(cause)}`);
     process.exitCode = 1;
