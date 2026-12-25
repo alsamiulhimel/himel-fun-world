@@ -272,4 +272,25 @@ export const tutorials = [
       },
     ],
   },
+  {
+    id: "local-youtube-thumbnail",
+    href: "/tools/youtube-thumbnail",
+    title: { en: "Design a YouTube thumbnail", bn: "ইউটিউব থাম্বনেইল ডিজাইন করুন" },
+    description: { en: "A three-minute guide to bold editable content, the exact 1280×720 preview and local PNG/JPG export.", bn: "বড় সম্পাদনযোগ্য লেখা, ঠিক 1280×720 প্রিভিউ ও স্থানীয় PNG/JPG এক্সপোর্টের তিন মিনিটের গাইড।" },
+    minutes: 3,
+    steps: [
+      {
+        title: { en: "Edit the thumbnail message", bn: "থাম্বনেইলের বার্তা বদলান" },
+        body: { en: "Choose Start creating below. Edit the bold title and tagline, then pick an emoji and color theme.", bn: "নিচের ‘তৈরি শুরু করুন’ বাটনে ক্লিক করুন। বড় শিরোনাম ও ট্যাগলাইন বদলান, তারপর ইমোজি ও রঙের থিম বাছুন।" },
+      },
+      {
+        title: { en: "Create and review the landscape preview", bn: "তৈরি করুন ও ল্যান্ডস্কেপ প্রিভিউ দেখুন" },
+        body: { en: "Choose Create design to update the exact 1280×720 landscape preview. If you edit again, regenerate the design before exporting.", bn: "ঠিক 1280×720 ল্যান্ডস্কেপ প্রিভিউ আপডেট করতে ডিজাইন তৈরি করুন চাপুন। আবার বদলালে এক্সপোর্টের আগে ডিজাইনটি পুনরায় তৈরি করুন।" },
+      },
+      {
+        title: { en: "Download the thumbnail", bn: "থাম্বনেইলটি ডাউনলোড করুন" },
+        body: { en: "Download the finished thumbnail as PNG or JPG. The export is 1280×720 pixels and runs locally without an image upload.", bn: "সমাপ্ত থাম্বনেইলটি PNG বা JPG হিসেবে ডাউনলোড করুন। এক্সপোর্টটি 1280×720 পিক্সেলের হবে এবং ছবি আপলোড ছাড়াই স্থানীয়ভাবে তৈরি হবে।" },
+      },
+    ],
+  },
 ] as const satisfies readonly Tutorial[];
