@@ -11,6 +11,7 @@ export type PerformanceBudget = {
   faqInitialJsBytes: number;
   invoiceMakerInitialJsBytes: number;
   brandKitInitialJsBytes: number;
+  stickerPackInitialJsBytes: number;
   totalCssBytes: number;
 };
 
@@ -22,6 +23,7 @@ export type PerformanceBudgetResult = {
   faqInitialJsBytes: number;
   invoiceMakerInitialJsBytes: number;
   brandKitInitialJsBytes: number;
+  stickerPackInitialJsBytes: number;
   totalCssBytes: number;
   failures: string[];
 };
