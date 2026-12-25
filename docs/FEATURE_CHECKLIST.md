@@ -77,7 +77,7 @@ Status reflects the live `master` branch only; draft PRs are not counted. `Done`
 | 71 | AI logo maker | Pending | No AI logo module |
 | 72 | YouTube thumbnail maker | Done | Dedicated 1280×720 workflow with themed defaults and verified PNG dimensions/export |
 | 73 | Slide maker | Done | Dedicated 1920×1080 multi-slide designer with verified PNG/JPG, duplication, safe deletion, boundary-aware reordering, tab selection with independent form state, and versioned multi-slide deck JSON export |
-| 74 | Infographic maker | Partial | Dedicated 1080×1920 workflow with verified PNG, editable validated three-point vertical-bar, horizontal-bar, line, lollipop, dot-plot, step and combo charts sharing strict three-row paste-only CSV import; additional visualization types and file/external data imports remain pending |
+| 74 | Infographic maker | Partial | Dedicated 1080×1920 workflow with verified PNG and custom-size single-page Print / Save PDF, editable validated three-point vertical-bar, horizontal-bar, line, lollipop, dot-plot, step and combo charts sharing strict three-row paste-only CSV import; additional visualization types and file/external data imports remain pending |
 | 75 | Book cover maker | Done | Dedicated portrait 1600×2560 book-cover workflow with title/author defaults and verified PNG export |
 | 76 | T-shirt designer | Done | Dedicated custom text/emoji/color workflow with a locked preset and verified 1200×1600 PNG export; mobile and bilingual tests included |
 | 77 | Wedding and invitation cards | Done | Dedicated 1080×1350 invitation workflow with editable names/event details and verified PNG export |
@@ -89,7 +89,7 @@ Status reflects the live `master` branch only; draft PRs are not counted. `Done`
 | 83 | Password generator | Done | Local cryptographic generator with options, copy, unit and browser tests |
 | 84 | Link shortener with QR tracking | Pending | No shortener or tracking |
 | 85 | Image compression and format conversion | Done | Local Canvas PNG/JPEG/WebP conversion, resizing and download tests |
-| 86 | PDF editor | Pending | No PDF tool; library license must be reviewed |
+| 86 | PDF editor | Partial | Infographic maker offers native custom-size single-page Print / Save PDF; general PDF editing, additional document tools and any future library license review remain pending |
 | 87 | Screenshot and mockup tools | Pending | No screenshot/mockup tool |
 | 88 | Color palette tool | Done | HEX/HSL conversion, four harmonies, contrast and copy with tests |
 | 89 | Font pairing and Bangla fonts | Done | Four bilingual system-font pairings include heading, body and Bangla stacks, editable previews and copyable CSS; no unverified font files are bundled |

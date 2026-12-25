@@ -104,7 +104,7 @@ export const tutorials = [
     id: "infographic-csv-charts",
     href: "/tools/infographic",
     title: { en: "Turn three rows into an infographic", bn: "তিনটি সারি দিয়ে ইনফোগ্রাফিক বানান" },
-    description: { en: "A four-minute guide to paste-only CSV, seven chart types and local PNG export.", bn: "পেস্ট-করা CSV, সাত ধরনের চার্ট ও স্থানীয় PNG এক্সপোর্টের চার মিনিটের গাইড।" },
+    description: { en: "A four-minute guide to paste-only CSV, seven chart types and local PNG/PDF export.", bn: "পেস্ট-করা CSV, সাত ধরনের চার্ট ও স্থানীয় PNG/PDF এক্সপোর্টের চার মিনিটের গাইড।" },
     minutes: 4,
     steps: [
       {
@@ -116,8 +116,8 @@ export const tutorials = [
         body: { en: "Paste exactly three label,value rows with values from 0 to 100 and choose Load CSV into form. Then pick a vertical bar, horizontal bar, line, lollipop, dot plot, step or combo chart.", bn: "০ থেকে ১০০-এর মধ্যে মানসহ ঠিক তিনটি label,value সারি পেস্ট করে CSV ফর্মে বসান বেছে নিন। তারপর উল্লম্ব বার, অনুভূমিক বার, লাইন, ললিপপ, ডট প্লট, স্টেপ বা কম্বো চার্ট বাছুন।" },
       },
       {
-        title: { en: "Create and download the infographic", bn: "ইনফোগ্রাফিক তৈরি ও ডাউনলোড করুন" },
-        body: { en: "Choose Create design to update the preview, then Download PNG. The 1080×1920 export runs locally and needs no file upload.", bn: "প্রিভিউ আপডেট করতে ডিজাইন তৈরি করুন এবং তারপর PNG ডাউনলোড করুন বেছে নিন। 1080×1920 এক্সপোর্ট স্থানীয়ভাবে হয়, তাই ফাইল আপলোডের প্রয়োজন নেই।" },
+        title: { en: "Create, download or print the infographic", bn: "ইনফোগ্রাফিক তৈরি, ডাউনলোড বা প্রিন্ট করুন" },
+        body: { en: "Choose Create design to update the preview, then Download PNG or Print / Save PDF. The 1080×1920 export and custom-size print page run locally and need no file upload.", bn: "প্রিভিউ আপডেট করতে ডিজাইন তৈরি করুন, তারপর PNG ডাউনলোড বা প্রিন্ট / PDF সংরক্ষণ বেছে নিন। 1080×1920 এক্সপোর্ট ও কাস্টম আকারের প্রিন্ট পৃষ্ঠা স্থানীয়ভাবে তৈরি হয়, তাই ফাইল আপলোডের প্রয়োজন নেই।" },
       },
     ],
   },

@@ -17,6 +17,13 @@ describe("frequently asked questions", () => {
     expect(JSON.stringify(faqEntries)).not.toMatch(/https?:\/\//);
   });
 
+  it("describes current print and export formats", () => {
+    const entry = faqEntries.find((item) => item.id === "export-formats");
+    expect(entry?.answer.en).toContain("Certificate, CV, invoice and infographic makers");
+    expect(entry?.answer.en).toContain("Print / Save PDF");
+    expect(entry?.answer.bn).toContain("ইনভয়েস ও ইনফোগ্রাফিক");
+  });
+
   it("keeps server-processing and offline limitations explicit", () => {
     expect(faqEntries.find((entry) => entry.id === "local-processing")?.answer.en).toContain("explicitly save a project");
     expect(faqEntries.find((entry) => entry.id === "offline-use")?.answer.en).toContain("not complete yet");
