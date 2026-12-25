@@ -71,7 +71,7 @@ test("downloads a real 512×512 RGBA sticker with transparent corners", async ({
   await expect(page.locator(".sticker-status[role='status']")).toHaveText("স্টিকার PNG ডাউনলোড হয়েছে");
 });
 
-for (const [id, label] of [["lol", "হাসি"], ["wow", "বিস্ময়"], ["cool", "কুল"], ["love", "ভালোবাসা"], ["think", "ভেবে দেখি"], ["sleepy", "ঘুম পাচ্ছে"]] as const) {
+for (const [id, label] of [["lol", "হাসি"], ["wow", "বিস্ময়"], ["cool", "কুল"], ["love", "ভালোবাসা"], ["think", "ভেবে দেখি"], ["sleepy", "ঘুম পাচ্ছে"], ["party", "পার্টি"]] as const) {
   test(`downloads a looping four-frame transparent ${id.toUpperCase()} GIF`, async ({ page }) => {
     await page.goto("/tools/sticker-pack");
     const downloadPromise = page.waitForEvent("download");
@@ -109,11 +109,11 @@ for (const [id, label] of [["lol", "হাসি"], ["wow", "বিস্ময�
     expect(decoded.corners).toEqual([0, 0, 0, 0]);
     expect(decoded.center).toBe(255);
     await expect(page.locator(".sticker-status[role='status']")).toHaveText("অ্যানিমেটেড GIF ডাউনলোড হয়েছে");
-    await expect(page.getByRole("button", { name: /অ্যানিমেটেড GIF ডাউনলোড করুন/ })).toHaveCount(6);
+    await expect(page.getByRole("button", { name: /অ্যানিমেটেড GIF ডাউনলোড করুন/ })).toHaveCount(7);
   });
 }
 
-test("animates only the LOL, WOW, COOL, LOVE, THINK and SLEEPY previews and respects reduced motion", async ({ page }) => {
+test("animates only the LOL, WOW, COOL, LOVE, THINK, SLEEPY and PARTY previews and respects reduced motion", async ({ page }) => {
   await page.goto("/tools/sticker-pack");
   const lolEmoji = page.locator('[data-sticker-id="lol"] .sticker-preview span');
   const wowEmoji = page.locator('[data-sticker-id="wow"] .sticker-preview span');
@@ -122,6 +122,7 @@ test("animates only the LOL, WOW, COOL, LOVE, THINK and SLEEPY previews and resp
   const thinkEmoji = page.locator('[data-sticker-id="think"] .sticker-preview span');
   const sleepyEmoji = page.locator('[data-sticker-id="sleepy"] .sticker-preview span');
   const partyEmoji = page.locator('[data-sticker-id="party"] .sticker-preview span');
+  const winEmoji = page.locator('[data-sticker-id="win"] .sticker-preview span');
   await expect(lolEmoji).toHaveCSS("animation-name", "sticker-preview-bob");
   await expect(lolEmoji).toHaveCSS("animation-duration", "1.6s");
   await expect(wowEmoji).toHaveCSS("animation-name", "sticker-preview-bob");
@@ -134,7 +135,9 @@ test("animates only the LOL, WOW, COOL, LOVE, THINK and SLEEPY previews and resp
   await expect(thinkEmoji).toHaveCSS("animation-duration", "1.6s");
   await expect(sleepyEmoji).toHaveCSS("animation-name", "sticker-preview-bob");
   await expect(sleepyEmoji).toHaveCSS("animation-duration", "1.6s");
-  await expect(partyEmoji).toHaveCSS("animation-name", "none");
+  await expect(partyEmoji).toHaveCSS("animation-name", "sticker-preview-bob");
+  await expect(partyEmoji).toHaveCSS("animation-duration", "1.6s");
+  await expect(winEmoji).toHaveCSS("animation-name", "none");
   await page.emulateMedia({ reducedMotion: "reduce" });
   await expect(lolEmoji).toHaveCSS("animation-name", "none");
   await expect(wowEmoji).toHaveCSS("animation-name", "none");
@@ -142,6 +145,7 @@ test("animates only the LOL, WOW, COOL, LOVE, THINK and SLEEPY previews and resp
   await expect(loveEmoji).toHaveCSS("animation-name", "none");
   await expect(thinkEmoji).toHaveCSS("animation-name", "none");
   await expect(sleepyEmoji).toHaveCSS("animation-name", "none");
+  await expect(partyEmoji).toHaveCSS("animation-name", "none");
   await page.getByRole("button", { name: "English", exact: true }).click();
   await expect(page.locator(".sticker-page > .tool-note")).toContainText("Other animated GIF exports are not included yet");
 });
@@ -162,4 +166,5 @@ test("opens from the tools index and fits the bilingual grid on mobile", async (
   await expect(page.getByRole("button", { name: "Download animated GIF LOVE", exact: true })).toBeEnabled();
   await expect(page.getByRole("button", { name: "Download animated GIF HMM", exact: true })).toBeEnabled();
   await expect(page.getByRole("button", { name: "Download animated GIF SLEEPY", exact: true })).toBeEnabled();
+  await expect(page.getByRole("button", { name: "Download animated GIF PARTY", exact: true })).toBeEnabled();
 });

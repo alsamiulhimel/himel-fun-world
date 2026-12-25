@@ -528,20 +528,20 @@ export const tutorials = [
     id: "local-sticker-pack",
     href: "/tools/sticker-pack",
     title: { en: "Download transparent stickers and looping GIFs", bn: "স্বচ্ছ স্টিকার ও লুপিং GIFগুলো ডাউনলোড করুন" },
-    description: { en: "A two-minute guide to 12 transparent PNG stickers and the LOL, WOW, COOL, LOVE, THINK and SLEEPY cards’ reduced-motion-aware previews and four-frame GIF exports.", bn: "১২টি স্বচ্ছ PNG স্টিকার এবং LOL, WOW, COOL, LOVE, THINK ও SLEEPY কার্ডের মোশন-সচেতন প্রিভিউ ও চার ফ্রেমের GIF এক্সপোর্টের দুই মিনিটের গাইড।" },
+    description: { en: "A two-minute guide to 12 transparent PNG stickers and the LOL, WOW, COOL, LOVE, THINK, SLEEPY and PARTY cards’ reduced-motion-aware previews and four-frame GIF exports.", bn: "১২টি স্বচ্ছ PNG স্টিকার এবং LOL, WOW, COOL, LOVE, THINK, SLEEPY ও PARTY কার্ডের মোশন-সচেতন প্রিভিউ ও চার ফ্রেমের GIF এক্সপোর্টের দুই মিনিটের গাইড।" },
     minutes: 2,
     steps: [
       {
         title: { en: "Choose a sticker and language", bn: "স্টিকার ও ভাষা বেছে নিন" },
-        body: { en: "Choose Start creating below. Review the 12 original emoji designs and switch between Bangla and English; the selected language is used for the sticker label. The LOL, WOW, COOL, LOVE, THINK and SLEEPY cards also have separate animated GIF buttons.", bn: "নিচের ‘তৈরি শুরু করুন’ বাটনে ক্লিক করুন। ১২টি মৌলিক ইমোজি ডিজাইন দেখুন এবং বাংলা ও ইংরেজির মধ্যে বদলান; নির্বাচিত ভাষাটি স্টিকারের লেবেলে ব্যবহৃত হবে। LOL, WOW, COOL, LOVE, THINK ও SLEEPY কার্ডে আলাদা অ্যানিমেটেড GIF বাটনও রয়েছে।" },
+        body: { en: "Choose Start creating below. Review the 12 original emoji designs and switch between Bangla and English; the selected language is used for the sticker label. The LOL, WOW, COOL, LOVE, THINK, SLEEPY and PARTY cards also have separate animated GIF buttons.", bn: "নিচের ‘তৈরি শুরু করুন’ বাটনে ক্লিক করুন। ১২টি মৌলিক ইমোজি ডিজাইন দেখুন এবং বাংলা ও ইংরেজির মধ্যে বদলান; নির্বাচিত ভাষাটি স্টিকারের লেবেলে ব্যবহৃত হবে। LOL, WOW, COOL, LOVE, THINK, SLEEPY ও PARTY কার্ডে আলাদা অ্যানিমেটেড GIF বাটনও রয়েছে।" },
       },
       {
         title: { en: "Download a transparent PNG", bn: "স্বচ্ছ PNG ডাউনলোড করুন" },
         body: { en: "Choose Download sticker under any design to save a 512×512 PNG with transparent corners. For example, LOL saves as himel-sticker-lol.png. Rendering is local and needs no account or image upload.", bn: "যেকোনো ডিজাইনের নিচে স্টিকার ডাউনলোড করুন বেছে 512×512 PNG সংরক্ষণ করুন, যার কোণগুলো স্বচ্ছ। যেমন, LOL ফাইলটি himel-sticker-lol.png নামে সংরক্ষিত হবে। রেন্ডারিং স্থানীয়ভাবে হয় এবং অ্যাকাউন্ট বা ছবি আপলোডের প্রয়োজন নেই।" },
       },
       {
-        title: { en: "Export the looping LOL, WOW, COOL, LOVE, THINK and SLEEPY GIFs", bn: "লুপিং LOL, WOW, COOL, LOVE, THINK ও SLEEPY GIFগুলো এক্সপোর্ট করুন" },
-        body: { en: "On the LOL, WOW, COOL, LOVE, THINK or SLEEPY card, choose Download animated GIF to save himel-sticker-lol.gif, himel-sticker-wow.gif, himel-sticker-cool.gif, himel-sticker-love.gif, himel-sticker-think.gif or himel-sticker-sleepy.gif: 256×256, four-frame looping GIFs with transparent corners. Reduced motion disables only the preview bounce; other animated GIF exports are not included yet.", bn: "LOL, WOW, COOL, LOVE, THINK বা SLEEPY কার্ডে অ্যানিমেটেড GIF ডাউনলোড করুন বেছে himel-sticker-lol.gif, himel-sticker-wow.gif, himel-sticker-cool.gif, himel-sticker-love.gif, himel-sticker-think.gif বা himel-sticker-sleepy.gif সংরক্ষণ করুন—কোণ স্বচ্ছ এমন 256×256, চার ফ্রেমের লুপিং GIF। মোশন কমানোর সেটিং শুধু প্রিভিউর লাফানো বন্ধ করে; অন্যান্য অ্যানিমেটেড GIF এক্সপোর্ট এখনো নেই।" },
+        title: { en: "Export the looping LOL, WOW, COOL, LOVE, THINK, SLEEPY and PARTY GIFs", bn: "লুপিং LOL, WOW, COOL, LOVE, THINK, SLEEPY ও PARTY GIFগুলো এক্সপোর্ট করুন" },
+        body: { en: "On the LOL, WOW, COOL, LOVE, THINK, SLEEPY or PARTY card, choose Download animated GIF to save himel-sticker-lol.gif, himel-sticker-wow.gif, himel-sticker-cool.gif, himel-sticker-love.gif, himel-sticker-think.gif, himel-sticker-sleepy.gif or himel-sticker-party.gif: 256×256, four-frame looping GIFs with transparent corners. Reduced motion disables only the preview bounce; other animated GIF exports are not included yet.", bn: "LOL, WOW, COOL, LOVE, THINK, SLEEPY বা PARTY কার্ডে অ্যানিমেটেড GIF ডাউনলোড করুন বেছে himel-sticker-lol.gif, himel-sticker-wow.gif, himel-sticker-cool.gif, himel-sticker-love.gif, himel-sticker-think.gif, himel-sticker-sleepy.gif বা himel-sticker-party.gif সংরক্ষণ করুন—কোণ স্বচ্ছ এমন 256×256, চার ফ্রেমের লুপিং GIF। মোশন কমানোর সেটিং শুধু প্রিভিউর লাফানো বন্ধ করে; অন্যান্য অ্যানিমেটেড GIF এক্সপোর্ট এখনো নেই।" },
       },
     ],
   },
