@@ -3,7 +3,7 @@ import { tutorials } from "@/lib/tutorials";
 
 describe("original tutorials", () => {
   it("contains one complete five-minute bilingual editor tutorial", () => {
-    expect(tutorials).toHaveLength(29);
+    expect(tutorials).toHaveLength(30);
     const tutorial = tutorials[0];
     expect(tutorial.id).toBe("first-funny-poster");
     expect(tutorial.href).toBe("/editor/funny-face");
@@ -545,6 +545,35 @@ describe("original tutorials", () => {
     expect(tutorial.steps[2].body.en).toContain("only while this page is open");
     expect(tutorial.steps[2].body.en).toContain("no background push or external service is used");
     expect(tutorial.steps[2].body.en).toContain("no account is required");
+  });
+
+  it("contains a three-step bilingual currency-converter tutorial", () => {
+    const tutorial = tutorials[29];
+    expect(tutorial.id).toBe("currency-converter");
+    expect(tutorial.href).toBe("/tools/currency-converter");
+    expect(tutorial.minutes).toBe(2);
+    expect(tutorial.steps).toHaveLength(3);
+    const localizedValues = [tutorial.title, tutorial.description, ...tutorial.steps.flatMap((step) => [step.title, step.body])];
+    for (const value of localizedValues) {
+      expect(value.en.trim()).toBeTruthy();
+      expect(value.bn.trim()).toBeTruthy();
+    }
+    expect(tutorial.steps[0].body.en).toContain("above 0 and no more than 1 billion");
+    expect(tutorial.steps[0].body.en).toContain("13 supported options");
+    expect(tutorial.steps[0].body.en).toContain("default is USD to BDT");
+    expect(tutorial.steps[0].body.en).toContain("Editing the amount or either currency clears the previous result");
+    expect(tutorial.steps[0].body.en).toContain("Swap currencies reverses the pair");
+    expect(tutorial.steps[1].body.en).toContain("Choose Convert currency");
+    expect(tutorial.steps[1].body.en).toContain("caches provider responses for 24 hours");
+    expect(tutorial.steps[1].body.en).toContain("identical currencies use a rate of 1 without a provider request");
+    expect(tutorial.steps[1].body.en).toContain("unit rate");
+    expect(tutorial.steps[1].body.en).toContain("provider update time when available");
+    expect(tutorial.steps[1].body.en).toContain("up to six decimal places");
+    expect(tutorial.steps[2].body.en).toContain("if the provider fails, try again shortly");
+    expect(tutorial.steps[2].body.en).toContain("Rates By Exchange Rate API");
+    expect(tutorial.steps[2].body.en).toContain("for information only");
+    expect(tutorial.steps[2].body.en).toContain("verify the current rate before making a real financial transaction");
+    expect(tutorial.steps[2].body.en).toContain("No account is required");
   });
 
   it("uses unique IDs and steps with local action URLs and no external content", () => {

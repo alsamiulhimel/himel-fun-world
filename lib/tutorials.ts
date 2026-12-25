@@ -629,4 +629,25 @@ export const tutorials = [
       },
     ],
   },
+  {
+    id: "currency-converter",
+    href: "/tools/currency-converter",
+    title: { en: "Convert 13 currencies with daily rates", bn: "দৈনিক রেট দিয়ে ১৩টি মুদ্রা রূপান্তর করুন" },
+    description: { en: "A two-minute guide to validated amounts, 13 currencies, swapping, cached ExchangeRate-API rates, and financial-use limits.", bn: "বৈধ পরিমাণ, ১৩টি মুদ্রা, অদলবদল, ক্যাশ করা ExchangeRate-API রেট ও আর্থিক ব্যবহারের সীমাবদ্ধতার দুই মিনিটের গাইড।" },
+    minutes: 2,
+    steps: [
+      {
+        title: { en: "Enter an amount and choose currencies", bn: "পরিমাণ দিন এবং মুদ্রা বাছুন" },
+        body: { en: "Choose Start creating below. Enter an amount above 0 and no more than 1 billion, then choose the From currency and To currency from 13 supported options; the default is USD to BDT. Editing the amount or either currency clears the previous result, and Swap currencies reverses the pair and clears it too.", bn: "নিচের ‘তৈরি শুরু করুন’ বাটনে ক্লিক করুন। ০-এর বেশি এবং সর্বোচ্চ ১০০ কোটি পরিমাণ দিন, তারপর ১৩টি সমর্থিত অপশন থেকে ‘থেকে’ ও ‘তে’ মুদ্রা বাছুন; ডিফল্ট হিসেবে USD থেকে BDT থাকে। পরিমাণ বা কোনো মুদ্রা বদলালে আগের ফলাফল মুছে যায় এবং মুদ্রা অদলবদল করুন জোড়া উল্টে ফলাফুলও মুছে দেয়।" },
+      },
+      {
+        title: { en: "Convert and review the result", bn: "রূপান্তর করুন এবং ফলাফল পর্যালোচনা করুন" },
+        body: { en: "Choose Convert currency. For different currencies, the server uses ExchangeRate-API and caches provider responses for 24 hours; identical currencies use a rate of 1 without a provider request. The result shows the converted amount, unit rate, and provider update time when available, with up to six decimal places.", bn: "টাকা রূপান্তর করুন বেছে নিন। ভিন্ন মুদ্রার ক্ষেত্রে সার্ভার ExchangeRate-API ব্যবহার করে এবং প্রোভাইডারের সাড়া ২৪ ঘণ্টা ক্যাশ করে; একই মুদ্রার ক্ষেত্রে প্রোভাইডারকে অনুরোধ না করেই রেট ১ ব্যবহৃত হয়। ফলাফলে রূপান্তরিত পরিমাণ, একক রেট এবং উপলব্ধ থাকলে প্রোভাইডারের আপডেটের সময় দেখা যায়, সর্বোচ্চ ছয় দশমিক স্থান পর্যন্ত।" },
+      },
+      {
+        title: { en: "Review availability, attribution, and rate limits", bn: "প্রাপ্যতা, অ্যাট্রিবিউশন ও রেটের সীমাবদ্ধতা দেখুন" },
+        body: { en: "Conversion between different currencies requires available network rates; if the provider fails, try again shortly. Rates By Exchange Rate API links to the provider. Rates are for information only: verify the current rate before making a real financial transaction. No account is required.", bn: "ভিন্ন মুদ্রার রূপান্তরের জন্য নেটওয়ার্কে রেট উপলব্ধ থাকতে হয়; প্রোভাইডার ব্যর্থ হলে কিছুক্ষণ পরে আবার চেষ্টা করুন। Rates By Exchange Rate API লিংকটি প্রোভাইডারের কাছে নিয়ে যায়। রেট শুধু তথ্যের জন্য: বাস্তব আর্থিক লেনদেনের আগে বর্তমান রেট নিজে যাচাই করুন। অ্যাকাউন্টের প্রয়োজন নেই।" },
+      },
+    ],
+  },
 ] as const satisfies readonly Tutorial[];

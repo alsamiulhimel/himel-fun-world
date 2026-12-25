@@ -7,7 +7,7 @@ test("shows an original bilingual editor tutorial from the tools index", async (
   await page.locator('.tool-link-card[href="/tools/tutorials"]').click();
   await expect(page).toHaveURL(/\/tools\/tutorials$/);
   await expect(page.getByRole("heading", { name: "কোর্স ও টিউটোরিয়াল", exact: true })).toBeVisible();
-  await expect(page.locator(".tutorial-card")).toHaveCount(29);
+  await expect(page.locator(".tutorial-card")).toHaveCount(30);
   const firstTutorial = page.locator(".tutorial-card").first();
   const secondTutorial = page.locator(".tutorial-card").nth(1);
   const thirdTutorial = page.locator(".tutorial-card").nth(2);
@@ -37,6 +37,7 @@ test("shows an original bilingual editor tutorial from the tools index", async (
   const twentySeventhTutorial = page.locator(".tutorial-card").nth(26);
   const twentyEighthTutorial = page.locator(".tutorial-card").nth(27);
   const twentyNinthTutorial = page.locator(".tutorial-card").nth(28);
+  const thirtiethTutorial = page.locator(".tutorial-card").nth(29);
   await expect(firstTutorial.locator(".tutorial-steps li")).toHaveCount(4);
   await expect(firstTutorial.locator(".tutorial-steps h3").first()).toHaveText("funny-face টেমপ্লেটটি খুলুন");
   await expect(firstTutorial.locator(".tutorial-meta")).toContainText("5 মিনিট");
@@ -123,6 +124,9 @@ test("shows an original bilingual editor tutorial from the tools index", async (
   await expect(twentyNinthTutorial.locator("h2")).toHaveText("ব্যক্তিগত ইভেন্টের রিমাইন্ডার সংরক্ষণ করুন");
   await expect(twentyNinthTutorial.locator(".tutorial-steps li")).toHaveCount(3);
   await expect(twentyNinthTutorial.locator(".tutorial-meta")).toContainText("2 মিনিট");
+  await expect(thirtiethTutorial.locator("h2")).toHaveText("দৈনিক রেট দিয়ে ১৩টি মুদ্রা রূপান্তর করুন");
+  await expect(thirtiethTutorial.locator(".tutorial-steps li")).toHaveCount(3);
+  await expect(thirtiethTutorial.locator(".tutorial-meta")).toContainText("2 মিনিট");
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", "http://127.0.0.1:3000/tools/tutorials");
 
   await page.getByRole("button", { name: "English", exact: true }).click();
@@ -267,5 +271,10 @@ test("shows an original bilingual editor tutorial from the tools index", async (
   await expect(twentyNinthTutorial.locator(".tutorial-steps h3").nth(1)).toHaveText("Review, reload, or delete reminders");
   await expect(twentyNinthTutorial.locator(".tutorial-steps h3").last()).toHaveText("Opt in to page-open notifications");
   await expect(twentyNinthTutorial.getByRole("link", { name: /Start creating/ })).toHaveAttribute("href", "/tools/event-reminders");
+  await expect(thirtiethTutorial.locator("h2")).toHaveText("Convert 13 currencies with daily rates");
+  await expect(thirtiethTutorial.locator(".tutorial-steps h3").first()).toHaveText("Enter an amount and choose currencies");
+  await expect(thirtiethTutorial.locator(".tutorial-steps h3").nth(1)).toHaveText("Convert and review the result");
+  await expect(thirtiethTutorial.locator(".tutorial-steps h3").last()).toHaveText("Review availability, attribution, and rate limits");
+  await expect(thirtiethTutorial.getByRole("link", { name: /Start creating/ })).toHaveAttribute("href", "/tools/currency-converter");
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
 });
