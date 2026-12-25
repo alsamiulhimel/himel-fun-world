@@ -20,6 +20,7 @@ export type PerformanceBudget = {
   fontPairingInitialJsBytes: number;
   jokesQuotesInitialJsBytes: number;
   textToSpeechInitialJsBytes: number;
+  ageBmiCalculatorInitialJsBytes: number;
   totalCssBytes: number;
 };
 
@@ -40,6 +41,7 @@ export type PerformanceBudgetResult = {
   fontPairingInitialJsBytes: number;
   jokesQuotesInitialJsBytes: number;
   textToSpeechInitialJsBytes: number;
+  ageBmiCalculatorInitialJsBytes: number;
   totalCssBytes: number;
   failures: string[];
 };

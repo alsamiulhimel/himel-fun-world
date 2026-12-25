@@ -19,6 +19,7 @@ export const PERFORMANCE_BUDGET = Object.freeze({
   fontPairingInitialJsBytes: 600_000,
   jokesQuotesInitialJsBytes: 600_000,
   textToSpeechInitialJsBytes: 600_000,
+  ageBmiCalculatorInitialJsBytes: 600_000,
   totalCssBytes: 65_536,
 });
 
@@ -39,6 +40,7 @@ export function evaluatePerformanceBudget(routeStats, totalCssBytes, budget = PE
   const fontPairing = Array.isArray(routeStats) ? routeStats.find((entry) => entry?.route === "/tools/font-pairing") : undefined;
   const jokesQuotes = Array.isArray(routeStats) ? routeStats.find((entry) => entry?.route === "/tools/jokes-quotes") : undefined;
   const textToSpeech = Array.isArray(routeStats) ? routeStats.find((entry) => entry?.route === "/tools/text-to-speech") : undefined;
+  const ageBmiCalculator = Array.isArray(routeStats) ? routeStats.find((entry) => entry?.route === "/tools/age-bmi-calculator") : undefined;
   const homeInitialJsBytes = home?.firstLoadUncompressedJsBytes;
   const toolsInitialJsBytes = tools?.firstLoadUncompressedJsBytes;
   const qrMakerInitialJsBytes = qrMaker?.firstLoadUncompressedJsBytes;
@@ -55,6 +57,7 @@ export function evaluatePerformanceBudget(routeStats, totalCssBytes, budget = PE
   const fontPairingInitialJsBytes = fontPairing?.firstLoadUncompressedJsBytes;
   const jokesQuotesInitialJsBytes = jokesQuotes?.firstLoadUncompressedJsBytes;
   const textToSpeechInitialJsBytes = textToSpeech?.firstLoadUncompressedJsBytes;
+  const ageBmiCalculatorInitialJsBytes = ageBmiCalculator?.firstLoadUncompressedJsBytes;
   if (!Number.isFinite(homeInitialJsBytes) || homeInitialJsBytes < 0) {
     throw new Error("Home route first-load JavaScript statistics are missing or invalid");
   }
@@ -102,6 +105,9 @@ export function evaluatePerformanceBudget(routeStats, totalCssBytes, budget = PE
   }
   if (!Number.isFinite(textToSpeechInitialJsBytes) || textToSpeechInitialJsBytes < 0) {
     throw new Error("Text to speech route first-load JavaScript statistics are missing or invalid");
+  }
+  if (!Number.isFinite(ageBmiCalculatorInitialJsBytes) || ageBmiCalculatorInitialJsBytes < 0) {
+    throw new Error("Age and BMI calculator route first-load JavaScript statistics are missing or invalid");
   }
   if (!Number.isFinite(totalCssBytes) || totalCssBytes < 0) {
     throw new Error("Total CSS bytes are invalid");
@@ -155,10 +161,13 @@ export function evaluatePerformanceBudget(routeStats, totalCssBytes, budget = PE
   if (textToSpeechInitialJsBytes > budget.textToSpeechInitialJsBytes) {
     failures.push(`Text to speech initial JavaScript is ${textToSpeechInitialJsBytes} bytes; limit is ${budget.textToSpeechInitialJsBytes} bytes`);
   }
+  if (ageBmiCalculatorInitialJsBytes > budget.ageBmiCalculatorInitialJsBytes) {
+    failures.push(`Age and BMI calculator initial JavaScript is ${ageBmiCalculatorInitialJsBytes} bytes; limit is ${budget.ageBmiCalculatorInitialJsBytes} bytes`);
+  }
   if (totalCssBytes > budget.totalCssBytes) {
     failures.push(`Total CSS is ${totalCssBytes} bytes; limit is ${budget.totalCssBytes} bytes`);
   }
-  return { homeInitialJsBytes, toolsInitialJsBytes, qrMakerInitialJsBytes, memeMakerInitialJsBytes, faqInitialJsBytes, invoiceMakerInitialJsBytes, brandKitInitialJsBytes, stickerPackInitialJsBytes, eventRemindersInitialJsBytes, quizGameInitialJsBytes, captionGeneratorInitialJsBytes, imageCompressorInitialJsBytes, currencyConverterInitialJsBytes, fontPairingInitialJsBytes, jokesQuotesInitialJsBytes, textToSpeechInitialJsBytes, totalCssBytes, failures };
+  return { homeInitialJsBytes, toolsInitialJsBytes, qrMakerInitialJsBytes, memeMakerInitialJsBytes, faqInitialJsBytes, invoiceMakerInitialJsBytes, brandKitInitialJsBytes, stickerPackInitialJsBytes, eventRemindersInitialJsBytes, quizGameInitialJsBytes, captionGeneratorInitialJsBytes, imageCompressorInitialJsBytes, currencyConverterInitialJsBytes, fontPairingInitialJsBytes, jokesQuotesInitialJsBytes, textToSpeechInitialJsBytes, ageBmiCalculatorInitialJsBytes, totalCssBytes, failures };
 }
 
 export function collectCssBytes(directory) {
@@ -181,7 +190,7 @@ function main() {
       process.exitCode = 1;
       return;
     }
-    console.log(`Performance budget passed: home initial JS ${result.homeInitialJsBytes}/${PERFORMANCE_BUDGET.homeInitialJsBytes} bytes; tools index initial JS ${result.toolsInitialJsBytes}/${PERFORMANCE_BUDGET.toolsInitialJsBytes} bytes; QR maker initial JS ${result.qrMakerInitialJsBytes}/${PERFORMANCE_BUDGET.qrMakerInitialJsBytes} bytes; meme maker initial JS ${result.memeMakerInitialJsBytes}/${PERFORMANCE_BUDGET.memeMakerInitialJsBytes} bytes; FAQ initial JS ${result.faqInitialJsBytes}/${PERFORMANCE_BUDGET.faqInitialJsBytes} bytes; invoice maker initial JS ${result.invoiceMakerInitialJsBytes}/${PERFORMANCE_BUDGET.invoiceMakerInitialJsBytes} bytes; brand kit initial JS ${result.brandKitInitialJsBytes}/${PERFORMANCE_BUDGET.brandKitInitialJsBytes} bytes; sticker pack initial JS ${result.stickerPackInitialJsBytes}/${PERFORMANCE_BUDGET.stickerPackInitialJsBytes} bytes; event reminders initial JS ${result.eventRemindersInitialJsBytes}/${PERFORMANCE_BUDGET.eventRemindersInitialJsBytes} bytes; quiz game initial JS ${result.quizGameInitialJsBytes}/${PERFORMANCE_BUDGET.quizGameInitialJsBytes} bytes; caption generator initial JS ${result.captionGeneratorInitialJsBytes}/${PERFORMANCE_BUDGET.captionGeneratorInitialJsBytes} bytes; image compressor initial JS ${result.imageCompressorInitialJsBytes}/${PERFORMANCE_BUDGET.imageCompressorInitialJsBytes} bytes; currency converter initial JS ${result.currencyConverterInitialJsBytes}/${PERFORMANCE_BUDGET.currencyConverterInitialJsBytes} bytes; font pairing initial JS ${result.fontPairingInitialJsBytes}/${PERFORMANCE_BUDGET.fontPairingInitialJsBytes} bytes; jokes and quotes initial JS ${result.jokesQuotesInitialJsBytes}/${PERFORMANCE_BUDGET.jokesQuotesInitialJsBytes} bytes; text to speech initial JS ${result.textToSpeechInitialJsBytes}/${PERFORMANCE_BUDGET.textToSpeechInitialJsBytes} bytes; total CSS ${result.totalCssBytes}/${PERFORMANCE_BUDGET.totalCssBytes} bytes (uncompressed)`);
+    console.log(`Performance budget passed: home initial JS ${result.homeInitialJsBytes}/${PERFORMANCE_BUDGET.homeInitialJsBytes} bytes; tools index initial JS ${result.toolsInitialJsBytes}/${PERFORMANCE_BUDGET.toolsInitialJsBytes} bytes; QR maker initial JS ${result.qrMakerInitialJsBytes}/${PERFORMANCE_BUDGET.qrMakerInitialJsBytes} bytes; meme maker initial JS ${result.memeMakerInitialJsBytes}/${PERFORMANCE_BUDGET.memeMakerInitialJsBytes} bytes; FAQ initial JS ${result.faqInitialJsBytes}/${PERFORMANCE_BUDGET.faqInitialJsBytes} bytes; invoice maker initial JS ${result.invoiceMakerInitialJsBytes}/${PERFORMANCE_BUDGET.invoiceMakerInitialJsBytes} bytes; brand kit initial JS ${result.brandKitInitialJsBytes}/${PERFORMANCE_BUDGET.brandKitInitialJsBytes} bytes; sticker pack initial JS ${result.stickerPackInitialJsBytes}/${PERFORMANCE_BUDGET.stickerPackInitialJsBytes} bytes; event reminders initial JS ${result.eventRemindersInitialJsBytes}/${PERFORMANCE_BUDGET.eventRemindersInitialJsBytes} bytes; quiz game initial JS ${result.quizGameInitialJsBytes}/${PERFORMANCE_BUDGET.quizGameInitialJsBytes} bytes; caption generator initial JS ${result.captionGeneratorInitialJsBytes}/${PERFORMANCE_BUDGET.captionGeneratorInitialJsBytes} bytes; image compressor initial JS ${result.imageCompressorInitialJsBytes}/${PERFORMANCE_BUDGET.imageCompressorInitialJsBytes} bytes; currency converter initial JS ${result.currencyConverterInitialJsBytes}/${PERFORMANCE_BUDGET.currencyConverterInitialJsBytes} bytes; font pairing initial JS ${result.fontPairingInitialJsBytes}/${PERFORMANCE_BUDGET.fontPairingInitialJsBytes} bytes; jokes and quotes initial JS ${result.jokesQuotesInitialJsBytes}/${PERFORMANCE_BUDGET.jokesQuotesInitialJsBytes} bytes; text to speech initial JS ${result.textToSpeechInitialJsBytes}/${PERFORMANCE_BUDGET.textToSpeechInitialJsBytes} bytes; age and BMI calculator initial JS ${result.ageBmiCalculatorInitialJsBytes}/${PERFORMANCE_BUDGET.ageBmiCalculatorInitialJsBytes} bytes; total CSS ${result.totalCssBytes}/${PERFORMANCE_BUDGET.totalCssBytes} bytes (uncompressed)`);
   } catch (cause) {
     console.error(`Performance budget could not run: ${cause instanceof Error ? cause.message : String(cause)}`);
     process.exitCode = 1;

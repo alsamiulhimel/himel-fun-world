@@ -10,7 +10,7 @@ Free tools currently include a dedicated meme maker with PNG/JPG and short silen
 
 ## Performance budget
 
-Every production build checks the home, tools-index, QR-maker, meme-maker, FAQ, invoice-maker, brand-kit, sticker-pack, event-reminders, quiz-game, caption-generator, image-compressor, currency-converter, font-pairing, jokes-quotes and text-to-speech routes' first-load JavaScript against 600,000 uncompressed bytes per route and all generated CSS against 65,536 uncompressed bytes. The check uses Next.js route bundle statistics and fails with actual versus allowed bytes. See [docs/PERFORMANCE.md](docs/PERFORMANCE.md); additional route budgets and real-device Web Vitals remain pending.
+Every production build checks the home, tools-index, QR-maker, meme-maker, FAQ, invoice-maker, brand-kit, sticker-pack, event-reminders, quiz-game, caption-generator, image-compressor, currency-converter, font-pairing, jokes-quotes, text-to-speech and age-bmi-calculator routes' first-load JavaScript against 600,000 uncompressed bytes per route and all generated CSS against 65,536 uncompressed bytes. The check uses Next.js route bundle statistics and fails with actual versus allowed bytes. See [docs/PERFORMANCE.md](docs/PERFORMANCE.md); additional route budgets and real-device Web Vitals remain pending.
 
 ## Developer API
 
