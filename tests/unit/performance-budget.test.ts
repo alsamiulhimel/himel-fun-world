@@ -4,7 +4,7 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { collectCssBytes, evaluatePerformanceBudget, PERFORMANCE_BUDGET } from "../../scripts/check-performance-budget.mjs";
 
-const stats = (bytes = 560_629, toolsBytes = 572_845, qrMakerBytes = 580_000, memeMakerBytes = 576_000, faqBytes = 587_257, invoiceMakerBytes = 579_911, brandKitBytes = 579_220, stickerPackBytes = 575_224, eventRemindersBytes = 572_226, quizGameBytes = 572_212, captionGeneratorBytes = 571_951, imageCompressorBytes = 570_328, currencyConverterBytes = 570_242, fontPairingBytes = 570_224, jokesQuotesBytes = 570_146, textToSpeechBytes = 570_028, ageBmiCalculatorBytes = 569_886) => [
+const stats = (bytes = 560_629, toolsBytes = 572_845, qrMakerBytes = 580_000, memeMakerBytes = 576_000, faqBytes = 587_257, invoiceMakerBytes = 579_911, brandKitBytes = 579_220, stickerPackBytes = 575_224, eventRemindersBytes = 572_226, quizGameBytes = 572_212, captionGeneratorBytes = 571_951, imageCompressorBytes = 570_328, currencyConverterBytes = 570_242, fontPairingBytes = 570_224, jokesQuotesBytes = 570_146, textToSpeechBytes = 570_028, ageBmiCalculatorBytes = 569_886, colorPaletteBytes = 569_635) => [
   { route: "/", firstLoadUncompressedJsBytes: bytes },
   { route: "/tools", firstLoadUncompressedJsBytes: toolsBytes },
   { route: "/tools/qr-maker", firstLoadUncompressedJsBytes: qrMakerBytes },
@@ -22,10 +22,11 @@ const stats = (bytes = 560_629, toolsBytes = 572_845, qrMakerBytes = 580_000, me
   { route: "/tools/jokes-quotes", firstLoadUncompressedJsBytes: jokesQuotesBytes },
   { route: "/tools/text-to-speech", firstLoadUncompressedJsBytes: textToSpeechBytes },
   { route: "/tools/age-bmi-calculator", firstLoadUncompressedJsBytes: ageBmiCalculatorBytes },
+  { route: "/tools/color-palette", firstLoadUncompressedJsBytes: colorPaletteBytes },
 ];
 
 describe("performance budget", () => {
-  it("accepts measurements exactly at all eighteen limits", () => {
+  it("accepts measurements exactly at all nineteen limits", () => {
     const result = evaluatePerformanceBudget(
       stats(
         PERFORMANCE_BUDGET.homeInitialJsBytes,
@@ -45,6 +46,7 @@ describe("performance budget", () => {
         PERFORMANCE_BUDGET.jokesQuotesInitialJsBytes,
         PERFORMANCE_BUDGET.textToSpeechInitialJsBytes,
         PERFORMANCE_BUDGET.ageBmiCalculatorInitialJsBytes,
+        PERFORMANCE_BUDGET.colorPaletteInitialJsBytes,
       ),
       PERFORMANCE_BUDGET.totalCssBytes,
     );
@@ -66,6 +68,7 @@ describe("performance budget", () => {
     expect(result.jokesQuotesInitialJsBytes).toBe(PERFORMANCE_BUDGET.jokesQuotesInitialJsBytes);
     expect(result.textToSpeechInitialJsBytes).toBe(PERFORMANCE_BUDGET.textToSpeechInitialJsBytes);
     expect(result.ageBmiCalculatorInitialJsBytes).toBe(PERFORMANCE_BUDGET.ageBmiCalculatorInitialJsBytes);
+    expect(result.colorPaletteInitialJsBytes).toBe(PERFORMANCE_BUDGET.colorPaletteInitialJsBytes);
     expect(result.totalCssBytes).toBe(PERFORMANCE_BUDGET.totalCssBytes);
   });
 
@@ -171,6 +174,12 @@ describe("performance budget", () => {
     expect(result.failures[0]).toContain("Age and BMI calculator initial JavaScript");
   });
 
+  it("reports excessive color palette JavaScript", () => {
+    const result = evaluatePerformanceBudget(stats(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, PERFORMANCE_BUDGET.colorPaletteInitialJsBytes + 1), 1);
+    expect(result.failures).toHaveLength(1);
+    expect(result.failures[0]).toContain("Color palette initial JavaScript");
+  });
+
   it("reports excessive CSS", () => {
     const result = evaluatePerformanceBudget(stats(1), PERFORMANCE_BUDGET.totalCssBytes + 1);
     expect(result.failures).toHaveLength(1);
@@ -197,10 +206,11 @@ describe("performance budget", () => {
         PERFORMANCE_BUDGET.jokesQuotesInitialJsBytes + 1,
         PERFORMANCE_BUDGET.textToSpeechInitialJsBytes + 1,
         PERFORMANCE_BUDGET.ageBmiCalculatorInitialJsBytes + 1,
+        PERFORMANCE_BUDGET.colorPaletteInitialJsBytes + 1,
       ),
       PERFORMANCE_BUDGET.totalCssBytes + 1,
     );
-    expect(result.failures).toHaveLength(18);
+    expect(result.failures).toHaveLength(19);
     expect(result.failures.join("\n")).toContain("Home initial JavaScript");
     expect(result.failures.join("\n")).toContain("Tools index initial JavaScript");
     expect(result.failures.join("\n")).toContain("QR maker initial JavaScript");
@@ -218,6 +228,7 @@ describe("performance budget", () => {
     expect(result.failures.join("\n")).toContain("Jokes and quotes initial JavaScript");
     expect(result.failures.join("\n")).toContain("Text to speech initial JavaScript");
     expect(result.failures.join("\n")).toContain("Age and BMI calculator initial JavaScript");
+    expect(result.failures.join("\n")).toContain("Color palette initial JavaScript");
     expect(result.failures.join("\n")).toContain("Total CSS");
   });
 
@@ -256,6 +267,8 @@ describe("performance budget", () => {
     expect(() => evaluatePerformanceBudget(stats(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, Number.NaN), 0)).toThrow("Text to speech route first-load JavaScript statistics are missing or invalid");
     expect(() => evaluatePerformanceBudget(stats(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1).slice(0, 16), 0)).toThrow("Age and BMI calculator route first-load JavaScript statistics are missing or invalid");
     expect(() => evaluatePerformanceBudget(stats(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, Number.NaN), 0)).toThrow("Age and BMI calculator route first-load JavaScript statistics are missing or invalid");
+    expect(() => evaluatePerformanceBudget(stats(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1).slice(0, 17), 0)).toThrow("Color palette route first-load JavaScript statistics are missing or invalid");
+    expect(() => evaluatePerformanceBudget(stats(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, Number.NaN), 0)).toThrow("Color palette route first-load JavaScript statistics are missing or invalid");
   });
 
   it("rejects invalid CSS measurements", () => {
