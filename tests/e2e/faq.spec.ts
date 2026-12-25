@@ -7,7 +7,7 @@ test("opens, closes and translates current-product FAQ answers", async ({ page }
   await page.locator('.tool-link-card[href="/tools/faq"]').click();
   await expect(page).toHaveURL(/\/tools\/faq$/);
   await expect(page.getByRole("heading", { name: "সচরাচর জিজ্ঞাসিত প্রশ্ন", exact: true })).toBeVisible();
-  await expect(page.locator(".faq-item")).toHaveCount(12);
+  await expect(page.locator(".faq-item")).toHaveCount(13);
   await expect(page.locator(".faq-item[open]")).toHaveCount(0);
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", "http://127.0.0.1:3000/tools/faq");
 
@@ -19,6 +19,7 @@ test("opens, closes and translates current-product FAQ answers", async ({ page }
   const tenth = page.locator(".faq-item").nth(9);
   const eleventh = page.locator(".faq-item").nth(10);
   const twelfth = page.locator(".faq-item").nth(11);
+  const thirteenth = page.locator(".faq-item").nth(12);
   await expect(first.locator("summary")).toContainText("টুলগুলো ব্যবহার করতে কি অ্যাকাউন্ট লাগবে?");
   await first.locator("summary").click();
   await expect(first).toHaveJSProperty("open", true);
@@ -76,6 +77,14 @@ test("opens, closes and translates current-product FAQ answers", async ({ page }
   await expect(twelfth.locator(".faq-answer")).toContainText("চার ফ্রেমের 256×256 স্বচ্ছ GIF");
   await twelfth.locator("summary").click();
   await expect(twelfth).toHaveJSProperty("open", false);
+  await expect(thirteenth.locator("summary")).toContainText("তৈরি করা পাসওয়ার্ড কি সেভ বা সার্ভারে পাঠানো হয়?");
+  await thirteenth.locator("summary").click();
+  await expect(thirteenth).toHaveJSProperty("open", true);
+  await expect(thirteenth.locator(".faq-answer")).toContainText("crypto.getRandomValues");
+  await expect(thirteenth.locator(".faq-answer")).toContainText("৮–৬৪ অক্ষর");
+  await expect(thirteenth.locator(".faq-answer")).toContainText("স্থায়ীভাবে সেভ বা সার্ভারে পাঠানো হয় না");
+  await thirteenth.locator("summary").click();
+  await expect(thirteenth).toHaveJSProperty("open", false);
 
   await page.getByRole("button", { name: "English", exact: true }).click();
   await expect(page.getByRole("heading", { name: "Frequently asked questions", exact: true })).toBeVisible();
@@ -114,6 +123,11 @@ test("opens, closes and translates current-product FAQ answers", async ({ page }
   await expect(twelfth.locator(".faq-answer")).toContainText("1.6-second silent 1080×1080 WebM");
   await expect(twelfth.locator(".faq-answer")).toContainText("All 12 stickers");
   await expect(twelfth.locator(".faq-answer")).toContainText("There is no timeline editor");
+  await expect(thirteenth.locator("summary")).toContainText("Are generated passwords saved or sent to a server?");
+  await thirteenth.locator("summary").click();
+  await expect(thirteenth.locator(".faq-answer")).toContainText("crypto.getRandomValues");
+  await expect(thirteenth.locator(".faq-answer")).toContainText("Nothing is persisted or sent to a server");
+  await expect(thirteenth.locator(".faq-answer")).toContainText("clipboard access is used only when you choose Copy");
   await expect(page.locator(".faq-note")).toContainText("not a privacy policy or terms of service");
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
 });

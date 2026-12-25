@@ -64,4 +64,9 @@ export const faqEntries = [
     question: { en: "Which animated exports are available?", bn: "কোন কোন অ্যানিমেটেড এক্সপোর্ট রয়েছে?" },
     answer: { en: "The meme maker exports a local 1.6-second silent 1080×1080 WebM with a looping emoji bounce; WebM export requires MediaRecorder support. All 12 stickers export local looping four-frame 256×256 transparent GIFs, alongside 512×512 transparent PNGs. There is no timeline editor; the meme maker also offers PNG/JPG for still images.", bn: "মিম মেকার লাফানো ইমোজিসহ স্থানীয় ১.৬ সেকেন্ডের নীরব 1080×1080 WebM এক্সপোর্ট করে; WebM এক্সপোর্টের জন্য MediaRecorder সমর্থন লাগবে। ১২টি স্টিকারই স্থানীয় লুপিং চার ফ্রেমের 256×256 স্বচ্ছ GIF এবং সাথে 512×512 স্বচ্ছ PNG এক্সপোর্ট করে। কোনো টাইমলাইন এডিটর নেই; স্থির ছবির জন্য মিম মেকারে PNG/JPG-ও রয়েছে।" },
   },
+  {
+    id: "password-privacy",
+    question: { en: "Are generated passwords saved or sent to a server?", bn: "তৈরি করা পাসওয়ার্ড কি সেভ বা সার্ভারে পাঠানো হয়?" },
+    answer: { en: "No. Passwords are generated locally with crypto.getRandomValues using 8–64 characters and your selected character sets. Nothing is persisted or sent to a server; clipboard access is used only when you choose Copy, and no account is required.", bn: "না। crypto.getRandomValues দিয়ে ৮–৬৪ অক্ষরের এবং আপনার নির্বাচিত অক্ষর সেট ব্যবহার করে পাসওয়ার্ড স্থানীয়ভাবে তৈরি হয়। কিছু স্থায়ীভাবে সেভ বা সার্ভারে পাঠানো হয় না; কপি করুন বাছলেই কেবল ক্লিপবোর্ড অ্যাক্সেস ব্যবহৃত হয় এবং অ্যাকাউন্টের প্রয়োজন নেই।" },
+  },
 ] as const satisfies readonly FaqEntry[];

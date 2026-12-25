@@ -2,8 +2,8 @@ import { describe, expect, it } from "vitest";
 import { faqEntries } from "@/lib/faq";
 
 describe("frequently asked questions", () => {
-  it("contains twelve complete bilingual entries for the current product scope", () => {
-    expect(faqEntries.map((entry) => entry.id)).toEqual(["account-required", "local-processing", "export-formats", "offline-use", "browser-storage", "infographic-csv", "local-game-scores", "image-compression", "currency-rates", "text-to-speech", "reminder-notifications", "animated-exports"]);
+  it("contains thirteen complete bilingual entries for the current product scope", () => {
+    expect(faqEntries.map((entry) => entry.id)).toEqual(["account-required", "local-processing", "export-formats", "offline-use", "browser-storage", "infographic-csv", "local-game-scores", "image-compression", "currency-rates", "text-to-speech", "reminder-notifications", "animated-exports", "password-privacy"]);
     for (const entry of faqEntries) {
       expect(entry.question.en.trim()).toBeTruthy();
       expect(entry.question.bn.trim()).toBeTruthy();
@@ -113,5 +113,20 @@ describe("frequently asked questions", () => {
     expect(entry?.answer.bn).toContain("চার ফ্রেমের 256×256 স্বচ্ছ GIF");
     expect(entry?.answer.bn).toContain("512×512 স্বচ্ছ PNG");
     expect(entry?.answer.bn).toContain("কোনো টাইমলাইন এডিটর নেই");
+  });
+
+  it("explains local password generation and clipboard privacy", () => {
+    const entry = faqEntries.find((item) => item.id === "password-privacy");
+    expect(entry?.answer.en).toContain("crypto.getRandomValues");
+    expect(entry?.answer.en).toContain("8–64 characters");
+    expect(entry?.answer.en).toContain("your selected character sets");
+    expect(entry?.answer.en).toContain("Nothing is persisted or sent to a server");
+    expect(entry?.answer.en).toContain("clipboard access is used only when you choose Copy");
+    expect(entry?.answer.en).toContain("no account is required");
+    expect(entry?.answer.bn).toContain("crypto.getRandomValues");
+    expect(entry?.answer.bn).toContain("৮–৬৪ অক্ষর");
+    expect(entry?.answer.bn).toContain("স্থায়ীভাবে সেভ বা সার্ভারে পাঠানো হয় না");
+    expect(entry?.answer.bn).toContain("ক্লিপবোর্ড অ্যাক্সেস");
+    expect(entry?.answer.bn).toContain("অ্যাকাউন্টের প্রয়োজন নেই");
   });
 });
