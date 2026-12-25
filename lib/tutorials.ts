@@ -104,7 +104,7 @@ export const tutorials = [
     id: "infographic-csv-charts",
     href: "/tools/infographic",
     title: { en: "Turn three rows into an infographic", bn: "তিনটি সারি দিয়ে ইনফোগ্রাফিক বানান" },
-    description: { en: "A four-minute guide to paste-only CSV, six chart types and local PNG export.", bn: "পেস্ট-করা CSV, ছয় ধরনের চার্ট ও স্থানীয় PNG এক্সপোর্টের চার মিনিটের গাইড।" },
+    description: { en: "A four-minute guide to paste-only CSV, seven chart types and local PNG export.", bn: "পেস্ট-করা CSV, সাত ধরনের চার্ট ও স্থানীয় PNG এক্সপোর্টের চার মিনিটের গাইড।" },
     minutes: 4,
     steps: [
       {
@@ -113,7 +113,7 @@ export const tutorials = [
       },
       {
         title: { en: "Load CSV and choose a chart", bn: "CSV বসান ও চার্ট বেছে নিন" },
-        body: { en: "Paste exactly three label,value rows with values from 0 to 100 and choose Load CSV into form. Then pick a vertical bar, horizontal bar, line, lollipop, dot plot or step chart.", bn: "০ থেকে ১০০-এর মধ্যে মানসহ ঠিক তিনটি label,value সারি পেস্ট করে CSV ফর্মে বসান বেছে নিন। তারপর উল্লম্ব বার, অনুভূমিক বার, লাইন, ললিপপ, ডট প্লট বা স্টেপ চার্ট বাছুন।" },
+        body: { en: "Paste exactly three label,value rows with values from 0 to 100 and choose Load CSV into form. Then pick a vertical bar, horizontal bar, line, lollipop, dot plot, step or combo chart.", bn: "০ থেকে ১০০-এর মধ্যে মানসহ ঠিক তিনটি label,value সারি পেস্ট করে CSV ফর্মে বসান বেছে নিন। তারপর উল্লম্ব বার, অনুভূমিক বার, লাইন, ললিপপ, ডট প্লট, স্টেপ বা কম্বো চার্ট বাছুন।" },
       },
       {
         title: { en: "Create and download the infographic", bn: "ইনফোগ্রাফিক তৈরি ও ডাউনলোড করুন" },

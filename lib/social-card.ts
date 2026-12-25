@@ -22,7 +22,7 @@ export const SOCIAL_EMOJIS = ["😎", "🎨", "💼", "🚀", "😂", "🌟", "�
 
 export type SocialPresetId = (typeof SOCIAL_PRESETS)[number]["id"];
 export type SocialChartDatum = { label: string; value: number };
-export type SocialChartType = "bar" | "line" | "horizontal-bar" | "lollipop" | "dot" | "step";
+export type SocialChartType = "bar" | "line" | "horizontal-bar" | "lollipop" | "dot" | "step" | "combo";
 export const DEFAULT_SOCIAL_CHART = [
   { label: "A", value: 65 },
   { label: "B", value: 45 },
@@ -160,6 +160,14 @@ function createInfographicChart(chart: readonly SocialChartDatum[] | undefined, 
       ]),
     ];
   }
+  if (chartType === "combo") {
+    const bars = createInfographicChart(normalized, width, accent, "bar");
+    const line = createInfographicChart(normalized, width, accent, "line");
+    return [
+      ...bars,
+      ...line.filter((element) => element.id.startsWith("social-chart-line-") || element.id.startsWith("social-chart-point-")),
+    ];
+  }
   if (chartType === "line") {
     const points = normalized.map((datum, index) => ({ x: width * (0.25 + index * 0.25), y: baselineY - datum.value / 100 * maximumBarHeight, datum }));
     return [
@@ -198,7 +206,7 @@ export function createSocialCardDesign(input: SocialCardInput): PosterDesign {
   const preset = SOCIAL_PRESETS.find((item) => item.id === input.presetId);
   if (!preset) throw new Error("invalid_social_preset");
   const chartType = input.chartType ?? "bar";
-  if (preset.id === "infographic" && chartType !== "bar" && chartType !== "line" && chartType !== "horizontal-bar" && chartType !== "lollipop" && chartType !== "dot" && chartType !== "step") throw new Error("invalid_social_chart");
+  if (preset.id === "infographic" && chartType !== "bar" && chartType !== "line" && chartType !== "horizontal-bar" && chartType !== "lollipop" && chartType !== "dot" && chartType !== "step" && chartType !== "combo") throw new Error("invalid_social_chart");
   if (!SOCIAL_EMOJIS.includes(input.emoji as (typeof SOCIAL_EMOJIS)[number])) throw new Error("invalid_social_emoji");
   const color = MEME_COLORS.find((item) => item.id === input.colorId);
   if (!color) throw new Error("invalid_social_color");

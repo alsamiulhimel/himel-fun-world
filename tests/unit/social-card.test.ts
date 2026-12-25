@@ -187,6 +187,33 @@ describe("infographic charts", () => {
     expect([0, 1, 2].map((index) => design.elements.find((element) => element.id === `social-chart-value-${index}`)?.text)).toEqual(["0%", "100%", "50%"]);
   });
 
+  it("combines the existing bars, line segments and points without duplicate IDs", () => {
+    const chart = [
+      { label: "First", value: 0 },
+      { label: "Second", value: 100 },
+      { label: "Third", value: 50 },
+    ];
+    const design = createSocialCardDesign({ ...input(chart), chartType: "combo" });
+    const barDesign = createSocialCardDesign({ ...input(chart), chartType: "bar" });
+    const lineDesign = createSocialCardDesign({ ...input(chart), chartType: "line" });
+    const chartElements = design.elements.filter((element) => element.id.startsWith("social-chart-"));
+    const expectedElements = [
+      ...barDesign.elements.filter((element) => element.id.startsWith("social-chart-")),
+      ...lineDesign.elements.filter((element) => element.id.startsWith("social-chart-line-") || element.id.startsWith("social-chart-point-")),
+    ];
+    expect(chartElements).toEqual(expectedElements);
+    expect(design.elements.filter((element) => element.id.startsWith("social-chart-bar-"))).toHaveLength(3);
+    expect(design.elements.filter((element) => element.id.startsWith("social-chart-line-"))).toHaveLength(2);
+    expect(design.elements.filter((element) => element.id.startsWith("social-chart-point-"))).toHaveLength(3);
+    expect([0, 1, 2].map((index) => design.elements.find((element) => element.id === `social-chart-bar-${index}`)?.height)).toEqual([0, 260, 130]);
+    expect(design.elements.find((element) => element.id === "social-chart-line-0")?.width).toBeCloseTo(Math.hypot(270, -260));
+    expect(design.elements.find((element) => element.id === "social-chart-point-1")?.y).toBe(1490);
+    expect([0, 1, 2].map((index) => design.elements.find((element) => element.id === `social-chart-label-${index}`)?.text)).toEqual(["First", "Second", "Third"]);
+    expect([0, 1, 2].map((index) => design.elements.find((element) => element.id === `social-chart-value-${index}`)?.text)).toEqual(["0%", "100%", "50%"]);
+    expect(new Set(design.elements.map((element) => element.id)).size).toBe(design.elements.length);
+    expect(design.elements.some((element) => /social-chart-(horizontal-|lollipop-|dot-|step-)/.test(element.id))).toBe(false);
+  });
+
   it("creates orthogonal step segments and points from the same validated data", () => {
     const design = createSocialCardDesign({ ...input([
       { label: "First", value: 0 },
