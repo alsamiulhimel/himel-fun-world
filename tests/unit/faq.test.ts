@@ -2,8 +2,8 @@ import { describe, expect, it } from "vitest";
 import { faqEntries } from "@/lib/faq";
 
 describe("frequently asked questions", () => {
-  it("contains eleven complete bilingual entries for the current product scope", () => {
-    expect(faqEntries.map((entry) => entry.id)).toEqual(["account-required", "local-processing", "export-formats", "offline-use", "browser-storage", "infographic-csv", "local-game-scores", "image-compression", "currency-rates", "text-to-speech", "reminder-notifications"]);
+  it("contains twelve complete bilingual entries for the current product scope", () => {
+    expect(faqEntries.map((entry) => entry.id)).toEqual(["account-required", "local-processing", "export-formats", "offline-use", "browser-storage", "infographic-csv", "local-game-scores", "image-compression", "currency-rates", "text-to-speech", "reminder-notifications", "animated-exports"]);
     for (const entry of faqEntries) {
       expect(entry.question.en.trim()).toBeTruthy();
       expect(entry.question.bn.trim()).toBeTruthy();
@@ -97,5 +97,21 @@ describe("frequently asked questions", () => {
     expect(entry?.answer.bn).toContain("ব্যাকগ্রাউন্ড পুশ বা বাহ্যিক সার্ভিস ব্যবহৃত হয় না");
     expect(entry?.answer.bn).toContain("সর্বোচ্চ ৫০টি");
     expect(entry?.answer.bn).toContain("সাইট ডেটা মুছলে");
+  });
+
+  it("describes animated export formats and limits", () => {
+    const entry = faqEntries.find((item) => item.id === "animated-exports");
+    expect(entry?.answer.en).toContain("1.6-second silent 1080×1080 WebM");
+    expect(entry?.answer.en).toContain("WebM export requires MediaRecorder support");
+    expect(entry?.answer.en).toContain("All 12 stickers");
+    expect(entry?.answer.en).toContain("looping four-frame 256×256 transparent GIFs");
+    expect(entry?.answer.en).toContain("512×512 transparent PNGs");
+    expect(entry?.answer.en).toContain("There is no timeline editor");
+    expect(entry?.answer.bn).toContain("১.৬ সেকেন্ডের নীরব 1080×1080 WebM");
+    expect(entry?.answer.bn).toContain("MediaRecorder সমর্থন");
+    expect(entry?.answer.bn).toContain("১২টি স্টিকারই");
+    expect(entry?.answer.bn).toContain("চার ফ্রেমের 256×256 স্বচ্ছ GIF");
+    expect(entry?.answer.bn).toContain("512×512 স্বচ্ছ PNG");
+    expect(entry?.answer.bn).toContain("কোনো টাইমলাইন এডিটর নেই");
   });
 });

@@ -59,4 +59,9 @@ export const faqEntries = [
     question: { en: "Do event reminders work as background push notifications?", bn: "ইভেন্ট রিমাইন্ডার কি ব্যাকগ্রাউন্ড পুশ নোটিফিকেশন হিসেবে কাজ করে?" },
     answer: { en: "No. Notifications require your explicit browser permission and work only while the event-reminders page is open; no background push or external service is used. Reminders stay in this browser, up to 50, and clearing site data deletes them.", bn: "না। নোটিফিকেশনের জন্য আপনার স্পষ্ট ব্রাউজার অনুমতি লাগে এবং শুধু ইভেন্ট-রিমাইন্ডার পেজ খোলা থাকাকালীন কাজ করে; কোনো ব্যাকগ্রাউন্ড পুশ বা বাহ্যিক সার্ভিস ব্যবহৃত হয় না। রিমাইন্ডার সর্বোচ্চ ৫০টি পর্যন্ত এই ব্রাউজারে থাকে এবং সাইট ডেটা মুছলে সেগুলো মুছে যায়।" },
   },
+  {
+    id: "animated-exports",
+    question: { en: "Which animated exports are available?", bn: "কোন কোন অ্যানিমেটেড এক্সপোর্ট রয়েছে?" },
+    answer: { en: "The meme maker exports a local 1.6-second silent 1080×1080 WebM with a looping emoji bounce; WebM export requires MediaRecorder support. All 12 stickers export local looping four-frame 256×256 transparent GIFs, alongside 512×512 transparent PNGs. There is no timeline editor; the meme maker also offers PNG/JPG for still images.", bn: "মিম মেকার লাফানো ইমোজিসহ স্থানীয় ১.৬ সেকেন্ডের নীরব 1080×1080 WebM এক্সপোর্ট করে; WebM এক্সপোর্টের জন্য MediaRecorder সমর্থন লাগবে। ১২টি স্টিকারই স্থানীয় লুপিং চার ফ্রেমের 256×256 স্বচ্ছ GIF এবং সাথে 512×512 স্বচ্ছ PNG এক্সপোর্ট করে। কোনো টাইমলাইন এডিটর নেই; স্থির ছবির জন্য মিম মেকারে PNG/JPG-ও রয়েছে।" },
+  },
 ] as const satisfies readonly FaqEntry[];

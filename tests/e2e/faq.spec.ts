@@ -7,7 +7,7 @@ test("opens, closes and translates current-product FAQ answers", async ({ page }
   await page.locator('.tool-link-card[href="/tools/faq"]').click();
   await expect(page).toHaveURL(/\/tools\/faq$/);
   await expect(page.getByRole("heading", { name: "সচরাচর জিজ্ঞাসিত প্রশ্ন", exact: true })).toBeVisible();
-  await expect(page.locator(".faq-item")).toHaveCount(11);
+  await expect(page.locator(".faq-item")).toHaveCount(12);
   await expect(page.locator(".faq-item[open]")).toHaveCount(0);
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", "http://127.0.0.1:3000/tools/faq");
 
@@ -18,6 +18,7 @@ test("opens, closes and translates current-product FAQ answers", async ({ page }
   const ninth = page.locator(".faq-item").nth(8);
   const tenth = page.locator(".faq-item").nth(9);
   const eleventh = page.locator(".faq-item").nth(10);
+  const twelfth = page.locator(".faq-item").nth(11);
   await expect(first.locator("summary")).toContainText("টুলগুলো ব্যবহার করতে কি অ্যাকাউন্ট লাগবে?");
   await first.locator("summary").click();
   await expect(first).toHaveJSProperty("open", true);
@@ -67,6 +68,14 @@ test("opens, closes and translates current-product FAQ answers", async ({ page }
   await expect(eleventh.locator(".faq-answer")).toContainText("সর্বোচ্চ ৫০টি");
   await eleventh.locator("summary").click();
   await expect(eleventh).toHaveJSProperty("open", false);
+  await expect(twelfth.locator("summary")).toContainText("কোন কোন অ্যানিমেটেড এক্সপোর্ট রয়েছে?");
+  await twelfth.locator("summary").click();
+  await expect(twelfth).toHaveJSProperty("open", true);
+  await expect(twelfth.locator(".faq-answer")).toContainText("১.৬ সেকেন্ডের নীরব 1080×1080 WebM");
+  await expect(twelfth.locator(".faq-answer")).toContainText("MediaRecorder সমর্থন");
+  await expect(twelfth.locator(".faq-answer")).toContainText("চার ফ্রেমের 256×256 স্বচ্ছ GIF");
+  await twelfth.locator("summary").click();
+  await expect(twelfth).toHaveJSProperty("open", false);
 
   await page.getByRole("button", { name: "English", exact: true }).click();
   await expect(page.getByRole("heading", { name: "Frequently asked questions", exact: true })).toBeVisible();
@@ -100,6 +109,11 @@ test("opens, closes and translates current-product FAQ answers", async ({ page }
   await expect(eleventh.locator(".faq-answer")).toContainText("require your explicit browser permission");
   await expect(eleventh.locator(".faq-answer")).toContainText("only while the event-reminders page is open");
   await expect(eleventh.locator(".faq-answer")).toContainText("no background push or external service is used");
+  await expect(twelfth.locator("summary")).toContainText("Which animated exports are available?");
+  await twelfth.locator("summary").click();
+  await expect(twelfth.locator(".faq-answer")).toContainText("1.6-second silent 1080×1080 WebM");
+  await expect(twelfth.locator(".faq-answer")).toContainText("All 12 stickers");
+  await expect(twelfth.locator(".faq-answer")).toContainText("There is no timeline editor");
   await expect(page.locator(".faq-note")).toContainText("not a privacy policy or terms of service");
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
 });
