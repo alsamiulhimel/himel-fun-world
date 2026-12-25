@@ -104,7 +104,7 @@ test("shows an original bilingual editor tutorial from the tools index", async (
   await expect(twentyFourthTutorial.locator("h2")).toHaveText("মিমটি অ্যানিমেটেড WebM হিসেবে এক্সপোর্ট করুন");
   await expect(twentyFourthTutorial.locator(".tutorial-steps li")).toHaveCount(3);
   await expect(twentyFourthTutorial.locator(".tutorial-meta")).toContainText("2 মিনিট");
-  await expect(twentyFifthTutorial.locator("h2")).toHaveText("স্বচ্ছ স্টিকার ও লুপিং GIF ডাউনলোড করুন");
+  await expect(twentyFifthTutorial.locator("h2")).toHaveText("স্বচ্ছ স্টিকার ও লুপিং GIFগুলো ডাউনলোড করুন");
   await expect(twentyFifthTutorial.locator(".tutorial-steps li")).toHaveCount(3);
   await expect(twentyFifthTutorial.locator(".tutorial-meta")).toContainText("2 মিনিট");
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", "http://127.0.0.1:3000/tools/tutorials");
@@ -226,10 +226,10 @@ test("shows an original bilingual editor tutorial from the tools index", async (
   await expect(twentyFourthTutorial.locator(".tutorial-steps h3").nth(1)).toHaveText("Download the animated WebM");
   await expect(twentyFourthTutorial.locator(".tutorial-steps h3").last()).toHaveText("Review the file and its limits");
   await expect(twentyFourthTutorial.getByRole("link", { name: /Start creating/ })).toHaveAttribute("href", "/tools/meme-maker");
-  await expect(twentyFifthTutorial.locator("h2")).toHaveText("Download transparent stickers and a looping GIF");
+  await expect(twentyFifthTutorial.locator("h2")).toHaveText("Download transparent stickers and looping GIFs");
   await expect(twentyFifthTutorial.locator(".tutorial-steps h3").first()).toHaveText("Choose a sticker and language");
   await expect(twentyFifthTutorial.locator(".tutorial-steps h3").nth(1)).toHaveText("Download a transparent PNG");
-  await expect(twentyFifthTutorial.locator(".tutorial-steps h3").last()).toHaveText("Export the looping LOL GIF");
+  await expect(twentyFifthTutorial.locator(".tutorial-steps h3").last()).toHaveText("Export the looping LOL and WOW GIFs");
   await expect(twentyFifthTutorial.getByRole("link", { name: /Start creating/ })).toHaveAttribute("href", "/tools/sticker-pack");
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
 });

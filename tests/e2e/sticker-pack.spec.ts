@@ -71,55 +71,61 @@ test("downloads a real 512×512 RGBA sticker with transparent corners", async ({
   await expect(page.locator(".sticker-status[role='status']")).toHaveText("স্টিকার PNG ডাউনলোড হয়েছে");
 });
 
-test("downloads a looping four-frame transparent LOL GIF", async ({ page }) => {
-  await page.goto("/tools/sticker-pack");
-  const downloadPromise = page.waitForEvent("download");
-  await page.getByRole("button", { name: "অ্যানিমেটেড GIF ডাউনলোড করুন হাসি", exact: true }).click();
-  const download = await downloadPromise;
-  expect(download.suggestedFilename()).toBe("himel-sticker-lol.gif");
-  const path = await download.path();
-  expect(path).not.toBeNull();
-  const gif = readFileSync(path!);
-  expect(gif.subarray(0, 6).toString("ascii")).toBe("GIF89a");
-  expect(gif.readUInt16LE(6)).toBe(256);
-  expect(gif.readUInt16LE(8)).toBe(256);
-  expect(gif.includes(Buffer.from("NETSCAPE2.0"))).toBe(true);
-  expect(gifFrameCount(gif)).toBe(4);
-  expect(gif[gif.length - 1]).toBe(0x3b);
-  const decoded = await page.evaluate(async (base64) => {
-    const image = new Image();
-    image.src = `data:image/gif;base64,${base64}`;
-    await image.decode();
-    const canvas = document.createElement("canvas");
-    canvas.width = image.naturalWidth;
-    canvas.height = image.naturalHeight;
-    const context = canvas.getContext("2d");
-    if (!context) throw new Error("canvas_unavailable");
-    context.drawImage(image, 0, 0);
-    return {
-      width: image.naturalWidth,
-      height: image.naturalHeight,
-      corners: [[0, 0], [255, 0], [0, 255], [255, 255]].map(([x, y]) => context.getImageData(x, y, 1, 1).data[3]),
-      center: context.getImageData(128, 128, 1, 1).data[3],
-    };
-  }, gif.toString("base64"));
-  expect(decoded.width).toBe(256);
-  expect(decoded.height).toBe(256);
-  expect(decoded.corners).toEqual([0, 0, 0, 0]);
-  expect(decoded.center).toBe(255);
-  await expect(page.locator(".sticker-status[role='status']")).toHaveText("অ্যানিমেটেড GIF ডাউনলোড হয়েছে");
-  await expect(page.getByRole("button", { name: /অ্যানিমেটেড GIF ডাউনলোড করুন/ })).toHaveCount(1);
-});
+for (const [id, label] of [["lol", "হাসি"], ["wow", "বিস্ময়"]] as const) {
+  test(`downloads a looping four-frame transparent ${id.toUpperCase()} GIF`, async ({ page }) => {
+    await page.goto("/tools/sticker-pack");
+    const downloadPromise = page.waitForEvent("download");
+    await page.getByRole("button", { name: `অ্যানিমেটেড GIF ডাউনলোড করুন ${label}`, exact: true }).click();
+    const download = await downloadPromise;
+    expect(download.suggestedFilename()).toBe(`himel-sticker-${id}.gif`);
+    const path = await download.path();
+    expect(path).not.toBeNull();
+    const gif = readFileSync(path!);
+    expect(gif.subarray(0, 6).toString("ascii")).toBe("GIF89a");
+    expect(gif.readUInt16LE(6)).toBe(256);
+    expect(gif.readUInt16LE(8)).toBe(256);
+    expect(gif.includes(Buffer.from("NETSCAPE2.0"))).toBe(true);
+    expect(gifFrameCount(gif)).toBe(4);
+    expect(gif[gif.length - 1]).toBe(0x3b);
+    const decoded = await page.evaluate(async (base64) => {
+      const image = new Image();
+      image.src = `data:image/gif;base64,${base64}`;
+      await image.decode();
+      const canvas = document.createElement("canvas");
+      canvas.width = image.naturalWidth;
+      canvas.height = image.naturalHeight;
+      const context = canvas.getContext("2d");
+      if (!context) throw new Error("canvas_unavailable");
+      context.drawImage(image, 0, 0);
+      return {
+        width: image.naturalWidth,
+        height: image.naturalHeight,
+        corners: [[0, 0], [255, 0], [0, 255], [255, 255]].map(([x, y]) => context.getImageData(x, y, 1, 1).data[3]),
+        center: context.getImageData(128, 128, 1, 1).data[3],
+      };
+    }, gif.toString("base64"));
+    expect(decoded.width).toBe(256);
+    expect(decoded.height).toBe(256);
+    expect(decoded.corners).toEqual([0, 0, 0, 0]);
+    expect(decoded.center).toBe(255);
+    await expect(page.locator(".sticker-status[role='status']")).toHaveText("অ্যানিমেটেড GIF ডাউনলোড হয়েছে");
+    await expect(page.getByRole("button", { name: /অ্যানিমেটেড GIF ডাউনলোড করুন/ })).toHaveCount(2);
+  });
+}
 
-test("animates only the LOL preview and respects reduced motion", async ({ page }) => {
+test("animates only the LOL and WOW previews and respects reduced motion", async ({ page }) => {
   await page.goto("/tools/sticker-pack");
   const lolEmoji = page.locator('[data-sticker-id="lol"] .sticker-preview span');
   const wowEmoji = page.locator('[data-sticker-id="wow"] .sticker-preview span');
+  const partyEmoji = page.locator('[data-sticker-id="party"] .sticker-preview span');
   await expect(lolEmoji).toHaveCSS("animation-name", "sticker-preview-bob");
   await expect(lolEmoji).toHaveCSS("animation-duration", "1.6s");
-  await expect(wowEmoji).toHaveCSS("animation-name", "none");
+  await expect(wowEmoji).toHaveCSS("animation-name", "sticker-preview-bob");
+  await expect(wowEmoji).toHaveCSS("animation-duration", "1.6s");
+  await expect(partyEmoji).toHaveCSS("animation-name", "none");
   await page.emulateMedia({ reducedMotion: "reduce" });
   await expect(lolEmoji).toHaveCSS("animation-name", "none");
+  await expect(wowEmoji).toHaveCSS("animation-name", "none");
   await page.getByRole("button", { name: "English", exact: true }).click();
   await expect(page.locator(".sticker-page > .tool-note")).toContainText("Other animated GIF exports are not included yet");
 });
@@ -135,4 +141,5 @@ test("opens from the tools index and fits the bilingual grid on mobile", async (
   await expect(page.getByRole("heading", { name: "Emoji sticker pack", exact: true })).toBeVisible();
   await expect(page.locator('[data-sticker-id="wow"] h2')).toHaveText("WOW");
   await expect(page.getByRole("button", { name: "Download sticker WOW", exact: true })).toBeEnabled();
+  await expect(page.getByRole("button", { name: "Download animated GIF WOW", exact: true })).toBeEnabled();
 });

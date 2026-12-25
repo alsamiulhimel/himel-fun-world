@@ -432,12 +432,13 @@ describe("original tutorials", () => {
     }
     expect(tutorial.steps[0].body.en).toContain("12 original emoji designs");
     expect(tutorial.steps[0].body.en).toContain("selected language is used for the sticker label");
-    expect(tutorial.steps[0].body.en).toContain("separate animated GIF button");
+    expect(tutorial.steps[0].body.en).toContain("LOL and WOW cards also have separate animated GIF buttons");
     expect(tutorial.steps[1].body.en).toContain("512×512 PNG with transparent corners");
     expect(tutorial.steps[1].body.en).toContain("himel-sticker-lol.png");
     expect(tutorial.steps[1].body.en).toContain("no account or image upload");
     expect(tutorial.steps[2].body.en).toContain("himel-sticker-lol.gif");
-    expect(tutorial.steps[2].body.en).toContain("256×256, four-frame looping GIF");
+    expect(tutorial.steps[2].body.en).toContain("himel-sticker-wow.gif");
+    expect(tutorial.steps[2].body.en).toContain("256×256, four-frame looping GIFs");
     expect(tutorial.steps[2].body.en).toContain("Reduced motion disables only the preview bounce");
     expect(tutorial.steps[2].body.en).toContain("other animated GIF exports are not included yet");
   });
