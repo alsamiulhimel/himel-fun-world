@@ -74,6 +74,8 @@ describe("original tutorials", () => {
       expect(value.en.trim()).toBeTruthy();
       expect(value.bn.trim()).toBeTruthy();
     }
+    expect(tutorial.description.en).toContain("eight chart types");
+    expect(tutorial.steps[1].body.en).toContain("combo or funnel chart");
     expect(tutorial.steps[2].body.en).toContain("silent animated WebM");
   });
 

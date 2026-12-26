@@ -36,7 +36,7 @@ test("opens, closes and translates current-product FAQ answers", async ({ page }
   await expect(sixth.locator("summary")).toContainText("ইনফোগ্রাফিকের CSV ইমপোর্ট কীভাবে কাজ করে?");
   await sixth.locator("summary").click();
   await expect(sixth).toHaveJSProperty("open", true);
-  await expect(sixth.locator(".faq-answer")).toContainText("সাত ধরনের চার্ট");
+  await expect(sixth.locator(".faq-answer")).toContainText("আট ধরনের চার্ট");
   await sixth.locator("summary").click();
   await expect(sixth).toHaveJSProperty("open", false);
   await expect(seventh.locator("summary")).toContainText("কুইজ ও টিক-ট্যাক-টো স্কোর কি আমার অ্যাকাউন্টে সংরক্ষিত হয়?");
@@ -151,7 +151,7 @@ test("opens, closes and translates current-product FAQ answers", async ({ page }
   await expect(sixth.locator("summary")).toContainText("How does infographic CSV import work?");
   await sixth.locator("summary").click();
   await expect(sixth.locator(".faq-answer")).toContainText("No file is uploaded");
-  await expect(sixth.locator(".faq-answer")).toContainText("Seven chart types");
+  await expect(sixth.locator(".faq-answer")).toContainText("Eight chart types");
   await expect(seventh.locator("summary")).toContainText("Are quiz and tic-tac-toe scores saved to my account?");
   await seventh.locator("summary").click();
   await expect(seventh.locator(".faq-answer")).toContainText("reset on reload");

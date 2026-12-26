@@ -23,7 +23,7 @@ export const SOCIAL_EMOJIS = ["😎", "🎨", "💼", "🚀", "😂", "🌟", "�
 
 export type SocialPresetId = (typeof SOCIAL_PRESETS)[number]["id"];
 export type SocialChartDatum = { label: string; value: number };
-export type SocialChartType = "bar" | "line" | "horizontal-bar" | "lollipop" | "dot" | "step" | "combo";
+export type SocialChartType = "bar" | "line" | "horizontal-bar" | "lollipop" | "dot" | "step" | "combo" | "funnel";
 export const DEFAULT_SOCIAL_CHART = [
   { label: "A", value: 65 },
   { label: "B", value: 45 },
@@ -99,6 +99,19 @@ function createInfographicChart(chart: readonly SocialChartDatum[] | undefined, 
   const baselineY = 1750;
   const maximumBarHeight = 260;
   const baseline: PosterElement = { id: "social-chart-baseline", type: "shape", x: width / 2, y: baselineY, width: width * 0.84, height: 4, rotation: 0, backgroundColor: "#ffffff", borderRadius: 2, opacity: 0.45 };
+  if (chartType === "funnel") {
+    const trackWidth = width * 0.76;
+    return normalized.flatMap((datum, index): PosterElement[] => {
+      const y = 1560 + index * 120;
+      const barWidth = trackWidth * datum.value / 100;
+      return [
+        { id: `social-chart-funnel-track-${index}`, type: "shape", x: width / 2, y, width: trackWidth, height: 64, rotation: 0, backgroundColor: "#ffffff", borderRadius: 12, opacity: 0.2 },
+        { id: `social-chart-funnel-bar-${index}`, type: "shape", x: width / 2, y, width: barWidth, height: 64, rotation: 0, backgroundColor: accent, borderRadius: Math.min(12, barWidth / 2), opacity: 0.9 },
+        { id: `social-chart-value-${index}`, type: "text", x: width * 0.88, y, width: 120, height: 48, rotation: 0, text: `${datum.value}%`, fontSize: 28, fontFamily: "Arial, 'Hind Siliguri', sans-serif", fontWeight: 800, color: "#ffffff", align: "right" },
+        { id: `social-chart-label-${index}`, type: "text", x: width / 2, y: y + 58, width: width * 0.56, height: 40, rotation: 0, text: datum.label, fontSize: 26, fontFamily: "Arial, 'Hind Siliguri', sans-serif", fontWeight: 700, color: "#ffffff", align: "center" },
+      ];
+    });
+  }
   if (chartType === "horizontal-bar") {
     const trackWidth = width * 0.44;
     const startX = width * 0.38;
@@ -207,7 +220,7 @@ export function createSocialCardDesign(input: SocialCardInput): PosterDesign {
   const preset = SOCIAL_PRESETS.find((item) => item.id === input.presetId);
   if (!preset) throw new Error("invalid_social_preset");
   const chartType = input.chartType ?? "bar";
-  if (preset.id === "infographic" && chartType !== "bar" && chartType !== "line" && chartType !== "horizontal-bar" && chartType !== "lollipop" && chartType !== "dot" && chartType !== "step" && chartType !== "combo") throw new Error("invalid_social_chart");
+  if (preset.id === "infographic" && chartType !== "bar" && chartType !== "line" && chartType !== "horizontal-bar" && chartType !== "lollipop" && chartType !== "dot" && chartType !== "step" && chartType !== "combo" && chartType !== "funnel") throw new Error("invalid_social_chart");
   if (!SOCIAL_EMOJIS.includes(input.emoji as (typeof SOCIAL_EMOJIS)[number])) throw new Error("invalid_social_emoji");
   const color = MEME_COLORS.find((item) => item.id === input.colorId);
   if (!color) throw new Error("invalid_social_color");

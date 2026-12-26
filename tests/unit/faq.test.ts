@@ -41,10 +41,12 @@ describe("frequently asked questions", () => {
     expect(entry?.answer.en).toContain("exactly three label,value rows");
     expect(entry?.answer.en).toContain("labels up to 12 characters");
     expect(entry?.answer.en).toContain("values from 0 to 100");
-    expect(entry?.answer.en).toContain("Seven chart types");
+    expect(entry?.answer.en).toContain("Eight chart types");
+    expect(entry?.answer.en).toContain("combo and funnel");
     expect(entry?.answer.en).toContain("No file is uploaded");
     expect(entry?.answer.en).toContain("Create design");
-    expect(entry?.answer.bn).toContain("সাত ধরনের চার্ট");
+    expect(entry?.answer.bn).toContain("আট ধরনের চার্ট");
+    expect(entry?.answer.bn).toContain("কম্বো ও ফানেল");
     expect(entry?.answer.bn).toContain("কোনো ফাইল আপলোড হয় না");
   });
 
