@@ -23,6 +23,7 @@ export function createPwaManifest(): MetadataRoute.Manifest {
       { name: "Caption generator · ক্যাপশন জেনারেটর", short_name: "Captions", url: "/tools/caption-generator?source=pwa" },
       { name: "Games · গেমস", short_name: "Games", url: "/games?source=pwa" },
       { name: "Achievements · অর্জন", short_name: "Achievements", url: "/achievements?source=pwa" },
+      { name: "Inspiration · অনুপ্রেরণা", short_name: "Inspiration", url: "/inspiration?source=pwa" },
     ],
     icons: [
       { src: "/icons/icon-192.png", sizes: "192x192", type: "image/png", purpose: "any" },
