@@ -2,6 +2,7 @@ import { createMemeDesign, MEME_COLORS, MEME_EMOJIS, validateMemeText, type Meme
 
 export const MEME_HISTORY_STORAGE_KEY = "hfw-meme-history-v1";
 export const MAX_MEME_SNAPSHOTS = 5;
+export const MAX_MEME_BACKUP_BYTES = 64 * 1024;
 
 export type MemeSnapshotInput = {
   topText: string;
@@ -63,6 +64,19 @@ export function createMemeBackup(input: MemeInput): MemeBackup {
 
 export function serializeMemeBackup(input: MemeInput): string {
   return `${JSON.stringify(createMemeBackup(input), null, 2)}\n`;
+}
+
+export function readMemeBackup(raw: string): MemeBackup | null {
+  try {
+    const value = JSON.parse(raw) as unknown;
+    if (typeof value !== "object" || value === null || Array.isArray(value)) return null;
+    const candidate = value as Record<string, unknown>;
+    if (candidate.format !== "himel-meme-backup" || candidate.version !== 1) return null;
+    const input = parseInput(candidate.input);
+    return input ? { format: "himel-meme-backup", version: 1, input } : null;
+  } catch {
+    return null;
+  }
 }
 
 export function addMemeSnapshot(snapshots: readonly MemeSnapshot[], snapshot: MemeSnapshot): MemeSnapshot[] {

@@ -1,18 +1,23 @@
 "use client";
 
-import { useEffect, useState, type FormEvent } from "react";
+import { useEffect, useState, type ChangeEvent, type FormEvent } from "react";
 import { Poster } from "@/components/poster";
 import { useLanguage } from "@/components/language-provider";
 import { recordAchievementEvent } from "@/components/achievement-recorder";
 import { downloadBlob, renderPoster, renderPosterAnimation } from "@/lib/export-poster";
 import { createMemeDesign, MEME_COLORS, MEME_EMOJIS, validateMemeText, type MemeColorId } from "@/lib/meme";
-import { addMemeSnapshot, createMemeSnapshot, readMemeHistory, serializeMemeBackup, MEME_HISTORY_STORAGE_KEY, type MemeSnapshot } from "@/lib/meme-history";
+import { addMemeSnapshot, createMemeSnapshot, readMemeBackup, readMemeHistory, serializeMemeBackup, MAX_MEME_BACKUP_BYTES, MEME_HISTORY_STORAGE_KEY, type MemeSnapshot } from "@/lib/meme-history";
 import type { PosterDesign } from "@/lib/design";
 
 const initialInput = { topText: "যখন Wi-Fi মরে যায়", bottomText: "আমিও অটোমেটিক অফলাইন", emoji: "🙃", colorId: "classic" as MemeColorId };
 const backupContent = {
   download: { en: "Download backup JSON", bn: "ব্যাকআপ JSON ডাউনলোড" },
   downloaded: { en: "Meme backup JSON downloaded", bn: "মিম ব্যাকআপ JSON ডাউনলোড হয়েছে" },
+  importLabel: { en: "Restore backup JSON", bn: "ব্যাকআপ JSON পুনরুদ্ধার" },
+  importNote: { en: "Choose a Himel meme JSON backup up to 64 KB. It is read only in this browser and never uploaded.", bn: "৬৪ KB পর্যন্ত Himel মিম JSON ব্যাকআপ বাছুন। এটি শুধু এই ব্রাউজারে পড়া হয় এবং কোথাও আপলোড হয় না।" },
+  confirm: { en: "Replace the current meme with this backup?", bn: "এই ব্যাকআপ দিয়ে বর্তমান মিমটি প্রতিস্থাপন করবেন?" },
+  imported: { en: "Meme backup restored", bn: "মিম ব্যাকআপ পুনরুদ্ধার হয়েছে" },
+  invalid: { en: "Choose a valid Himel meme backup JSON file up to 64 KB.", bn: "৬৪ KB পর্যন্ত একটি বৈধ Himel মিম ব্যাকআপ JSON ফাইল বাছুন।" },
 } as const;
 
 export function MemeMaker() {
@@ -83,6 +88,33 @@ export function MemeMaker() {
     setError("");
   }
 
+  async function importBackup(event: ChangeEvent<HTMLInputElement>) {
+    const input = event.target;
+    const file = input.files?.[0];
+    if (!file || pending) return;
+    setMessage("");
+    setError("");
+    try {
+      if (file.size > MAX_MEME_BACKUP_BYTES) throw new Error("invalid_meme_backup");
+      const backup = readMemeBackup(await file.text());
+      if (!backup) throw new Error("invalid_meme_backup");
+      if (!window.confirm(backupContent.confirm[language])) return;
+      const restoredDesign = createMemeDesign(backup.input);
+      setTopText(backup.input.topText);
+      setBottomText(backup.input.bottomText);
+      setEmoji(backup.input.emoji);
+      setColorId(backup.input.colorId);
+      setDesign(restoredDesign);
+      setDirty(false);
+      setMessage(backupContent.imported[language]);
+    } catch {
+      setMessage("");
+      setError(backupContent.invalid[language]);
+    } finally {
+      input.value = "";
+    }
+  }
+
   function downloadBackup() {
     if (dirty || pending) return;
     try {
@@ -150,6 +182,10 @@ export function MemeMaker() {
             </label>
             <button className="button button-full" type="submit" disabled={pending}>{t("createMeme")}</button>
           </form>
+          <label className="field-label" htmlFor="meme-backup-input">{backupContent.importLabel[language]}
+            <input id="meme-backup-input" data-testid="meme-backup-input" type="file" accept="application/json,.json" disabled={pending} onChange={importBackup} />
+          </label>
+          <p className="slide-history-note">{backupContent.importNote[language]}</p>
           {error && <p className="form-error" role="alert">{error}</p>}
           {message && <p className="meme-message" role="status">{message}</p>}
           <p className="tool-note">{t("memeLocalNote")}</p>

@@ -61,6 +61,93 @@ test("downloads JPG from the generated preview", async ({ page }) => {
   expect((await downloadPromise).suggestedFilename()).toBe("himel-meme.jpg");
 });
 
+test("restores valid local backup JSON and rejects invalid files without replacing the meme", async ({ page }) => {
+  await page.goto("/tools/meme-maker");
+  await page.setViewportSize({ width: 390, height: 844 });
+  const topInput = page.getByRole("textbox", { name: "উপরের লেখা", exact: true });
+  const bottomInput = page.getByRole("textbox", { name: "নিচের লেখা", exact: true });
+  const emojiInput = page.getByLabel("ইমোজি", { exact: true });
+  const colorInput = page.getByLabel("রঙের থিম", { exact: true });
+  const fileInput = page.getByTestId("meme-backup-input");
+  await topInput.fill("Current");
+  await bottomInput.fill("Current bottom");
+  await emojiInput.selectOption("😂");
+  await colorInput.selectOption("purple");
+  await page.getByRole("button", { name: "মিম তৈরি করুন", exact: true }).click();
+  await topInput.fill("Unsaved");
+  await expect(page.locator(".meme-dirty[role='status']")).toBeVisible();
+  await expect(fileInput).toBeEnabled();
+  await expect(fileInput).toHaveAttribute("accept", "application/json,.json");
+
+  const validFile = {
+    name: "meme-backup.json",
+    mimeType: "application/json",
+    buffer: Buffer.from(JSON.stringify({
+      format: "himel-meme-backup",
+      version: 1,
+      input: { topText: "  Restored   title  ", bottomText: "Restored bottom", emoji: "😎", colorId: "forest" },
+    })),
+  };
+  let cancelMessage = "";
+  const cancelled = new Promise<void>((resolve) => {
+    page.once("dialog", (dialog) => {
+      cancelMessage = dialog.message();
+      void dialog.dismiss().then(resolve);
+    });
+  });
+  await fileInput.setInputFiles(validFile);
+  await cancelled;
+  await expect(fileInput).toHaveValue("");
+  expect(cancelMessage).toBe("এই ব্যাকআপ দিয়ে বর্তমান মিমটি প্রতিস্থাপন করবেন?");
+  await expect(topInput).toHaveValue("Unsaved");
+  await expect(page.locator(".meme-dirty[role='status']")).toBeVisible();
+
+  const accepted = new Promise<void>((resolve) => {
+    page.once("dialog", (dialog) => void dialog.accept().then(resolve));
+  });
+  await fileInput.setInputFiles(validFile);
+  await accepted;
+  await expect(topInput).toHaveValue("Restored title");
+  await expect(bottomInput).toHaveValue("Restored bottom");
+  await expect(emojiInput).toHaveValue("😎");
+  await expect(colorInput).toHaveValue("forest");
+  await expect(page.locator('[data-element-id="meme-top"]')).toHaveText("Restored title");
+  await expect(page.locator('[data-element-id="meme-bottom"]')).toHaveText("Restored bottom");
+  await expect(page.locator('[data-element-id="meme-emoji"]')).toHaveText("😎");
+  await expect(page.locator(".meme-dirty[role='status']")).toHaveCount(0);
+  await expect(page.locator(".meme-message[role='status']")).toHaveText("মিম ব্যাকআপ পুনরুদ্ধার হয়েছে");
+  await expect(fileInput).toHaveValue("");
+
+  const downloadPromise = page.waitForEvent("download");
+  await page.getByRole("button", { name: "ব্যাকআপ JSON ডাউনলোড", exact: true }).click();
+  const download = await downloadPromise;
+  const path = await download.path();
+  expect(path).not.toBeNull();
+  expect(JSON.parse(readFileSync(path!, "utf8"))).toEqual({
+    format: "himel-meme-backup",
+    version: 1,
+    input: { topText: "Restored title", bottomText: "Restored bottom", emoji: "😎", colorId: "forest" },
+  });
+
+  const invalidFiles = [
+    { name: "version.json", mimeType: "application/json", buffer: Buffer.from(JSON.stringify({ format: "himel-meme-backup", version: 2, input: {} })) },
+    { name: "broken.json", mimeType: "application/json", buffer: Buffer.from("not-json") },
+    { name: "large.json", mimeType: "application/json", buffer: Buffer.alloc(64 * 1024 + 1) },
+  ];
+  for (const file of invalidFiles) {
+    await fileInput.setInputFiles(file);
+    await expect(page.locator(".form-error[role='alert']")).toHaveText("৬৪ KB পর্যন্ত একটি বৈধ Himel মিম ব্যাকআপ JSON ফাইল বাছুন।");
+    await expect(fileInput).toHaveValue("");
+    await expect(topInput).toHaveValue("Restored title");
+    await expect(page.locator('[data-element-id="meme-top"]')).toHaveText("Restored title");
+  }
+
+  await page.getByRole("button", { name: "English", exact: true }).click();
+  await expect(page.getByLabel("Restore backup JSON", { exact: true })).toBeVisible();
+  await expect(page.locator(".slide-history-note").last()).toContainText("never uploaded");
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+});
+
 test("downloads and plays a local silent WebM animation", async ({ page }) => {
   await page.goto("/tools/meme-maker");
   await page.getByRole("button", { name: "মিম তৈরি করুন", exact: true }).click();

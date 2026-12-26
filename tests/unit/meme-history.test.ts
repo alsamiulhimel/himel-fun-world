@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { createMemeDesign } from "@/lib/meme";
-import { addMemeSnapshot, createMemeBackup, createMemeSnapshot, MAX_MEME_SNAPSHOTS, parseMemeHistory, readMemeHistory, serializeMemeBackup, type MemeSnapshot } from "@/lib/meme-history";
+import { addMemeSnapshot, createMemeBackup, createMemeSnapshot, MAX_MEME_SNAPSHOTS, parseMemeHistory, readMemeBackup, readMemeHistory, serializeMemeBackup, type MemeSnapshot } from "@/lib/meme-history";
 
 const valid = { topText: "When the Wi-Fi dies", bottomText: "Me: offline", emoji: "🙃", colorId: "classic" };
 const second = { topText: "Second meme", bottomText: "Second bottom", emoji: "😂", colorId: "purple" };
@@ -73,5 +73,22 @@ describe("local meme version history and backup", () => {
     expect(() => serializeMemeBackup({ ...valid, topText: "" })).toThrow("invalid_meme_backup");
     expect(() => serializeMemeBackup({ ...valid, colorId: "unknown" })).toThrow("invalid_meme_backup");
     expect(() => serializeMemeBackup({ ...valid, emoji: "🦖" })).toThrow("invalid_meme_backup");
+  });
+
+  it("round-trips valid backup JSON and rejects malformed or unsupported data", () => {
+    const backup = createMemeBackup(valid);
+    expect(readMemeBackup(serializeMemeBackup(valid))).toEqual(backup);
+    const unnormalized = JSON.stringify({ format: "himel-meme-backup", version: 1, input: { ...valid, topText: "  Hello   meme  " } });
+    expect(readMemeBackup(unnormalized)?.input.topText).toBe("Hello meme");
+    const invalid = [
+      "not-json",
+      "null",
+      "[]",
+      JSON.stringify({ ...backup, format: "himel-meme" }),
+      JSON.stringify({ ...backup, version: 2 }),
+      JSON.stringify({ ...backup, input: { ...backup.input, emoji: "🦖" } }),
+      JSON.stringify({ ...backup, input: { ...backup.input, topText: "" } }),
+    ];
+    for (const raw of invalid) expect(readMemeBackup(raw)).toBeNull();
   });
 });
