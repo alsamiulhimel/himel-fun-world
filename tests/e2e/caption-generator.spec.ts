@@ -31,6 +31,26 @@ test("generates English captions for a selected tone and platform", async ({ pag
   await expect(page.getByTestId("hashtag-result")).toContainText("#InstaBangla");
 });
 
+test("reopens and generates captions offline after an online revisit", async ({ page, context }) => {
+  await page.goto("/tools/caption-generator");
+  test.skip(await page.locator('script[src*="_browser_dev_hmr-client_"]').count() > 0, "Offline reload requires the production server");
+  await page.evaluate(() => navigator.serviceWorker.ready);
+  await page.waitForFunction(() => Boolean(navigator.serviceWorker.controller));
+  await page.reload();
+  await expect(page.getByRole("heading", { name: "ক্যাপশন ও হ্যাশট্যাগ জেনারেটর", exact: true })).toBeVisible();
+
+  await context.setOffline(true);
+  await page.reload({ waitUntil: "domcontentloaded" });
+  await expect(page.getByRole("heading", { name: "ক্যাপশন ও হ্যাশট্যাগ জেনারেটর", exact: true })).toBeVisible();
+  await expect(page.locator(".tool-note")).toContainText("অফলাইনে খোলে");
+  await page.getByLabel("ক্যাপশনের বিষয়", { exact: true }).fill("অফলাইন মজা");
+  await page.getByRole("button", { name: "ক্যাপশন তৈরি করুন", exact: true }).click();
+  await expect(page.getByTestId("caption-option")).toHaveCount(3);
+  await expect(page.getByTestId("caption-option").first()).toContainText("অফলাইন মজা");
+  await expect(page.getByTestId("hashtag-result")).toHaveText("#অফলাইনমজা #HimelFunWorld #BanglaCaption #FacebookBangla #CreativePost");
+  await context.setOffline(false);
+});
+
 test("shows validation for a topic that is too short", async ({ page }) => {
   await page.goto("/tools/caption-generator");
   await page.getByLabel("ক্যাপশনের বিষয়", { exact: true }).fill("ক");

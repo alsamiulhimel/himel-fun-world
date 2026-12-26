@@ -7,9 +7,13 @@ import type { Language } from "@/lib/i18n/dictionaries";
 
 type CaptionResult = { captions: string[]; hashtags: string[] };
 const toneMessageKeys = { funny: "tone_funny", inspirational: "tone_inspirational", promotional: "tone_promotional" } as const;
+const offlineNote = {
+  en: "After an online revisit, this page also reopens and generates captions and hashtags offline.",
+  bn: "অনলাইনে একবার আবার দেখার পর এই পৃষ্ঠাটি অফলাইনে খোলে এবং ক্যাপশন ও হ্যাশট্যাগও তৈরি করে।",
+} as const;
 
 export function CaptionGenerator() {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const [topic, setTopic] = useState("");
   const [tone, setTone] = useState<CaptionTone>("funny");
   const [platform, setPlatform] = useState<CaptionPlatform>("facebook");
@@ -102,7 +106,7 @@ export function CaptionGenerator() {
             </div>
           </div>
         )}
-        <p className="tool-note">{t("captionLocalNote")}</p>
+        <p className="tool-note">{t("captionLocalNote")} {offlineNote[language]}</p>
       </section>
     </main>
   );
