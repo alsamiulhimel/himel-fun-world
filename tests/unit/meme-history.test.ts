@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { createMemeDesign } from "@/lib/meme";
-import { addMemeSnapshot, createMemeSnapshot, MAX_MEME_SNAPSHOTS, parseMemeHistory, readMemeHistory, type MemeSnapshot } from "@/lib/meme-history";
+import { addMemeSnapshot, createMemeBackup, createMemeSnapshot, MAX_MEME_SNAPSHOTS, parseMemeHistory, readMemeHistory, serializeMemeBackup, type MemeSnapshot } from "@/lib/meme-history";
 
 const valid = { topText: "When the Wi-Fi dies", bottomText: "Me: offline", emoji: "🙃", colorId: "classic" };
 const second = { topText: "Second meme", bottomText: "Second bottom", emoji: "😂", colorId: "purple" };
@@ -9,7 +9,7 @@ function snapshot(id: string, now: number): MemeSnapshot {
   return createMemeSnapshot(valid, id, now);
 }
 
-describe("local meme version history", () => {
+describe("local meme version history and backup", () => {
   it("creates an independent versioned snapshot with normalized input", () => {
     const input = { ...valid, topText: "  Hello   meme  " };
     const saved = createMemeSnapshot(input, "snapshot-1", 1_800_000_000_000);
@@ -55,5 +55,23 @@ describe("local meme version history", () => {
     expect(() => createMemeSnapshot(valid, "", 1_800_000_000_000)).toThrow("invalid_meme_snapshot");
     expect(() => createMemeSnapshot(valid, "snapshot-1", Number.NaN)).toThrow("invalid_meme_snapshot");
     expect(() => createMemeSnapshot({ ...valid, colorId: "unknown" }, "snapshot-1", 1_800_000_000_000)).toThrow("invalid_meme_snapshot");
+  });
+
+  it("serializes a normalized versioned backup and rejects invalid input", () => {
+    const input = { ...valid, topText: "  Hello   meme  " };
+    const backup = createMemeBackup(input);
+    expect(backup).toEqual({ format: "himel-meme-backup", version: 1, input: { ...valid, topText: "Hello meme" } });
+    const serialized = serializeMemeBackup(input);
+    expect(serialized.endsWith("\n")).toBe(true);
+    expect(JSON.parse(serialized)).toEqual(backup);
+    const restored = createMemeDesign(JSON.parse(serialized).input);
+    expect(restored.elements.find((element) => element.id === "meme-top")?.text).toBe("Hello meme");
+    expect(restored.elements.find((element) => element.id === "meme-bottom")?.text).toBe(valid.bottomText);
+    expect(restored.elements.find((element) => element.id === "meme-emoji")?.text).toBe(valid.emoji);
+    backup.input.topText = "Changed";
+    expect(input.topText).toBe("  Hello   meme  ");
+    expect(() => serializeMemeBackup({ ...valid, topText: "" })).toThrow("invalid_meme_backup");
+    expect(() => serializeMemeBackup({ ...valid, colorId: "unknown" })).toThrow("invalid_meme_backup");
+    expect(() => serializeMemeBackup({ ...valid, emoji: "🦖" })).toThrow("invalid_meme_backup");
   });
 });

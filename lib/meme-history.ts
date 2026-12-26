@@ -18,6 +18,12 @@ export type MemeSnapshot = {
   input: MemeSnapshotInput;
 };
 
+export type MemeBackup = {
+  format: "himel-meme-backup";
+  version: 1;
+  input: MemeSnapshotInput;
+};
+
 function parseInput(value: unknown): MemeSnapshotInput | null {
   if (typeof value !== "object" || value === null || Array.isArray(value)) return null;
   const candidate = value as Record<string, unknown>;
@@ -47,6 +53,16 @@ export function createMemeSnapshot(input: MemeInput, id: string, now: number): M
   const snapshot = parseSnapshot({ id, createdAt: new Date(now).toISOString(), format: "himel-meme", version: 1, input });
   if (!snapshot) throw new Error("invalid_meme_snapshot");
   return snapshot;
+}
+
+export function createMemeBackup(input: MemeInput): MemeBackup {
+  const valid = parseInput(input);
+  if (!valid) throw new Error("invalid_meme_backup");
+  return { format: "himel-meme-backup", version: 1, input: valid };
+}
+
+export function serializeMemeBackup(input: MemeInput): string {
+  return `${JSON.stringify(createMemeBackup(input), null, 2)}\n`;
 }
 
 export function addMemeSnapshot(snapshots: readonly MemeSnapshot[], snapshot: MemeSnapshot): MemeSnapshot[] {

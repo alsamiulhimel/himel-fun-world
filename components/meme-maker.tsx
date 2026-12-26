@@ -6,10 +6,14 @@ import { useLanguage } from "@/components/language-provider";
 import { recordAchievementEvent } from "@/components/achievement-recorder";
 import { downloadBlob, renderPoster, renderPosterAnimation } from "@/lib/export-poster";
 import { createMemeDesign, MEME_COLORS, MEME_EMOJIS, validateMemeText, type MemeColorId } from "@/lib/meme";
-import { addMemeSnapshot, createMemeSnapshot, readMemeHistory, MEME_HISTORY_STORAGE_KEY, type MemeSnapshot } from "@/lib/meme-history";
+import { addMemeSnapshot, createMemeSnapshot, readMemeHistory, serializeMemeBackup, MEME_HISTORY_STORAGE_KEY, type MemeSnapshot } from "@/lib/meme-history";
 import type { PosterDesign } from "@/lib/design";
 
 const initialInput = { topText: "যখন Wi-Fi মরে যায়", bottomText: "আমিও অটোমেটিক অফলাইন", emoji: "🙃", colorId: "classic" as MemeColorId };
+const backupContent = {
+  download: { en: "Download backup JSON", bn: "ব্যাকআপ JSON ডাউনলোড" },
+  downloaded: { en: "Meme backup JSON downloaded", bn: "মিম ব্যাকআপ JSON ডাউনলোড হয়েছে" },
+} as const;
 
 export function MemeMaker() {
   const { t, language } = useLanguage();
@@ -79,6 +83,19 @@ export function MemeMaker() {
     setError("");
   }
 
+  function downloadBackup() {
+    if (dirty || pending) return;
+    try {
+      const blob = new Blob([serializeMemeBackup({ topText, bottomText, emoji, colorId })], { type: "application/json;charset=utf-8" });
+      downloadBlob(blob, "himel-meme-backup.json");
+      setMessage(backupContent.downloaded[language]);
+      setError("");
+    } catch {
+      setMessage("");
+      setError(t("memeExportFailed"));
+    }
+  }
+
   async function download(format: "png" | "jpg" | "webm") {
     if (dirty) return;
     setPending(true);
@@ -144,6 +161,7 @@ export function MemeMaker() {
           <div className="meme-downloads">
             <button className="button" type="button" disabled={dirty || pending} onClick={() => download("png")}>{t("downloadPng")}</button>
             <button className="button button-secondary" type="button" disabled={dirty || pending} onClick={() => download("jpg")}>{t("downloadJpg")}</button>
+            <button className="button button-secondary" type="button" disabled={dirty || pending} onClick={downloadBackup}>{backupContent.download[language]}</button>
             <button className="button button-secondary" type="button" disabled={dirty || pending} onClick={() => download("webm")}>{t("downloadWebm")}</button>
             <button className="button button-secondary" type="button" disabled={dirty || pending} onClick={() => window.print()}>{t("printMeme")}</button>
           </div>

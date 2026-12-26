@@ -6,20 +6,23 @@ test.beforeEach(async ({ page }) => {
   await page.emulateMedia({ colorScheme: "light" });
 });
 
-test("creates a custom meme and downloads PNG", async ({ page }) => {
+test("creates a custom meme and downloads PNG and versioned backup JSON", async ({ page }) => {
   await page.goto("/tools/meme-maker");
   const printButton = page.getByRole("button", { name: "প্রিন্ট / PDF সংরক্ষণ", exact: true });
+  const backupButton = page.getByRole("button", { name: "ব্যাকআপ JSON ডাউনলোড", exact: true });
   await page.getByRole("textbox", { name: "উপরের লেখা", exact: true }).fill("পরীক্ষার আগে");
   await page.getByRole("textbox", { name: "নিচের লেখা", exact: true }).fill("আমার ব্রেইন: ঘুমাও");
   await page.getByLabel("ইমোজি", { exact: true }).selectOption("😂");
   await page.getByLabel("রঙের থিম", { exact: true }).selectOption("midnight");
   await expect(page.getByRole("button", { name: "PNG ডাউনলোড", exact: true })).toBeDisabled();
+  await expect(backupButton).toBeDisabled();
   await expect(printButton).toBeDisabled();
   await page.getByRole("button", { name: "মিম তৈরি করুন", exact: true }).click();
   await expect(page.locator(".meme-message[role='status']")).toHaveText("মিম প্রস্তুত");
   await expect(page.locator('[data-element-id="meme-top"]')).toHaveText("পরীক্ষার আগে");
   await expect(page.locator('[data-element-id="meme-bottom"]')).toHaveText("আমার ব্রেইন: ঘুমাও");
   await expect(page.locator('[data-element-id="meme-emoji"]')).toHaveText("😂");
+  await expect(backupButton).toBeEnabled();
   await expect(printButton).toBeEnabled();
   await page.evaluate(() => {
     window.print = () => { document.documentElement.dataset.printInvoked = "true"; };
@@ -29,8 +32,24 @@ test("creates a custom meme and downloads PNG", async ({ page }) => {
   const downloadPromise = page.waitForEvent("download");
   await page.getByRole("button", { name: "PNG ডাউনলোড", exact: true }).click();
   expect((await downloadPromise).suggestedFilename()).toBe("himel-meme.png");
+
+  const backupPromise = page.waitForEvent("download");
+  await backupButton.click();
+  const backupDownload = await backupPromise;
+  expect(backupDownload.suggestedFilename()).toBe("himel-meme-backup.json");
+  const backupPath = await backupDownload.path();
+  expect(backupPath).not.toBeNull();
+  const backup = JSON.parse(readFileSync(backupPath!, "utf8"));
+  expect(backup).toEqual({
+    format: "himel-meme-backup",
+    version: 1,
+    input: { topText: "পরীক্ষার আগে", bottomText: "আমার ব্রেইন: ঘুমাও", emoji: "😂", colorId: "midnight" },
+  });
+  await expect(page.locator(".meme-message[role='status']")).toHaveText("মিম ব্যাকআপ JSON ডাউনলোড হয়েছে");
+
   await page.getByRole("button", { name: "English", exact: true }).click();
   await expect(page.getByRole("heading", { name: "Meme maker", exact: true })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Download backup JSON", exact: true })).toBeVisible();
   await expect(page.getByRole("button", { name: "Print / Save PDF", exact: true })).toBeVisible();
 });
 
