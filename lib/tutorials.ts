@@ -297,7 +297,7 @@ export const tutorials = [
     id: "local-t-shirt-designer",
     href: "/tools/t-shirt-design",
     title: { en: "Create a custom T-shirt design", bn: "নিজস্ব টি-শার্টের ডিজাইন তৈরি করুন" },
-    description: { en: "A three-minute guide to editable print text, emoji and colors, the locked 1200×1600 preset and local PNG/JPG/PDF export.", bn: "সম্পাদনযোগ্য প্রিন্টের লেখা, ইমোজি ও রং, নির্দিষ্ট 1200×1600 প্রিসেট ও স্থানীয় PNG/JPG/PDF এক্সপোর্টের তিন মিনিটের গাইড।" },
+    description: { en: "A three-minute guide to editable print text, emoji and colors, the locked 1200×1600 preset and local PNG/JPG/WebM/PDF export.", bn: "সম্পাদনযোগ্য প্রিন্টের লেখা, ইমোজি ও রং, নির্দিষ্ট 1200×1600 প্রিসেট ও স্থানীয় PNG/JPG/WebM/PDF এক্সপোর্টের তিন মিনিটের গাইড।" },
     minutes: 3,
     steps: [
       {
@@ -310,7 +310,7 @@ export const tutorials = [
       },
       {
         title: { en: "Download or print the design", bn: "ডিজাইন ডাউনলোড বা প্রিন্ট করুন" },
-        body: { en: "Download the finished design as PNG or JPG, or choose Print / Save PDF for a custom-size page. The export is 1200×1600 pixels and runs locally without an image upload.", bn: "সমাপ্ত ডিজাইনটি PNG বা JPG হিসেবে ডাউনলোড করুন অথবা কাস্টম আকারের পৃষ্ঠার জন্য প্রিন্ট / PDF সংরক্ষণ বেছে নিন। এক্সপোর্টটি 1200×1600 পিক্সেলের হবে এবং ছবি আপলোড ছাড়াই স্থানীয়ভাবে তৈরি হবে।" },
+        body: { en: "Download the finished design as PNG or JPG, choose the silent animated WebM with a bouncing emoji, or choose Print / Save PDF for a custom-size page. The export is 1200×1600 pixels and runs locally without an image upload; WebM export requires MediaRecorder support.", bn: "সমাপ্ত ডিজাইনটি PNG বা JPG হিসেবে ডাউনলোড করুন, লাফানো ইমোজিসহ নীরব অ্যানিমেটেড WebM বেছে নিন অথবা কাস্টম আকারের পৃষ্ঠার জন্য প্রিন্ট / PDF সংরক্ষণ বেছে নিন। এক্সপোর্টটি 1200×1600 পিক্সেলের হবে এবং ছবি আপলোড ছাড়াই স্থানীয়ভাবে তৈরি হবে; WebM এক্সপোর্টের জন্য MediaRecorder সমর্থন লাগবে।" },
       },
     ],
   },

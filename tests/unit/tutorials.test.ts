@@ -216,6 +216,7 @@ describe("original tutorials", () => {
     expect(tutorial.steps[1].body.en).toContain("regenerate the design before exporting");
     expect(tutorial.steps[2].body.en).toContain("1200×1600 pixels");
     expect(tutorial.steps[2].body.en).toContain("without an image upload");
+    expect(tutorial.steps[2].body.en).toContain("silent animated WebM");
     expect(tutorial.steps[2].body.en).toContain("Print / Save PDF");
   });
 
