@@ -1,0 +1,51 @@
+import type { LocalizedText } from "@/lib/design";
+
+export type HolidaySuggestion = {
+  id: string;
+  monthDay: string;
+  dateLabel: LocalizedText;
+  name: LocalizedText;
+  suggestion: LocalizedText;
+  templateId: string;
+};
+
+export const holidayCalendarContent = {
+  title: { en: "Annual poster calendar", bn: "বার্ষিক পোস্টার ক্যালেন্ডার" },
+  description: { en: "Four fixed annual observances with editable poster ideas; regional and movable holidays are not included.", bn: "সম্পাদনযোগ্য পোস্টার ধারণাসহ চারটি নির্দিষ্ট বার্ষিক দিবস; আঞ্চলিক ও পরিবর্তনশীল তারিখের ছুটি এতে নেই।" },
+  cta: { en: "Customize this poster", bn: "এই পোস্টারটি সম্পাদনা করুন" },
+} satisfies Record<string, LocalizedText>;
+
+export const holidaySuggestions: readonly HolidaySuggestion[] = [
+  {
+    id: "mother-language-day",
+    monthDay: "02-21",
+    dateLabel: { en: "21 February", bn: "২১ ফেব্রুয়ারি" },
+    name: { en: "International Mother Language Day", bn: "আন্তর্জাতিক মাতৃভাষা দিবস" },
+    suggestion: { en: "Celebrate Bangla with a bold quiz or learning poster.", bn: "একটি বোল্ড কুইজ বা শিক্ষামূলক পোস্টারে বাংলা উদ্‌যাপন করুন।" },
+    templateId: "education-quiz",
+  },
+  {
+    id: "environment-day",
+    monthDay: "06-05",
+    dateLabel: { en: "5 June", bn: "৫ জুন" },
+    name: { en: "World Environment Day", bn: "বিশ্ব পরিবেশ দিবস" },
+    suggestion: { en: "Turn one small eco-friendly action into a shareable poster.", bn: "একটি ছোট পরিবেশবান্ধব কাজকে শেয়ারযোগ্য পোস্টারে রূপ দিন।" },
+    templateId: "sunday-reset",
+  },
+  {
+    id: "friendship-day",
+    monthDay: "07-30",
+    dateLabel: { en: "30 July", bn: "৩০ জুলাই" },
+    name: { en: "International Day of Friendship", bn: "আন্তর্জাতিক বন্ধুত্ব দিবস" },
+    suggestion: { en: "Make a funny thank-you poster for a friend.", bn: "একজন বন্ধুকে মজার ধন্যবাদ-পোস্টার বানান।" },
+    templateId: "friday-feeling",
+  },
+  {
+    id: "teachers-day",
+    monthDay: "10-05",
+    dateLabel: { en: "5 October", bn: "৫ অক্টোবর" },
+    name: { en: "World Teachers' Day", bn: "বিশ্ব শিক্ষক দিবস" },
+    suggestion: { en: "Thank a teacher with a colorful motivational card.", bn: "একটি রঙিন অনুপ্রেরণামূলক কার্ড দিয়ে শিক্ষককে ধন্যবাদ জানান।" },
+    templateId: "monday-motivation",
+  },
+];

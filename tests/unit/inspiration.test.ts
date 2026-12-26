@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { filterInspirationTemplates } from "@/lib/inspiration";
+import { holidayCalendarContent, holidaySuggestions } from "@/lib/holidays";
 import { templates } from "@/lib/templates";
 
 describe("inspiration feed filtering", () => {
@@ -23,5 +24,37 @@ describe("inspiration feed filtering", () => {
     const before = templates.map((template) => template.id);
     filterInspirationTemplates("eid");
     expect(templates.map((template) => template.id)).toEqual(before);
+  });
+});
+
+describe("annual poster calendar", () => {
+  it("contains four unique fixed dates in chronological order", () => {
+    expect(holidaySuggestions.map((holiday) => holiday.id)).toEqual(["mother-language-day", "environment-day", "friendship-day", "teachers-day"]);
+    expect(holidaySuggestions.map((holiday) => holiday.monthDay)).toEqual(["02-21", "06-05", "07-30", "10-05"]);
+    expect(new Set(holidaySuggestions.map((holiday) => holiday.id)).size).toBe(4);
+    for (const holiday of holidaySuggestions) {
+      const [month, day] = holiday.monthDay.split("-").map(Number);
+      const date = new Date(Date.UTC(2025, month - 1, day));
+      expect(date.getUTCMonth() + 1).toBe(month);
+      expect(date.getUTCDate()).toBe(day);
+    }
+  });
+
+  it("provides complete bilingual content and existing editor targets", () => {
+    for (const value of Object.values(holidayCalendarContent)) {
+      expect(value.en.trim()).toBeTruthy();
+      expect(value.bn.trim()).toBeTruthy();
+    }
+    for (const holiday of holidaySuggestions) {
+      for (const value of [holiday.dateLabel, holiday.name, holiday.suggestion]) {
+        expect(value.en.trim()).toBeTruthy();
+        expect(value.bn.trim()).toBeTruthy();
+      }
+      expect(templates.some((template) => template.id === holiday.templateId)).toBe(true);
+    }
+  });
+
+  it("uses original local suggestions without external URLs", () => {
+    expect(JSON.stringify(holidaySuggestions)).not.toMatch(/https?:\/\//);
   });
 });

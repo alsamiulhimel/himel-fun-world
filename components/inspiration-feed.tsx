@@ -5,6 +5,7 @@ import { useState } from "react";
 import { Poster } from "@/components/poster";
 import { useLanguage } from "@/components/language-provider";
 import { filterInspirationTemplates } from "@/lib/inspiration";
+import { holidayCalendarContent, holidaySuggestions } from "@/lib/holidays";
 import { categories, getCategory } from "@/lib/templates";
 
 export function InspirationFeed() {
@@ -32,6 +33,19 @@ export function InspirationFeed() {
           </div>
         </article>)}
       </div>}
+      <section className="gallery-section" aria-labelledby="holiday-calendar-title" style={{ marginTop: 48 }}>
+        <div className="section-heading"><div><span className="eyebrow">{t("inspiration")}</span><h2 id="holiday-calendar-title">{holidayCalendarContent.title[language]}</h2><p className="stream-guide-note">{holidayCalendarContent.description[language]}</p></div></div>
+        <div className="template-grid">
+          {holidaySuggestions.map((holiday) => <article className="template-card" key={holiday.id} data-holiday-id={holiday.id}>
+            <div className="inspiration-info">
+              <span><time dateTime={`--${holiday.monthDay}`}>{holiday.dateLabel[language]}</time></span>
+              <h2>{holiday.name[language]}</h2>
+              <p>{holiday.suggestion[language]}</p>
+              <Link className="edit-link" href={`/editor/${holiday.templateId}`} aria-label={`${holidayCalendarContent.cta[language]}: ${holiday.name[language]}`}>{holidayCalendarContent.cta[language]} <span>→</span></Link>
+            </div>
+          </article>)}
+        </div>
+      </section>
     </main>
   );
 }

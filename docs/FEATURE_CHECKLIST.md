@@ -52,7 +52,7 @@ Status reflects the live `master` branch only; draft PRs are not counted. `Done`
 | 46 | Quiz game | Done | Five original bilingual questions with answer locking, feedback, scoring and restart tests |
 | 47 | News | Pending | No news integration; sources and licenses must be reviewed |
 | 48 | Crypto prices | Pending | No market-data integration |
-| 49 | Holiday calendar and poster suggestions | Pending | No calendar module |
+| 49 | Holiday calendar and poster suggestions | Partial | The inspiration page includes four fixed annual observances with bilingual dates, original poster suggestions and existing-editor links; regional/movable holidays, a fuller calendar and reminders remain pending |
 | 50 | Brand kit | Done | Validated local brand name/tagline, five-color palette and font pairing with persistent preview, dirty-export protection and verified CSS/JSON export |
 | 51 | Team workspace | Pending | No team workspace |
 | 52 | Points and leaderboard | Partial | Local points use existing sanitized achievement counters: 10 per quiz, 20 per perfect-score bonus and 5 per tic-tac-toe win or meme export, with a bilingual total and formula note; a shared/online leaderboard remains pending |
