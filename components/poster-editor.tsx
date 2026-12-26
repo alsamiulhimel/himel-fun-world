@@ -165,6 +165,7 @@ export function PosterEditor({ template, initialProjectId }: { template: PosterT
           <button className="button button-full" type="button" disabled={pending} onClick={save}>{pending ? t("loading") : t("save")}</button>
           <button className="button button-secondary button-full" type="button" disabled={pending} onClick={() => download("png")}>{t("downloadPng")}</button>
           <button className="button button-secondary button-full" type="button" disabled={pending} onClick={() => download("jpg")}>{t("downloadJpg")}</button>
+          <button className="button button-secondary button-full editor-print-button" type="button" disabled={pending} onClick={() => window.print()}>{t("printEditor")}</button>
           <button className="button button-ghost button-full" type="button" onClick={toggleFavorite}>{favorite ? "★" : "☆"} {favorite ? t("unfavorite") : t("favorite")}</button>
           <ShareButtons path={`/editor/${template.id}`} title={template.title[language]} />
           {message && <div className="editor-message" role="status">{message}{message === t("authRequired") && <Link href="/login">{t("login")} →</Link>}</div>}

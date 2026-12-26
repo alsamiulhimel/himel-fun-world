@@ -12,7 +12,11 @@ export async function generateMetadata({ params }: { params: Promise<{ templateI
   const { templateId } = await params;
   const template = getTemplate(templateId);
   if (!template) return { title: "Template · Himel Fun World" };
-  return { title: `${template.title.en} · Himel Fun World`, alternates: { canonical: `/editor/${template.id}` } };
+  return {
+    title: `${template.title.en} · Himel Fun World`,
+    description: `${template.description.en} Customize this 1080×1080 poster with PNG/JPG and native Print / Save PDF export.`,
+    alternates: { canonical: `/editor/${template.id}` },
+  };
 }
 
 export default async function EditorPage({ params, searchParams }: { params: Promise<{ templateId: string }>; searchParams: Promise<{ project?: string }> }) {

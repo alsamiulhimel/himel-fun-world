@@ -743,6 +743,7 @@ img { max-width: 100%; }
   @page eid { size: 1080px 1350px; margin: 0; }
   @page ramadan { size: 1080px 1350px; margin: 0; }
   @page meme { size: 1080px 1080px; margin: 0; }
+  @page editor { size: 1080px 1080px; margin: 0; }
   body:has(.certificate-page, .cv-page, .invoice-page) { background: #ffffff; }
   body:has(.cv-page) { page: cv; }
   body:has(.invoice-page) { page: invoice; }
@@ -888,4 +889,19 @@ img { max-width: 100%; }
   body:has(.meme-maker-page) .meme-preview-card { max-width: none; margin: 0; padding: 0; border: 0; border-radius: 0; box-shadow: none; background: #ffffff; }
   body:has(.meme-maker-page) .meme-preview-card .poster-outer { width: 1080px; height: 1080px; overflow: hidden; box-shadow: none; }
   body:has(.meme-maker-page) .poster-canvas { transform: scale(1) !important; transform-origin: left top; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body:has(.editor-page) { page: editor; background: #ffffff; }
+  body:has(.editor-page) .site-header,
+  body:has(.editor-page) .site-footer,
+  body:has(.editor-page) .pwa-install-banner,
+  body:has(.editor-page) .editor-heading,
+  body:has(.editor-page) .editor-panel,
+  body:has(.editor-page) .editor-actions-panel,
+  body:has(.editor-page) .editor-hint { display: none !important; }
+  body:has(.editor-page) .editor-page { max-width: none; min-height: 0; margin: 0; padding: 0; }
+  body:has(.editor-page) .editor-layout { display: block; }
+  body:has(.editor-page) .editor-stage { width: 1080px; height: 1080px; padding: 0; border: 0; border-radius: 0; background: #ffffff; }
+  body:has(.editor-page) .editor-stage .poster-outer { width: 1080px; height: 1080px; max-width: none; margin: 0; overflow: hidden; box-shadow: none; background: #ffffff; }
+  body:has(.editor-page) .poster-canvas { transform: scale(1) !important; transform-origin: left top; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body:has(.editor-page) .poster-element.selected { outline: none; }
+  body:has(.editor-page) .poster-element.selected::after { display: none; }
 }

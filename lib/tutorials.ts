@@ -16,7 +16,7 @@ export const tutorials = [
     id: "first-funny-poster",
     href: "/editor/funny-face",
     title: { en: "Create your first funny poster", bn: "আপনার প্রথম মজার পোস্টার তৈরি করুন" },
-    description: { en: "A five-minute tour of the existing drag-and-drop editor, from template to PNG or JPG download.", bn: "টেমপ্লেট থেকে PNG বা JPG ডাউনলোড পর্যন্ত বিদ্যমান ড্র্যাগ-অ্যান্ড-ড্রপ এডিটরের পাঁচ মিনিটের গাইড।" },
+    description: { en: "A five-minute tour of the existing drag-and-drop editor, from template to PNG/JPG download or Print / Save PDF.", bn: "টেমপ্লেট থেকে PNG/JPG ডাউনলোড বা প্রিন্ট / PDF সংরক্ষণ পর্যন্ত বিদ্যমান ড্র্যাগ-অ্যান্ড-ড্রপ এডিটরের পাঁচ মিনিটের গাইড।" },
     minutes: 5,
     steps: [
       {
@@ -33,7 +33,7 @@ export const tutorials = [
       },
       {
         title: { en: "Download the poster", bn: "পোস্টারটি ডাউনলোড করুন" },
-        body: { en: "Choose PNG or JPG export. Your browser downloads the finished design directly; no image upload is needed.", bn: "PNG বা JPG এক্সপোর্ট বেছে নিন। ব্রাউজার সরাসরি সমাপ্ত ডিজাইনটি ডাউনলোড করবে; কোনো ছবি আপলোড করতে হবে না।" },
+        body: { en: "Choose PNG or JPG export, or Print / Save PDF for one custom-size 1080×1080 page. Your browser exports the finished design directly; no image upload or account is needed.", bn: "PNG বা JPG এক্সপোর্ট বেছে নিন অথবা এক পৃষ্ঠার কাস্টম 1080×1080 আকারের জন্য প্রিন্ট / PDF সংরক্ষণ বেছে নিন। ব্রাউজার সরাসরি সমাপ্ত ডিজাইনটি এক্সপোর্ট করবে; কোনো ছবি আপলোড বা অ্যাকাউন্টের প্রয়োজন নেই।" },
       },
     ],
   },

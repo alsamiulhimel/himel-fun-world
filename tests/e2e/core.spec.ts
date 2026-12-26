@@ -136,6 +136,49 @@ test("PNG export downloads a file and records the download", async ({ page }) =>
   expect((await requestPromise).postDataJSON()).toEqual({ templateId: "funny-face", format: "png" });
 });
 
+test("prints only the edited poster as one custom-size PDF without selection controls", async ({ page }) => {
+  await page.goto("/editor/funny-face");
+  const title = page.locator('[data-element-id="title"]');
+  await page.getByRole("textbox", { name: "টেক্সট", exact: true }).fill("PRINT READY POSTER");
+  await expect(title).toHaveText("PRINT READY POSTER");
+  await expect(title).toHaveCSS("outline-style", "solid");
+  const printButton = page.getByRole("button", { name: "প্রিন্ট / PDF সংরক্ষণ", exact: true });
+  await page.evaluate(() => {
+    window.print = () => { document.documentElement.dataset.printInvoked = "true"; };
+  });
+  await printButton.click();
+  expect(await page.evaluate(() => document.documentElement.dataset.printInvoked)).toBe("true");
+
+  await page.emulateMedia({ media: "print" });
+  await expect(page.locator(".site-header")).toBeHidden();
+  await expect(page.locator(".site-footer")).toBeHidden();
+  await expect(page.locator(".editor-heading")).toBeHidden();
+  await expect(page.locator(".editor-panel")).toBeHidden();
+  await expect(page.locator(".editor-actions-panel")).toBeHidden();
+  await expect(page.locator(".editor-hint")).toBeHidden();
+  await expect(page.locator(".editor-stage")).toBeVisible();
+  await expect(title).toHaveText("PRINT READY POSTER");
+  await expect(title).toBeVisible();
+  await expect(title).toHaveCSS("outline-style", "none");
+  expect(await title.evaluate((element) => getComputedStyle(element, "::after").display)).toBe("none");
+  await expect(page.locator(".editor-stage .poster-outer")).toHaveCSS("width", "1080px");
+  await expect(page.locator(".editor-stage .poster-outer")).toHaveCSS("height", "1080px");
+  await expect(page.locator(".poster-canvas")).toHaveCSS("transform", "matrix(1, 0, 0, 1, 0, 0)");
+
+  const pdf = await page.pdf({ preferCSSPageSize: true, printBackground: true });
+  expect(pdf.subarray(0, 5).toString()).toBe("%PDF-");
+  const source = pdf.toString("latin1");
+  expect(source.match(/\/Type\s*\/Page\b/g) ?? []).toHaveLength(1);
+  const mediaBoxes = [...source.matchAll(/\/MediaBox\s*\[\s*0\s+0\s+([\d.]+)\s+([\d.]+)\s*\]/g)];
+  expect(mediaBoxes).toHaveLength(1);
+  expect(Math.abs(Number(mediaBoxes[0][1]) - 810)).toBeLessThan(2);
+  expect(Math.abs(Number(mediaBoxes[0][2]) - 810)).toBeLessThan(2);
+
+  await page.emulateMedia({ media: "screen" });
+  await page.getByRole("button", { name: "English", exact: true }).click();
+  await expect(page.getByRole("button", { name: "Print / Save PDF", exact: true })).toBeVisible();
+});
+
 test("login shows invalid credentials", async ({ page }) => {
   await fulfillJson(page, "**/api/auth/login", { error: "invalid_credentials" }, 401, "POST");
   await page.goto("/login");
