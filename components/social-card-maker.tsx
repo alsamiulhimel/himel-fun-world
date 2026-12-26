@@ -4,7 +4,7 @@ import { useEffect, useState, type FormEvent } from "react";
 import { Poster } from "@/components/poster";
 import { useLanguage } from "@/components/language-provider";
 import type { PosterDesign } from "@/lib/design";
-import { downloadBlob, renderPoster } from "@/lib/export-poster";
+import { downloadBlob, renderPoster, renderPosterAnimation } from "@/lib/export-poster";
 import { MEME_COLORS, type MemeColorId } from "@/lib/meme";
 import { createSocialCardDesign, DEFAULT_SOCIAL_CHART, normalizeCvEducation, normalizeCvExperience, normalizeCvSkills, parseSocialChartCsv, SOCIAL_EMOJIS, SOCIAL_PRESETS, type SocialChartDatum, type SocialChartType, type SocialPresetId } from "@/lib/social-card";
 import { serializeSlideDeck } from "@/lib/slide-deck";
@@ -176,14 +176,14 @@ export function SocialCardMaker({ initialPreset, variant = "profile" }: SocialCa
     }
   }
 
-  async function download(format: "png" | "jpg") {
+  async function download(format: "png" | "jpg" | "webm") {
     if (dirty) return;
     setPending(true);
     setError("");
     try {
-      const blob = await renderPoster(design, format);
+      const blob = format === "webm" ? await renderPosterAnimation(design, "social-emoji") : await renderPoster(design, format);
       downloadBlob(blob, `himel-${presetId}.${format}`);
-      setMessage(t("socialCardDownloaded"));
+      setMessage(t(format === "webm" ? "thumbnailVideoDownloaded" : "socialCardDownloaded"));
     } catch {
       setMessage("");
       setError(t("socialCardExportFailed"));
@@ -388,7 +388,7 @@ export function SocialCardMaker({ initialPreset, variant = "profile" }: SocialCa
           </form>
           {error && <p className="form-error" role="alert">{error}</p>}
           {message && <p className="meme-message" role="status">{message}</p>}
-          <p className="tool-note">{t("socialCardLocalNote")}</p>
+          <p className="tool-note">{t(variant === "thumbnail" ? "thumbnailLocalNote" : "socialCardLocalNote")}</p>
         </section>
         <section className="tool-card meme-preview-card social-preview" aria-label={t("socialCardPreview")}>
           <h2>{t("socialCardPreview")}</h2>
@@ -400,6 +400,7 @@ export function SocialCardMaker({ initialPreset, variant = "profile" }: SocialCa
           <div className="meme-downloads">
             <button className="button" type="button" disabled={dirty || pending} onClick={() => download("png")}>{t("downloadPng")}</button>
             {variant !== "stream" && <button className="button button-secondary" type="button" disabled={dirty || pending} onClick={() => download("jpg")}>{t("downloadJpg")}</button>}
+            {variant === "thumbnail" && <button className="button button-secondary" type="button" disabled={dirty || pending} onClick={() => download("webm")}>{t("downloadWebm")}</button>}
             {variant === "slide" && <button className="button button-secondary" type="button" disabled={dirty || pending} onClick={downloadDeck}>{t("downloadSlideDeck")}</button>}
             {variant === "slide" && <button className="button button-secondary" type="button" disabled={dirty || pending} onClick={() => window.print()}>{t("printSlide")}</button>}
             {variant === "certificate" && <button className="button button-secondary" type="button" disabled={dirty || pending} onClick={() => window.print()}>{t("printCertificate")}</button>}

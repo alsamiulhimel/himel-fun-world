@@ -276,7 +276,7 @@ export const tutorials = [
     id: "local-youtube-thumbnail",
     href: "/tools/youtube-thumbnail",
     title: { en: "Design a YouTube thumbnail", bn: "ইউটিউব থাম্বনেইল ডিজাইন করুন" },
-    description: { en: "A three-minute guide to bold editable content, the exact 1280×720 preview and local PNG/JPG/PDF export.", bn: "বড় সম্পাদনযোগ্য লেখা, ঠিক 1280×720 প্রিভিউ ও স্থানীয় PNG/JPG/PDF এক্সপোর্টের তিন মিনিটের গাইড।" },
+    description: { en: "A three-minute guide to bold editable content, the exact 1280×720 preview and local PNG/JPG/WebM/PDF export.", bn: "বড় সম্পাদনযোগ্য লেখা, ঠিক 1280×720 প্রিভিউ ও স্থানীয় PNG/JPG/WebM/PDF এক্সপোর্টের তিন মিনিটের গাইড।" },
     minutes: 3,
     steps: [
       {
@@ -289,7 +289,7 @@ export const tutorials = [
       },
       {
         title: { en: "Download or print the thumbnail", bn: "থাম্বনেইল ডাউনলোড বা প্রিন্ট করুন" },
-        body: { en: "Download the finished thumbnail as PNG or JPG, or choose Print / Save PDF for a custom-size page. The export is 1280×720 pixels and runs locally without an image upload.", bn: "সমাপ্ত থাম্বনেইলটি PNG বা JPG হিসেবে ডাউনলোড করুন অথবা কাস্টম আকারের পৃষ্ঠার জন্য প্রিন্ট / PDF সংরক্ষণ বেছে নিন। এক্সপোর্টটি 1280×720 পিক্সেলের হবে এবং ছবি আপলোড ছাড়াই স্থানীয়ভাবে তৈরি হবে।" },
+        body: { en: "Download the finished thumbnail as PNG or JPG, choose Download animated WebM for a 1.6-second silent looping emoji animation, or choose Print / Save PDF for a custom-size page. The export is 1280×720 pixels and runs locally without an image upload.", bn: "সমাপ্ত থাম্বনেইলটি PNG বা JPG হিসেবে ডাউনলোড করুন, ১.৬ সেকেন্ডের নীরব লুপিং ইমোজি অ্যানিমেশনের জন্য অ্যানিমেটেড WebM ডাউনলোড বেছে নিন অথবা কাস্টম আকারের পৃষ্ঠার জন্য প্রিন্ট / PDF সংরক্ষণ বেছে নিন। এক্সপোর্টটি 1280×720 পিক্সেলের হবে এবং ছবি আপলোড ছাড়াই স্থানীয়ভাবে তৈরি হবে।" },
       },
     ],
   },

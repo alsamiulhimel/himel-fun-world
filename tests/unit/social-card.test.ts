@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { posterAnimationFrame } from "@/lib/export-poster";
 import { createSocialCardDesign, DEFAULT_SOCIAL_CHART, parseSocialChartCsv, SOCIAL_PRESETS, type SocialCardInput } from "@/lib/social-card";
 
 const valid = { title: "HIMEL", tagline: "Creative creator", presetId: "facebook-profile", emoji: "😎", colorId: "midnight" };
@@ -47,6 +48,17 @@ describe("social card presets", () => {
     const emoji = design.elements.find((element) => element.id === "social-emoji")!;
     expect(title.x).toBeLessThan(emoji.x);
     expect(title.align).toBe("left");
+  });
+
+  it("animates only the thumbnail emoji with a clean loop boundary", () => {
+    const design = createSocialCardDesign({ ...valid, presetId: "youtube-thumbnail" });
+    const original = design.elements.find((element) => element.id === "social-emoji")!;
+    const frame = posterAnimationFrame(design, "social-emoji", 24);
+    const animated = frame.elements.find((element) => element.id === "social-emoji")!;
+    expect(animated.y).toBe(original.y + 24);
+    expect(animated.rotation).toBe(original.rotation + 8);
+    expect(frame.elements.find((element) => element.id === "social-title")).toEqual(design.elements.find((element) => element.id === "social-title"));
+    expect(posterAnimationFrame(design, "social-emoji", 0)).toEqual(design);
   });
 
   it("normalizes text and allows an empty tagline", () => {
