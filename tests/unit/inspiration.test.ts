@@ -28,10 +28,10 @@ describe("inspiration feed filtering", () => {
 });
 
 describe("annual poster calendar", () => {
-  it("contains four unique fixed dates in chronological order", () => {
-    expect(holidaySuggestions.map((holiday) => holiday.id)).toEqual(["mother-language-day", "environment-day", "friendship-day", "teachers-day"]);
-    expect(holidaySuggestions.map((holiday) => holiday.monthDay)).toEqual(["02-21", "06-05", "07-30", "10-05"]);
-    expect(new Set(holidaySuggestions.map((holiday) => holiday.id)).size).toBe(4);
+  it("contains five unique fixed dates in chronological order", () => {
+    expect(holidaySuggestions.map((holiday) => holiday.id)).toEqual(["mother-language-day", "world-book-day", "environment-day", "friendship-day", "teachers-day"]);
+    expect(holidaySuggestions.map((holiday) => holiday.monthDay)).toEqual(["02-21", "04-23", "06-05", "07-30", "10-05"]);
+    expect(new Set(holidaySuggestions.map((holiday) => holiday.id)).size).toBe(5);
     for (const holiday of holidaySuggestions) {
       const [month, day] = holiday.monthDay.split("-").map(Number);
       const date = new Date(Date.UTC(2025, month - 1, day));

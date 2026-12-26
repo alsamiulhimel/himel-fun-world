@@ -11,7 +11,7 @@ export type HolidaySuggestion = {
 
 export const holidayCalendarContent = {
   title: { en: "Annual poster calendar", bn: "বার্ষিক পোস্টার ক্যালেন্ডার" },
-  description: { en: "Four fixed annual observances with editable poster ideas; regional and movable holidays are not included.", bn: "সম্পাদনযোগ্য পোস্টার ধারণাসহ চারটি নির্দিষ্ট বার্ষিক দিবস; আঞ্চলিক ও পরিবর্তনশীল তারিখের ছুটি এতে নেই।" },
+  description: { en: "Five fixed annual observances with editable poster ideas; regional and movable holidays are not included.", bn: "সম্পাদনযোগ্য পোস্টার ধারণাসহ পাঁচটি নির্দিষ্ট বার্ষিক দিবস; আঞ্চলিক ও পরিবর্তনশীল তারিখের ছুটি এতে নেই।" },
   cta: { en: "Customize this poster", bn: "এই পোস্টারটি সম্পাদনা করুন" },
 } satisfies Record<string, LocalizedText>;
 
@@ -22,6 +22,14 @@ export const holidaySuggestions: readonly HolidaySuggestion[] = [
     dateLabel: { en: "21 February", bn: "২১ ফেব্রুয়ারি" },
     name: { en: "International Mother Language Day", bn: "আন্তর্জাতিক মাতৃভাষা দিবস" },
     suggestion: { en: "Celebrate Bangla with a bold quiz or learning poster.", bn: "একটি বোল্ড কুইজ বা শিক্ষামূলক পোস্টারে বাংলা উদ্‌যাপন করুন।" },
+    templateId: "education-quiz",
+  },
+  {
+    id: "world-book-day",
+    monthDay: "04-23",
+    dateLabel: { en: "23 April", bn: "২৩ এপ্রিল" },
+    name: { en: "World Book and Copyright Day", bn: "বিশ্ব বই ও কপিরাইট দিবস" },
+    suggestion: { en: "Celebrate reading with an original book-themed quiz poster.", bn: "একটি মৌলিক বই-ভিত্তিক কুইজ পোস্টার দিয়ে পড়ার অভ্যাস উদ্‌যাপন করুন।" },
     templateId: "education-quiz",
   },
   {
