@@ -30,7 +30,7 @@ Status reflects the live `master` branch only; draft PRs are not counted. `Done`
 | 24 | Push notifications | Pending | No push infrastructure |
 | 25 | AI chat assistant | Pending | No chat assistant on master |
 | 26 | Video and animated posters | Partial | Meme maker, YouTube thumbnail maker, invitation card maker, book cover maker, T-shirt designer, Eid card maker, Ramadan card maker, infographic maker, certificate maker and CV maker export local 1.6-second silent 1080×1080, 1280×720, 1080×1350, 1600×2560, 1200×1600, 1080×1350, 1080×1350, 1080×1920, 1754×1240 and 1240×1754 WebMs respectively; profile and cover maker exports 1080×1080, 1200×630, 1640×624 and 2560×1440 WebMs; slide maker exports the selected slide only as a 1920×1080 WebM. All use a looping emoji bounce and have verified download/playback; timelines, whole-deck video, additional poster animations and additional video formats remain pending |
-| 27 | QR maker | Done | Local MIT-licensed QR generation with text, size, margin, error correction and PNG download tests |
+| 27 | QR maker | Done | Local MIT-licensed QR generation with text, size, margin, error correction, PNG download and one-page A4 portrait Print / Save PDF tests |
 | 28 | SEO | Partial | Public-only sitemap, robots rules, safe WebApplication and per-template CreativeWork JSON-LD with clean canonical URLs and no private project IDs, shared APP_URL/Vercel production-origin fallback and tested self-referencing canonical links for all registered public static pages, all 31 public tool pages and all 22 template editors; URL-based language alternates remain pending |
 | 29 | Analytics | Pending | No analytics module |
 | 30 | Multi-admin roles | Partial | Role enum exists; no role management or admin UI |
@@ -89,7 +89,7 @@ Status reflects the live `master` branch only; draft PRs are not counted. `Done`
 | 83 | Password generator | Done | Local cryptographic generator with options, copy, unit and browser tests |
 | 84 | Link shortener with QR tracking | Pending | No shortener or tracking |
 | 85 | Image compression and format conversion | Done | Local Canvas PNG/JPEG/WebP conversion, resizing and download tests |
-| 86 | PDF editor | Partial | All 22 template editors plus meme-maker, certificate, CV, invoice, infographic, book-cover, YouTube-thumbnail, invitation-card, T-shirt design, Eid-card and Ramadan-card tools offer native single-page Print / Save PDF; slide maker offers it for the selected slide only. Whole-deck PDF export, general PDF editing, additional document tools and any future library license review remain pending |
+| 86 | PDF editor | Partial | All 22 template editors plus QR, meme, certificate, CV, invoice, infographic, book-cover, YouTube-thumbnail, invitation-card, T-shirt design, Eid-card and Ramadan-card tools offer native single-page Print / Save PDF; slide maker offers it for the selected slide only. Whole-deck PDF export, general PDF editing, additional document tools and any future library license review remain pending |
 | 87 | Screenshot and mockup tools | Pending | No screenshot/mockup tool |
 | 88 | Color palette tool | Done | HEX/HSL conversion, four harmonies, contrast and copy with tests |
 | 89 | Font pairing and Bangla fonts | Done | Four bilingual system-font pairings include heading, body and Bangla stacks, editable previews and copyable CSS; no unverified font files are bundled |

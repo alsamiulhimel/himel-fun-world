@@ -83,7 +83,7 @@ export const tutorials = [
     id: "local-qr-maker",
     href: "/tools/qr-maker",
     title: { en: "Create a local QR code", bn: "স্থানীয়ভাবে QR কোড তৈরি করুন" },
-    description: { en: "A two-minute guide to content, size, margin and error correction with local PNG download.", bn: "কনটেন্ট, আকার, মার্জিন ও এরর কারেকশন এবং স্থানীয় PNG ডাউনলোডের দুই মিনিটের গাইড।" },
+    description: { en: "A two-minute guide to content, size, margin and error correction with local PNG download and A4 portrait Print / Save PDF.", bn: "কনটেন্ট, আকার, মার্জিন ও এরর কারেকশন, স্থানীয় PNG ডাউনলোড এবং A4 পোর্ট্রেট প্রিন্ট / PDF সংরক্ষণের দুই মিনিটের গাইড।" },
     minutes: 2,
     steps: [
       {
@@ -96,7 +96,7 @@ export const tutorials = [
       },
       {
         title: { en: "Download the QR image", bn: "QR ছবিটি ডাউনলোড করুন" },
-        body: { en: "Choose Download QR to save a PNG. Generation happens locally in your browser and needs no account.", bn: "PNG সংরক্ষণ করতে QR ডাউনলোড করুন বেছে নিন। ব্রাউজারেই QR তৈরি হয়, তাই অ্যাকাউন্টের প্রয়োজন নেই।" },
+        body: { en: "Choose Download QR to save a PNG, or Print / Save PDF for one A4 portrait page with only the QR image. Generation and printing happen locally in your browser and need no account; large images scale to fit the page.", bn: "PNG সংরক্ষণ করতে QR ডাউনলোড করুন বেছে নিন অথবা শুধু QR ছবিসহ এক পৃষ্ঠার A4 পোর্ট্রেটের জন্য প্রিন্ট / PDF সংরক্ষণ বেছে নিন। ব্রাউজারেই QR তৈরি ও প্রিন্ট হয়, তাই অ্যাকাউন্টের প্রয়োজন নেই; বড় ছবি পৃষ্ঠার সঙ্গে মানানসই হয়।" },
       },
     ],
   },

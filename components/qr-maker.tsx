@@ -99,6 +99,7 @@ export function QrMaker() {
           <div className="qr-result" data-testid="qr-result">
             <img data-testid="qr-image" src={result} alt={t("qrPreview")} />
             <a className="button" href={result} download="himel-qr.png">{t("downloadQr")}</a>
+            <button className="button button-secondary qr-print-button" type="button" onClick={() => window.print()}>{t("printQr")}</button>
           </div>
         )}
         <p className="tool-note">{t("qrLocalNote")}</p>
