@@ -232,6 +232,7 @@ describe("original tutorials", () => {
     expect(tutorial.steps[0].body.en).toContain("locked Invitation card · 1080×1350 preset");
     expect(tutorial.steps[1].body.en).toContain("exact 1080×1350 portrait preview");
     expect(tutorial.steps[1].body.en).toContain("regenerate the design before exporting");
+    expect(tutorial.steps[2].body.en).toContain("Download animated WebM");
     expect(tutorial.steps[2].body.en).toContain("1080×1350 pixels");
     expect(tutorial.steps[2].body.en).toContain("without an image upload");
     expect(tutorial.steps[2].body.en).toContain("Print / Save PDF");

@@ -75,6 +75,7 @@ export function SocialCardMaker({ initialPreset, variant = "profile" }: SocialCa
   });
   const headingKey = variant === "cv" ? "cvMaker" : variant === "certificate" ? "certificateMaker" : variant === "stream" ? "streamOverlayMaker" : variant === "infographic" ? "infographicMaker" : variant === "slide" ? "slideMaker" : variant === "tshirt" ? "tshirtMaker" : variant === "thumbnail" ? "youtubeThumbnailMaker" : variant === "book" ? "bookCoverMaker" : variant === "invitation" ? "invitationMaker" : variant === "eid" ? "eidCardMaker" : variant === "ramadan" ? "ramadanCardMaker" : "profileCoverMaker";
   const descriptionKey = variant === "cv" ? "cvMakerDescription" : variant === "certificate" ? "certificateMakerDescription" : variant === "stream" ? "streamOverlayMakerDescription" : variant === "infographic" ? "infographicMakerDescription" : variant === "slide" ? "slideMakerDescription" : variant === "tshirt" ? "tshirtMakerDescription" : variant === "thumbnail" ? "youtubeThumbnailMakerDescription" : variant === "book" ? "bookCoverMakerDescription" : variant === "invitation" ? "invitationMakerDescription" : variant === "eid" ? "eidCardMakerDescription" : variant === "ramadan" ? "ramadanCardMakerDescription" : "profileCoverMakerDescription";
+  const supportsAnimation = variant === "thumbnail" || variant === "invitation";
   const titleLabelKey = variant === "cv" ? "cvNameLabel" : "socialTitle";
   const taglineLabelKey = variant === "cv" ? "cvRoleLabel" : "socialTagline";
   const [title, setTitle] = useState(firstInput.title);
@@ -183,7 +184,7 @@ export function SocialCardMaker({ initialPreset, variant = "profile" }: SocialCa
     try {
       const blob = format === "webm" ? await renderPosterAnimation(design, "social-emoji") : await renderPoster(design, format);
       downloadBlob(blob, `himel-${presetId}.${format}`);
-      setMessage(t(format === "webm" ? "thumbnailVideoDownloaded" : "socialCardDownloaded"));
+      setMessage(t(format === "webm" ? "socialCardVideoDownloaded" : "socialCardDownloaded"));
     } catch {
       setMessage("");
       setError(t("socialCardExportFailed"));
@@ -388,7 +389,7 @@ export function SocialCardMaker({ initialPreset, variant = "profile" }: SocialCa
           </form>
           {error && <p className="form-error" role="alert">{error}</p>}
           {message && <p className="meme-message" role="status">{message}</p>}
-          <p className="tool-note">{t(variant === "thumbnail" ? "thumbnailLocalNote" : "socialCardLocalNote")}</p>
+          <p className="tool-note">{t(supportsAnimation ? "socialCardAnimationNote" : "socialCardLocalNote")}</p>
         </section>
         <section className="tool-card meme-preview-card social-preview" aria-label={t("socialCardPreview")}>
           <h2>{t("socialCardPreview")}</h2>
@@ -400,7 +401,7 @@ export function SocialCardMaker({ initialPreset, variant = "profile" }: SocialCa
           <div className="meme-downloads">
             <button className="button" type="button" disabled={dirty || pending} onClick={() => download("png")}>{t("downloadPng")}</button>
             {variant !== "stream" && <button className="button button-secondary" type="button" disabled={dirty || pending} onClick={() => download("jpg")}>{t("downloadJpg")}</button>}
-            {variant === "thumbnail" && <button className="button button-secondary" type="button" disabled={dirty || pending} onClick={() => download("webm")}>{t("downloadWebm")}</button>}
+            {supportsAnimation && <button className="button button-secondary" type="button" disabled={dirty || pending} onClick={() => download("webm")}>{t("downloadWebm")}</button>}
             {variant === "slide" && <button className="button button-secondary" type="button" disabled={dirty || pending} onClick={downloadDeck}>{t("downloadSlideDeck")}</button>}
             {variant === "slide" && <button className="button button-secondary" type="button" disabled={dirty || pending} onClick={() => window.print()}>{t("printSlide")}</button>}
             {variant === "certificate" && <button className="button button-secondary" type="button" disabled={dirty || pending} onClick={() => window.print()}>{t("printCertificate")}</button>}

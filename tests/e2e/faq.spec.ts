@@ -79,6 +79,7 @@ test("opens, closes and translates current-product FAQ answers", async ({ page }
   await expect(twelfth).toHaveJSProperty("open", true);
   await expect(twelfth.locator(".faq-answer")).toContainText("১.৬ সেকেন্ডের নীরব 1080×1080 WebM");
   await expect(twelfth.locator(".faq-answer")).toContainText("১.৬ সেকেন্ডের নীরব 1280×720 WebM");
+  await expect(twelfth.locator(".faq-answer")).toContainText("১.৬ সেকেন্ডের নীরব 1080×1350 WebM");
   await expect(twelfth.locator(".faq-answer")).toContainText("MediaRecorder সমর্থন");
   await expect(twelfth.locator(".faq-answer")).toContainText("চার ফ্রেমের 256×256 স্বচ্ছ GIF");
   await twelfth.locator("summary").click();
@@ -168,6 +169,7 @@ test("opens, closes and translates current-product FAQ answers", async ({ page }
   await twelfth.locator("summary").click();
   await expect(twelfth.locator(".faq-answer")).toContainText("1.6-second silent 1080×1080 WebM");
   await expect(twelfth.locator(".faq-answer")).toContainText("1.6-second silent 1280×720 WebM");
+  await expect(twelfth.locator(".faq-answer")).toContainText("1.6-second silent 1080×1350 WebM");
   await expect(twelfth.locator(".faq-answer")).toContainText("All 12 stickers");
   await expect(twelfth.locator(".faq-answer")).toContainText("There is no timeline editor");
   await expect(thirteenth.locator("summary")).toContainText("Are generated passwords saved or sent to a server?");

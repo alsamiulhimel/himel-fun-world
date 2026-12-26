@@ -318,7 +318,7 @@ export const tutorials = [
     id: "local-invitation-maker",
     href: "/tools/invitation-maker",
     title: { en: "Create a wedding or event invitation", bn: "বিয়ে বা অনুষ্ঠানের আমন্ত্রণপত্র তৈরি করুন" },
-    description: { en: "A three-minute guide to editable names and event details, the locked 1080×1350 preset and local PNG/JPG/PDF export.", bn: "সম্পাদনযোগ্য নাম ও অনুষ্ঠানের তথ্য, নির্দিষ্ট 1080×1350 প্রিসেট ও স্থানীয় PNG/JPG/PDF এক্সপোর্টের তিন মিনিটের গাইড।" },
+    description: { en: "A three-minute guide to editable names and event details, the locked 1080×1350 preset and local PNG/JPG/WebM/PDF export.", bn: "সম্পাদনযোগ্য নাম ও অনুষ্ঠানের তথ্য, নির্দিষ্ট 1080×1350 প্রিসেট ও স্থানীয় PNG/JPG/WebM/PDF এক্সপোর্টের তিন মিনিটের গাইড।" },
     minutes: 3,
     steps: [
       {
@@ -331,7 +331,7 @@ export const tutorials = [
       },
       {
         title: { en: "Download or print the invitation", bn: "আমন্ত্রণপত্র ডাউনলোড বা প্রিন্ট করুন" },
-        body: { en: "Download the finished invitation as PNG or JPG, or choose Print / Save PDF for a custom-size page. The export is 1080×1350 pixels and runs locally without an image upload.", bn: "সমাপ্ত আমন্ত্রণপত্রটি PNG বা JPG হিসেবে ডাউনলোড করুন অথবা কাস্টম আকারের পৃষ্ঠার জন্য প্রিন্ট / PDF সংরক্ষণ বেছে নিন। এক্সপোর্টটি 1080×1350 পিক্সেলের হবে এবং ছবি আপলোড ছাড়াই স্থানীয়ভাবে তৈরি হবে।" },
+        body: { en: "Download the finished invitation as PNG or JPG, choose Download animated WebM for a 1.6-second silent looping emoji animation, or choose Print / Save PDF for a custom-size page. The export is 1080×1350 pixels and runs locally without an image upload.", bn: "সমাপ্ত আমন্ত্রণপত্রটি PNG বা JPG হিসেবে ডাউনলোড করুন, ১.৬ সেকেন্ডের নীরব লুপিং ইমোজি অ্যানিমেশনের জন্য অ্যানিমেটেড WebM ডাউনলোড বেছে নিন অথবা কাস্টম আকারের পৃষ্ঠার জন্য প্রিন্ট / PDF সংরক্ষণ বেছে নিন। এক্সপোর্টটি 1080×1350 পিক্সেলের হবে এবং ছবি আপলোড ছাড়াই স্থানীয়ভাবে তৈরি হবে।" },
       },
     ],
   },
