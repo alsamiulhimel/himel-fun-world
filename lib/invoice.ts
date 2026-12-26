@@ -2,6 +2,7 @@ import type { PosterDesign, PosterElement } from "@/lib/design";
 
 export const INVOICE_WIDTH = 1240;
 export const INVOICE_HEIGHT = 1754;
+export const MAX_INVOICE_BACKUP_BYTES = 64 * 1024;
 
 export type InvoiceItemInput = {
   description: string;
@@ -120,13 +121,58 @@ export function normalizeInvoice(input: InvoiceInput): NormalizedInvoice {
   return { invoiceNumber, invoiceDate, seller, customer, items, totalCents: items.reduce((sum, item) => sum + item.totalCents, 0) };
 }
 
+function copyInvoiceInput(input: InvoiceInput): InvoiceInput {
+  const items = input.items.map((item) => ({ ...item }));
+  while (items.length < 3) items.push({ description: "", quantity: "", unitPrice: "" });
+  return { ...input, items };
+}
+
+function withinRawInvoiceLimits(input: InvoiceInput): boolean {
+  return Array.from(input.invoiceNumber).length <= 30 && Array.from(input.invoiceDate).length <= 10 && Array.from(input.seller).length <= 80 && Array.from(input.customer).length <= 80 && input.items.every((item) => Array.from(item.description).length <= 60 && Array.from(item.quantity).length <= 4 && Array.from(item.unitPrice).length <= 10);
+}
+
+function parseInvoiceInput(value: unknown): InvoiceInput | null {
+  if (typeof value !== "object" || value === null || Array.isArray(value)) return null;
+  const candidate = value as Record<string, unknown>;
+  if (typeof candidate.invoiceNumber !== "string" || typeof candidate.invoiceDate !== "string" || typeof candidate.seller !== "string" || typeof candidate.customer !== "string" || !Array.isArray(candidate.items) || candidate.items.length > 3) return null;
+  const items: InvoiceItemInput[] = [];
+  for (const value of candidate.items) {
+    if (typeof value !== "object" || value === null || Array.isArray(value)) return null;
+    const item = value as Record<string, unknown>;
+    if (typeof item.description !== "string" || typeof item.quantity !== "string" || typeof item.unitPrice !== "string") return null;
+    items.push({ description: item.description, quantity: item.quantity, unitPrice: item.unitPrice });
+  }
+  const input = { invoiceNumber: candidate.invoiceNumber, invoiceDate: candidate.invoiceDate, seller: candidate.seller, customer: candidate.customer, items };
+  if (!withinRawInvoiceLimits(input)) return null;
+  try {
+    normalizeInvoice(input);
+    return copyInvoiceInput(input);
+  } catch {
+    return null;
+  }
+}
+
 export function createInvoiceBackup(input: InvoiceInput): InvoiceBackup {
   normalizeInvoice(input);
-  return { format: "himel-invoice-backup", version: 1, input: { ...input, items: input.items.map((item) => ({ ...item })) } };
+  if (!withinRawInvoiceLimits(input)) throw new Error("invalid_invoice_backup");
+  return { format: "himel-invoice-backup", version: 1, input: copyInvoiceInput(input) };
 }
 
 export function serializeInvoiceBackup(input: InvoiceInput): string {
   return `${JSON.stringify(createInvoiceBackup(input), null, 2)}\n`;
+}
+
+export function readInvoiceBackup(raw: string): InvoiceBackup | null {
+  try {
+    const value = JSON.parse(raw) as unknown;
+    if (typeof value !== "object" || value === null || Array.isArray(value)) return null;
+    const candidate = value as Record<string, unknown>;
+    if (candidate.format !== "himel-invoice-backup" || candidate.version !== 1) return null;
+    const input = parseInvoiceInput(candidate.input);
+    return input ? { format: "himel-invoice-backup", version: 1, input } : null;
+  } catch {
+    return null;
+  }
 }
 
 export function formatInvoiceMoney(cents: number): string {

@@ -1,12 +1,12 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useState, type ChangeEvent, type FormEvent } from "react";
 import { Poster } from "@/components/poster";
 import { useLanguage } from "@/components/language-provider";
 import type { PosterDesign } from "@/lib/design";
 import { downloadBlob, renderPoster } from "@/lib/export-poster";
 import type { MessageKey } from "@/lib/i18n/dictionaries";
-import { createInvoiceDesign, DEFAULT_INVOICE_INPUT, normalizeInvoice, serializeInvoiceBackup, type InvoiceInput, type InvoiceItemInput, type InvoiceLabels } from "@/lib/invoice";
+import { createInvoiceDesign, DEFAULT_INVOICE_INPUT, normalizeInvoice, readInvoiceBackup, serializeInvoiceBackup, MAX_INVOICE_BACKUP_BYTES, type InvoiceInput, type InvoiceItemInput, type InvoiceLabels } from "@/lib/invoice";
 
 function copyInitialInput(): InvoiceInput {
   return { ...DEFAULT_INVOICE_INPUT, items: DEFAULT_INVOICE_INPUT.items.map((item) => ({ ...item })) };
@@ -15,6 +15,11 @@ function copyInitialInput(): InvoiceInput {
 const backupContent = {
   download: { en: "Download backup JSON", bn: "ব্যাকআপ JSON ডাউনলোড" },
   downloaded: { en: "Invoice backup JSON downloaded", bn: "ইনভয়েস ব্যাকআপ JSON ডাউনলোড হয়েছে" },
+  importLabel: { en: "Restore backup JSON", bn: "ব্যাকআপ JSON পুনরুদ্ধার" },
+  importNote: { en: "Choose a Himel invoice JSON backup up to 64 KB. It is read only in this browser and never uploaded.", bn: "৬৪ KB পর্যন্ত Himel ইনভয়েস JSON ব্যাকআপ বাছুন। এটি শুধু এই ব্রাউজারে পড়া হয় এবং কোথাও আপলোড হয় না।" },
+  confirm: { en: "Replace the current invoice with this backup?", bn: "এই ব্যাকআপ দিয়ে বর্তমান ইনভয়েসটি প্রতিস্থাপন করবেন?" },
+  imported: { en: "Invoice backup restored", bn: "ইনভয়েস ব্যাকআপ পুনরুদ্ধার হয়েছে" },
+  invalid: { en: "Choose a valid Himel invoice backup JSON file up to 64 KB.", bn: "৬৪ KB পর্যন্ত একটি বৈধ Himel ইনভয়েস ব্যাকআপ JSON ফাইল বাছুন।" },
 } as const;
 
 export function InvoiceMaker() {
@@ -72,6 +77,30 @@ export function InvoiceMaker() {
       setDirty(true);
       setMessage("");
       setError(t(key));
+    }
+  }
+
+  async function importBackup(event: ChangeEvent<HTMLInputElement>) {
+    const fileInput = event.target;
+    const file = fileInput.files?.[0];
+    if (!file || pending) return;
+    setMessage("");
+    setError("");
+    try {
+      if (file.size > MAX_INVOICE_BACKUP_BYTES) throw new Error("invalid_invoice_backup");
+      const backup = readInvoiceBackup(await file.text());
+      if (!backup) throw new Error("invalid_invoice_backup");
+      if (!window.confirm(backupContent.confirm[language])) return;
+      const restoredDesign = createInvoiceDesign(backup.input, labels);
+      setInput(backup.input);
+      setDesign(restoredDesign);
+      setDirty(false);
+      setMessage(backupContent.imported[language]);
+    } catch {
+      setMessage("");
+      setError(backupContent.invalid[language]);
+    } finally {
+      fileInput.value = "";
     }
   }
 
@@ -139,6 +168,10 @@ export function InvoiceMaker() {
             </fieldset>
             <button className="button button-full" type="submit" disabled={pending}>{t("createInvoice")}</button>
           </form>
+          <label className="field-label" htmlFor="invoice-backup-input">{backupContent.importLabel[language]}
+            <input id="invoice-backup-input" data-testid="invoice-backup-input" type="file" accept="application/json,.json" disabled={pending} onChange={importBackup} />
+          </label>
+          <p className="slide-history-note">{backupContent.importNote[language]}</p>
           {error && <p className="form-error" role="alert">{error}</p>}
           {message && <p className="meme-message" role="status">{message}</p>}
           <p className="tool-note">{t("invoiceLocalNote")}</p>

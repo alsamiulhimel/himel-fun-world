@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { createInvoiceBackup, createInvoiceDesign, DEFAULT_INVOICE_INPUT, formatInvoiceMoney, INVOICE_HEIGHT, INVOICE_WIDTH, normalizeInvoice, serializeInvoiceBackup, type InvoiceInput, type InvoiceItemInput } from "@/lib/invoice";
+import { createInvoiceBackup, createInvoiceDesign, DEFAULT_INVOICE_INPUT, formatInvoiceMoney, INVOICE_HEIGHT, INVOICE_WIDTH, normalizeInvoice, readInvoiceBackup, serializeInvoiceBackup, type InvoiceInput, type InvoiceItemInput } from "@/lib/invoice";
 
 function validInput(): InvoiceInput {
   return { ...DEFAULT_INVOICE_INPUT, items: DEFAULT_INVOICE_INPUT.items.map((item) => ({ ...item })) };
@@ -86,12 +86,14 @@ describe("invoice normalization", () => {
 });
 
 describe("invoice backup", () => {
-  it("serializes validated independent editable input", () => {
+  it("serializes validated independent editable input with three item rows", () => {
     const input = validInput();
     input.invoiceNumber = "  INV-42  ";
     input.items = [item("Logo", "2", "1500.50"), item("", "", "")];
     const backup = createInvoiceBackup(input);
-    expect(backup).toEqual({ format: "himel-invoice-backup", version: 1, input });
+    expect(backup.format).toBe("himel-invoice-backup");
+    expect(backup.version).toBe(1);
+    expect(backup.input).toEqual({ ...input, items: [input.items[0], input.items[1], item("", "", "")] });
     expect(backup.input.invoiceNumber).toBe("  INV-42  ");
     expect(backup.input).not.toBe(input);
     expect(backup.input.items).not.toBe(input.items);
@@ -104,6 +106,37 @@ describe("invoice backup", () => {
     const invalid = validInput();
     invalid.items[0].quantity = "0";
     expect(() => serializeInvoiceBackup(invalid)).toThrow("invalid_invoice_items");
+    const excessiveWhitespace = validInput();
+    excessiveWhitespace.invoiceNumber = `${" ".repeat(31)}INV`;
+    expect(() => serializeInvoiceBackup(excessiveWhitespace)).toThrow("invalid_invoice_backup");
+  });
+
+  it("round-trips valid JSON and rejects malformed schemas or invoice data", () => {
+    const input = validInput();
+    const backup = createInvoiceBackup(input);
+    expect(readInvoiceBackup(serializeInvoiceBackup(input))).toEqual(backup);
+    const raw = JSON.stringify({ format: "himel-invoice-backup", version: 1, input: { ...input, invoiceNumber: "  INV-42  ", items: [item("Logo", "2", "1500.50")] } });
+    const restored = readInvoiceBackup(raw);
+    expect(restored?.input.invoiceNumber).toBe("  INV-42  ");
+    expect(restored?.input.items).toHaveLength(3);
+    expect(restored?.input.items[1]).toEqual(item("", "", ""));
+    expect(restored?.input.items[2]).toEqual(item("", "", ""));
+    const invalid = [
+      "not-json",
+      "null",
+      "[]",
+      JSON.stringify({ ...backup, format: "himel-invoice" }),
+      JSON.stringify({ ...backup, version: 2 }),
+      JSON.stringify({ ...backup, input: { ...backup.input, seller: "" } }),
+      JSON.stringify({ ...backup, input: { ...backup.input, invoiceDate: "2026-02-30" } }),
+      JSON.stringify({ ...backup, input: { ...backup.input, items: "invalid" } }),
+      JSON.stringify({ ...backup, input: { ...backup.input, items: [{ description: "Logo" }] } }),
+      JSON.stringify({ ...backup, input: { ...backup.input, items: [item("Logo", "0", "100")] } }),
+      JSON.stringify({ ...backup, input: { ...backup.input, items: [item("One", "1", "1"), item("Two", "1", "1"), item("Three", "1", "1"), item("Four", "1", "1")] } }),
+      JSON.stringify({ ...backup, input: { ...backup.input, invoiceNumber: `${" ".repeat(31)}INV` } }),
+      JSON.stringify({ ...backup, input: { ...backup.input, items: [item(`${" ".repeat(61)}Logo`, "1", "100")] } }),
+    ];
+    for (const value of invalid) expect(readInvoiceBackup(value)).toBeNull();
   });
 });
 
