@@ -26,6 +26,7 @@ describe("PWA manifest", () => {
       { name: "Meme maker · মিম মেকার", short_name: "Meme", url: "/tools/meme-maker?source=pwa" },
       { name: "QR maker · QR কোড মেকার", short_name: "QR", url: "/tools/qr-maker?source=pwa" },
       { name: "Tutorials · টিউটোরিয়াল", short_name: "Learn", url: "/tools/tutorials?source=pwa" },
+      { name: "Slide maker · স্লাইড মেকার", short_name: "Slides", url: "/tools/slide-maker?source=pwa" },
     ]);
     expect(new Set(shortcuts?.map((shortcut) => shortcut.url)).size).toBe(shortcuts?.length);
     for (const shortcut of shortcuts ?? []) {

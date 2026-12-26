@@ -33,6 +33,7 @@ test("serves a Chromium-valid manifest and real PWA icons", async ({ page, reque
     "/tools/meme-maker?source=pwa",
     "/tools/qr-maker?source=pwa",
     "/tools/tutorials?source=pwa",
+    "/tools/slide-maker?source=pwa",
   ]);
   for (const shortcut of manifest.shortcuts) {
     const response = await request.get(shortcut.url);
