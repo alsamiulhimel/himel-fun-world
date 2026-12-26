@@ -90,6 +90,68 @@ test("validates empty text and prevents stale exports after edits", async ({ pag
   await expect(page.locator(".meme-dirty[role='status']")).toHaveText("প্রিভিউ আপডেট করতে আবার মিম তৈরি করুন");
 });
 
+test("saves persistent local snapshots and restores the complete meme after confirmation", async ({ page }) => {
+  await page.goto("/tools/meme-maker");
+  await page.setViewportSize({ width: 390, height: 844 });
+  const topInput = page.getByRole("textbox", { name: "উপরের লেখা", exact: true });
+  const bottomInput = page.getByRole("textbox", { name: "নিচের লেখা", exact: true });
+  const emojiInput = page.getByLabel("ইমোজি", { exact: true });
+  const colorInput = page.getByLabel("রঙের থিম", { exact: true });
+  const createButton = page.getByRole("button", { name: "মিম তৈরি করুন", exact: true });
+  const saveButton = page.getByRole("button", { name: "স্ন্যাপশট সংরক্ষণ করুন", exact: true });
+
+  await topInput.fill("First");
+  await bottomInput.fill("First bottom");
+  await emojiInput.selectOption("😂");
+  await colorInput.selectOption("purple");
+  await createButton.click();
+  await saveButton.click();
+  await expect(page.locator(".meme-message[role='status']")).toHaveText("এই ব্রাউজারে স্ন্যাপশট সংরক্ষিত হয়েছে");
+
+  await topInput.fill("Second");
+  await bottomInput.fill("Second bottom");
+  await emojiInput.selectOption("🙃");
+  await colorInput.selectOption("forest");
+  await expect(saveButton).toBeDisabled();
+  await expect(page.getByRole("button", { name: "স্ন্যাপশট পুনরুদ্ধার 1", exact: true })).toBeDisabled();
+  await createButton.click();
+  await saveButton.click();
+  await expect(page.getByRole("button", { name: /স্ন্যাপশট পুনরুদ্ধার \d/ })).toHaveCount(2);
+
+  const olderRestore = page.getByRole("button", { name: "স্ন্যাপশট পুনরুদ্ধার 2", exact: true });
+  page.once("dialog", (dialog) => void dialog.dismiss());
+  await olderRestore.click();
+  await expect(topInput).toHaveValue("Second");
+  page.once("dialog", (dialog) => void dialog.accept());
+  await olderRestore.click();
+  await expect(topInput).toHaveValue("First");
+  await expect(bottomInput).toHaveValue("First bottom");
+  await expect(emojiInput).toHaveValue("😂");
+  await expect(colorInput).toHaveValue("purple");
+  await expect(page.locator('[data-element-id="meme-top"]')).toHaveText("First");
+  await expect(page.locator(".meme-message[role='status']")).toHaveText("স্ন্যাপশট পুনরুদ্ধার হয়েছে");
+
+  await page.reload();
+  await expect(page.getByRole("button", { name: /স্ন্যাপশট পুনরুদ্ধার \d/ })).toHaveCount(2);
+  const stored = await page.evaluate(() => JSON.parse(localStorage.getItem("hfw-meme-history-v1") ?? "[]") as { format: string; version: number; input: { topText: string } }[]);
+  expect(stored).toHaveLength(2);
+  expect(stored[0].format).toBe("himel-meme");
+  expect(stored[0].version).toBe(1);
+  expect(stored[0].input.topText).toBe("Second");
+  page.once("dialog", (dialog) => void dialog.accept());
+  await page.getByRole("button", { name: "স্ন্যাপশট পুনরুদ্ধার 1", exact: true }).click();
+  await expect(topInput).toHaveValue("Second");
+  await expect(bottomInput).toHaveValue("Second bottom");
+  await expect(emojiInput).toHaveValue("🙃");
+  await expect(colorInput).toHaveValue("forest");
+  await expect(page.locator('[data-element-id="meme-top"]')).toHaveText("Second");
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+
+  await page.getByRole("button", { name: "English", exact: true }).click();
+  await expect(page.getByRole("heading", { name: "Local version history", exact: true })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Save snapshot", exact: true })).toBeVisible();
+});
+
 test("prints only the meme as one custom-size PDF", async ({ page }) => {
   await page.goto("/tools/meme-maker");
   await page.getByRole("textbox", { name: "উপরের লেখা", exact: true }).fill("PRINT READY MEME");

@@ -1,11 +1,12 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { Poster } from "@/components/poster";
 import { useLanguage } from "@/components/language-provider";
 import { recordAchievementEvent } from "@/components/achievement-recorder";
 import { downloadBlob, renderPoster, renderPosterAnimation } from "@/lib/export-poster";
 import { createMemeDesign, MEME_COLORS, MEME_EMOJIS, validateMemeText, type MemeColorId } from "@/lib/meme";
+import { addMemeSnapshot, createMemeSnapshot, readMemeHistory, MEME_HISTORY_STORAGE_KEY, type MemeSnapshot } from "@/lib/meme-history";
 import type { PosterDesign } from "@/lib/design";
 
 const initialInput = { topText: "যখন Wi-Fi মরে যায়", bottomText: "আমিও অটোমেটিক অফলাইন", emoji: "🙃", colorId: "classic" as MemeColorId };
@@ -17,10 +18,15 @@ export function MemeMaker() {
   const [emoji, setEmoji] = useState(initialInput.emoji);
   const [colorId, setColorId] = useState<MemeColorId>(initialInput.colorId);
   const [design, setDesign] = useState<PosterDesign>(() => createMemeDesign(initialInput));
+  const [snapshots, setSnapshots] = useState<MemeSnapshot[]>([]);
   const [dirty, setDirty] = useState(false);
   const [pending, setPending] = useState(false);
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
+
+  useEffect(() => {
+    setSnapshots(readMemeHistory(window.localStorage.getItem(MEME_HISTORY_STORAGE_KEY)));
+  }, []);
 
   function edit() {
     setDirty(true);
@@ -46,6 +52,33 @@ export function MemeMaker() {
     }
   }
 
+  function saveSnapshot() {
+    if (dirty || pending) return;
+    try {
+      const snapshot = createMemeSnapshot({ topText, bottomText, emoji, colorId }, crypto.randomUUID(), Date.now());
+      const next = addMemeSnapshot(snapshots, snapshot);
+      window.localStorage.setItem(MEME_HISTORY_STORAGE_KEY, JSON.stringify(next));
+      setSnapshots(next);
+      setMessage(t("memeSnapshotSaved"));
+      setError("");
+    } catch {
+      setMessage("");
+      setError(t("memeHistoryStorageFailed"));
+    }
+  }
+
+  function restoreSnapshot(snapshot: MemeSnapshot) {
+    if (dirty || pending || !window.confirm(t("memeRestoreConfirm"))) return;
+    setTopText(snapshot.input.topText);
+    setBottomText(snapshot.input.bottomText);
+    setEmoji(snapshot.input.emoji);
+    setColorId(snapshot.input.colorId);
+    setDesign(createMemeDesign(snapshot.input));
+    setDirty(false);
+    setMessage(t("memeSnapshotRestored"));
+    setError("");
+  }
+
   async function download(format: "png" | "jpg" | "webm") {
     if (dirty) return;
     setPending(true);
@@ -68,6 +101,19 @@ export function MemeMaker() {
       <div className="page-heading"><div><span className="eyebrow">{t("freeTools")}</span><h1>{t("memeMaker")}</h1><p>{t("memeMakerDescription")}</p></div></div>
       <div className="meme-builder">
         <section className="tool-card meme-controls">
+          <div className="slide-history meme-history">
+            <div className="slide-history-header">
+              <h2>{t("memeHistory")}</h2>
+              <button className="button button-secondary" type="button" disabled={dirty || pending} onClick={saveSnapshot}>{t("saveMemeSnapshot")}</button>
+            </div>
+            <p className="slide-history-note">{t("memeHistoryNote")}</p>
+            {snapshots.length > 0 && <ol className="slide-history-list">
+              {snapshots.map((snapshot, index) => <li className="slide-history-item" key={snapshot.id}>
+                <span>{t("memeSnapshot")} {index + 1} · {new Date(snapshot.createdAt).toLocaleString(language === "bn" ? "bn-BD" : "en-GB", { dateStyle: "medium", timeStyle: "short" })}</span>
+                <button className="button button-secondary" type="button" aria-label={`${t("restoreMemeSnapshot")} ${index + 1}`} disabled={dirty || pending} onClick={() => restoreSnapshot(snapshot)}>{t("restoreMemeSnapshot")}</button>
+              </li>)}
+            </ol>}
+          </div>
           <form className="meme-form" onSubmit={generate} noValidate>
             <label className="field-label" htmlFor="meme-top">{t("memeTopText")}
               <textarea id="meme-top" rows={3} maxLength={120} value={topText} onChange={(event) => { setTopText(event.target.value); edit(); }} required />

@@ -1,0 +1,59 @@
+import { describe, expect, it } from "vitest";
+import { createMemeDesign } from "@/lib/meme";
+import { addMemeSnapshot, createMemeSnapshot, MAX_MEME_SNAPSHOTS, parseMemeHistory, readMemeHistory, type MemeSnapshot } from "@/lib/meme-history";
+
+const valid = { topText: "When the Wi-Fi dies", bottomText: "Me: offline", emoji: "🙃", colorId: "classic" };
+const second = { topText: "Second meme", bottomText: "Second bottom", emoji: "😂", colorId: "purple" };
+
+function snapshot(id: string, now: number): MemeSnapshot {
+  return createMemeSnapshot(valid, id, now);
+}
+
+describe("local meme version history", () => {
+  it("creates an independent versioned snapshot with normalized input", () => {
+    const input = { ...valid, topText: "  Hello   meme  " };
+    const saved = createMemeSnapshot(input, "snapshot-1", 1_800_000_000_000);
+    expect(saved.id).toBe("snapshot-1");
+    expect(saved.createdAt).toBe(new Date(1_800_000_000_000).toISOString());
+    expect(saved.format).toBe("himel-meme");
+    expect(saved.version).toBe(1);
+    expect(saved.input.topText).toBe("Hello meme");
+    saved.input.topText = "Changed";
+    expect(input.topText).toBe("  Hello   meme  ");
+  });
+
+  it("keeps the five newest snapshots and rejects duplicate IDs", () => {
+    const snapshots = Array.from({ length: 6 }, (_, index) => snapshot(`snapshot-${index + 1}`, 1_800_000_000_000 + index)).reduce<MemeSnapshot[]>((current, item) => addMemeSnapshot(current, item), []);
+    expect(snapshots).toHaveLength(MAX_MEME_SNAPSHOTS);
+    expect(snapshots.map((item) => item.id)).toEqual(["snapshot-6", "snapshot-5", "snapshot-4", "snapshot-3", "snapshot-2"]);
+    expect(() => addMemeSnapshot(snapshots, snapshots[0])).toThrow("duplicate_meme_snapshot");
+  });
+
+  it("round-trips validated browser storage and restores the complete design", () => {
+    const saved = createMemeSnapshot(second, "snapshot-1", 1_800_000_000_000);
+    const restored = readMemeHistory(JSON.stringify([saved]));
+    expect(restored).toEqual([saved]);
+    const design = createMemeDesign(restored[0].input);
+    expect(design.elements.find((element) => element.id === "meme-top")?.text).toBe("Second meme");
+    expect(design.elements.find((element) => element.id === "meme-bottom")?.text).toBe("Second bottom");
+    expect(design.elements.find((element) => element.id === "meme-emoji")?.text).toBe("😂");
+    expect(design.background.from).toBe("#3a0ca3");
+  });
+
+  it("discards malformed storage, unsupported versions and invalid inputs", () => {
+    const saved = snapshot("snapshot-1", 1_800_000_000_000);
+    expect(readMemeHistory("not-json")).toEqual([]);
+    expect(readMemeHistory(JSON.stringify({ snapshots: [saved] }))).toEqual([]);
+    expect(parseMemeHistory([{ ...saved, version: 2 }])).toEqual([]);
+    expect(parseMemeHistory([{ ...saved, input: { ...saved.input, emoji: "🦖" } }])).toEqual([]);
+    expect(parseMemeHistory([{ ...saved, input: { ...saved.input, topText: "" } }])).toEqual([]);
+    expect(parseMemeHistory([saved, saved])).toHaveLength(1);
+    expect(parseMemeHistory(Array.from({ length: 6 }, (_, index) => snapshot(`snapshot-${index}`, index)))).toEqual([]);
+  });
+
+  it("rejects invalid snapshot IDs, timestamps and meme input", () => {
+    expect(() => createMemeSnapshot(valid, "", 1_800_000_000_000)).toThrow("invalid_meme_snapshot");
+    expect(() => createMemeSnapshot(valid, "snapshot-1", Number.NaN)).toThrow("invalid_meme_snapshot");
+    expect(() => createMemeSnapshot({ ...valid, colorId: "unknown" }, "snapshot-1", 1_800_000_000_000)).toThrow("invalid_meme_snapshot");
+  });
+});
