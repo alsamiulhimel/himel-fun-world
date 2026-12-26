@@ -4,8 +4,13 @@ import { useState, type FormEvent } from "react";
 import { useLanguage } from "@/components/language-provider";
 import { contrastingTextColor, generatePalette, type Harmony } from "@/lib/color";
 
+const offlineNote = {
+  en: "After an online revisit, this page also reopens and generates color palettes offline.",
+  bn: "অনলাইনে একবার আবার দেখার পর এই পৃষ্ঠাটি অফলাইনে খোলে এবং কালার প্যালেটও তৈরি করে।",
+} as const;
+
 export function ColorPalette() {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const [base, setBase] = useState("#c1121f");
   const [harmony, setHarmony] = useState<Harmony>("analogous");
   const [colors, setColors] = useState<string[]>(() => generatePalette("#c1121f", "analogous"));
@@ -74,7 +79,7 @@ export function ColorPalette() {
         </div>
         {copied && <p className="palette-status" role="status">{copied} {t("copied")}</p>}
         {error && <p className="form-error" role="alert">{error}</p>}
-        <p className="tool-note">{t("paletteNote")}</p>
+        <p className="tool-note">{t("paletteNote")} {offlineNote[language]}</p>
       </section>
     </main>
   );
