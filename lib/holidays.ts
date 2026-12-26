@@ -11,7 +11,7 @@ export type HolidaySuggestion = {
 
 export const holidayCalendarContent = {
   title: { en: "Annual poster calendar", bn: "বার্ষিক পোস্টার ক্যালেন্ডার" },
-  description: { en: "Seven fixed annual observances with editable poster ideas; regional and movable holidays are not included.", bn: "সম্পাদনযোগ্য পোস্টার ধারণাসহ সাতটি নির্দিষ্ট বার্ষিক দিবস; আঞ্চলিক ও পরিবর্তনশীল তারিখের ছুটি এতে নেই।" },
+  description: { en: "Eight fixed annual observances with editable poster ideas; regional and movable holidays are not included.", bn: "সম্পাদনযোগ্য পোস্টার ধারণাসহ আটটি নির্দিষ্ট বার্ষিক দিবস; আঞ্চলিক ও পরিবর্তনশীল তারিখের ছুটি এতে নেই।" },
   cta: { en: "Customize this poster", bn: "এই পোস্টারটি সম্পাদনা করুন" },
 } satisfies Record<string, LocalizedText>;
 
@@ -71,5 +71,13 @@ export const holidaySuggestions: readonly HolidaySuggestion[] = [
     name: { en: "World Teachers' Day", bn: "বিশ্ব শিক্ষক দিবস" },
     suggestion: { en: "Thank a teacher with a colorful motivational card.", bn: "একটি রঙিন অনুপ্রেরণামূলক কার্ড দিয়ে শিক্ষককে ধন্যবাদ জানান।" },
     templateId: "monday-motivation",
+  },
+  {
+    id: "food-day",
+    monthDay: "10-16",
+    dateLabel: { en: "16 October", bn: "১৬ অক্টোবর" },
+    name: { en: "World Food Day", bn: "বিশ্ব খাদ্য দিবস" },
+    suggestion: { en: "Celebrate a shared meal with an original food poster.", bn: "একটি মৌলিক খাদ্য পোস্টার দিয়ে সবার সঙ্গে খাবারের আনন্দ উদ্‌যাপন করুন।" },
+    templateId: "sunday-reset",
   },
 ];

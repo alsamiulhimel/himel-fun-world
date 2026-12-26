@@ -34,7 +34,7 @@ test("uses one column without horizontal overflow on mobile", async ({ page }) =
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/inspiration");
   await expect(page.getByTestId("inspiration-feed")).toHaveCSS("column-count", "1");
-  await expect(page.locator("[data-holiday-id]")).toHaveCount(7);
+  await expect(page.locator("[data-holiday-id]")).toHaveCount(8);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
 });
 
@@ -43,7 +43,7 @@ test("shows bilingual annual poster suggestions and opens the selected editor", 
   await page.goto("/inspiration");
   const calendar = page.locator('section[aria-labelledby="holiday-calendar-title"]');
   await expect(calendar).toBeVisible();
-  await expect(calendar.locator("[data-holiday-id]")).toHaveCount(7);
+  await expect(calendar.locator("[data-holiday-id]")).toHaveCount(8);
   await expect(calendar.locator('[data-holiday-id="mother-language-day"] h2')).toHaveText("আন্তর্জাতিক মাতৃভাষা দিবস");
   await expect(calendar.locator("time").first()).toHaveAttribute("datetime", "--02-21");
   const bookDay = calendar.locator('[data-holiday-id="world-book-day"]');
@@ -61,17 +61,25 @@ test("shows bilingual annual poster suggestions and opens the selected editor", 
   await expect(tourismDay.locator("time")).toHaveText("২৭ সেপ্টেম্বর");
   await expect(tourismDay.locator("h2")).toHaveText("বিশ্ব পর্যটন দিবস");
   await expect(tourismDay.locator("p")).toHaveText("পছন্দের কোনো স্থানীয় গন্তব্য নিয়ে একটি মৌলিক ভ্রমণ পোস্টার তৈরি করুন।");
+  const foodDay = calendar.locator('[data-holiday-id="food-day"]');
+  await expect(foodDay.locator("time")).toHaveAttribute("datetime", "--10-16");
+  await expect(foodDay.locator("time")).toHaveText("১৬ অক্টোবর");
+  await expect(foodDay.locator("h2")).toHaveText("বিশ্ব খাদ্য দিবস");
+  await expect(foodDay.locator("p")).toHaveText("একটি মৌলিক খাদ্য পোস্টার দিয়ে সবার সঙ্গে খাবারের আনন্দ উদ্‌যাপন করুন।");
   await page.getByRole("button", { name: "English", exact: true }).click();
   await expect(calendar.locator('[data-holiday-id="mother-language-day"] h2')).toHaveText("International Mother Language Day");
   await expect(bookDay.locator("h2")).toHaveText("World Book and Copyright Day");
   await expect(literacyDay.locator("h2")).toHaveText("International Literacy Day");
   await expect(tourismDay.locator("h2")).toHaveText("World Tourism Day");
+  await expect(foodDay.locator("h2")).toHaveText("World Food Day");
   const motherEditorLink = page.getByRole("link", { name: "Customize this poster: International Mother Language Day", exact: true });
   await expect(motherEditorLink).toHaveAttribute("href", "/editor/education-quiz");
   const literacyEditorLink = page.getByRole("link", { name: "Customize this poster: International Literacy Day", exact: true });
   await expect(literacyEditorLink).toHaveAttribute("href", "/editor/education-quiz");
   const tourismEditorLink = page.getByRole("link", { name: "Customize this poster: World Tourism Day", exact: true });
   await expect(tourismEditorLink).toHaveAttribute("href", "/editor/saturday-chill");
+  const foodEditorLink = page.getByRole("link", { name: "Customize this poster: World Food Day", exact: true });
+  await expect(foodEditorLink).toHaveAttribute("href", "/editor/sunday-reset");
   const editorLink = page.getByRole("link", { name: "Customize this poster: World Book and Copyright Day", exact: true });
   await expect(editorLink).toHaveAttribute("href", "/editor/education-quiz");
   await editorLink.click();
