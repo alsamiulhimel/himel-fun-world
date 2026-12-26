@@ -98,6 +98,7 @@ export function SocialCardMaker({ initialPreset, variant = "profile" }: SocialCa
   const [snapshots, setSnapshots] = useState<SlideSnapshot[]>([]);
   const [dirty, setDirty] = useState(false);
   const [pending, setPending] = useState(false);
+  const [printDeck, setPrintDeck] = useState(false);
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
 
@@ -105,6 +106,14 @@ export function SocialCardMaker({ initialPreset, variant = "profile" }: SocialCa
     if (variant !== "slide") return;
     setSnapshots(readSlideHistory(window.localStorage.getItem(SLIDE_HISTORY_STORAGE_KEY)));
   }, [variant]);
+
+  useEffect(() => {
+    if (!printDeck) return;
+    const finishPrinting = () => setPrintDeck(false);
+    window.addEventListener("afterprint", finishPrinting, { once: true });
+    window.print();
+    return () => window.removeEventListener("afterprint", finishPrinting);
+  }, [printDeck]);
 
   function edit() {
     setDirty(true);
@@ -249,6 +258,11 @@ export function SocialCardMaker({ initialPreset, variant = "profile" }: SocialCa
     setActiveSlide(nextIndex);
     restoreSlide(nextEntry);
     setMessage(t("slideDeleted"));
+  }
+
+  function printWholeDeck() {
+    if (variant !== "slide" || dirty || pending || printDeck) return;
+    setPrintDeck(true);
   }
 
   function downloadDeck() {
@@ -397,6 +411,9 @@ export function SocialCardMaker({ initialPreset, variant = "profile" }: SocialCa
             <Poster design={design} />
             {showGuides && <div className="stream-guides" aria-hidden="true" />}
           </div> : <Poster design={design} />}
+          {variant === "slide" && printDeck && <div className="slide-print-deck" hidden aria-hidden="true">
+            {slides.map((entry, index) => <div className="slide-print-page" key={index} data-print-slide={index + 1}><Poster design={entry.design} /></div>)}
+          </div>}
           {dirty && <p className="meme-dirty" role="status">{t("memeDirty")}</p>}
           <div className="meme-downloads">
             <button className="button" type="button" disabled={dirty || pending} onClick={() => download("png")}>{t("downloadPng")}</button>
@@ -404,7 +421,8 @@ export function SocialCardMaker({ initialPreset, variant = "profile" }: SocialCa
             {supportsAnimation && <button className="button button-secondary" type="button" disabled={dirty || pending} onClick={() => download("webm")}>{t("downloadWebm")}</button>}
             {variant === "slide" && <button className="button button-secondary" type="button" disabled={dirty || pending} onClick={() => download("webm")}>{t("downloadSlideWebm")}</button>}
             {variant === "slide" && <button className="button button-secondary" type="button" disabled={dirty || pending} onClick={downloadDeck}>{t("downloadSlideDeck")}</button>}
-            {variant === "slide" && <button className="button button-secondary" type="button" disabled={dirty || pending} onClick={() => window.print()}>{t("printSlide")}</button>}
+            {variant === "slide" && <button className="button button-secondary" type="button" disabled={dirty || pending || printDeck} onClick={() => window.print()}>{t("printSlide")}</button>}
+            {variant === "slide" && <button className="button button-secondary" type="button" disabled={dirty || pending || printDeck} onClick={printWholeDeck}>{t("printSlideDeck")}</button>}
             {variant === "certificate" && <button className="button button-secondary" type="button" disabled={dirty || pending} onClick={() => window.print()}>{t("printCertificate")}</button>}
             {variant === "cv" && <button className="button button-secondary" type="button" disabled={dirty || pending} onClick={() => window.print()}>{t("printCv")}</button>}
             {variant === "infographic" && <button className="button button-secondary" type="button" disabled={dirty || pending} onClick={() => window.print()}>{t("printInfographic")}</button>}

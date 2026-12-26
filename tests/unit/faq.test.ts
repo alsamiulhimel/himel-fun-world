@@ -21,11 +21,12 @@ describe("frequently asked questions", () => {
     const entry = faqEntries.find((item) => item.id === "export-formats");
     expect(entry?.answer.en).toContain("Meme-maker, certificate, CV, invoice, infographic, book-cover, YouTube-thumbnail, invitation-card, T-shirt design, Eid-card and Ramadan-card tools");
     expect(entry?.answer.en).toContain("Print / Save PDF");
-    expect(entry?.answer.en).toContain("selected slide only");
-    expect(entry?.answer.en).toContain("whole-deck PDF export is not included");
+    expect(entry?.answer.en).toContain("selected slide or the whole deck");
+    expect(entry?.answer.en).toContain("one custom-size 1920×1080 page per slide in deck order");
     expect(entry?.answer.bn).toContain("মিম মেকার, সার্টিফিকেট");
     expect(entry?.answer.bn).toContain("ঈদের কার্ড ও রমজানের কার্ড");
-    expect(entry?.answer.bn).toContain("শুধু নির্বাচিত স্লাইড");
+    expect(entry?.answer.bn).toContain("নির্বাচিত স্লাইড বা পুরো ডেক");
+    expect(entry?.answer.bn).toContain("ডেকের ক্রমে প্রতি স্লাইডের জন্য");
   });
 
   it("keeps server-processing and offline limitations explicit", () => {

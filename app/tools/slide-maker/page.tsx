@@ -4,7 +4,7 @@ import { languageAlternates } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: "Slide maker · Himel Fun World",
-  description: "Design a 1920×1080 multi-slide deck with PNG, JPG, versioned slide-deck JSON and selected-slide silent WebM and Print / Save PDF export; whole-deck video and PDF export are not included.",
+  description: "Design a 1920×1080 multi-slide deck with PNG, JPG, versioned slide-deck JSON, selected-slide silent WebM and Print / Save PDF, plus whole-deck Print / Save PDF; whole-deck video export is not included.",
   alternates: languageAlternates("/tools/slide-maker"),
 };
 

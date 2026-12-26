@@ -778,6 +778,10 @@ img { max-width: 100%; }
   body:has(.slide-page) .social-preview { max-width: none; margin: 0; padding: 0; border: 0; border-radius: 0; box-shadow: none; background: #ffffff; }
   body:has(.slide-page) .social-preview .poster-outer { width: 1920px; height: 1080px; overflow: hidden; box-shadow: none; }
   body:has(.slide-page) .poster-canvas { transform: scale(1) !important; transform-origin: left top; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body:has(.slide-print-deck) .social-preview > .poster-outer { display: none; }
+  body:has(.slide-print-deck) .slide-print-deck { display: block !important; }
+  body:has(.slide-page) .slide-print-page { break-after: page; }
+  body:has(.slide-page) .slide-print-page:last-child { break-after: auto; }
   body:has(.infographic-page) { page: infographic; background: #ffffff; }
   body:has(.infographic-page) .site-header,
   body:has(.infographic-page) .site-footer,
