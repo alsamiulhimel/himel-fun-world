@@ -27,8 +27,11 @@ describe("original tutorials", () => {
       expect(value.en.trim()).toBeTruthy();
       expect(value.bn.trim()).toBeTruthy();
     }
+    expect(tutorial.steps[0].body.en).toContain("Facebook post · 1200×630");
     expect(tutorial.steps[2].body.en).toContain("silent animated WebM");
     expect(tutorial.steps[2].body.en).toContain("1080×1080 pixels");
+    expect(tutorial.steps[2].body.en).toContain("1200×630 pixels");
+    expect(tutorial.steps[2].body.bn).toContain("1200×630 পিক্সেল");
   });
 
   it("contains a three-step bilingual local meme-maker tutorial", () => {

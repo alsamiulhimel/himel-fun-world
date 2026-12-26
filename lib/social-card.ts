@@ -4,6 +4,7 @@ import { MEME_COLORS } from "@/lib/meme";
 export const SOCIAL_PRESETS = [
   { id: "facebook-profile", width: 1080, height: 1080, name: { en: "Facebook profile · 1080×1080", bn: "ফেসবুক প্রোফাইল · 1080×1080" } },
   { id: "facebook-cover", width: 1640, height: 624, name: { en: "Facebook cover · 1640×624", bn: "ফেসবুক কভার · 1640×624" } },
+  { id: "facebook-post", width: 1200, height: 630, name: { en: "Facebook post · 1200×630", bn: "ফেসবুক পোস্ট · 1200×630" } },
   { id: "youtube-profile", width: 1080, height: 1080, name: { en: "YouTube profile · 1080×1080", bn: "ইউটিউব প্রোফাইল · 1080×1080" } },
   { id: "youtube-cover", width: 2560, height: 1440, name: { en: "YouTube cover · 2560×1440", bn: "ইউটিউব কভার · 2560×1440" } },
   { id: "youtube-thumbnail", width: 1280, height: 720, name: { en: "YouTube thumbnail · 1280×720", bn: "ইউটিউব থাম্বনেইল · 1280×720" } },

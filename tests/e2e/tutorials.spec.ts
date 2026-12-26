@@ -136,6 +136,7 @@ test("shows an original bilingual editor tutorial from the tools index", async (
   await expect(firstTutorial.getByRole("link", { name: /Start creating/ })).toHaveAttribute("href", "/editor/funny-face");
   await expect(secondTutorial.locator("h2")).toHaveText("Make a Facebook-ready profile poster");
   await expect(secondTutorial.locator(".tutorial-steps h3").first()).toHaveText("Open the profile maker");
+  await expect(secondTutorial.locator(".tutorial-steps p").first()).toContainText("Facebook post · 1200×630");
   await expect(secondTutorial.getByRole("link", { name: /Start creating/ })).toHaveAttribute("href", "/tools/profile-cover-maker");
   await expect(thirdTutorial.locator("h2")).toHaveText("Make a meme without uploading an image");
   await expect(thirdTutorial.locator(".tutorial-steps h3").first()).toHaveText("Open the meme maker");

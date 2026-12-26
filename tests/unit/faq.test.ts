@@ -123,7 +123,7 @@ describe("frequently asked questions", () => {
     expect(entry?.answer.en).toContain("the Ramadan card maker exports a local 1.6-second silent 1080×1350 WebM");
     expect(entry?.answer.en).toContain("the infographic maker exports a local 1.6-second silent 1080×1920 WebM");
     expect(entry?.answer.en).toContain("the certificate maker exports a local 1.6-second silent 1754×1240 WebM");
-    expect(entry?.answer.en).toContain("the profile and cover maker exports local 1.6-second silent 1080×1080, 1640×624 and 2560×1440 WebMs");
+    expect(entry?.answer.en).toContain("the profile and cover maker exports local 1.6-second silent 1080×1080, 1200×630, 1640×624 and 2560×1440 WebMs");
     expect(entry?.answer.en).toContain("the CV maker exports a local 1.6-second silent 1240×1754 WebM");
     expect(entry?.answer.en).toContain("1.6-second silent 1920×1080 WebM");
     expect(entry?.answer.en).toContain("whole-deck video export is not included");
@@ -141,7 +141,7 @@ describe("frequently asked questions", () => {
     expect(entry?.answer.bn).toContain("রমজানের কার্ড মেকার স্থানীয় ১.৬ সেকেন্ডের নীরব 1080×1350 WebM");
     expect(entry?.answer.bn).toContain("ইনফোগ্রাফিক মেকার স্থানীয় ১.৬ সেকেন্ডের নীরব 1080×1920 WebM");
     expect(entry?.answer.bn).toContain("সার্টিফিকেট মেকার স্থানীয় ১.৬ সেকেন্ডের নীরব 1754×1240 WebM");
-    expect(entry?.answer.bn).toContain("প্রোফাইল ও কভার মেকার 1080×1080, 1640×624 ও 2560×1440 মাপে স্থানীয় ১.৬ সেকেন্ডের নীরব WebM");
+    expect(entry?.answer.bn).toContain("প্রোফাইল ও কভার মেকার 1080×1080, 1200×630, 1640×624 ও 2560×1440 মাপে স্থানীয় ১.৬ সেকেন্ডের নীরব WebM");
     expect(entry?.answer.bn).toContain("সিভি মেকার স্থানীয় ১.৬ সেকেন্ডের নীরব 1240×1754 WebM");
     expect(entry?.answer.bn).toContain("১.৬ সেকেন্ডের নীরব 1920×1080 WebM");
     expect(entry?.answer.bn).toContain("পুরো ডেকের ভিডিও এক্সপোর্ট নেই");

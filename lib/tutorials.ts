@@ -41,12 +41,12 @@ export const tutorials = [
     id: "facebook-profile-poster",
     href: "/tools/profile-cover-maker",
     title: { en: "Make a Facebook-ready profile poster", bn: "ফেসবুকের জন্য প্রোফাইল পোস্টার বানান" },
-    description: { en: "A three-minute guide to the exact 1080×1080 Facebook profile preset and local PNG/JPG/WebM export.", bn: "ঠিক 1080×1080 ফেসবুক প্রোফাইল প্রিসেট ও স্থানীয় PNG/JPG/WebM এক্সপোর্টের তিন মিনিটের গাইড।" },
+    description: { en: "A three-minute guide to the exact 1080×1080 Facebook profile preset, alternative 1200×630 post preset and local PNG/JPG/WebM export.", bn: "ঠিক 1080×1080 ফেসবুক প্রোফাইল প্রিসেট, বিকল্প 1200×630 পোস্ট প্রিসেট ও স্থানীয় PNG/JPG/WebM এক্সপোর্টের তিন মিনিটের গাইড।" },
     minutes: 3,
     steps: [
       {
         title: { en: "Open the profile maker", bn: "প্রোফাইল মেকারটি খুলুন" },
-        body: { en: "Choose Start creating below. Keep the Facebook profile · 1080×1080 preset selected.", bn: "নিচের ‘তৈরি শুরু করুন’ বাটনে ক্লিক করুন। Facebook profile · 1080×1080 প্রিসেটটি নির্বাচিত রাখুন।" },
+        body: { en: "Choose Start creating below. Keep the Facebook profile · 1080×1080 preset selected, or choose Facebook post · 1200×630 for a landscape post.", bn: "নিচের ‘তৈরি শুরু করুন’ বাটনে ক্লিক করুন। Facebook profile · 1080×1080 প্রিসেটটি নির্বাচিত রাখুন অথবা ল্যান্ডস্কেপ পোস্টের জন্য Facebook post · 1200×630 বেছে নিন।" },
       },
       {
         title: { en: "Add your details", bn: "আপনার তথ্য যোগ করুন" },
@@ -54,7 +54,7 @@ export const tutorials = [
       },
       {
         title: { en: "Download the exact-size image or animation", bn: "সঠিক মাপের ছবি বা অ্যানিমেশন ডাউনলোড করুন" },
-        body: { en: "Download PNG or JPG, or choose the silent animated WebM with a bouncing emoji. The exported Facebook profile is 1080×1080 pixels; WebM export runs locally and requires MediaRecorder support.", bn: "PNG বা JPG ডাউনলোড করুন অথবা লাফানো ইমোজিসহ নীরব অ্যানিমেটেড WebM বেছে নিন। এক্সপোর্ট করা ফেসবুক প্রোফাইলটি 1080×1080 পিক্সেলের হবে; WebM এক্সপোর্ট স্থানীয়ভাবে তৈরি হয় এবং MediaRecorder সমর্থন লাগবে।" },
+        body: { en: "Download PNG or JPG, or choose the silent animated WebM with a bouncing emoji. The exported Facebook profile is 1080×1080 pixels and the alternative post is 1200×630 pixels; WebM export runs locally and requires MediaRecorder support.", bn: "PNG বা JPG ডাউনলোড করুন অথবা লাফানো ইমোজিসহ নীরব অ্যানিমেটেড WebM বেছে নিন। এক্সপোর্ট করা ফেসবুক প্রোফাইলটি 1080×1080 পিক্সেল এবং বিকল্প পোস্টটি 1200×630 পিক্সেলের হবে; WebM এক্সপোর্ট স্থানীয়ভাবে তৈরি হয় এবং MediaRecorder সমর্থন লাগবে।" },
       },
     ],
   },

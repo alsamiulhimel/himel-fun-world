@@ -9,6 +9,7 @@ describe("social card presets", () => {
     expect(SOCIAL_PRESETS.map((preset) => [preset.id, preset.width, preset.height])).toEqual([
       ["facebook-profile", 1080, 1080],
       ["facebook-cover", 1640, 624],
+      ["facebook-post", 1200, 630],
       ["youtube-profile", 1080, 1080],
       ["youtube-cover", 2560, 1440],
       ["youtube-thumbnail", 1280, 720],
@@ -42,15 +43,17 @@ describe("social card presets", () => {
     }
   });
 
-  it("separates text and emoji in landscape covers", () => {
-    const design = createSocialCardDesign({ ...valid, presetId: "facebook-cover" });
-    const title = design.elements.find((element) => element.id === "social-title")!;
-    const emoji = design.elements.find((element) => element.id === "social-emoji")!;
-    expect(title.x).toBeLessThan(emoji.x);
-    expect(title.align).toBe("left");
+  it("separates text and emoji in landscape designs", () => {
+    for (const presetId of ["facebook-cover", "facebook-post"] as const) {
+      const design = createSocialCardDesign({ ...valid, presetId });
+      const title = design.elements.find((element) => element.id === "social-title")!;
+      const emoji = design.elements.find((element) => element.id === "social-emoji")!;
+      expect(title.x).toBeLessThan(emoji.x);
+      expect(title.align).toBe("left");
+    }
   });
 
-  it.each(["facebook-profile", "facebook-cover", "youtube-profile", "youtube-cover", "youtube-thumbnail", "invitation-card", "slide", "book-cover", "t-shirt", "eid-card", "ramadan-card", "infographic", "certificate", "cv"] as const)("animates only the %s emoji with a clean loop boundary", (presetId) => {
+  it.each(["facebook-profile", "facebook-cover", "facebook-post", "youtube-profile", "youtube-cover", "youtube-thumbnail", "invitation-card", "slide", "book-cover", "t-shirt", "eid-card", "ramadan-card", "infographic", "certificate", "cv"] as const)("animates only the %s emoji with a clean loop boundary", (presetId) => {
     const design = createSocialCardDesign({ ...valid, presetId });
     const original = design.elements.find((element) => element.id === "social-emoji")!;
     const frame = posterAnimationFrame(design, "social-emoji", 24);

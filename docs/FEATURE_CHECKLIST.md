@@ -5,13 +5,13 @@ Status reflects the live `master` branch only; draft PRs are not counted. `Done`
 | # | Feature | Status | Notes |
 |---:|---|---|---|
 | 1 | Beautiful Pinterest-style funny poster | Done | Public responsive masonry inspiration feed with 21 original templates, category filters and editor links |
-| 2 | One-click AI auto poster, PNG/JPG, Facebook size | Partial | PNG/JPG export exists; AI generation and Facebook sizing are pending |
+| 2 | One-click AI auto poster, PNG/JPG, Facebook size | Partial | PNG/JPG export and an exact 1200×630 Facebook post preset exist; AI generation remains pending |
 | 3 | Template gallery with categories | Done | 21 original templates and categorized filters |
 | 4 | Canva-style editor with background removal | Partial | Editor exists; background removal is pending |
 | 5 | Bangla caption and hashtag generator | Done | Three local captions per tone, independent Bangla/English output, Unicode hashtags, platform options and copy tests |
 | 6 | Daily auto poster and one-click Facebook posting | Pending | No scheduler or Facebook integration |
 | 7 | Meme maker | Done | Dedicated bilingual top/bottom text, emoji and color workflow with dirty-preview protection, PNG/JPG tests, a local short silent WebM export and custom-size single-page Print / Save PDF |
-| 8 | Profile and cover maker | Done | Exact Facebook/YouTube profile and cover presets with custom content, responsive previews, PNG/JPG tests and local silent animated WebM export |
+| 8 | Profile and cover maker | Done | Exact Facebook post/profile/cover and YouTube profile/cover presets with custom content, responsive previews, PNG/JPG tests and local silent animated WebM export |
 | 9 | Login and saved designs | Done | Credential sessions and owner-scoped project APIs |
 | 10 | Admin panel, offers, and coupons | Pending | No admin UI, offers, or coupons |
 | 11 | Mobile-friendly Bangla and English | Done | Responsive UI and persisted language toggle |
@@ -29,7 +29,7 @@ Status reflects the live `master` branch only; draft PRs are not counted. `Done`
 | 23 | PWA | Partial | Chromium-valid manifest with ten same-origin Tools, Meme maker, QR maker, Tutorials, Slide maker, Caption generator, Games, Achievements, Inspiration and Templates shortcuts, original icons and local 1280×720 wide plus 390×844 narrow install screenshots, public-only worker with network-first HTML, cache-first versioned static assets and a precached offline fallback, mocked install UX and controller-guarded update-ready refresh banner; real-device installation/update verification and further advanced caching strategies remain pending |
 | 24 | Push notifications | Pending | No push infrastructure |
 | 25 | AI chat assistant | Pending | No chat assistant on master |
-| 26 | Video and animated posters | Partial | Meme maker, YouTube thumbnail maker, invitation card maker, book cover maker, T-shirt designer, Eid card maker, Ramadan card maker, infographic maker, certificate maker and CV maker export local 1.6-second silent 1080×1080, 1280×720, 1080×1350, 1600×2560, 1200×1600, 1080×1350, 1080×1350, 1080×1920, 1754×1240 and 1240×1754 WebMs respectively; profile and cover maker exports 1080×1080, 1640×624 and 2560×1440 WebMs; slide maker exports the selected slide only as a 1920×1080 WebM. All use a looping emoji bounce and have verified download/playback; timelines, whole-deck video, additional poster animations and additional video formats remain pending |
+| 26 | Video and animated posters | Partial | Meme maker, YouTube thumbnail maker, invitation card maker, book cover maker, T-shirt designer, Eid card maker, Ramadan card maker, infographic maker, certificate maker and CV maker export local 1.6-second silent 1080×1080, 1280×720, 1080×1350, 1600×2560, 1200×1600, 1080×1350, 1080×1350, 1080×1920, 1754×1240 and 1240×1754 WebMs respectively; profile and cover maker exports 1080×1080, 1200×630, 1640×624 and 2560×1440 WebMs; slide maker exports the selected slide only as a 1920×1080 WebM. All use a looping emoji bounce and have verified download/playback; timelines, whole-deck video, additional poster animations and additional video formats remain pending |
 | 27 | QR maker | Done | Local MIT-licensed QR generation with text, size, margin, error correction and PNG download tests |
 | 28 | SEO | Partial | Public-only sitemap, robots rules, safe WebApplication JSON-LD, shared APP_URL/Vercel production-origin fallback and tested self-referencing canonical links for all registered public static pages, all 31 public tool pages and all 21 template editors; URL-based language alternates remain pending |
 | 29 | Analytics | Pending | No analytics module |

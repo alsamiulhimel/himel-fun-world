@@ -27,6 +27,58 @@ test("creates an exact Facebook cover and downloads PNG", async ({ page }) => {
   expect(png.readUInt32BE(20)).toBe(624);
 });
 
+test("creates an exact Facebook post and exports PNG and playable WebM", async ({ page }) => {
+  await page.goto("/tools/profile-cover-maker");
+  const preset = page.getByLabel("ডিজাইনের আকার", { exact: true });
+  await expect(preset.locator("option")).toHaveCount(5);
+  await expect(preset).toContainText("ফেসবুক পোস্ট · 1200×630");
+  await preset.selectOption("facebook-post");
+  await page.getByLabel("নাম বা শিরোনাম", { exact: true }).fill("FACEBOOK POST");
+  await expect(page.getByRole("button", { name: "PNG ডাউনলোড", exact: true })).toBeDisabled();
+  await page.getByRole("button", { name: "ডিজাইন তৈরি করুন", exact: true }).click();
+  await expect(page.locator(".social-preview .poster-outer")).toHaveAttribute("style", /1200 \/ 630/);
+  await expect(page.locator('[data-element-id="social-title"]')).toHaveText("FACEBOOK POST");
+
+  const pngPromise = page.waitForEvent("download");
+  await page.getByRole("button", { name: "PNG ডাউনলোড", exact: true }).click();
+  const pngDownload = await pngPromise;
+  expect(pngDownload.suggestedFilename()).toBe("himel-facebook-post.png");
+  const pngPath = await pngDownload.path();
+  expect(pngPath).not.toBeNull();
+  const png = readFileSync(pngPath!);
+  expect(png.readUInt32BE(16)).toBe(1200);
+  expect(png.readUInt32BE(20)).toBe(630);
+
+  const webmPromise = page.waitForEvent("download");
+  await page.getByRole("button", { name: "অ্যানিমেটেড WebM ডাউনলোড", exact: true }).click();
+  const webmDownload = await webmPromise;
+  expect(webmDownload.suggestedFilename()).toBe("himel-facebook-post.webm");
+  const webmPath = await webmDownload.path();
+  expect(webmPath).not.toBeNull();
+  const webm = readFileSync(webmPath!);
+  expect(webm.readUInt32BE(0)).toBe(0x1a45dfa3);
+  expect(webm.length).toBeGreaterThan(1000);
+  const playback = await page.evaluate(async (base64) => {
+    const video = document.createElement("video");
+    video.muted = true;
+    const metadata = new Promise<void>((resolve, reject) => {
+      video.addEventListener("loadedmetadata", () => resolve(), { once: true });
+      video.addEventListener("error", () => reject(new Error("video_decode_failed")), { once: true });
+    });
+    video.src = `data:video/webm;base64,${base64}`;
+    await metadata;
+    await video.play();
+    await new Promise((resolve) => setTimeout(resolve, 300));
+    const result = { width: video.videoWidth, height: video.videoHeight, currentTime: video.currentTime, paused: video.paused };
+    video.pause();
+    return result;
+  }, webm.toString("base64"));
+  expect(playback.width).toBe(1200);
+  expect(playback.height).toBe(630);
+  expect(playback.currentTime).toBeGreaterThan(0);
+  expect(playback.paused).toBe(false);
+});
+
 test("downloads a profile JPG", async ({ page }) => {
   await page.goto("/tools/profile-cover-maker");
   await page.getByRole("button", { name: "ডিজাইন তৈরি করুন", exact: true }).click();
