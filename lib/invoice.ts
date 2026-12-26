@@ -17,6 +17,12 @@ export type InvoiceInput = {
   items: InvoiceItemInput[];
 };
 
+export type InvoiceBackup = {
+  format: "himel-invoice-backup";
+  version: 1;
+  input: InvoiceInput;
+};
+
 export type NormalizedInvoiceItem = {
   description: string;
   quantity: number;
@@ -112,6 +118,15 @@ export function normalizeInvoice(input: InvoiceInput): NormalizedInvoice {
   });
   if (items.length === 0) throw new Error("invalid_invoice_items");
   return { invoiceNumber, invoiceDate, seller, customer, items, totalCents: items.reduce((sum, item) => sum + item.totalCents, 0) };
+}
+
+export function createInvoiceBackup(input: InvoiceInput): InvoiceBackup {
+  normalizeInvoice(input);
+  return { format: "himel-invoice-backup", version: 1, input: { ...input, items: input.items.map((item) => ({ ...item })) } };
+}
+
+export function serializeInvoiceBackup(input: InvoiceInput): string {
+  return `${JSON.stringify(createInvoiceBackup(input), null, 2)}\n`;
 }
 
 export function formatInvoiceMoney(cents: number): string {

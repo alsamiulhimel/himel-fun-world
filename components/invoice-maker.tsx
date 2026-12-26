@@ -6,14 +6,19 @@ import { useLanguage } from "@/components/language-provider";
 import type { PosterDesign } from "@/lib/design";
 import { downloadBlob, renderPoster } from "@/lib/export-poster";
 import type { MessageKey } from "@/lib/i18n/dictionaries";
-import { createInvoiceDesign, DEFAULT_INVOICE_INPUT, normalizeInvoice, type InvoiceInput, type InvoiceItemInput, type InvoiceLabels } from "@/lib/invoice";
+import { createInvoiceDesign, DEFAULT_INVOICE_INPUT, normalizeInvoice, serializeInvoiceBackup, type InvoiceInput, type InvoiceItemInput, type InvoiceLabels } from "@/lib/invoice";
 
 function copyInitialInput(): InvoiceInput {
   return { ...DEFAULT_INVOICE_INPUT, items: DEFAULT_INVOICE_INPUT.items.map((item) => ({ ...item })) };
 }
 
+const backupContent = {
+  download: { en: "Download backup JSON", bn: "ব্যাকআপ JSON ডাউনলোড" },
+  downloaded: { en: "Invoice backup JSON downloaded", bn: "ইনভয়েস ব্যাকআপ JSON ডাউনলোড হয়েছে" },
+} as const;
+
 export function InvoiceMaker() {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const labels: InvoiceLabels = {
     title: t("invoiceTitle"),
     from: t("invoiceFromHeading"),
@@ -67,6 +72,19 @@ export function InvoiceMaker() {
       setDirty(true);
       setMessage("");
       setError(t(key));
+    }
+  }
+
+  function downloadBackup() {
+    if (dirty || pending) return;
+    try {
+      const blob = new Blob([serializeInvoiceBackup(input)], { type: "application/json;charset=utf-8" });
+      downloadBlob(blob, "himel-invoice-backup.json");
+      setMessage(backupContent.downloaded[language]);
+      setError("");
+    } catch {
+      setMessage("");
+      setError(t("invoiceExportFailed"));
     }
   }
 
@@ -132,6 +150,7 @@ export function InvoiceMaker() {
           <div className="meme-downloads">
             <button className="button" type="button" disabled={dirty || pending} onClick={() => download("png")}>{t("downloadPng")}</button>
             <button className="button button-secondary" type="button" disabled={dirty || pending} onClick={() => download("jpg")}>{t("downloadJpg")}</button>
+            <button className="button button-secondary" type="button" disabled={dirty || pending} onClick={downloadBackup}>{backupContent.download[language]}</button>
             <button className="button button-secondary" type="button" disabled={dirty || pending} onClick={() => window.print()}>{t("printInvoice")}</button>
           </div>
         </section>

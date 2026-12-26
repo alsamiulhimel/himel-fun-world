@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { test, expect } from "@playwright/test";
 
-test("creates and downloads an exact A4-portrait invoice with calculated totals", async ({ page }) => {
+test("creates and downloads an exact A4-portrait invoice with calculated totals and versioned backup JSON", async ({ page }) => {
   await page.route("**/api/auth/me", (route) => route.fulfill({ contentType: "application/json", body: JSON.stringify({ user: null }) }));
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/tools");
@@ -10,6 +10,7 @@ test("creates and downloads an exact A4-portrait invoice with calculated totals"
   await expect(page.getByRole("heading", { name: "ইনভয়েস মেকার", exact: true })).toBeVisible();
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", "http://127.0.0.1:3000/tools/invoice-maker");
   const printButton = page.getByRole("button", { name: "প্রিন্ট / PDF সংরক্ষণ", exact: true });
+  const backupButton = page.getByRole("button", { name: "ব্যাকআপ JSON ডাউনলোড", exact: true });
 
   await page.getByLabel("ইনভয়েস নম্বর", { exact: true }).fill("INV-42");
   await page.getByLabel("ইনভয়েসের তারিখ", { exact: true }).fill("2026-02-28");
@@ -22,8 +23,10 @@ test("creates and downloads an exact A4-portrait invoice with calculated totals"
   await page.getByRole("textbox", { name: "পরিমাণ 2", exact: true }).fill("1");
   await page.getByRole("textbox", { name: "একক মূল্য (BDT) 2", exact: true }).fill("499.50");
   await expect(printButton).toBeDisabled();
+  await expect(backupButton).toBeDisabled();
   await page.getByRole("button", { name: "ইনভয়েস তৈরি করুন", exact: true }).click();
   await expect(printButton).toBeEnabled();
+  await expect(backupButton).toBeEnabled();
   await expect(page.locator('[data-element-id="invoice-number"]')).toHaveText("INV-42");
   await expect(page.locator('[data-element-id="invoice-date"]')).toHaveText("তারিখ: 2026-02-28");
   await expect(page.locator('[data-element-id="invoice-seller"]')).toHaveText("আমার ব্যবসা\nঢাকা");
@@ -49,6 +52,29 @@ test("creates and downloads an exact A4-portrait invoice with calculated totals"
   const png = readFileSync(path!);
   expect(png.readUInt32BE(16)).toBe(1240);
   expect(png.readUInt32BE(20)).toBe(1754);
+
+  const backupPromise = page.waitForEvent("download");
+  await backupButton.click();
+  const backupDownload = await backupPromise;
+  expect(backupDownload.suggestedFilename()).toBe("himel-invoice-backup.json");
+  const backupPath = await backupDownload.path();
+  expect(backupPath).not.toBeNull();
+  expect(JSON.parse(readFileSync(backupPath!, "utf8"))).toEqual({
+    format: "himel-invoice-backup",
+    version: 1,
+    input: {
+      invoiceNumber: "INV-42",
+      invoiceDate: "2026-02-28",
+      seller: "আমার ব্যবসা\nঢাকা",
+      customer: "আমার গ্রাহক\nচট্টগ্রাম",
+      items: [
+        { description: "লোগো ডিজাইন", quantity: "2", unitPrice: "1500.50" },
+        { description: "ব্যানার", quantity: "1", unitPrice: "499.50" },
+        { description: "", quantity: "", unitPrice: "" },
+      ],
+    },
+  });
+  await expect(page.locator(".meme-message[role='status']")).toHaveText("ইনভয়েস ব্যাকআপ JSON ডাউনলোড হয়েছে");
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
 
   await page.getByRole("button", { name: "English", exact: true }).click();
@@ -56,6 +82,7 @@ test("creates and downloads an exact A4-portrait invoice with calculated totals"
   await expect(page.getByLabel("Invoice number", { exact: true })).toHaveValue("INV-42");
   await expect(page.getByRole("textbox", { name: "Item description 1", exact: true })).toHaveValue("লোগো ডিজাইন");
   await expect(page.getByRole("button", { name: "Print / Save PDF", exact: true })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Download backup JSON", exact: true })).toBeVisible();
 });
 
 test("prints only the invoice as one A4-portrait PDF", async ({ page }) => {
