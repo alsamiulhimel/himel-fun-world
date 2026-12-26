@@ -33,7 +33,9 @@ describe("frequently asked questions", () => {
     expect(faqEntries.find((entry) => entry.id === "local-processing")?.answer.en).toContain("explicitly save a project");
     expect(faqEntries.find((entry) => entry.id === "offline-use")?.answer.en).toContain("not complete yet");
     expect(faqEntries.find((entry) => entry.id === "offline-use")?.answer.en).toContain("cache-first caching for versioned Next.js static assets");
+    expect(faqEntries.find((entry) => entry.id === "offline-use")?.answer.en).toContain("percentage calculator can reopen and calculate offline");
     expect(faqEntries.find((entry) => entry.id === "offline-use")?.answer.bn).toContain("ক্যাশ-ফার্স্ট");
+    expect(faqEntries.find((entry) => entry.id === "offline-use")?.answer.bn).toContain("শতাংশ ক্যালকুলেটর অফলাইনে খুলে হিসাব");
   });
 
   it("describes strict paste-only infographic input and the current chart choices", () => {

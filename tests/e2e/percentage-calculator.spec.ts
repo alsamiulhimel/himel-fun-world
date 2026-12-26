@@ -19,6 +19,7 @@ test("opens from the tools index and calculates a percentage in Bangla", async (
 test("calculates custom values in English and clears stale results after edits", async ({ page }) => {
   await page.goto("/tools/percentage-calculator");
   await page.getByRole("button", { name: "English", exact: true }).click();
+  await expect(page.locator(".tool-note")).toContainText("After an online revisit");
   await page.getByLabel("Number", { exact: true }).fill("80");
   await page.getByLabel("Percentage (%)", { exact: true }).fill("25");
   await page.getByRole("button", { name: "Calculate percentage", exact: true }).click();
@@ -37,6 +38,23 @@ test("accepts a zero amount without hiding the result", async ({ page }) => {
   await page.getByRole("button", { name: "শতাংশ বের করুন", exact: true }).click();
   await expect(page.getByTestId("percentage-result")).toBeVisible();
   await expect(page.getByTestId("percentage-value")).toHaveText("0");
+});
+
+test("reopens and calculates offline after an online revisit", async ({ page, context }) => {
+  await page.goto("/tools/percentage-calculator");
+  test.skip(await page.locator('script[src*="_browser_dev_hmr-client_"]').count() > 0, "Offline reload requires the production server");
+  await page.evaluate(() => navigator.serviceWorker.ready);
+  await page.waitForFunction(() => Boolean(navigator.serviceWorker.controller));
+  await page.reload();
+  await expect(page.getByRole("heading", { name: "শতাংশ ক্যালকুলেটর", exact: true })).toBeVisible();
+
+  await context.setOffline(true);
+  await page.reload({ waitUntil: "domcontentloaded" });
+  await expect(page.getByRole("heading", { name: "শতাংশ ক্যালকুলেটর", exact: true })).toBeVisible();
+  await expect(page.locator(".tool-note")).toContainText("অফলাইনে খুলে হিসাব");
+  await page.getByRole("button", { name: "শতাংশ বের করুন", exact: true }).click();
+  await expect(page.getByTestId("percentage-value")).toHaveText("30");
+  await context.setOffline(false);
 });
 
 test("shows localized validation for invalid percentages and empty amounts", async ({ page }) => {

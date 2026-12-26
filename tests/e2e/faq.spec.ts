@@ -12,6 +12,7 @@ test("opens, closes and translates current-product FAQ answers", async ({ page }
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", "http://127.0.0.1:3000/tools/faq");
 
   const first = page.locator(".faq-item").first();
+  const fourth = page.locator(".faq-item").nth(3);
   const sixth = page.locator(".faq-item").nth(5);
   const seventh = page.locator(".faq-item").nth(6);
   const eighth = page.locator(".faq-item").nth(7);
@@ -33,6 +34,10 @@ test("opens, closes and translates current-product FAQ answers", async ({ page }
   await first.locator("summary").click();
   await expect(first).toHaveJSProperty("open", false);
   await expect(first.locator(".faq-answer")).toBeHidden();
+  await expect(fourth.locator("summary")).toContainText("সাইটটি কি অফলাইনে কাজ করে?");
+  await fourth.locator("summary").click();
+  await expect(fourth.locator(".faq-answer")).toContainText("শতাংশ ক্যালকুলেটর অফলাইনে খুলে হিসাব");
+  await fourth.locator("summary").click();
   await expect(sixth.locator("summary")).toContainText("ইনফোগ্রাফিকের CSV ইমপোর্ট কীভাবে কাজ করে?");
   await sixth.locator("summary").click();
   await expect(sixth).toHaveJSProperty("open", true);
@@ -148,6 +153,9 @@ test("opens, closes and translates current-product FAQ answers", async ({ page }
   await expect(first.locator("summary")).toContainText("Do I need an account to use the tools?");
   await first.locator("summary").click();
   await expect(first.locator(".faq-answer")).toContainText("Public tools and PNG/JPG downloads work without an account");
+  await expect(fourth.locator("summary")).toContainText("Does the site work offline?");
+  await fourth.locator("summary").click();
+  await expect(fourth.locator(".faq-answer")).toContainText("percentage calculator can reopen and calculate offline");
   await expect(sixth.locator("summary")).toContainText("How does infographic CSV import work?");
   await sixth.locator("summary").click();
   await expect(sixth.locator(".faq-answer")).toContainText("No file is uploaded");

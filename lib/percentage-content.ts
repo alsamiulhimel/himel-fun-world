@@ -10,5 +10,5 @@ export const percentageContent = {
   resultLabel: { en: "Result", bn: "ফলাফল" },
   invalidAmount: { en: "Enter a number from 0 to 1,000,000,000,000.", bn: "০ থেকে 1,000,000,000,000-এর মধ্যে একটি সংখ্যা দিন।" },
   invalidPercent: { en: "Enter a percentage from 0 to 100.", bn: "০ থেকে ১০০-এর মধ্যে শতাংশ দিন।" },
-  note: { en: "Calculations run only in your browser. No values are saved or sent to a server.", bn: "হিসাব শুধু আপনার ব্রাউজারে হয়। কোনো মান সংরক্ষণ বা সার্ভারে পাঠানো হয় না।" },
+  note: { en: "Calculations run only in your browser. No values are saved or sent to a server. After an online revisit, this calculator can reopen and calculate offline.", bn: "হিসাব শুধু আপনার ব্রাউজারে হয়। কোনো মান সংরক্ষণ বা সার্ভারে পাঠানো হয় না। অনলাইনে একবার আবার দেখার পর এই ক্যালকুলেটর অফলাইনে খুলে হিসাব করা যায়।" },
 } satisfies Record<string, LocalizedText>;

@@ -22,7 +22,7 @@ export const faqEntries = [
   {
     id: "offline-use",
     question: { en: "Does the site work offline?", bn: "সাইটটি কি অফলাইনে কাজ করে?" },
-    answer: { en: "The service worker uses network-first caching for visited public pages and cache-first caching for versioned Next.js static assets. Other static assets remain network-first with a cached fallback, and an offline page is available. Offline editing and background sync are not complete yet.", bn: "সার্ভিস ওয়ার্কার সম্প্রতি দেখা পাবলিক পৃষ্ঠার জন্য নেটওয়ার্ক-ফার্স্ট এবং ভার্সনযুক্ত Next.js স্ট্যাটিক অ্যাসেটের জন্য ক্যাশ-ফার্স্ট ক্যাশিং ব্যবহার করে। অন্যান্য স্ট্যাটিক অ্যাসেট নেটওয়ার্ক-ফার্স্ট ও ক্যাশ্ড ফলব্যাক ব্যবহার করে এবং অফলাইন পৃষ্ঠা উপলব্ধ। অফলাইন এডিটিং ও ব্যাকগ্রাউন্ড সিঙ্ক এখনো সম্পূর্ণ নয়।" },
+    answer: { en: "The service worker uses network-first caching for visited public pages and cache-first caching for versioned Next.js static assets. Other static assets remain network-first with a cached fallback, and an offline page is available. After an online revisit, the percentage calculator can reopen and calculate offline. Offline editing and background sync are not complete yet.", bn: "সার্ভিস ওয়ার্কার সম্প্রতি দেখা পাবলিক পৃষ্ঠার জন্য নেটওয়ার্ক-ফার্স্ট এবং ভার্সনযুক্ত Next.js স্ট্যাটিক অ্যাসেটের জন্য ক্যাশ-ফার্স্ট ক্যাশিং ব্যবহার করে। অন্যান্য স্ট্যাটিক অ্যাসেট নেটওয়ার্ক-ফার্স্ট ও ক্যাশ্ড ফলব্যাক ব্যবহার করে এবং অফলাইন পৃষ্ঠা উপলব্ধ। অনলাইনে একবার আবার দেখার পর শতাংশ ক্যালকুলেটর অফলাইনে খুলে হিসাব করা যায়। অফলাইন এডিটিং ও ব্যাকগ্রাউন্ড সিঙ্ক এখনো সম্পূর্ণ নয়।" },
   },
   {
     id: "browser-storage",
