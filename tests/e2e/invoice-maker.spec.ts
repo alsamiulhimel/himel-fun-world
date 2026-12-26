@@ -181,6 +181,39 @@ test("restores valid local backup JSON and rejects invalid files without replaci
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
 });
 
+test("reopens, creates and exports backup offline after an online revisit", async ({ page, context }) => {
+  await page.route("**/api/auth/me", (route) => route.fulfill({ contentType: "application/json", body: JSON.stringify({ user: null }) }));
+  await page.goto("/tools/invoice-maker");
+  test.skip(await page.locator('script[src*="_browser_dev_hmr-client_"]').count() > 0, "Offline reload requires the production server");
+  await page.evaluate(() => navigator.serviceWorker.ready);
+  await page.waitForFunction(() => Boolean(navigator.serviceWorker.controller));
+  await page.reload();
+  await expect(page.getByRole("heading", { name: "ইনভয়েস মেকার", exact: true })).toBeVisible();
+
+  await context.setOffline(true);
+  await page.reload({ waitUntil: "domcontentloaded" });
+  await expect(page.getByRole("heading", { name: "ইনভয়েস মেকার", exact: true })).toBeVisible();
+  await expect(page.locator(".slide-history-note").last()).toContainText("অফলাইনে কাজ করে");
+  await page.getByLabel("ইনভয়েস নম্বর", { exact: true }).fill("OFFLINE-42");
+  await page.getByRole("button", { name: "ইনভয়েস তৈরি করুন", exact: true }).click();
+  await expect(page.locator('[data-element-id="invoice-number"]')).toHaveText("OFFLINE-42");
+  await expect(page.locator('[data-element-id="invoice-total"]')).toHaveText("BDT 5000.00");
+
+  const downloadPromise = page.waitForEvent("download");
+  await page.getByRole("button", { name: "ব্যাকআপ JSON ডাউনলোড", exact: true }).click();
+  const download = await downloadPromise;
+  expect(download.suggestedFilename()).toBe("himel-invoice-backup.json");
+  const path = await download.path();
+  expect(path).not.toBeNull();
+  const backup = JSON.parse(readFileSync(path!, "utf8"));
+  expect(backup.format).toBe("himel-invoice-backup");
+  expect(backup.version).toBe(1);
+  expect(backup.input.invoiceNumber).toBe("OFFLINE-42");
+  expect(backup.input.items).toHaveLength(3);
+  await expect(page.locator(".meme-message[role='status']")).toHaveText("ইনভয়েস ব্যাকআপ JSON ডাউনলোড হয়েছে");
+  await context.setOffline(false);
+});
+
 test("prints only the invoice as one A4-portrait PDF", async ({ page }) => {
   await page.route("**/api/auth/me", (route) => route.fulfill({ contentType: "application/json", body: JSON.stringify({ user: null }) }));
   await page.goto("/tools/invoice-maker");
