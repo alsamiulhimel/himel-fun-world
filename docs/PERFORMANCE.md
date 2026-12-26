@@ -33,6 +33,7 @@
 | Offline fallback first-load JavaScript | 600,000 bytes | Next.js route bundle statistics for `/offline` |
 | Not-found page first-load JavaScript | 600,000 bytes | Next.js route bundle statistics for `/_not-found` |
 | Login page first-load JavaScript | 600,000 bytes | Next.js route bundle statistics for `/login` |
+| Registration page first-load JavaScript | 600,000 bytes | Next.js route bundle statistics for `/register` |
 | All generated CSS files | 65,536 bytes | Recursive total of `.css` files under `.next/static` |
 
 These limits are regression guards, not Lighthouse scores, compressed transfer sizes, or real-device Core Web Vitals measurements. A failure prints the actual and allowed bytes and stops the build. Changes to a limit must be deliberate and reviewed with the feature that requires the additional bytes.
