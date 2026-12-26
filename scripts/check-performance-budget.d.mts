@@ -26,6 +26,7 @@ export type PerformanceBudget = {
   emiCalculatorInitialJsBytes: number;
   zikirCounterInitialJsBytes: number;
   ticTacToeInitialJsBytes: number;
+  achievementsInitialJsBytes: number;
   totalCssBytes: number;
 };
 
@@ -52,6 +53,7 @@ export type PerformanceBudgetResult = {
   emiCalculatorInitialJsBytes: number;
   zikirCounterInitialJsBytes: number;
   ticTacToeInitialJsBytes: number;
+  achievementsInitialJsBytes: number;
   totalCssBytes: number;
   failures: string[];
 };

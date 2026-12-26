@@ -26,6 +26,7 @@
 | EMI calculator first-load JavaScript | 600,000 bytes | Next.js route bundle statistics for `/tools/emi-calculator` |
 | Zikir counter first-load JavaScript | 600,000 bytes | Next.js route bundle statistics for `/tools/zikir-counter` |
 | Tic-tac-toe first-load JavaScript | 600,000 bytes | Next.js route bundle statistics for `/games/tic-tac-toe` |
+| Achievements first-load JavaScript | 600,000 bytes | Next.js route bundle statistics for `/achievements` |
 | All generated CSS files | 65,536 bytes | Recursive total of `.css` files under `.next/static` |
 
 These limits are regression guards, not Lighthouse scores, compressed transfer sizes, or real-device Core Web Vitals measurements. A failure prints the actual and allowed bytes and stops the build. Changes to a limit must be deliberate and reviewed with the feature that requires the additional bytes.
