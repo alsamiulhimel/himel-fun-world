@@ -15,8 +15,13 @@ import {
   type QrErrorCorrectionLevel,
 } from "@/lib/qr";
 
+const offlineNote = {
+  en: "After an online revisit, QR generation and PNG download also work offline.",
+  bn: "অনলাইনে একবার আবার দেখার পর QR তৈরি ও PNG ডাউনলোডও অফলাইনে কাজ করে।",
+} as const;
+
 export function QrMaker() {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const [text, setText] = useState("https://himel-fun-world.vercel.app");
   const [size, setSize] = useState("256");
   const [margin, setMargin] = useState("4");
@@ -102,7 +107,7 @@ export function QrMaker() {
             <button className="button button-secondary qr-print-button" type="button" onClick={() => window.print()}>{t("printQr")}</button>
           </div>
         )}
-        <p className="tool-note">{t("qrLocalNote")}</p>
+        <p className="tool-note">{t("qrLocalNote")} {offlineNote[language]}</p>
       </section>
     </main>
   );

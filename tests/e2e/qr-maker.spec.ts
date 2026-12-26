@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { test, expect } from "@playwright/test";
 
 test.beforeEach(async ({ page }) => {
@@ -18,6 +19,39 @@ test("generates and downloads a QR PNG with selected options", async ({ page }) 
   const downloadPromise = page.waitForEvent("download");
   await page.getByRole("link", { name: "QR ডাউনলোড করুন", exact: true }).click();
   expect((await downloadPromise).suggestedFilename()).toBe("himel-qr.png");
+});
+
+test("reopens, generates and downloads a PNG offline after an online revisit", async ({ page, context }) => {
+  await page.goto("/tools/qr-maker");
+  test.skip(await page.locator('script[src*="_browser_dev_hmr-client_"]').count() > 0, "Offline reload requires the production server");
+  await page.evaluate(() => navigator.serviceWorker.ready);
+  await page.waitForFunction(() => Boolean(navigator.serviceWorker.controller));
+  await page.reload();
+  await expect(page.getByRole("heading", { name: "QR কোড মেকার", exact: true })).toBeVisible();
+
+  await context.setOffline(true);
+  await page.reload({ waitUntil: "domcontentloaded" });
+  await expect(page.getByRole("heading", { name: "QR কোড মেকার", exact: true })).toBeVisible();
+  await expect(page.locator(".tool-note")).toContainText("অফলাইনে কাজ করে");
+  await page.getByRole("textbox", { name: "QR-এ যা রাখবেন", exact: true }).fill("https://example.com/offline");
+  await page.getByLabel("ছবির আকার (px)", { exact: true }).fill("320");
+  await page.getByRole("button", { name: "QR তৈরি করুন", exact: true }).click();
+  const image = page.getByTestId("qr-image");
+  await expect(image).toBeVisible();
+  await expect(image).toHaveJSProperty("naturalWidth", 320);
+  await expect(image).toHaveJSProperty("naturalHeight", 320);
+
+  const downloadPromise = page.waitForEvent("download");
+  await page.getByRole("link", { name: "QR ডাউনলোড করুন", exact: true }).click();
+  const download = await downloadPromise;
+  expect(download.suggestedFilename()).toBe("himel-qr.png");
+  const path = await download.path();
+  expect(path).not.toBeNull();
+  const png = readFileSync(path!);
+  expect(png.subarray(0, 8).toString("hex")).toBe("89504e470d0a1a0a");
+  expect(png.readUInt32BE(16)).toBe(320);
+  expect(png.readUInt32BE(20)).toBe(320);
+  await context.setOffline(false);
 });
 
 test("prints only the generated QR as one A4 portrait PDF", async ({ page }) => {
