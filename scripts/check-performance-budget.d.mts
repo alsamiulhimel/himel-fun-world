@@ -30,6 +30,7 @@ export type PerformanceBudget = {
   inspirationInitialJsBytes: number;
   templatesInitialJsBytes: number;
   gamesInitialJsBytes: number;
+  offlineInitialJsBytes: number;
   totalCssBytes: number;
 };
 
@@ -60,6 +61,7 @@ export type PerformanceBudgetResult = {
   inspirationInitialJsBytes: number;
   templatesInitialJsBytes: number;
   gamesInitialJsBytes: number;
+  offlineInitialJsBytes: number;
   totalCssBytes: number;
   failures: string[];
 };
