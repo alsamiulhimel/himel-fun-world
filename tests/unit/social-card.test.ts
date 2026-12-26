@@ -50,7 +50,7 @@ describe("social card presets", () => {
     expect(title.align).toBe("left");
   });
 
-  it.each(["youtube-thumbnail", "invitation-card", "slide", "book-cover", "t-shirt", "eid-card"] as const)("animates only the %s emoji with a clean loop boundary", (presetId) => {
+  it.each(["youtube-thumbnail", "invitation-card", "slide", "book-cover", "t-shirt", "eid-card", "ramadan-card"] as const)("animates only the %s emoji with a clean loop boundary", (presetId) => {
     const design = createSocialCardDesign({ ...valid, presetId });
     const original = design.elements.find((element) => element.id === "social-emoji")!;
     const frame = posterAnimationFrame(design, "social-emoji", 24);

@@ -119,6 +119,7 @@ describe("frequently asked questions", () => {
     expect(entry?.answer.en).toContain("1.6-second silent 1600×2560 WebM");
     expect(entry?.answer.en).toContain("1.6-second silent 1200×1600 WebM");
     expect(entry?.answer.en).toContain("the Eid card maker exports a local 1.6-second silent 1080×1350 WebM");
+    expect(entry?.answer.en).toContain("the Ramadan card maker exports a local 1.6-second silent 1080×1350 WebM");
     expect(entry?.answer.en).toContain("1.6-second silent 1920×1080 WebM");
     expect(entry?.answer.en).toContain("whole-deck video export is not included");
     expect(entry?.answer.en).toContain("WebM export requires MediaRecorder support");
@@ -132,6 +133,7 @@ describe("frequently asked questions", () => {
     expect(entry?.answer.bn).toContain("১.৬ সেকেন্ডের নীরব 1600×2560 WebM");
     expect(entry?.answer.bn).toContain("১.৬ সেকেন্ডের নীরব 1200×1600 WebM");
     expect(entry?.answer.bn).toContain("ঈদের কার্ড মেকার স্থানীয় ১.৬ সেকেন্ডের নীরব 1080×1350 WebM");
+    expect(entry?.answer.bn).toContain("রমজানের কার্ড মেকার স্থানীয় ১.৬ সেকেন্ডের নীরব 1080×1350 WebM");
     expect(entry?.answer.bn).toContain("১.৬ সেকেন্ডের নীরব 1920×1080 WebM");
     expect(entry?.answer.bn).toContain("পুরো ডেকের ভিডিও এক্সপোর্ট নেই");
     expect(entry?.answer.bn).toContain("MediaRecorder সমর্থন");
