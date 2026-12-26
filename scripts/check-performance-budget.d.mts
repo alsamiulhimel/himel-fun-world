@@ -25,6 +25,7 @@ export type PerformanceBudget = {
   passwordGeneratorInitialJsBytes: number;
   emiCalculatorInitialJsBytes: number;
   zikirCounterInitialJsBytes: number;
+  ticTacToeInitialJsBytes: number;
   totalCssBytes: number;
 };
 
@@ -50,6 +51,7 @@ export type PerformanceBudgetResult = {
   passwordGeneratorInitialJsBytes: number;
   emiCalculatorInitialJsBytes: number;
   zikirCounterInitialJsBytes: number;
+  ticTacToeInitialJsBytes: number;
   totalCssBytes: number;
   failures: string[];
 };
