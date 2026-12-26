@@ -62,7 +62,7 @@ export const tutorials = [
     id: "local-meme-maker",
     href: "/tools/meme-maker",
     title: { en: "Make a meme without uploading an image", bn: "ছবি আপলোড ছাড়াই মিম বানান" },
-    description: { en: "A three-minute guide to original text, emoji and color choices with local PNG or JPG export.", bn: "মৌলিক লেখা, ইমোজি ও রঙের পছন্দ এবং স্থানীয় PNG বা JPG এক্সপোর্টের তিন মিনিটের গাইড।" },
+    description: { en: "A three-minute guide to original text, emoji and color choices with local PNG/JPG export and Print / Save PDF.", bn: "মৌলিক লেখা, ইমোজি ও রঙের পছন্দ, স্থানীয় PNG/JPG এক্সপোর্ট এবং প্রিন্ট / PDF সংরক্ষণের তিন মিনিটের গাইড।" },
     minutes: 3,
     steps: [
       {
@@ -74,8 +74,8 @@ export const tutorials = [
         body: { en: "Enter top and bottom text, pick an emoji and color theme, then choose Create meme. If you edit again, regenerate before downloading.", bn: "উপরের ও নিচের লেখা দিন, ইমোজি ও রঙের থিম বেছে নিয়ে মিম তৈরি করুন বাটনে ক্লিক করুন। আবার বদলালে ডাউনলোডের আগে পুনরায় তৈরি করুন।" },
       },
       {
-        title: { en: "Download the finished meme", bn: "তৈরি মিমটি ডাউনলোড করুন" },
-        body: { en: "Choose PNG or JPG. Export renders in your browser, so no image upload or account is required.", bn: "PNG বা JPG বেছে নিন। ব্রাউজারেই এক্সপোর্ট হবে, তাই ছবি আপলোড বা অ্যাকাউন্টের প্রয়োজন নেই।" },
+        title: { en: "Download or print the finished meme", bn: "তৈরি মিমটি ডাউনলোড বা প্রিন্ট করুন" },
+        body: { en: "Choose PNG or JPG, or choose Print / Save PDF for a custom-size 1080×1080 page. Export renders in your browser, so no image upload or account is required.", bn: "PNG বা JPG বেছে নিন অথবা কাস্টম আকারের 1080×1080 পৃষ্ঠার জন্য প্রিন্ট / PDF সংরক্ষণ বেছে নিন। ব্রাউজারেই এক্সপোর্ট হবে, তাই ছবি আপলোড বা অ্যাকাউন্টের প্রয়োজন নেই।" },
       },
     ],
   },

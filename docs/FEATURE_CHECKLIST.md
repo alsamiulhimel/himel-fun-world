@@ -10,7 +10,7 @@ Status reflects the live `master` branch only; draft PRs are not counted. `Done`
 | 4 | Canva-style editor with background removal | Partial | Editor exists; background removal is pending |
 | 5 | Bangla caption and hashtag generator | Done | Three local captions per tone, independent Bangla/English output, Unicode hashtags, platform options and copy tests |
 | 6 | Daily auto poster and one-click Facebook posting | Pending | No scheduler or Facebook integration |
-| 7 | Meme maker | Done | Dedicated bilingual top/bottom text, emoji and color workflow with dirty-preview protection, PNG/JPG tests and a local short silent WebM export |
+| 7 | Meme maker | Done | Dedicated bilingual top/bottom text, emoji and color workflow with dirty-preview protection, PNG/JPG tests, a local short silent WebM export and custom-size single-page Print / Save PDF |
 | 8 | Profile and cover maker | Done | Exact Facebook/YouTube profile and cover presets with custom content, responsive previews, PNG/JPG tests and local silent animated WebM export |
 | 9 | Login and saved designs | Done | Credential sessions and owner-scoped project APIs |
 | 10 | Admin panel, offers, and coupons | Pending | No admin UI, offers, or coupons |
@@ -89,7 +89,7 @@ Status reflects the live `master` branch only; draft PRs are not counted. `Done`
 | 83 | Password generator | Done | Local cryptographic generator with options, copy, unit and browser tests |
 | 84 | Link shortener with QR tracking | Pending | No shortener or tracking |
 | 85 | Image compression and format conversion | Done | Local Canvas PNG/JPEG/WebP conversion, resizing and download tests |
-| 86 | PDF editor | Partial | Infographic, book-cover, YouTube-thumbnail, invitation-card, T-shirt design, Eid-card and Ramadan-card tools offer native custom-size single-page Print / Save PDF; slide maker offers it for the selected slide only; whole-deck PDF export, general PDF editing, additional document tools and any future library license review remain pending |
+| 86 | PDF editor | Partial | Meme-maker, infographic, book-cover, YouTube-thumbnail, invitation-card, T-shirt design, Eid-card and Ramadan-card tools offer native custom-size single-page Print / Save PDF; slide maker offers it for the selected slide only; whole-deck PDF export, general PDF editing, additional document tools and any future library license review remain pending |
 | 87 | Screenshot and mockup tools | Pending | No screenshot/mockup tool |
 | 88 | Color palette tool | Done | HEX/HSL conversion, four harmonies, contrast and copy with tests |
 | 89 | Font pairing and Bangla fonts | Done | Four bilingual system-font pairings include heading, body and Bangla stacks, editable previews and copyable CSS; no unverified font files are bundled |

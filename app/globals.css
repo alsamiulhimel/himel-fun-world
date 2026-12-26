@@ -742,6 +742,7 @@ img { max-width: 100%; }
   @page slide { size: 1920px 1080px; margin: 0; }
   @page eid { size: 1080px 1350px; margin: 0; }
   @page ramadan { size: 1080px 1350px; margin: 0; }
+  @page meme { size: 1080px 1080px; margin: 0; }
   body:has(.certificate-page, .cv-page, .invoice-page) { background: #ffffff; }
   body:has(.cv-page) { page: cv; }
   body:has(.invoice-page) { page: invoice; }
@@ -873,4 +874,18 @@ img { max-width: 100%; }
   body:has(.ramadan-page) .social-preview { max-width: none; margin: 0; padding: 0; border: 0; border-radius: 0; box-shadow: none; background: #ffffff; }
   body:has(.ramadan-page) .social-preview .poster-outer { width: 1080px; height: 1350px; overflow: hidden; box-shadow: none; }
   body:has(.ramadan-page) .poster-canvas { transform: scale(1) !important; transform-origin: left top; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body:has(.meme-maker-page) { page: meme; background: #ffffff; }
+  body:has(.meme-maker-page) .site-header,
+  body:has(.meme-maker-page) .site-footer,
+  body:has(.meme-maker-page) .pwa-install-banner,
+  body:has(.meme-maker-page) .page-heading,
+  body:has(.meme-maker-page) .meme-controls,
+  body:has(.meme-maker-page) .meme-preview-card > h2,
+  body:has(.meme-maker-page) .meme-downloads,
+  body:has(.meme-maker-page) .meme-dirty { display: none !important; }
+  body:has(.meme-maker-page) .meme-maker-page { max-width: none; min-height: 0; margin: 0; padding: 0; }
+  body:has(.meme-maker-page) .meme-builder { display: block; }
+  body:has(.meme-maker-page) .meme-preview-card { max-width: none; margin: 0; padding: 0; border: 0; border-radius: 0; box-shadow: none; background: #ffffff; }
+  body:has(.meme-maker-page) .meme-preview-card .poster-outer { width: 1080px; height: 1080px; overflow: hidden; box-shadow: none; }
+  body:has(.meme-maker-page) .poster-canvas { transform: scale(1) !important; transform-origin: left top; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }

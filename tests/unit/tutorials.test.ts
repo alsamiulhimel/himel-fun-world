@@ -42,6 +42,9 @@ describe("original tutorials", () => {
       expect(value.en.trim()).toBeTruthy();
       expect(value.bn.trim()).toBeTruthy();
     }
+    expect(tutorial.steps[2].body.en).toContain("Print / Save PDF");
+    expect(tutorial.steps[2].body.en).toContain("1080×1080 page");
+    expect(tutorial.steps[2].body.bn).toContain("প্রিন্ট / PDF সংরক্ষণ");
   });
 
   it("contains a three-step bilingual local QR-maker tutorial", () => {

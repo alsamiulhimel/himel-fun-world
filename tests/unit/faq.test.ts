@@ -19,10 +19,11 @@ describe("frequently asked questions", () => {
 
   it("describes current print and export formats", () => {
     const entry = faqEntries.find((item) => item.id === "export-formats");
-    expect(entry?.answer.en).toContain("Certificate, CV, invoice, infographic, book-cover, YouTube-thumbnail, invitation-card, T-shirt design, Eid-card and Ramadan-card tools");
+    expect(entry?.answer.en).toContain("Meme-maker, certificate, CV, invoice, infographic, book-cover, YouTube-thumbnail, invitation-card, T-shirt design, Eid-card and Ramadan-card tools");
     expect(entry?.answer.en).toContain("Print / Save PDF");
     expect(entry?.answer.en).toContain("selected slide only");
     expect(entry?.answer.en).toContain("whole-deck PDF export is not included");
+    expect(entry?.answer.bn).toContain("মিম মেকার, সার্টিফিকেট");
     expect(entry?.answer.bn).toContain("ঈদের কার্ড ও রমজানের কার্ড");
     expect(entry?.answer.bn).toContain("শুধু নির্বাচিত স্লাইড");
   });

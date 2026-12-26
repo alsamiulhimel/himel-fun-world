@@ -8,19 +8,30 @@ test.beforeEach(async ({ page }) => {
 
 test("creates a custom meme and downloads PNG", async ({ page }) => {
   await page.goto("/tools/meme-maker");
+  const printButton = page.getByRole("button", { name: "প্রিন্ট / PDF সংরক্ষণ", exact: true });
   await page.getByRole("textbox", { name: "উপরের লেখা", exact: true }).fill("পরীক্ষার আগে");
   await page.getByRole("textbox", { name: "নিচের লেখা", exact: true }).fill("আমার ব্রেইন: ঘুমাও");
   await page.getByLabel("ইমোজি", { exact: true }).selectOption("😂");
   await page.getByLabel("রঙের থিম", { exact: true }).selectOption("midnight");
   await expect(page.getByRole("button", { name: "PNG ডাউনলোড", exact: true })).toBeDisabled();
+  await expect(printButton).toBeDisabled();
   await page.getByRole("button", { name: "মিম তৈরি করুন", exact: true }).click();
   await expect(page.locator(".meme-message[role='status']")).toHaveText("মিম প্রস্তুত");
   await expect(page.locator('[data-element-id="meme-top"]')).toHaveText("পরীক্ষার আগে");
   await expect(page.locator('[data-element-id="meme-bottom"]')).toHaveText("আমার ব্রেইন: ঘুমাও");
   await expect(page.locator('[data-element-id="meme-emoji"]')).toHaveText("😂");
+  await expect(printButton).toBeEnabled();
+  await page.evaluate(() => {
+    window.print = () => { document.documentElement.dataset.printInvoked = "true"; };
+  });
+  await printButton.click();
+  expect(await page.evaluate(() => document.documentElement.dataset.printInvoked)).toBe("true");
   const downloadPromise = page.waitForEvent("download");
   await page.getByRole("button", { name: "PNG ডাউনলোড", exact: true }).click();
   expect((await downloadPromise).suggestedFilename()).toBe("himel-meme.png");
+  await page.getByRole("button", { name: "English", exact: true }).click();
+  await expect(page.getByRole("heading", { name: "Meme maker", exact: true })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Print / Save PDF", exact: true })).toBeVisible();
 });
 
 test("downloads JPG from the generated preview", async ({ page }) => {
@@ -77,4 +88,34 @@ test("validates empty text and prevents stale exports after edits", async ({ pag
   await page.getByRole("textbox", { name: "নিচের লেখা", exact: true }).fill("পরিবর্তিত লেখা");
   await expect(page.getByRole("button", { name: "PNG ডাউনলোড", exact: true })).toBeDisabled();
   await expect(page.locator(".meme-dirty[role='status']")).toHaveText("প্রিভিউ আপডেট করতে আবার মিম তৈরি করুন");
+});
+
+test("prints only the meme as one custom-size PDF", async ({ page }) => {
+  await page.goto("/tools/meme-maker");
+  await page.getByRole("textbox", { name: "উপরের লেখা", exact: true }).fill("PRINT READY MEME");
+  await page.getByRole("button", { name: "মিম তৈরি করুন", exact: true }).click();
+  await page.emulateMedia({ media: "print" });
+  await expect(page.locator(".site-header")).toBeHidden();
+  await expect(page.locator(".site-footer")).toBeHidden();
+  await expect(page.locator(".page-heading")).toBeHidden();
+  await expect(page.locator(".meme-controls")).toBeHidden();
+  await expect(page.locator(".meme-downloads")).toBeHidden();
+  await expect(page.locator(".meme-preview-card > h2")).toBeHidden();
+  await expect(page.locator(".meme-preview-card")).toBeVisible();
+  await expect(page.locator('[data-element-id="meme-top"]')).toHaveText("PRINT READY MEME");
+  await expect(page.locator('[data-element-id="meme-top"]')).toBeVisible();
+  await expect(page.locator(".meme-preview-card .poster-outer")).toHaveCSS("width", "1080px");
+  await expect(page.locator(".meme-preview-card .poster-outer")).toHaveCSS("height", "1080px");
+  await expect(page.locator(".poster-canvas")).toHaveCSS("transform", "matrix(1, 0, 0, 1, 0, 0)");
+
+  const pdf = await page.pdf({ preferCSSPageSize: true, printBackground: true });
+  expect(pdf.subarray(0, 5).toString()).toBe("%PDF-");
+  const source = pdf.toString("latin1");
+  expect(source.match(/\/Type\s*\/Page\b/g) ?? []).toHaveLength(1);
+  const mediaBoxes = [...source.matchAll(/\/MediaBox\s*\[\s*0\s+0\s+([\d.]+)\s+([\d.]+)\s*\]/g)];
+  expect(mediaBoxes).toHaveLength(1);
+  const width = Number(mediaBoxes[0][1]);
+  const height = Number(mediaBoxes[0][2]);
+  expect(Math.abs(width - 810)).toBeLessThan(2);
+  expect(Math.abs(height - 810)).toBeLessThan(2);
 });

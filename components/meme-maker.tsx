@@ -64,7 +64,7 @@ export function MemeMaker() {
   }
 
   return (
-    <main className="simple-page tool-page meme-page">
+    <main className="simple-page tool-page meme-page meme-maker-page">
       <div className="page-heading"><div><span className="eyebrow">{t("freeTools")}</span><h1>{t("memeMaker")}</h1><p>{t("memeMakerDescription")}</p></div></div>
       <div className="meme-builder">
         <section className="tool-card meme-controls">
@@ -99,6 +99,7 @@ export function MemeMaker() {
             <button className="button" type="button" disabled={dirty || pending} onClick={() => download("png")}>{t("downloadPng")}</button>
             <button className="button button-secondary" type="button" disabled={dirty || pending} onClick={() => download("jpg")}>{t("downloadJpg")}</button>
             <button className="button button-secondary" type="button" disabled={dirty || pending} onClick={() => download("webm")}>{t("downloadWebm")}</button>
+            <button className="button button-secondary" type="button" disabled={dirty || pending} onClick={() => window.print()}>{t("printMeme")}</button>
           </div>
         </section>
       </div>

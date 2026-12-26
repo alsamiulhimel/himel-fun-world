@@ -139,7 +139,7 @@ test("shows an original bilingual editor tutorial from the tools index", async (
   await expect(secondTutorial.getByRole("link", { name: /Start creating/ })).toHaveAttribute("href", "/tools/profile-cover-maker");
   await expect(thirdTutorial.locator("h2")).toHaveText("Make a meme without uploading an image");
   await expect(thirdTutorial.locator(".tutorial-steps h3").first()).toHaveText("Open the meme maker");
-  await expect(thirdTutorial.locator(".tutorial-steps h3").last()).toHaveText("Download the finished meme");
+  await expect(thirdTutorial.locator(".tutorial-steps h3").last()).toHaveText("Download or print the finished meme");
   await expect(thirdTutorial.getByRole("link", { name: /Start creating/ })).toHaveAttribute("href", "/tools/meme-maker");
   await expect(fourthTutorial.locator("h2")).toHaveText("Create a local QR code");
   await expect(fourthTutorial.locator(".tutorial-steps h3").first()).toHaveText("Open the QR maker");
