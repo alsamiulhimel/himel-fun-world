@@ -2,9 +2,10 @@
 
 import Link from "next/link";
 import { useLanguage } from "@/components/language-provider";
+import { percentageContent } from "@/lib/percentage-content";
 
 export function ToolsIndex() {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   return (
     <main className="simple-page">
       <div className="page-heading"><div><span className="eyebrow">{t("freeTools")}</span><h1>{t("tools")}</h1><p>{t("toolsDescription")}</p></div></div>
@@ -27,6 +28,7 @@ export function ToolsIndex() {
         <Link className="tool-link-card" href="/tools/password-generator"><span aria-hidden="true">🔐</span><div><h2>{t("passwordGenerator")}</h2><p>{t("passwordGeneratorDescription")}</p><strong>{t("open")} →</strong></div></Link>
         <Link className="tool-link-card" href="/tools/age-bmi-calculator"><span aria-hidden="true">🧮</span><div><h2>{t("ageBmiCalculator")}</h2><p>{t("ageBmiDescription")}</p><strong>{t("open")} →</strong></div></Link>
         <Link className="tool-link-card" href="/tools/emi-calculator"><span aria-hidden="true">💳</span><div><h2>{t("emiCalculator")}</h2><p>{t("emiDescription")}</p><strong>{t("open")} →</strong></div></Link>
+        <Link className="tool-link-card" href="/tools/percentage-calculator"><span aria-hidden="true">%</span><div><h2>{percentageContent.name[language]}</h2><p>{percentageContent.description[language]}</p><strong>{t("open")} →</strong></div></Link>
         <Link className="tool-link-card" href="/tools/zikir-counter"><span aria-hidden="true">📿</span><div><h2>{t("zikirCounter")}</h2><p>{t("zikirCounterDescription")}</p><strong>{t("open")} →</strong></div></Link>
         <Link className="tool-link-card" href="/tools/color-palette"><span aria-hidden="true">🎨</span><div><h2>{t("colorPalette")}</h2><p>{t("colorPaletteDescription")}</p><strong>{t("open")} →</strong></div></Link>
         <Link className="tool-link-card" href="/tools/brand-kit"><span aria-hidden="true">🧩</span><div><h2>{t("brandKit")}</h2><p>{t("brandKitDescription")}</p><strong>{t("open")} →</strong></div></Link>

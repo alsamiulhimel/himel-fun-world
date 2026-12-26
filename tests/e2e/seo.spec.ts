@@ -89,7 +89,7 @@ test("local utility tools expose self-referencing canonical links", async ({ pag
 });
 
 test("calculator tools expose self-referencing canonical links", async ({ page }) => {
-  for (const path of ["/tools/age-bmi-calculator", "/tools/emi-calculator", "/tools/currency-converter"]) {
+  for (const path of ["/tools/age-bmi-calculator", "/tools/emi-calculator", "/tools/percentage-calculator", "/tools/currency-converter"]) {
     await page.goto(`${path}?utm_source=share`);
     const canonical = page.locator('link[rel="canonical"]');
     await expect(canonical).toHaveCount(1);

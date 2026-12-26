@@ -59,3 +59,13 @@ export function calculateBmi(weightKg: number, heightCm: number): BmiResult {
   const category: BmiCategory = raw < 18.5 ? "underweight" : raw < 25 ? "normal" : raw < 30 ? "overweight" : "obese";
   return { value: Math.round(raw * 10) / 10, category };
 }
+
+export type PercentageResult = { amount: number; percent: number; value: number };
+
+export function calculatePercentage(amount: number, percent: number): PercentageResult {
+  if (!Number.isFinite(amount) || amount < 0 || amount > 1_000_000_000_000) throw new Error("invalid_amount");
+  if (!Number.isFinite(percent) || percent < 0 || percent > 100) throw new Error("invalid_percent");
+  const value = amount * (percent / 100);
+  if (!Number.isFinite(value)) throw new Error("invalid_amount");
+  return { amount, percent, value };
+}

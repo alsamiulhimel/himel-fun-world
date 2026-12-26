@@ -31,7 +31,7 @@ Status reflects the live `master` branch only; draft PRs are not counted. `Done`
 | 25 | AI chat assistant | Pending | No chat assistant on master |
 | 26 | Video and animated posters | Partial | Meme maker, YouTube thumbnail maker, invitation card maker, book cover maker, T-shirt designer, Eid card maker, Ramadan card maker, infographic maker, certificate maker and CV maker export local 1.6-second silent 1080×1080, 1280×720, 1080×1350, 1600×2560, 1200×1600, 1080×1350, 1080×1350, 1080×1920, 1754×1240 and 1240×1754 WebMs respectively; profile and cover maker exports 1080×1080, 1200×630, 1640×624 and 2560×1440 WebMs; slide maker exports the selected slide only as a 1920×1080 WebM. All use a looping emoji bounce and have verified download/playback; timelines, whole-deck video, additional poster animations and additional video formats remain pending |
 | 27 | QR maker | Done | Local MIT-licensed QR generation with text, size, margin, error correction, PNG download and one-page A4 portrait Print / Save PDF tests |
-| 28 | SEO | Done | Public-only sitemap, robots rules, safe WebApplication and per-template CreativeWork JSON-LD with clean canonical URLs and no private project IDs, shared APP_URL/Vercel production-origin fallback, tested self-referencing canonical links, and functional `?lang=bn`/`?lang=en` toggles with `bn`/`en`/`x-default` alternates for all 8 registered static pages, all 32 public tool pages and all 22 template editors—62 public pages total |
+| 28 | SEO | Done | Public-only sitemap, robots rules, safe WebApplication and per-template CreativeWork JSON-LD with clean canonical URLs and no private project IDs, shared APP_URL/Vercel production-origin fallback, tested self-referencing canonical links, and functional `?lang=bn`/`?lang=en` toggles with `bn`/`en`/`x-default` alternates for all 8 registered static pages, all 33 public tool pages and all 22 template editors—63 public pages total |
 | 29 | Analytics | Pending | No analytics module |
 | 30 | Multi-admin roles | Partial | Role enum exists; no role management or admin UI |
 | 31 | BrowseryTools-style tools without copying AGPL code | Pending | Original tools only; no AGPL code copied |
@@ -39,7 +39,7 @@ Status reflects the live `master` branch only; draft PRs are not counted. `Done`
 | 33 | ViNano AI (MIT) | Pending | Verify license and attribution before any reuse |
 | 34 | Gemini free API with server-side key | Pending | Provider exists only in draft PR #1, not on master |
 | 35 | Defensive security tools, not hacking | Done | Defensive password tool added; no hacking functionality |
-| 36 | Add free tools | Partial | Tools index and password generator added; more tools planned |
+| 36 | Add free tools | Partial | The tools index includes 33 public tool pages, adding an original local percentage calculator with validated inputs, zero/decimal handling, bilingual UI and browser tests; more tools remain planned |
 | 37 | Upscaler: upscale, colorize, and text behind people | Pending | Verify Apache license and attribution before reuse |
 | 38 | Fizzdoc-style video/photo/sticker/collage tools | Pending | Verify Apache license and attribution before reuse |
 | 39 | Xenkio-style tools | Pending | No Xenkio-style module |

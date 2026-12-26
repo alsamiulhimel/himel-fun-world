@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { calculateAge, calculateBmi, parseCalendarDate } from "@/lib/calculators";
+import { calculateAge, calculateBmi, calculatePercentage, parseCalendarDate } from "@/lib/calculators";
 
 describe("age calculator", () => {
   it("calculates a exact calendar age", () => {
@@ -44,5 +44,26 @@ describe("BMI calculator", () => {
 
   it.each([[70, 0], [70, -175], [70, Number.NaN]])("rejects invalid height %s", (weight, height) => {
     expect(() => calculateBmi(weight, height)).toThrow("invalid_height");
+  });
+});
+
+describe("percentage calculator", () => {
+  it("calculates a percentage of a number", () => {
+    expect(calculatePercentage(200, 15)).toEqual({ amount: 200, percent: 15, value: 30 });
+    expect(calculatePercentage(12.5, 8).value).toBe(1);
+  });
+
+  it("accepts zero amounts and percentages", () => {
+    expect(calculatePercentage(0, 50).value).toBe(0);
+    expect(calculatePercentage(200, 0).value).toBe(0);
+    expect(calculatePercentage(200, 100).value).toBe(200);
+  });
+
+  it.each([-1, Number.NaN, Number.POSITIVE_INFINITY, 1_000_000_000_001])("rejects invalid amount %s", (amount) => {
+    expect(() => calculatePercentage(amount, 15)).toThrow("invalid_amount");
+  });
+
+  it.each([-1, 101, Number.NaN, Number.POSITIVE_INFINITY])("rejects invalid percentage %s", (percent) => {
+    expect(() => calculatePercentage(200, percent)).toThrow("invalid_percent");
   });
 });

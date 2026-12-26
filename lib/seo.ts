@@ -23,6 +23,7 @@ export const PUBLIC_TOOL_PATHS = [
   "/tools/jokes-quotes",
   "/tools/meme-maker",
   "/tools/password-generator",
+  "/tools/percentage-calculator",
   "/tools/profile-cover-maker",
   "/tools/qr-maker",
   "/tools/quiz-game",
