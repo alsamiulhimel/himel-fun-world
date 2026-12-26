@@ -27,6 +27,7 @@ export type PerformanceBudget = {
   zikirCounterInitialJsBytes: number;
   ticTacToeInitialJsBytes: number;
   achievementsInitialJsBytes: number;
+  inspirationInitialJsBytes: number;
   totalCssBytes: number;
 };
 
@@ -54,6 +55,7 @@ export type PerformanceBudgetResult = {
   zikirCounterInitialJsBytes: number;
   ticTacToeInitialJsBytes: number;
   achievementsInitialJsBytes: number;
+  inspirationInitialJsBytes: number;
   totalCssBytes: number;
   failures: string[];
 };
