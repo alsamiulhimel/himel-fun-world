@@ -290,7 +290,7 @@ export function SocialCardMaker({ initialPreset, variant = "profile" }: SocialCa
   }
 
   return (
-    <main className={`simple-page tool-page meme-page social-card-page ${variant === "certificate" ? "certificate-page" : variant === "cv" ? "cv-page" : variant === "infographic" ? "infographic-page" : variant === "book" ? "book-page" : variant === "thumbnail" ? "thumbnail-page" : variant === "invitation" ? "invitation-page" : variant === "tshirt" ? "tshirt-page" : variant === "eid" ? "eid-page" : variant === "ramadan" ? "ramadan-page" : ""}`}>
+    <main className={`simple-page tool-page meme-page social-card-page ${variant === "certificate" ? "certificate-page" : variant === "cv" ? "cv-page" : variant === "infographic" ? "infographic-page" : variant === "book" ? "book-page" : variant === "thumbnail" ? "thumbnail-page" : variant === "invitation" ? "invitation-page" : variant === "tshirt" ? "tshirt-page" : variant === "slide" ? "slide-page" : variant === "eid" ? "eid-page" : variant === "ramadan" ? "ramadan-page" : ""}`}>
       <div className="page-heading"><div><span className="eyebrow">{t("freeTools")}</span><h1>{t(headingKey)}</h1><p>{t(descriptionKey)}</p></div></div>
       <div className="meme-builder">
         <section className="tool-card meme-controls">
@@ -401,6 +401,7 @@ export function SocialCardMaker({ initialPreset, variant = "profile" }: SocialCa
             <button className="button" type="button" disabled={dirty || pending} onClick={() => download("png")}>{t("downloadPng")}</button>
             {variant !== "stream" && <button className="button button-secondary" type="button" disabled={dirty || pending} onClick={() => download("jpg")}>{t("downloadJpg")}</button>}
             {variant === "slide" && <button className="button button-secondary" type="button" disabled={dirty || pending} onClick={downloadDeck}>{t("downloadSlideDeck")}</button>}
+            {variant === "slide" && <button className="button button-secondary" type="button" disabled={dirty || pending} onClick={() => window.print()}>{t("printSlide")}</button>}
             {variant === "certificate" && <button className="button button-secondary" type="button" disabled={dirty || pending} onClick={() => window.print()}>{t("printCertificate")}</button>}
             {variant === "cv" && <button className="button button-secondary" type="button" disabled={dirty || pending} onClick={() => window.print()}>{t("printCv")}</button>}
             {variant === "infographic" && <button className="button button-secondary" type="button" disabled={dirty || pending} onClick={() => window.print()}>{t("printInfographic")}</button>}

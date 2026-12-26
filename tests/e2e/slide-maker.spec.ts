@@ -11,11 +11,19 @@ test("creates a slide and downloads PNG and versioned deck JSON", async ({ page 
   await expect(page.getByLabel("ডিজাইনের আকার", { exact: true })).toHaveValue("slide");
   await expect(page.getByLabel("ডিজাইনের আকার", { exact: true }).locator("option")).toHaveCount(1);
   const deckButton = page.getByRole("button", { name: "ডেক JSON ডাউনলোড", exact: true });
+  const printButton = page.getByRole("button", { name: "প্রিন্ট / PDF সংরক্ষণ", exact: true });
   await page.getByLabel("নাম বা শিরোনাম", { exact: true }).fill("আমার স্লাইড");
   await expect(deckButton).toBeDisabled();
+  await expect(printButton).toBeDisabled();
   await page.getByRole("button", { name: "ডিজাইন তৈরি করুন", exact: true }).click();
   await expect(page.locator('[data-element-id="social-title"]')).toHaveText("আমার স্লাইড");
   await expect(deckButton).toBeEnabled();
+  await expect(printButton).toBeEnabled();
+  await page.evaluate(() => {
+    window.print = () => { document.documentElement.dataset.printInvoked = "true"; };
+  });
+  await printButton.click();
+  expect(await page.evaluate(() => document.documentElement.dataset.printInvoked)).toBe("true");
   const downloadPromise = page.waitForEvent("download");
   await page.getByRole("button", { name: "PNG ডাউনলোড", exact: true }).click();
   const download = await downloadPromise;
@@ -44,6 +52,7 @@ test("creates a slide and downloads PNG and versioned deck JSON", async ({ page 
   await page.getByRole("button", { name: "English", exact: true }).click();
   await expect(page.getByRole("heading", { name: "Slide maker", exact: true })).toBeVisible();
   await expect(page.getByRole("button", { name: "Download deck JSON", exact: true })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Print / Save PDF", exact: true })).toBeVisible();
   await expect(page.getByRole("button", { name: "Duplicate slide", exact: true })).toBeVisible();
   await expect(page.getByRole("button", { name: "Delete slide", exact: true })).toBeVisible();
   await expect(page.getByRole("button", { name: "Move slide left", exact: true })).toBeVisible();
@@ -297,4 +306,42 @@ test("saves persistent local snapshots and restores a complete deck after confir
   await page.getByRole("button", { name: "English", exact: true }).click();
   await expect(page.getByRole("heading", { name: "Local version history", exact: true })).toBeVisible();
   await expect(page.getByRole("button", { name: "Save snapshot", exact: true })).toBeVisible();
+});
+
+test("prints only the selected slide as one custom-size PDF", async ({ page }) => {
+  await page.route("**/api/auth/me", (route) => route.fulfill({ contentType: "application/json", body: JSON.stringify({ user: null }) }));
+  await page.goto("/tools/slide-maker");
+  const titleInput = page.getByLabel("নাম বা শিরোনাম", { exact: true });
+  const createButton = page.getByRole("button", { name: "ডিজাইন তৈরি করুন", exact: true });
+  await titleInput.fill("FIRST SLIDE");
+  await createButton.click();
+  await page.getByRole("button", { name: "স্লাইড ডুপ্লিকেট করুন", exact: true }).click();
+  await titleInput.fill("SELECTED SLIDE");
+  await createButton.click();
+  await expect(page.getByRole("button", { name: "স্লাইড 2", exact: true })).toHaveAttribute("aria-pressed", "true");
+  await page.emulateMedia({ media: "print" });
+  await expect(page.locator(".site-header")).toBeHidden();
+  await expect(page.locator(".site-footer")).toBeHidden();
+  await expect(page.locator(".page-heading")).toBeHidden();
+  await expect(page.locator(".meme-controls")).toBeHidden();
+  await expect(page.locator(".meme-downloads")).toBeHidden();
+  await expect(page.locator(".social-preview > h2")).toBeHidden();
+  await expect(page.locator(".social-preview")).toBeVisible();
+  await expect(page.locator(".social-preview .poster-outer")).toHaveCount(1);
+  await expect(page.locator('[data-element-id="social-title"]')).toHaveText("SELECTED SLIDE");
+  await expect(page.locator('[data-element-id="social-title"]')).toBeVisible();
+  await expect(page.locator(".social-preview .poster-outer")).toHaveCSS("width", "1920px");
+  await expect(page.locator(".social-preview .poster-outer")).toHaveCSS("height", "1080px");
+  await expect(page.locator(".poster-canvas")).toHaveCSS("transform", "matrix(1, 0, 0, 1, 0, 0)");
+
+  const pdf = await page.pdf({ preferCSSPageSize: true, printBackground: true });
+  expect(pdf.subarray(0, 5).toString()).toBe("%PDF-");
+  const source = pdf.toString("latin1");
+  expect(source.match(/\/Type\s*\/Page\b/g) ?? []).toHaveLength(1);
+  const mediaBoxes = [...source.matchAll(/\/MediaBox\s*\[\s*0\s+0\s+([\d.]+)\s+([\d.]+)\s*\]/g)];
+  expect(mediaBoxes).toHaveLength(1);
+  const width = Number(mediaBoxes[0][1]);
+  const height = Number(mediaBoxes[0][2]);
+  expect(Math.abs(width - 1440)).toBeLessThan(2);
+  expect(Math.abs(height - 810)).toBeLessThan(2);
 });

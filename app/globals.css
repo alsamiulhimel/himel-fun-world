@@ -739,6 +739,7 @@ img { max-width: 100%; }
   @page thumbnail { size: 1280px 720px; margin: 0; }
   @page invitation { size: 1080px 1350px; margin: 0; }
   @page tshirt { size: 1200px 1600px; margin: 0; }
+  @page slide { size: 1920px 1080px; margin: 0; }
   @page eid { size: 1080px 1350px; margin: 0; }
   @page ramadan { size: 1080px 1350px; margin: 0; }
   body:has(.certificate-page, .cv-page, .invoice-page) { background: #ffffff; }
@@ -760,6 +761,20 @@ img { max-width: 100%; }
   body:has(.certificate-page, .cv-page, .invoice-page) .social-preview .poster-outer { width: 100%; box-shadow: none; }
   body:has(.cv-page, .invoice-page) .social-preview .poster-outer { width: 210mm; height: 296.8mm; overflow: hidden; }
   body:has(.certificate-page, .cv-page, .invoice-page) .poster-canvas { transform: scale(.6395) !important; transform-origin: left top; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body:has(.slide-page) { page: slide; background: #ffffff; }
+  body:has(.slide-page) .site-header,
+  body:has(.slide-page) .site-footer,
+  body:has(.slide-page) .pwa-install-banner,
+  body:has(.slide-page) .page-heading,
+  body:has(.slide-page) .meme-controls,
+  body:has(.slide-page) .social-preview > h2,
+  body:has(.slide-page) .meme-downloads,
+  body:has(.slide-page) .meme-dirty { display: none !important; }
+  body:has(.slide-page) .slide-page { max-width: none; min-height: 0; margin: 0; padding: 0; }
+  body:has(.slide-page) .meme-builder { display: block; }
+  body:has(.slide-page) .social-preview { max-width: none; margin: 0; padding: 0; border: 0; border-radius: 0; box-shadow: none; background: #ffffff; }
+  body:has(.slide-page) .social-preview .poster-outer { width: 1920px; height: 1080px; overflow: hidden; box-shadow: none; }
+  body:has(.slide-page) .poster-canvas { transform: scale(1) !important; transform-origin: left top; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   body:has(.infographic-page) { page: infographic; background: #ffffff; }
   body:has(.infographic-page) .site-header,
   body:has(.infographic-page) .site-footer,

@@ -76,7 +76,7 @@ Status reflects the live `master` branch only; draft PRs are not counted. `Done`
 | 70 | Event reminders | Done | Fifty validated local reminders with persistent sorted upcoming/due lists, deletion and explicit opt-in notifications while the page is open; no external or background push service |
 | 71 | AI logo maker | Pending | No AI logo module |
 | 72 | YouTube thumbnail maker | Done | Dedicated 1280×720 workflow with themed defaults, verified PNG dimensions/export and custom-size single-page Print / Save PDF |
-| 73 | Slide maker | Done | Dedicated 1920×1080 multi-slide designer with verified PNG/JPG, duplication, safe deletion, boundary-aware reordering, tab selection with independent form state, and versioned multi-slide deck JSON export |
+| 73 | Slide maker | Done | Dedicated 1920×1080 multi-slide designer with verified PNG/JPG, duplication, safe deletion, boundary-aware reordering, tab selection with independent form state, versioned multi-slide deck JSON export and custom-size single-page Print / Save PDF for the selected slide only |
 | 74 | Infographic maker | Partial | Dedicated 1080×1920 workflow with verified PNG and custom-size single-page Print / Save PDF, editable validated three-point vertical-bar, horizontal-bar, line, lollipop, dot-plot, step and combo charts sharing strict three-row paste-only CSV import; additional visualization types and file/external data imports remain pending |
 | 75 | Book cover maker | Done | Dedicated portrait 1600×2560 book-cover workflow with title/author defaults, verified PNG export and custom-size single-page Print / Save PDF |
 | 76 | T-shirt designer | Done | Dedicated custom text/emoji/color workflow with a locked preset, verified 1200×1600 PNG export and custom-size single-page Print / Save PDF; mobile and bilingual tests included |
@@ -89,7 +89,7 @@ Status reflects the live `master` branch only; draft PRs are not counted. `Done`
 | 83 | Password generator | Done | Local cryptographic generator with options, copy, unit and browser tests |
 | 84 | Link shortener with QR tracking | Pending | No shortener or tracking |
 | 85 | Image compression and format conversion | Done | Local Canvas PNG/JPEG/WebP conversion, resizing and download tests |
-| 86 | PDF editor | Partial | Infographic, book-cover, YouTube-thumbnail, invitation-card, T-shirt design, Eid-card and Ramadan-card tools offer native custom-size single-page Print / Save PDF; general PDF editing, additional document tools and any future library license review remain pending |
+| 86 | PDF editor | Partial | Infographic, book-cover, YouTube-thumbnail, invitation-card, T-shirt design, Eid-card and Ramadan-card tools offer native custom-size single-page Print / Save PDF; slide maker offers it for the selected slide only; whole-deck PDF export, general PDF editing, additional document tools and any future library license review remain pending |
 | 87 | Screenshot and mockup tools | Pending | No screenshot/mockup tool |
 | 88 | Color palette tool | Done | HEX/HSL conversion, four harmonies, contrast and copy with tests |
 | 89 | Font pairing and Bangla fonts | Done | Four bilingual system-font pairings include heading, body and Bangla stacks, editable previews and copyable CSS; no unverified font files are bundled |
