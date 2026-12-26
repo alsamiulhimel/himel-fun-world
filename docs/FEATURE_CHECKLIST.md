@@ -4,9 +4,9 @@ Status reflects the live `master` branch only; draft PRs are not counted. `Done`
 
 | # | Feature | Status | Notes |
 |---:|---|---|---|
-| 1 | Beautiful Pinterest-style funny poster | Done | Public responsive masonry inspiration feed with 20 original templates, category filters and editor links |
+| 1 | Beautiful Pinterest-style funny poster | Done | Public responsive masonry inspiration feed with 21 original templates, category filters and editor links |
 | 2 | One-click AI auto poster, PNG/JPG, Facebook size | Partial | PNG/JPG export exists; AI generation and Facebook sizing are pending |
-| 3 | Template gallery with categories | Done | 20 original templates and categorized filters |
+| 3 | Template gallery with categories | Done | 21 original templates and categorized filters |
 | 4 | Canva-style editor with background removal | Partial | Editor exists; background removal is pending |
 | 5 | Bangla caption and hashtag generator | Done | Three local captions per tone, independent Bangla/English output, Unicode hashtags, platform options and copy tests |
 | 6 | Daily auto poster and one-click Facebook posting | Pending | No scheduler or Facebook integration |
@@ -17,10 +17,10 @@ Status reflects the live `master` branch only; draft PRs are not counted. `Done`
 | 11 | Mobile-friendly Bangla and English | Done | Responsive UI and persisted language toggle |
 | 12 | Facebook, WhatsApp, and Telegram sharing | Done | Canonical template URL sharing with encoded bilingual text, safe external links and query/private-ID stripping tests |
 | 13 | Abhi design style | Pending | Original implementation only; no third-party code copying |
-| 14 | Creative funny poster | Partial | Twenty original templates including bilingual Friday Feeling and Saturday Chill; collection and workflows can expand |
+| 14 | Creative funny poster | Partial | Twenty-one original templates including bilingual Friday Feeling, Saturday Chill and Sunday Reset; collection and workflows can expand |
 | 15 | Reproduce a shown design exactly | Pending | Requires a supplied reference and asset/license review |
 | 16 | Red gradient, large yellow/white text, laughing cut-out style | Partial | Gradient/text/emoji foundation exists; real cut-outs are pending |
-| 17 | Creative design collection | Done | Twenty original templates included |
+| 17 | Creative design collection | Done | Twenty-one original templates included |
 | 18 | GitHub open-source library | Partial | Public source exists; explicit project license is still needed |
 | 19 | Admin-managed offers section | Pending | No offers module |
 | 20 | Free and premium tiers, watermark, and HD | Partial | Labels and export exist; entitlement, watermark, and HD rules are pending |
@@ -31,7 +31,7 @@ Status reflects the live `master` branch only; draft PRs are not counted. `Done`
 | 25 | AI chat assistant | Pending | No chat assistant on master |
 | 26 | Video and animated posters | Partial | Meme maker, YouTube thumbnail maker, invitation card maker, book cover maker, T-shirt designer, Eid card maker, Ramadan card maker, infographic maker, certificate maker and CV maker export local 1.6-second silent 1080×1080, 1280×720, 1080×1350, 1600×2560, 1200×1600, 1080×1350, 1080×1350, 1080×1920, 1754×1240 and 1240×1754 WebMs respectively; profile and cover maker exports 1080×1080, 1640×624 and 2560×1440 WebMs; slide maker exports the selected slide only as a 1920×1080 WebM. All use a looping emoji bounce and have verified download/playback; timelines, whole-deck video, additional poster animations and additional video formats remain pending |
 | 27 | QR maker | Done | Local MIT-licensed QR generation with text, size, margin, error correction and PNG download tests |
-| 28 | SEO | Partial | Public-only sitemap, robots rules, safe WebApplication JSON-LD, shared APP_URL/Vercel production-origin fallback and tested self-referencing canonical links for all registered public static pages, all 31 public tool pages and all 20 template editors; URL-based language alternates remain pending |
+| 28 | SEO | Partial | Public-only sitemap, robots rules, safe WebApplication JSON-LD, shared APP_URL/Vercel production-origin fallback and tested self-referencing canonical links for all registered public static pages, all 31 public tool pages and all 21 template editors; URL-based language alternates remain pending |
 | 29 | Analytics | Pending | No analytics module |
 | 30 | Multi-admin roles | Partial | Role enum exists; no role management or admin UI |
 | 31 | BrowseryTools-style tools without copying AGPL code | Pending | Original tools only; no AGPL code copied |

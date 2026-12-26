@@ -7,10 +7,10 @@ test("serves a public versioned template catalog with cache and safety headers",
   expect(response.headers()["cache-control"]).toContain("public");
   expect(response.headers()["x-content-type-options"]).toBe("nosniff");
   const body = await response.json();
-  expect(body.meta.count).toBe(20);
-  expect(body.data).toHaveLength(20);
+  expect(body.meta.count).toBe(21);
+  expect(body.data).toHaveLength(21);
   expect(body.data[0]).toMatchObject({ id: "funny-face", width: 1080, height: 1080 });
-  expect(body.data.at(-1)).toMatchObject({ id: "saturday-chill", width: 1080, height: 1080 });
+  expect(body.data.at(-1)).toMatchObject({ id: "sunday-reset", width: 1080, height: 1080 });
   expect(body.data[0]).not.toHaveProperty("design");
 });
 

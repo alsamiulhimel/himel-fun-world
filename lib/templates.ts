@@ -55,6 +55,7 @@ const seeds: TemplateSeed[] = [
   { id: "premium-gold", category: "premium", title: { en: "GOLDEN MOMENTS", bn: "সোনালি মুহূর্ত" }, subtitle: { en: "Premium design collection", bn: "প্রিমিয়াম ডিজাইন কালেকশন" }, emoji: "👑", colors: ["#212529", "#6c4d00"], accent: "#ffd60a", premium: true },
   { id: "friday-feeling", category: "funny", title: { en: "FRIDAY FEELING", bn: "শুক্রবারের অনুভূতি" }, subtitle: { en: "Weekend loading...", bn: "উইকএন্ড লোড হচ্ছে..." }, emoji: "🕺", colors: ["#7b2cbf", "#3a0ca3"], accent: "#ffea00" },
   { id: "saturday-chill", category: "funny", title: { en: "SATURDAY CHILL", bn: "শনিবারের বিশ্রাম" }, subtitle: { en: "No alarms. Just snacks.", bn: "অ্যালার্ম নেই। শুধু নাস্তা।" }, emoji: "🛋️", colors: ["#0077b6", "#03045e"], accent: "#ffd60a" },
+  { id: "sunday-reset", category: "funny", title: { en: "SUNDAY RESET", bn: "রবিবারের রিসেট" }, subtitle: { en: "Rest today. Reboot tomorrow.", bn: "আজ বিশ্রাম। কাল নতুন শুরু।" }, emoji: "😌", colors: ["#2a9d8f", "#264653"], accent: "#f4a261" },
 ];
 
 function makeDesign(seed: TemplateSeed, index: number): PosterDesign {
