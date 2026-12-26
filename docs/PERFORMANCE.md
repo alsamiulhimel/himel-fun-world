@@ -21,6 +21,7 @@
 | Jokes and quotes first-load JavaScript | 600,000 bytes | Next.js route bundle statistics for `/tools/jokes-quotes` |
 | Text to speech first-load JavaScript | 600,000 bytes | Next.js route bundle statistics for `/tools/text-to-speech` |
 | Age and BMI calculator first-load JavaScript | 600,000 bytes | Next.js route bundle statistics for `/tools/age-bmi-calculator` |
+| Percentage calculator first-load JavaScript | 600,000 bytes | Next.js route bundle statistics for `/tools/percentage-calculator` |
 | Color palette first-load JavaScript | 600,000 bytes | Next.js route bundle statistics for `/tools/color-palette` |
 | Password generator first-load JavaScript | 600,000 bytes | Next.js route bundle statistics for `/tools/password-generator` |
 | EMI calculator first-load JavaScript | 600,000 bytes | Next.js route bundle statistics for `/tools/emi-calculator` |
