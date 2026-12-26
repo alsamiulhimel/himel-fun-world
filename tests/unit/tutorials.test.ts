@@ -131,6 +131,7 @@ describe("original tutorials", () => {
     expect(tutorial.steps[1].body.en).toContain("up to five skills and three experience entries");
     expect(tutorial.steps[2].body.en).toContain("compact layout");
     expect(tutorial.steps[3].body.en).toContain("single A4-portrait document");
+    expect(tutorial.steps[3].body.en).toContain("silent animated WebM");
   });
 
   it("contains a three-step bilingual local certificate-maker tutorial", () => {

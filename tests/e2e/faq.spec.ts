@@ -87,6 +87,7 @@ test("opens, closes and translates current-product FAQ answers", async ({ page }
   await expect(twelfth.locator(".faq-answer")).toContainText("ইনফোগ্রাফিক মেকার স্থানীয় ১.৬ সেকেন্ডের নীরব 1080×1920 WebM");
   await expect(twelfth.locator(".faq-answer")).toContainText("সার্টিফিকেট মেকার স্থানীয় ১.৬ সেকেন্ডের নীরব 1754×1240 WebM");
   await expect(twelfth.locator(".faq-answer")).toContainText("প্রোফাইল ও কভার মেকার 1080×1080, 1640×624 ও 2560×1440 মাপে স্থানীয় ১.৬ সেকেন্ডের নীরব WebM");
+  await expect(twelfth.locator(".faq-answer")).toContainText("সিভি মেকার স্থানীয় ১.৬ সেকেন্ডের নীরব 1240×1754 WebM");
   await expect(twelfth.locator(".faq-answer")).toContainText("১.৬ সেকেন্ডের নীরব 1920×1080 WebM");
   await expect(twelfth.locator(".faq-answer")).toContainText("পুরো ডেকের ভিডিও এক্সপোর্ট নেই");
   await expect(twelfth.locator(".faq-answer")).toContainText("MediaRecorder সমর্থন");
@@ -186,6 +187,7 @@ test("opens, closes and translates current-product FAQ answers", async ({ page }
   await expect(twelfth.locator(".faq-answer")).toContainText("the infographic maker exports a local 1.6-second silent 1080×1920 WebM");
   await expect(twelfth.locator(".faq-answer")).toContainText("the certificate maker exports a local 1.6-second silent 1754×1240 WebM");
   await expect(twelfth.locator(".faq-answer")).toContainText("the profile and cover maker exports local 1.6-second silent 1080×1080, 1640×624 and 2560×1440 WebMs");
+  await expect(twelfth.locator(".faq-answer")).toContainText("the CV maker exports a local 1.6-second silent 1240×1754 WebM");
   await expect(twelfth.locator(".faq-answer")).toContainText("1.6-second silent 1920×1080 WebM");
   await expect(twelfth.locator(".faq-answer")).toContainText("whole-deck video export is not included");
   await expect(twelfth.locator(".faq-answer")).toContainText("All 12 stickers");

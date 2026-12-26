@@ -188,7 +188,7 @@ export const tutorials = [
     id: "local-cv-maker",
     href: "/tools/cv-maker",
     title: { en: "Build a one-page CV with education", bn: "শিক্ষাসহ এক পৃষ্ঠার সিভি তৈরি করুন" },
-    description: { en: "A four-minute guide to profile details, validated skills and experience, optional education and A4 document export.", bn: "প্রোফাইলের তথ্য, যাচাই করা দক্ষতা ও অভিজ্ঞতা, ঐচ্ছিক শিক্ষা এবং A4 ডকুমেন্ট এক্সপোর্টের চার মিনিটের গাইড।" },
+    description: { en: "A four-minute guide to profile details, validated skills and experience, optional education and A4 document/WebM export.", bn: "প্রোফাইলের তথ্য, যাচাই করা দক্ষতা ও অভিজ্ঞতা, ঐচ্ছিক শিক্ষা এবং A4 ডকুমেন্ট/WebM এক্সপোর্টের চার মিনিটের গাইড।" },
     minutes: 4,
     steps: [
       {
@@ -205,7 +205,7 @@ export const tutorials = [
       },
       {
         title: { en: "Create, download or print", bn: "তৈরি করুন, ডাউনলোড বা প্রিন্ট করুন" },
-        body: { en: "Choose Create design and review the preview. Download PNG or JPG, or choose Print / Save PDF for a single A4-portrait document.", bn: "ডিজাইন তৈরি করুন চেপে প্রিভিউ দেখুন। PNG বা JPG ডাউনলোড করুন অথবা এক পৃষ্ঠার A4 পোর্ট্রেইট ডকুমেন্টের জন্য প্রিন্ট / PDF সংরক্ষণ বেছে নিন।" },
+        body: { en: "Choose Create design and review the preview. Download PNG or JPG, choose the silent animated WebM with a bouncing emoji, or choose Print / Save PDF for a single A4-portrait document. WebM export runs locally and requires MediaRecorder support.", bn: "ডিজাইন তৈরি করুন চেপে প্রিভিউ দেখুন। PNG বা JPG ডাউনলোড করুন, লাফানো ইমোজিসহ নীরব অ্যানিমেটেড WebM বেছে নিন অথবা এক পৃষ্ঠার A4 পোর্ট্রেইট ডকুমেন্টের জন্য প্রিন্ট / PDF সংরক্ষণ বেছে নিন। WebM এক্সপোর্ট স্থানীয়ভাবে তৈরি হয় এবং MediaRecorder সমর্থন লাগবে।" },
       },
     ],
   },
