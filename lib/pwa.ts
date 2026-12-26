@@ -31,5 +31,8 @@ export function createPwaManifest(): MetadataRoute.Manifest {
       { src: "/icons/icon-512.png", sizes: "512x512", type: "image/png", purpose: "any" },
       { src: "/icons/maskable-512.png", sizes: "512x512", type: "image/png", purpose: "maskable" },
     ],
+    screenshots: [
+      { src: "/screenshots/home-desktop.png", sizes: "1280x720", type: "image/png", form_factor: "wide", label: "Himel Fun World homepage · হোমপেজ" },
+    ],
   };
 }

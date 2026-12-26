@@ -9,7 +9,7 @@ async function expectPngDimensions(response: APIResponse, size: string) {
   expect(dimensions).toBe(size);
 }
 
-test("serves a Chromium-valid manifest and real PWA icons", async ({ page, request }) => {
+test("serves a Chromium-valid manifest, real PWA icons and an install screenshot", async ({ page, request }) => {
   await page.goto("/");
   await expect(page.locator('link[rel="manifest"]')).toHaveAttribute("href", "/manifest.webmanifest");
   await expect(page.locator('link[rel="apple-touch-icon"]')).toHaveAttribute("href", /\/apple-icon/);
@@ -53,6 +53,12 @@ test("serves a Chromium-valid manifest and real PWA icons", async ({ page, reque
   for (const icon of manifest.icons) {
     const response = await request.get(icon.src);
     await expectPngDimensions(response, icon.sizes);
+  }
+
+  expect(manifest.screenshots).toHaveLength(1);
+  for (const screenshot of manifest.screenshots) {
+    const response = await request.get(screenshot.src);
+    await expectPngDimensions(response, screenshot.sizes);
   }
 
   const appleHref = await page.locator('link[rel="apple-touch-icon"]').getAttribute("href");
