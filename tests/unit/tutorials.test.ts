@@ -176,6 +176,7 @@ describe("original tutorials", () => {
     }
     expect(tutorial.steps[1].body.en).toContain("exact 1600×2560 portrait preview");
     expect(tutorial.steps[1].body.en).toContain("regenerate the design before exporting");
+    expect(tutorial.steps[2].body.en).toContain("Download animated WebM");
     expect(tutorial.steps[2].body.en).toContain("needs no image upload");
     expect(tutorial.steps[2].body.en).toContain("Print / Save PDF");
   });
