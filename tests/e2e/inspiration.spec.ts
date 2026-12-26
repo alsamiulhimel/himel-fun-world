@@ -8,13 +8,14 @@ test.beforeEach(async ({ page }) => {
 test("shows a desktop masonry feed and filters to an editor", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 1000 });
   await page.goto("/inspiration");
-  await expect(page.locator(".inspiration-card")).toHaveCount(21);
+  await expect(page.locator(".inspiration-card")).toHaveCount(22);
   await expect(page.getByTestId("inspiration-feed")).toHaveCSS("column-count", "4");
   await page.getByRole("button", { name: "মজার", exact: true }).click();
-  await expect(page.locator(".inspiration-card")).toHaveCount(4);
+  await expect(page.locator(".inspiration-card")).toHaveCount(5);
   await expect(page.locator('.inspiration-card[data-template-id="friday-feeling"]')).toHaveCount(1);
   await expect(page.locator('.inspiration-card[data-template-id="saturday-chill"]')).toHaveCount(1);
   await expect(page.locator('.inspiration-card[data-template-id="sunday-reset"]')).toHaveCount(1);
+  await expect(page.locator('.inspiration-card[data-template-id="monday-recovery"]')).toHaveCount(1);
   await page.getByRole("button", { name: "ঈদ", exact: true }).click();
   await expect(page.locator(".inspiration-card")).toHaveCount(1);
   await expect(page.locator(".inspiration-card")).toHaveAttribute("data-template-id", "eid-mubarak");
