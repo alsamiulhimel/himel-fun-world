@@ -148,6 +148,42 @@ test("restores valid local backup JSON and rejects invalid files without replaci
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
 });
 
+test("reopens, creates and exports backup offline after an online revisit", async ({ page, context }) => {
+  await page.goto("/tools/meme-maker");
+  test.skip(await page.locator('script[src*="_browser_dev_hmr-client_"]').count() > 0, "Offline reload requires the production server");
+  await page.evaluate(() => navigator.serviceWorker.ready);
+  await page.waitForFunction(() => Boolean(navigator.serviceWorker.controller));
+  await page.reload();
+  await expect(page.getByRole("heading", { name: "মিম মেকার", exact: true })).toBeVisible();
+
+  await context.setOffline(true);
+  await page.reload({ waitUntil: "domcontentloaded" });
+  await expect(page.getByRole("heading", { name: "মিম মেকার", exact: true })).toBeVisible();
+  await expect(page.locator(".slide-history-note").last()).toContainText("অফলাইনে কাজ করে");
+  await page.getByRole("textbox", { name: "উপরের লেখা", exact: true }).fill("OFFLINE TOP");
+  await page.getByRole("textbox", { name: "নিচের লেখা", exact: true }).fill("OFFLINE BOTTOM");
+  await page.getByLabel("ইমোজি", { exact: true }).selectOption("😂");
+  await page.getByLabel("রঙের থিম", { exact: true }).selectOption("midnight");
+  await page.getByRole("button", { name: "মিম তৈরি করুন", exact: true }).click();
+  await expect(page.locator('[data-element-id="meme-top"]')).toHaveText("OFFLINE TOP");
+  await expect(page.locator('[data-element-id="meme-bottom"]')).toHaveText("OFFLINE BOTTOM");
+  await expect(page.locator('[data-element-id="meme-emoji"]')).toHaveText("😂");
+
+  const downloadPromise = page.waitForEvent("download");
+  await page.getByRole("button", { name: "ব্যাকআপ JSON ডাউনলোড", exact: true }).click();
+  const download = await downloadPromise;
+  expect(download.suggestedFilename()).toBe("himel-meme-backup.json");
+  const path = await download.path();
+  expect(path).not.toBeNull();
+  expect(JSON.parse(readFileSync(path!, "utf8"))).toEqual({
+    format: "himel-meme-backup",
+    version: 1,
+    input: { topText: "OFFLINE TOP", bottomText: "OFFLINE BOTTOM", emoji: "😂", colorId: "midnight" },
+  });
+  await expect(page.locator(".meme-message[role='status']")).toHaveText("মিম ব্যাকআপ JSON ডাউনলোড হয়েছে");
+  await context.setOffline(false);
+});
+
 test("downloads and plays a local silent WebM animation", async ({ page }) => {
   await page.goto("/tools/meme-maker");
   await page.getByRole("button", { name: "মিম তৈরি করুন", exact: true }).click();

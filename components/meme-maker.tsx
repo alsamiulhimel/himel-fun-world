@@ -14,7 +14,7 @@ const backupContent = {
   download: { en: "Download backup JSON", bn: "ব্যাকআপ JSON ডাউনলোড" },
   downloaded: { en: "Meme backup JSON downloaded", bn: "মিম ব্যাকআপ JSON ডাউনলোড হয়েছে" },
   importLabel: { en: "Restore backup JSON", bn: "ব্যাকআপ JSON পুনরুদ্ধার" },
-  importNote: { en: "Choose a Himel meme JSON backup up to 64 KB. It is read only in this browser and never uploaded.", bn: "৬৪ KB পর্যন্ত Himel মিম JSON ব্যাকআপ বাছুন। এটি শুধু এই ব্রাউজারে পড়া হয় এবং কোথাও আপলোড হয় না।" },
+  importNote: { en: "Choose a Himel meme JSON backup up to 64 KB. It is read only in this browser and never uploaded. After an online revisit, meme creation and backup export also work offline.", bn: "৬৪ KB পর্যন্ত Himel মিম JSON ব্যাকআপ বাছুন। এটি শুধু এই ব্রাউজারে পড়া হয় এবং কোথাও আপলোড হয় না। অনলাইনে একবার আবার দেখার পর মিম তৈরি ও ব্যাকআপ এক্সপোর্টও অফলাইনে কাজ করে।" },
   confirm: { en: "Replace the current meme with this backup?", bn: "এই ব্যাকআপ দিয়ে বর্তমান মিমটি প্রতিস্থাপন করবেন?" },
   imported: { en: "Meme backup restored", bn: "মিম ব্যাকআপ পুনরুদ্ধার হয়েছে" },
   invalid: { en: "Choose a valid Himel meme backup JSON file up to 64 KB.", bn: "৬৪ KB পর্যন্ত একটি বৈধ Himel মিম ব্যাকআপ JSON ফাইল বাছুন।" },
