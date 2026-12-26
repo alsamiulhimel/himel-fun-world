@@ -34,6 +34,7 @@ export type PerformanceBudget = {
   notFoundInitialJsBytes: number;
   loginInitialJsBytes: number;
   registerInitialJsBytes: number;
+  developersInitialJsBytes: number;
   totalCssBytes: number;
 };
 
@@ -68,6 +69,7 @@ export type PerformanceBudgetResult = {
   notFoundInitialJsBytes: number;
   loginInitialJsBytes: number;
   registerInitialJsBytes: number;
+  developersInitialJsBytes: number;
   totalCssBytes: number;
   failures: string[];
 };
