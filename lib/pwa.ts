@@ -24,6 +24,7 @@ export function createPwaManifest(): MetadataRoute.Manifest {
       { name: "Games · গেমস", short_name: "Games", url: "/games?source=pwa" },
       { name: "Achievements · অর্জন", short_name: "Achievements", url: "/achievements?source=pwa" },
       { name: "Inspiration · অনুপ্রেরণা", short_name: "Inspiration", url: "/inspiration?source=pwa" },
+      { name: "Templates · টেমপ্লেট", short_name: "Templates", url: "/templates?source=pwa" },
     ],
     icons: [
       { src: "/icons/icon-192.png", sizes: "192x192", type: "image/png", purpose: "any" },

@@ -26,7 +26,7 @@ Status reflects the live `master` branch only; draft PRs are not counted. `Done`
 | 20 | Free and premium tiers, watermark, and HD | Partial | Labels and export exist; entitlement, watermark, and HD rules are pending |
 | 21 | Referral system | Pending | No referral module |
 | 22 | Trending, search, likes, and comments | Partial | Popular templates and search exist; likes/comments are pending |
-| 23 | PWA | Partial | Chromium-valid manifest with nine same-origin Tools, Meme maker, QR maker, Tutorials, Slide maker, Caption generator, Games, Achievements and Inspiration shortcuts, original icons, public-only worker with network-first HTML, cache-first versioned static assets and a precached offline fallback, mocked install UX and controller-guarded update-ready refresh banner; real-device installation/update verification and further advanced caching strategies remain pending |
+| 23 | PWA | Partial | Chromium-valid manifest with ten same-origin Tools, Meme maker, QR maker, Tutorials, Slide maker, Caption generator, Games, Achievements, Inspiration and Templates shortcuts, original icons, public-only worker with network-first HTML, cache-first versioned static assets and a precached offline fallback, mocked install UX and controller-guarded update-ready refresh banner; real-device installation/update verification and further advanced caching strategies remain pending |
 | 24 | Push notifications | Pending | No push infrastructure |
 | 25 | AI chat assistant | Pending | No chat assistant on master |
 | 26 | Video and animated posters | Partial | Meme maker exports a local 1.6-second silent 1080×1080 WebM with a looping emoji bounce and verified download/playback; timelines, other poster animations and additional video formats remain pending |

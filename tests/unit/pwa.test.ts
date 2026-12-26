@@ -31,6 +31,7 @@ describe("PWA manifest", () => {
       { name: "Games · গেমস", short_name: "Games", url: "/games?source=pwa" },
       { name: "Achievements · অর্জন", short_name: "Achievements", url: "/achievements?source=pwa" },
       { name: "Inspiration · অনুপ্রেরণা", short_name: "Inspiration", url: "/inspiration?source=pwa" },
+      { name: "Templates · টেমপ্লেট", short_name: "Templates", url: "/templates?source=pwa" },
     ]);
     expect(new Set(shortcuts?.map((shortcut) => shortcut.url)).size).toBe(shortcuts?.length);
     for (const shortcut of shortcuts ?? []) {
