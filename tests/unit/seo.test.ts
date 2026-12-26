@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { editorAlternates, PUBLIC_STATIC_PATHS, PUBLIC_TOOL_PATHS, publicSitePaths, serializeJsonLd, siteOrigin, templateJsonLd, websiteJsonLd } from "@/lib/seo";
+import { editorAlternates, languageAlternates, PUBLIC_STATIC_PATHS, PUBLIC_TOOL_PATHS, publicSitePaths, serializeJsonLd, siteOrigin, templateJsonLd, websiteJsonLd } from "@/lib/seo";
 import { templates } from "@/lib/templates";
 
 describe("site origin and public routes", () => {
@@ -56,7 +56,7 @@ describe("site origin and public routes", () => {
   it("declares a matching canonical for every public tool page", () => {
     for (const toolPath of PUBLIC_TOOL_PATHS) {
       const source = readFileSync(path.join(process.cwd(), "app", toolPath.slice(1), "page.tsx"), "utf8");
-      expect(source, toolPath).toContain(`alternates: { canonical: "${toolPath}" }`);
+      expect(source, toolPath).toContain(`alternates: languageAlternates("${toolPath}")`);
     }
   });
 
@@ -64,8 +64,20 @@ describe("site origin and public routes", () => {
     for (const publicPath of PUBLIC_STATIC_PATHS) {
       const pagePath = publicPath === "/" ? path.join(process.cwd(), "app", "page.tsx") : path.join(process.cwd(), "app", publicPath.slice(1), "page.tsx");
       const source = readFileSync(pagePath, "utf8");
-      expect(source, publicPath).toContain(`alternates: { canonical: "${publicPath}" }`);
+      expect(source, publicPath).toContain(`alternates: languageAlternates("${publicPath}")`);
     }
+  });
+
+  it("declares clean language alternates for every static and tool path", () => {
+    for (const canonical of [...PUBLIC_STATIC_PATHS, ...PUBLIC_TOOL_PATHS]) {
+      expect(languageAlternates(canonical)).toEqual({
+        canonical,
+        languages: { bn: `${canonical}?lang=bn`, en: `${canonical}?lang=en`, "x-default": canonical },
+      });
+    }
+    expect(() => languageAlternates("/tools?project=private")).toThrow("invalid_public_path");
+    expect(() => languageAlternates("//example.com")).toThrow("invalid_public_path");
+    expect(() => languageAlternates("https://example.com")).toThrow("invalid_public_path");
   });
 
   it("declares clean language alternates for every template editor", () => {

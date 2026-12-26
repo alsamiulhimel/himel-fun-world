@@ -52,8 +52,8 @@ export function publicSitePaths(templateIds: readonly string[]): string[] {
   ])];
 }
 
-export function editorAlternates(templateId: string) {
-  const canonical = `/editor/${templateId}`;
+export function languageAlternates(canonical: string) {
+  if (!canonical.startsWith("/") || canonical.startsWith("//") || /[?#\\\s]/.test(canonical)) throw new Error("invalid_public_path");
   return {
     canonical,
     languages: {
@@ -62,6 +62,10 @@ export function editorAlternates(templateId: string) {
       "x-default": canonical,
     },
   };
+}
+
+export function editorAlternates(templateId: string) {
+  return languageAlternates(`/editor/${templateId}`);
 }
 
 export function websiteJsonLd(origin: string) {

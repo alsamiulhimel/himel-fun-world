@@ -1,5 +1,16 @@
-import { test, expect } from "@playwright/test";
+import { test, expect, type Page } from "@playwright/test";
 import { templates } from "../../lib/templates";
+
+const ORIGIN = "http://127.0.0.1:3000";
+
+async function expectLanguageAlternates(page: Page, path: string) {
+  const canonical = path === "/" ? ORIGIN : `${ORIGIN}${path}`;
+  const languagePath = path === "/" ? "/" : path;
+  await expect(page.locator('link[rel="alternate"][hreflang]')).toHaveCount(3);
+  await expect(page.locator('link[rel="alternate"][hreflang="bn"]')).toHaveAttribute("href", `${ORIGIN}${languagePath}?lang=bn`);
+  await expect(page.locator('link[rel="alternate"][hreflang="en"]')).toHaveAttribute("href", `${ORIGIN}${languagePath}?lang=en`);
+  await expect(page.locator('link[rel="alternate"][hreflang="x-default"]')).toHaveAttribute("href", canonical);
+}
 
 test("serves a public sitemap and restrictive robots file", async ({ request }) => {
   const sitemapResponse = await request.get("/sitemap.xml");
@@ -53,7 +64,7 @@ test("home and tools index expose stable self-referencing canonical links", asyn
     await expect(canonical).toHaveCount(1);
     const expectedHref = canonicalPath === "/" ? "http://127.0.0.1:3000" : `http://127.0.0.1:3000${canonicalPath}`;
     await expect(canonical).toHaveAttribute("href", expectedHref);
-    await expect(page.locator('link[rel="alternate"][hreflang]')).toHaveCount(0);
+    await expectLanguageAlternates(page, canonicalPath);
   }
 });
 
@@ -63,6 +74,7 @@ test("core static pages expose self-referencing canonical links", async ({ page 
     const canonical = page.locator('link[rel="canonical"]');
     await expect(canonical).toHaveCount(1);
     await expect(canonical).toHaveAttribute("href", `http://127.0.0.1:3000${path}`);
+    await expectLanguageAlternates(page, path);
   }
 });
 
@@ -72,7 +84,7 @@ test("local utility tools expose self-referencing canonical links", async ({ pag
     const canonical = page.locator('link[rel="canonical"]');
     await expect(canonical).toHaveCount(1);
     await expect(canonical).toHaveAttribute("href", `http://127.0.0.1:3000${path}`);
-    await expect(page.locator('link[rel="alternate"][hreflang]')).toHaveCount(0);
+    await expectLanguageAlternates(page, path);
   }
 });
 
@@ -82,7 +94,7 @@ test("calculator tools expose self-referencing canonical links", async ({ page }
     const canonical = page.locator('link[rel="canonical"]');
     await expect(canonical).toHaveCount(1);
     await expect(canonical).toHaveAttribute("href", `http://127.0.0.1:3000${path}`);
-    await expect(page.locator('link[rel="alternate"][hreflang]')).toHaveCount(0);
+    await expectLanguageAlternates(page, path);
   }
 });
 
@@ -92,7 +104,7 @@ test("social design tools expose self-referencing canonical links", async ({ pag
     const canonical = page.locator('link[rel="canonical"]');
     await expect(canonical).toHaveCount(1);
     await expect(canonical).toHaveAttribute("href", `http://127.0.0.1:3000${path}`);
-    await expect(page.locator('link[rel="alternate"][hreflang]')).toHaveCount(0);
+    await expectLanguageAlternates(page, path);
   }
 });
 
@@ -102,7 +114,7 @@ test("document design tools expose self-referencing canonical links", async ({ p
     const canonical = page.locator('link[rel="canonical"]');
     await expect(canonical).toHaveCount(1);
     await expect(canonical).toHaveAttribute("href", `http://127.0.0.1:3000${path}`);
-    await expect(page.locator('link[rel="alternate"][hreflang]')).toHaveCount(0);
+    await expectLanguageAlternates(page, path);
   }
 });
 
@@ -112,7 +124,7 @@ test("social card and sticker tools expose self-referencing canonical links", as
     const canonical = page.locator('link[rel="canonical"]');
     await expect(canonical).toHaveCount(1);
     await expect(canonical).toHaveAttribute("href", `http://127.0.0.1:3000${path}`);
-    await expect(page.locator('link[rel="alternate"][hreflang]')).toHaveCount(0);
+    await expectLanguageAlternates(page, path);
   }
 });
 
@@ -122,17 +134,17 @@ test("local productivity tools expose self-referencing canonical links", async (
     const canonical = page.locator('link[rel="canonical"]');
     await expect(canonical).toHaveCount(1);
     await expect(canonical).toHaveAttribute("href", `http://127.0.0.1:3000${path}`);
-    await expect(page.locator('link[rel="alternate"][hreflang]')).toHaveCount(0);
+    await expectLanguageAlternates(page, path);
   }
 });
 
 test("remaining public tools expose self-referencing canonical links", async ({ page }) => {
-  for (const path of ["/tools/jokes-quotes", "/tools/quiz-game", "/tools/text-to-speech", "/tools/zikir-counter"]) {
+  for (const path of ["/tools/jokes-quotes", "/tools/quiz-game", "/tools/text-to-speech", "/tools/zikir-counter", "/tools/faq", "/tools/tutorials"]) {
     await page.goto(`${path}?utm_source=share`);
     const canonical = page.locator('link[rel="canonical"]');
     await expect(canonical).toHaveCount(1);
     await expect(canonical).toHaveAttribute("href", `http://127.0.0.1:3000${path}`);
-    await expect(page.locator('link[rel="alternate"][hreflang]')).toHaveCount(0);
+    await expectLanguageAlternates(page, path);
   }
 });
 
@@ -143,10 +155,7 @@ test("template editors expose clean canonical links and language alternates", as
     const canonical = page.locator('link[rel="canonical"]');
     await expect(canonical).toHaveCount(1);
     await expect(canonical).toHaveAttribute("href", `http://127.0.0.1:3000${path}`);
-    await expect(page.locator('link[rel="alternate"][hreflang]')).toHaveCount(3);
-    await expect(page.locator('link[rel="alternate"][hreflang="bn"]')).toHaveAttribute("href", `http://127.0.0.1:3000${path}?lang=bn`);
-    await expect(page.locator('link[rel="alternate"][hreflang="en"]')).toHaveAttribute("href", `http://127.0.0.1:3000${path}?lang=en`);
-    await expect(page.locator('link[rel="alternate"][hreflang="x-default"]')).toHaveAttribute("href", `http://127.0.0.1:3000${path}`);
+    await expectLanguageAlternates(page, path);
   }
   const response = await page.goto("/editor/not-a-template?project=private-project");
   expect(response?.status()).toBe(404);
