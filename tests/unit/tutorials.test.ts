@@ -145,6 +145,7 @@ describe("original tutorials", () => {
     expect(tutorial.steps[1].body.en).toContain("1754×1240 A4-landscape preview");
     expect(tutorial.steps[1].body.en).toContain("regenerate the design before exporting");
     expect(tutorial.steps[2].body.en).toContain("single A4-landscape document");
+    expect(tutorial.steps[2].body.en).toContain("silent animated WebM");
   });
 
   it("contains a three-step bilingual local stream-overlay tutorial", () => {

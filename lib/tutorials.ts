@@ -213,7 +213,7 @@ export const tutorials = [
     id: "local-certificate-maker",
     href: "/tools/certificate-maker",
     title: { en: "Design a printable achievement certificate", bn: "প্রিন্টযোগ্য অর্জনের সার্টিফিকেট ডিজাইন করুন" },
-    description: { en: "A three-minute guide to editable certificate content, exact-size image export and A4-landscape printing.", bn: "সম্পাদনযোগ্য সার্টিফিকেটের লেখা, সঠিক মাপের ছবি এক্সপোর্ট ও A4 ল্যান্ডস্কেপ প্রিন্টের তিন মিনিটের গাইড।" },
+    description: { en: "A three-minute guide to editable certificate content, exact-size image/WebM export and A4-landscape printing.", bn: "সম্পাদনযোগ্য সার্টিফিকেটের লেখা, সঠিক মাপের ছবি/WebM এক্সপোর্ট ও A4 ল্যান্ডস্কেপ প্রিন্টের তিন মিনিটের গাইড।" },
     minutes: 3,
     steps: [
       {
@@ -226,7 +226,7 @@ export const tutorials = [
       },
       {
         title: { en: "Download or print the certificate", bn: "সার্টিফিকেট ডাউনলোড বা প্রিন্ট করুন" },
-        body: { en: "Download PNG or JPG, or choose Print / Save PDF to produce a single A4-landscape document.", bn: "PNG বা JPG ডাউনলোড করুন অথবা এক পৃষ্ঠার A4 ল্যান্ডস্কেপ ডকুমেন্টের জন্য প্রিন্ট / PDF সংরক্ষণ বেছে নিন।" },
+        body: { en: "Download PNG or JPG, choose the silent animated WebM with a bouncing emoji, or choose Print / Save PDF to produce a single A4-landscape document. WebM export runs locally and requires MediaRecorder support.", bn: "PNG বা JPG ডাউনলোড করুন, লাফানো ইমোজিসহ নীরব অ্যানিমেটেড WebM বেছে নিন অথবা এক পৃষ্ঠার A4 ল্যান্ডস্কেপ ডকুমেন্টের জন্য প্রিন্ট / PDF সংরক্ষণ বেছে নিন। WebM এক্সপোর্ট স্থানীয়ভাবে তৈরি হয় এবং MediaRecorder সমর্থন লাগবে।" },
       },
     ],
   },

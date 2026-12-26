@@ -36,6 +36,45 @@ test("creates and downloads an exact A4-landscape certificate", async ({ page })
   await expect(page.getByRole("button", { name: "Print / Save PDF", exact: true })).toBeVisible();
 });
 
+test("downloads and plays a local silent WebM animation", async ({ page }) => {
+  await page.route("**/api/auth/me", (route) => route.fulfill({ contentType: "application/json", body: JSON.stringify({ user: null }) }));
+  await page.goto("/tools/certificate-maker");
+  await page.getByLabel("নাম বা শিরোনাম", { exact: true }).fill("ANIMATED CERTIFICATE");
+  const webmButton = page.getByRole("button", { name: "অ্যানিমেটেড WebM ডাউনলোড", exact: true });
+  await expect(webmButton).toBeDisabled();
+  await page.getByRole("button", { name: "ডিজাইন তৈরি করুন", exact: true }).click();
+  await expect(webmButton).toBeEnabled();
+  const downloadPromise = page.waitForEvent("download");
+  await webmButton.click();
+  const download = await downloadPromise;
+  expect(download.suggestedFilename()).toBe("himel-certificate.webm");
+  const path = await download.path();
+  expect(path).not.toBeNull();
+  const webm = readFileSync(path!);
+  expect(webm.readUInt32BE(0)).toBe(0x1a45dfa3);
+  expect(webm.length).toBeGreaterThan(1000);
+  const playback = await page.evaluate(async (base64) => {
+    const video = document.createElement("video");
+    video.muted = true;
+    const metadata = new Promise<void>((resolve, reject) => {
+      video.addEventListener("loadedmetadata", () => resolve(), { once: true });
+      video.addEventListener("error", () => reject(new Error("video_decode_failed")), { once: true });
+    });
+    video.src = `data:video/webm;base64,${base64}`;
+    await metadata;
+    await video.play();
+    await new Promise((resolve) => setTimeout(resolve, 300));
+    const result = { width: video.videoWidth, height: video.videoHeight, currentTime: video.currentTime, paused: video.paused };
+    video.pause();
+    return result;
+  }, webm.toString("base64"));
+  expect(playback.width).toBe(1754);
+  expect(playback.height).toBe(1240);
+  expect(playback.currentTime).toBeGreaterThan(0);
+  expect(playback.paused).toBe(false);
+  await expect(page.locator(".meme-message[role='status']")).toHaveText("অ্যানিমেটেড WebM ডাউনলোড হয়েছে");
+});
+
 test("prints only the certificate as one A4-landscape PDF", async ({ page }) => {
   await page.route("**/api/auth/me", (route) => route.fulfill({ contentType: "application/json", body: JSON.stringify({ user: null }) }));
   await page.goto("/tools/certificate-maker");
