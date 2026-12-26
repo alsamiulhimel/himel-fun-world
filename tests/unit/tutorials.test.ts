@@ -27,6 +27,8 @@ describe("original tutorials", () => {
       expect(value.en.trim()).toBeTruthy();
       expect(value.bn.trim()).toBeTruthy();
     }
+    expect(tutorial.steps[2].body.en).toContain("silent animated WebM");
+    expect(tutorial.steps[2].body.en).toContain("1080×1080 pixels");
   });
 
   it("contains a three-step bilingual local meme-maker tutorial", () => {
