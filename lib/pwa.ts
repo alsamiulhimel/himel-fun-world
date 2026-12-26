@@ -21,6 +21,7 @@ export function createPwaManifest(): MetadataRoute.Manifest {
       { name: "Tutorials · টিউটোরিয়াল", short_name: "Learn", url: "/tools/tutorials?source=pwa" },
       { name: "Slide maker · স্লাইড মেকার", short_name: "Slides", url: "/tools/slide-maker?source=pwa" },
       { name: "Caption generator · ক্যাপশন জেনারেটর", short_name: "Captions", url: "/tools/caption-generator?source=pwa" },
+      { name: "Games · গেমস", short_name: "Games", url: "/games?source=pwa" },
     ],
     icons: [
       { src: "/icons/icon-192.png", sizes: "192x192", type: "image/png", purpose: "any" },
