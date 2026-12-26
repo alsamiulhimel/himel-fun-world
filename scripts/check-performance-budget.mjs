@@ -23,6 +23,7 @@ export const PERFORMANCE_BUDGET = Object.freeze({
   colorPaletteInitialJsBytes: 600_000,
   passwordGeneratorInitialJsBytes: 600_000,
   emiCalculatorInitialJsBytes: 600_000,
+  zikirCounterInitialJsBytes: 600_000,
   totalCssBytes: 65_536,
 });
 
@@ -47,6 +48,7 @@ export function evaluatePerformanceBudget(routeStats, totalCssBytes, budget = PE
   const colorPalette = Array.isArray(routeStats) ? routeStats.find((entry) => entry?.route === "/tools/color-palette") : undefined;
   const passwordGenerator = Array.isArray(routeStats) ? routeStats.find((entry) => entry?.route === "/tools/password-generator") : undefined;
   const emiCalculator = Array.isArray(routeStats) ? routeStats.find((entry) => entry?.route === "/tools/emi-calculator") : undefined;
+  const zikirCounter = Array.isArray(routeStats) ? routeStats.find((entry) => entry?.route === "/tools/zikir-counter") : undefined;
   const homeInitialJsBytes = home?.firstLoadUncompressedJsBytes;
   const toolsInitialJsBytes = tools?.firstLoadUncompressedJsBytes;
   const qrMakerInitialJsBytes = qrMaker?.firstLoadUncompressedJsBytes;
@@ -67,6 +69,7 @@ export function evaluatePerformanceBudget(routeStats, totalCssBytes, budget = PE
   const colorPaletteInitialJsBytes = colorPalette?.firstLoadUncompressedJsBytes;
   const passwordGeneratorInitialJsBytes = passwordGenerator?.firstLoadUncompressedJsBytes;
   const emiCalculatorInitialJsBytes = emiCalculator?.firstLoadUncompressedJsBytes;
+  const zikirCounterInitialJsBytes = zikirCounter?.firstLoadUncompressedJsBytes;
   if (!Number.isFinite(homeInitialJsBytes) || homeInitialJsBytes < 0) {
     throw new Error("Home route first-load JavaScript statistics are missing or invalid");
   }
@@ -126,6 +129,9 @@ export function evaluatePerformanceBudget(routeStats, totalCssBytes, budget = PE
   }
   if (!Number.isFinite(emiCalculatorInitialJsBytes) || emiCalculatorInitialJsBytes < 0) {
     throw new Error("EMI calculator route first-load JavaScript statistics are missing or invalid");
+  }
+  if (!Number.isFinite(zikirCounterInitialJsBytes) || zikirCounterInitialJsBytes < 0) {
+    throw new Error("Zikir counter route first-load JavaScript statistics are missing or invalid");
   }
   if (!Number.isFinite(totalCssBytes) || totalCssBytes < 0) {
     throw new Error("Total CSS bytes are invalid");
@@ -191,10 +197,13 @@ export function evaluatePerformanceBudget(routeStats, totalCssBytes, budget = PE
   if (emiCalculatorInitialJsBytes > budget.emiCalculatorInitialJsBytes) {
     failures.push(`EMI calculator initial JavaScript is ${emiCalculatorInitialJsBytes} bytes; limit is ${budget.emiCalculatorInitialJsBytes} bytes`);
   }
+  if (zikirCounterInitialJsBytes > budget.zikirCounterInitialJsBytes) {
+    failures.push(`Zikir counter initial JavaScript is ${zikirCounterInitialJsBytes} bytes; limit is ${budget.zikirCounterInitialJsBytes} bytes`);
+  }
   if (totalCssBytes > budget.totalCssBytes) {
     failures.push(`Total CSS is ${totalCssBytes} bytes; limit is ${budget.totalCssBytes} bytes`);
   }
-  return { homeInitialJsBytes, toolsInitialJsBytes, qrMakerInitialJsBytes, memeMakerInitialJsBytes, faqInitialJsBytes, invoiceMakerInitialJsBytes, brandKitInitialJsBytes, stickerPackInitialJsBytes, eventRemindersInitialJsBytes, quizGameInitialJsBytes, captionGeneratorInitialJsBytes, imageCompressorInitialJsBytes, currencyConverterInitialJsBytes, fontPairingInitialJsBytes, jokesQuotesInitialJsBytes, textToSpeechInitialJsBytes, ageBmiCalculatorInitialJsBytes, colorPaletteInitialJsBytes, passwordGeneratorInitialJsBytes, emiCalculatorInitialJsBytes, totalCssBytes, failures };
+  return { homeInitialJsBytes, toolsInitialJsBytes, qrMakerInitialJsBytes, memeMakerInitialJsBytes, faqInitialJsBytes, invoiceMakerInitialJsBytes, brandKitInitialJsBytes, stickerPackInitialJsBytes, eventRemindersInitialJsBytes, quizGameInitialJsBytes, captionGeneratorInitialJsBytes, imageCompressorInitialJsBytes, currencyConverterInitialJsBytes, fontPairingInitialJsBytes, jokesQuotesInitialJsBytes, textToSpeechInitialJsBytes, ageBmiCalculatorInitialJsBytes, colorPaletteInitialJsBytes, passwordGeneratorInitialJsBytes, emiCalculatorInitialJsBytes, zikirCounterInitialJsBytes, totalCssBytes, failures };
 }
 
 export function collectCssBytes(directory) {
@@ -217,7 +226,7 @@ function main() {
       process.exitCode = 1;
       return;
     }
-    console.log(`Performance budget passed: home initial JS ${result.homeInitialJsBytes}/${PERFORMANCE_BUDGET.homeInitialJsBytes} bytes; tools index initial JS ${result.toolsInitialJsBytes}/${PERFORMANCE_BUDGET.toolsInitialJsBytes} bytes; QR maker initial JS ${result.qrMakerInitialJsBytes}/${PERFORMANCE_BUDGET.qrMakerInitialJsBytes} bytes; meme maker initial JS ${result.memeMakerInitialJsBytes}/${PERFORMANCE_BUDGET.memeMakerInitialJsBytes} bytes; FAQ initial JS ${result.faqInitialJsBytes}/${PERFORMANCE_BUDGET.faqInitialJsBytes} bytes; invoice maker initial JS ${result.invoiceMakerInitialJsBytes}/${PERFORMANCE_BUDGET.invoiceMakerInitialJsBytes} bytes; brand kit initial JS ${result.brandKitInitialJsBytes}/${PERFORMANCE_BUDGET.brandKitInitialJsBytes} bytes; sticker pack initial JS ${result.stickerPackInitialJsBytes}/${PERFORMANCE_BUDGET.stickerPackInitialJsBytes} bytes; event reminders initial JS ${result.eventRemindersInitialJsBytes}/${PERFORMANCE_BUDGET.eventRemindersInitialJsBytes} bytes; quiz game initial JS ${result.quizGameInitialJsBytes}/${PERFORMANCE_BUDGET.quizGameInitialJsBytes} bytes; caption generator initial JS ${result.captionGeneratorInitialJsBytes}/${PERFORMANCE_BUDGET.captionGeneratorInitialJsBytes} bytes; image compressor initial JS ${result.imageCompressorInitialJsBytes}/${PERFORMANCE_BUDGET.imageCompressorInitialJsBytes} bytes; currency converter initial JS ${result.currencyConverterInitialJsBytes}/${PERFORMANCE_BUDGET.currencyConverterInitialJsBytes} bytes; font pairing initial JS ${result.fontPairingInitialJsBytes}/${PERFORMANCE_BUDGET.fontPairingInitialJsBytes} bytes; jokes and quotes initial JS ${result.jokesQuotesInitialJsBytes}/${PERFORMANCE_BUDGET.jokesQuotesInitialJsBytes} bytes; text to speech initial JS ${result.textToSpeechInitialJsBytes}/${PERFORMANCE_BUDGET.textToSpeechInitialJsBytes} bytes; age and BMI calculator initial JS ${result.ageBmiCalculatorInitialJsBytes}/${PERFORMANCE_BUDGET.ageBmiCalculatorInitialJsBytes} bytes; color palette initial JS ${result.colorPaletteInitialJsBytes}/${PERFORMANCE_BUDGET.colorPaletteInitialJsBytes} bytes; password generator initial JS ${result.passwordGeneratorInitialJsBytes}/${PERFORMANCE_BUDGET.passwordGeneratorInitialJsBytes} bytes; EMI calculator initial JS ${result.emiCalculatorInitialJsBytes}/${PERFORMANCE_BUDGET.emiCalculatorInitialJsBytes} bytes; total CSS ${result.totalCssBytes}/${PERFORMANCE_BUDGET.totalCssBytes} bytes (uncompressed)`);
+    console.log(`Performance budget passed: home initial JS ${result.homeInitialJsBytes}/${PERFORMANCE_BUDGET.homeInitialJsBytes} bytes; tools index initial JS ${result.toolsInitialJsBytes}/${PERFORMANCE_BUDGET.toolsInitialJsBytes} bytes; QR maker initial JS ${result.qrMakerInitialJsBytes}/${PERFORMANCE_BUDGET.qrMakerInitialJsBytes} bytes; meme maker initial JS ${result.memeMakerInitialJsBytes}/${PERFORMANCE_BUDGET.memeMakerInitialJsBytes} bytes; FAQ initial JS ${result.faqInitialJsBytes}/${PERFORMANCE_BUDGET.faqInitialJsBytes} bytes; invoice maker initial JS ${result.invoiceMakerInitialJsBytes}/${PERFORMANCE_BUDGET.invoiceMakerInitialJsBytes} bytes; brand kit initial JS ${result.brandKitInitialJsBytes}/${PERFORMANCE_BUDGET.brandKitInitialJsBytes} bytes; sticker pack initial JS ${result.stickerPackInitialJsBytes}/${PERFORMANCE_BUDGET.stickerPackInitialJsBytes} bytes; event reminders initial JS ${result.eventRemindersInitialJsBytes}/${PERFORMANCE_BUDGET.eventRemindersInitialJsBytes} bytes; quiz game initial JS ${result.quizGameInitialJsBytes}/${PERFORMANCE_BUDGET.quizGameInitialJsBytes} bytes; caption generator initial JS ${result.captionGeneratorInitialJsBytes}/${PERFORMANCE_BUDGET.captionGeneratorInitialJsBytes} bytes; image compressor initial JS ${result.imageCompressorInitialJsBytes}/${PERFORMANCE_BUDGET.imageCompressorInitialJsBytes} bytes; currency converter initial JS ${result.currencyConverterInitialJsBytes}/${PERFORMANCE_BUDGET.currencyConverterInitialJsBytes} bytes; font pairing initial JS ${result.fontPairingInitialJsBytes}/${PERFORMANCE_BUDGET.fontPairingInitialJsBytes} bytes; jokes and quotes initial JS ${result.jokesQuotesInitialJsBytes}/${PERFORMANCE_BUDGET.jokesQuotesInitialJsBytes} bytes; text to speech initial JS ${result.textToSpeechInitialJsBytes}/${PERFORMANCE_BUDGET.textToSpeechInitialJsBytes} bytes; age and BMI calculator initial JS ${result.ageBmiCalculatorInitialJsBytes}/${PERFORMANCE_BUDGET.ageBmiCalculatorInitialJsBytes} bytes; color palette initial JS ${result.colorPaletteInitialJsBytes}/${PERFORMANCE_BUDGET.colorPaletteInitialJsBytes} bytes; password generator initial JS ${result.passwordGeneratorInitialJsBytes}/${PERFORMANCE_BUDGET.passwordGeneratorInitialJsBytes} bytes; EMI calculator initial JS ${result.emiCalculatorInitialJsBytes}/${PERFORMANCE_BUDGET.emiCalculatorInitialJsBytes} bytes; zikir counter initial JS ${result.zikirCounterInitialJsBytes}/${PERFORMANCE_BUDGET.zikirCounterInitialJsBytes} bytes; total CSS ${result.totalCssBytes}/${PERFORMANCE_BUDGET.totalCssBytes} bytes (uncompressed)`);
   } catch (cause) {
     console.error(`Performance budget could not run: ${cause instanceof Error ? cause.message : String(cause)}`);
     process.exitCode = 1;

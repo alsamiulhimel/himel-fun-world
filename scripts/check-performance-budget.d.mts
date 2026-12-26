@@ -24,6 +24,7 @@ export type PerformanceBudget = {
   colorPaletteInitialJsBytes: number;
   passwordGeneratorInitialJsBytes: number;
   emiCalculatorInitialJsBytes: number;
+  zikirCounterInitialJsBytes: number;
   totalCssBytes: number;
 };
 
@@ -48,6 +49,7 @@ export type PerformanceBudgetResult = {
   colorPaletteInitialJsBytes: number;
   passwordGeneratorInitialJsBytes: number;
   emiCalculatorInitialJsBytes: number;
+  zikirCounterInitialJsBytes: number;
   totalCssBytes: number;
   failures: string[];
 };
