@@ -57,7 +57,7 @@ Browser tests mock API responses and do not require PostgreSQL. Unit tests cover
 
 ## Deployment
 
-The app is compatible with Vercel. Provision a PostgreSQL database, set `DATABASE_URL`, then run `npx prisma db push` against that database during release setup. `APP_URL` can override the public origin; when it is absent, Vercel's automatic `VERCEL_PROJECT_PRODUCTION_URL` is used, with `http://127.0.0.1:3000` as the local fallback. Build command: `npm run build`. Public canonical links, JSON-LD, sitemap and robots routes share that origin; private dashboard, authentication and API paths are excluded from the sitemap. Home, the tools index, five core static pages, three local utility tools, three calculator tools and three social design tools emit tested self-referencing canonical links; remaining tool/editor canonical coverage and URL-based language alternates remain pending.
+The app is compatible with Vercel. Provision a PostgreSQL database, set `DATABASE_URL`, then run `npx prisma db push` against that database during release setup. `APP_URL` can override the public origin; when it is absent, Vercel's automatic `VERCEL_PROJECT_PRODUCTION_URL` is used, with `http://127.0.0.1:3000` as the local fallback. Build command: `npm run build`. Public canonical links, WebApplication and per-template CreativeWork JSON-LD, sitemap and robots routes share that origin; private dashboard, authentication and API paths are excluded from the sitemap, and template structured data excludes private project IDs. All registered public static pages, tool pages and template editors emit tested self-referencing canonical links; URL-based language alternates remain pending.
 
 ## Source and licensing
 

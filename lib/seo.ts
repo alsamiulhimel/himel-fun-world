@@ -1,3 +1,5 @@
+import type { PosterTemplate } from "@/lib/design";
+
 export const DEFAULT_SITE_ORIGIN = "http://127.0.0.1:3000";
 export const PUBLIC_STATIC_PATHS = ["/", "/templates", "/inspiration", "/games", "/games/tic-tac-toe", "/achievements", "/developers", "/tools"] as const;
 export const PUBLIC_TOOL_PATHS = [
@@ -60,6 +62,25 @@ export function websiteJsonLd(origin: string) {
     operatingSystem: "Any",
     inLanguage: ["bn", "en"],
     description: "Create funny posters, memes and social media designs in Bangla and English.",
+  };
+}
+
+export function templateJsonLd(template: PosterTemplate, origin: string) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "CreativeWork",
+    name: template.title.en,
+    alternativeHeadline: template.title.bn,
+    description: template.description.en,
+    abstract: template.description.bn,
+    url: `${origin}/editor/${template.id}`,
+    inLanguage: ["bn", "en"],
+    isAccessibleForFree: true,
+    creator: {
+      "@type": "Organization",
+      name: "Himel Fun World",
+      url: `${origin}/`,
+    },
   };
 }
 

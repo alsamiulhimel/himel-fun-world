@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { PUBLIC_STATIC_PATHS, PUBLIC_TOOL_PATHS, publicSitePaths, serializeJsonLd, siteOrigin, websiteJsonLd } from "@/lib/seo";
+import { PUBLIC_STATIC_PATHS, PUBLIC_TOOL_PATHS, publicSitePaths, serializeJsonLd, siteOrigin, templateJsonLd, websiteJsonLd } from "@/lib/seo";
 import { templates } from "@/lib/templates";
 
 describe("site origin and public routes", () => {
@@ -75,6 +75,33 @@ describe("structured data", () => {
     expect(data["@type"]).toBe("WebApplication");
     expect(data.url).toBe("https://example.com/");
     expect(data.inLanguage).toEqual(["bn", "en"]);
+  });
+
+  it("describes every template as a free bilingual CreativeWork with a clean canonical URL", () => {
+    for (const template of templates) {
+      const data = templateJsonLd(template, "https://example.com");
+      expect(data).toMatchObject({
+        "@context": "https://schema.org",
+        "@type": "CreativeWork",
+        name: template.title.en,
+        alternativeHeadline: template.title.bn,
+        description: template.description.en,
+        abstract: template.description.bn,
+        url: `https://example.com/editor/${template.id}`,
+        inLanguage: ["bn", "en"],
+        isAccessibleForFree: true,
+        creator: { "@type": "Organization", name: "Himel Fun World", url: "https://example.com/" },
+      });
+      expect(data.url).not.toContain("project=");
+    }
+  });
+
+  it("escapes script-breaking markup in template structured data", () => {
+    const template = templates[0];
+    const serialized = serializeJsonLd(templateJsonLd({ ...template, title: { en: "</script><script>alert(1)</script>", bn: template.title.bn } }, "https://example.com"));
+    expect(serialized).not.toContain("</script>");
+    expect(serialized).toContain("\\u003c/script>");
+    expect(JSON.parse(serialized).name).toBe("</script><script>alert(1)</script>");
   });
 
   it("escapes script-breaking less-than characters", () => {

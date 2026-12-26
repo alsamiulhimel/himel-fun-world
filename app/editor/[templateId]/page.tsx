@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { PosterEditor } from "@/components/poster-editor";
 import { getTemplate, templates } from "@/lib/templates";
+import { serializeJsonLd, siteOrigin, templateJsonLd } from "@/lib/seo";
 
 export function generateStaticParams() {
   return templates.map((template) => ({ templateId: template.id }));
@@ -18,5 +19,6 @@ export default async function EditorPage({ params, searchParams }: { params: Pro
   const [{ templateId }, query] = await Promise.all([params, searchParams]);
   const template = getTemplate(templateId);
   if (!template) notFound();
-  return <PosterEditor template={template} initialProjectId={query.project} />;
+  const structuredData = serializeJsonLd(templateJsonLd(template, siteOrigin(process.env.APP_URL, process.env.VERCEL_PROJECT_PRODUCTION_URL)));
+  return <><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: structuredData }} /><PosterEditor template={template} initialProjectId={query.project} /></>;
 }
