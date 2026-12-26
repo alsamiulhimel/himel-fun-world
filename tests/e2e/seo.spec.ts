@@ -136,16 +136,20 @@ test("remaining public tools expose self-referencing canonical links", async ({ 
   }
 });
 
-test("template editors expose clean canonical links and unknown templates have none", async ({ page }) => {
+test("template editors expose clean canonical links and language alternates", async ({ page }) => {
   for (const template of templates) {
     const path = `/editor/${template.id}`;
     await page.goto(`${path}?project=private-project&utm_source=share`);
     const canonical = page.locator('link[rel="canonical"]');
     await expect(canonical).toHaveCount(1);
     await expect(canonical).toHaveAttribute("href", `http://127.0.0.1:3000${path}`);
-    await expect(page.locator('link[rel="alternate"][hreflang]')).toHaveCount(0);
+    await expect(page.locator('link[rel="alternate"][hreflang]')).toHaveCount(3);
+    await expect(page.locator('link[rel="alternate"][hreflang="bn"]')).toHaveAttribute("href", `http://127.0.0.1:3000${path}?lang=bn`);
+    await expect(page.locator('link[rel="alternate"][hreflang="en"]')).toHaveAttribute("href", `http://127.0.0.1:3000${path}?lang=en`);
+    await expect(page.locator('link[rel="alternate"][hreflang="x-default"]')).toHaveAttribute("href", `http://127.0.0.1:3000${path}`);
   }
   const response = await page.goto("/editor/not-a-template?project=private-project");
   expect(response?.status()).toBe(404);
   await expect(page.locator('link[rel="canonical"]')).toHaveCount(0);
+  await expect(page.locator('link[rel="alternate"][hreflang]')).toHaveCount(0);
 });

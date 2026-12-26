@@ -2,6 +2,7 @@
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 import { dictionaries, type Language, type MessageKey } from "@/lib/i18n/dictionaries";
+import { languageSearch, resolveLanguage } from "@/lib/i18n/language-url";
 
 type LanguageContextValue = {
   language: Language;
@@ -16,8 +17,11 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   const [language, setLanguageState] = useState<Language>("bn");
 
   useEffect(() => {
-    const saved = window.localStorage.getItem("hfw-language");
-    if (saved === "en" || saved === "bn") setLanguageState(saved);
+    const next = resolveLanguage(window.location.search, window.localStorage.getItem("hfw-language"));
+    if (next) {
+      setLanguageState(next);
+      window.localStorage.setItem("hfw-language", next);
+    }
   }, []);
 
   useEffect(() => {
@@ -27,6 +31,8 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   const setLanguage = useCallback((next: Language) => {
     setLanguageState(next);
     window.localStorage.setItem("hfw-language", next);
+    const search = languageSearch(window.location.search, next);
+    window.history.replaceState(null, "", `${window.location.pathname}?${search}${window.location.hash}`);
   }, []);
 
   const value = useMemo<LanguageContextValue>(() => ({

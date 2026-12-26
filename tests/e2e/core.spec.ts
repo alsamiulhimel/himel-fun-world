@@ -32,6 +32,24 @@ test("language toggle switches and persists English", async ({ page }) => {
   await expect(page.getByRole("button", { name: "বাংলা", exact: true })).toBeVisible();
 });
 
+test("editor language URLs resolve and toggles preserve other query values", async ({ page }) => {
+  await page.goto("/editor/funny-face?lang=en&utm_source=share");
+  await expect(page.getByRole("heading", { name: "Poster editor", exact: true })).toBeVisible();
+  await expect(page.locator("html")).toHaveAttribute("lang", "en");
+  expect(await page.evaluate(() => localStorage.getItem("hfw-language"))).toBe("en");
+
+  await page.getByRole("button", { name: "বাংলা", exact: true }).click();
+  await expect(page.getByRole("heading", { name: "পোস্টার এডিটর", exact: true })).toBeVisible();
+  await expect(page.locator("html")).toHaveAttribute("lang", "bn");
+  const url = new URL(page.url());
+  expect(url.searchParams.get("lang")).toBe("bn");
+  expect(url.searchParams.get("utm_source")).toBe("share");
+  expect(await page.evaluate(() => localStorage.getItem("hfw-language"))).toBe("bn");
+
+  await page.reload();
+  await expect(page.getByRole("heading", { name: "পোস্টার এডিটর", exact: true })).toBeVisible();
+});
+
 test("gallery renders all 22 templates", async ({ page }) => {
   await page.goto("/templates");
   await expect(page.locator(".template-card")).toHaveCount(22);

@@ -52,6 +52,18 @@ export function publicSitePaths(templateIds: readonly string[]): string[] {
   ])];
 }
 
+export function editorAlternates(templateId: string) {
+  const canonical = `/editor/${templateId}`;
+  return {
+    canonical,
+    languages: {
+      bn: `${canonical}?lang=bn`,
+      en: `${canonical}?lang=en`,
+      "x-default": canonical,
+    },
+  };
+}
+
 export function websiteJsonLd(origin: string) {
   return {
     "@context": "https://schema.org",

@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { PUBLIC_STATIC_PATHS, PUBLIC_TOOL_PATHS, publicSitePaths, serializeJsonLd, siteOrigin, templateJsonLd, websiteJsonLd } from "@/lib/seo";
+import { editorAlternates, PUBLIC_STATIC_PATHS, PUBLIC_TOOL_PATHS, publicSitePaths, serializeJsonLd, siteOrigin, templateJsonLd, websiteJsonLd } from "@/lib/seo";
 import { templates } from "@/lib/templates";
 
 describe("site origin and public routes", () => {
@@ -65,6 +65,19 @@ describe("site origin and public routes", () => {
       const pagePath = publicPath === "/" ? path.join(process.cwd(), "app", "page.tsx") : path.join(process.cwd(), "app", publicPath.slice(1), "page.tsx");
       const source = readFileSync(pagePath, "utf8");
       expect(source, publicPath).toContain(`alternates: { canonical: "${publicPath}" }`);
+    }
+  });
+
+  it("declares clean language alternates for every template editor", () => {
+    for (const template of templates) {
+      const canonical = `/editor/${template.id}`;
+      const alternates = editorAlternates(template.id);
+      expect(alternates).toEqual({
+        canonical,
+        languages: { bn: `${canonical}?lang=bn`, en: `${canonical}?lang=en`, "x-default": canonical },
+      });
+      expect(JSON.stringify(alternates)).not.toContain("project=");
+      expect(JSON.stringify(alternates)).not.toContain("utm_source");
     }
   });
 });

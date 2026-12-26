@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { PosterEditor } from "@/components/poster-editor";
 import { getTemplate, templates } from "@/lib/templates";
-import { serializeJsonLd, siteOrigin, templateJsonLd } from "@/lib/seo";
+import { editorAlternates, serializeJsonLd, siteOrigin, templateJsonLd } from "@/lib/seo";
 
 export function generateStaticParams() {
   return templates.map((template) => ({ templateId: template.id }));
@@ -15,7 +15,7 @@ export async function generateMetadata({ params }: { params: Promise<{ templateI
   return {
     title: `${template.title.en} · Himel Fun World`,
     description: `${template.description.en} Customize this 1080×1080 poster with PNG/JPG and native Print / Save PDF export.`,
-    alternates: { canonical: `/editor/${template.id}` },
+    alternates: editorAlternates(template.id),
   };
 }
 
