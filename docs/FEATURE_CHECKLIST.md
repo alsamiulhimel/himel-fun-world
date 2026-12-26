@@ -4,9 +4,9 @@ Status reflects the live `master` branch only; draft PRs are not counted. `Done`
 
 | # | Feature | Status | Notes |
 |---:|---|---|---|
-| 1 | Beautiful Pinterest-style funny poster | Done | Public responsive masonry inspiration feed with 19 original templates, category filters and editor links |
+| 1 | Beautiful Pinterest-style funny poster | Done | Public responsive masonry inspiration feed with 20 original templates, category filters and editor links |
 | 2 | One-click AI auto poster, PNG/JPG, Facebook size | Partial | PNG/JPG export exists; AI generation and Facebook sizing are pending |
-| 3 | Template gallery with categories | Done | 19 original templates and categorized filters |
+| 3 | Template gallery with categories | Done | 20 original templates and categorized filters |
 | 4 | Canva-style editor with background removal | Partial | Editor exists; background removal is pending |
 | 5 | Bangla caption and hashtag generator | Done | Three local captions per tone, independent Bangla/English output, Unicode hashtags, platform options and copy tests |
 | 6 | Daily auto poster and one-click Facebook posting | Pending | No scheduler or Facebook integration |
@@ -17,10 +17,10 @@ Status reflects the live `master` branch only; draft PRs are not counted. `Done`
 | 11 | Mobile-friendly Bangla and English | Done | Responsive UI and persisted language toggle |
 | 12 | Facebook, WhatsApp, and Telegram sharing | Done | Canonical template URL sharing with encoded bilingual text, safe external links and query/private-ID stripping tests |
 | 13 | Abhi design style | Pending | Original implementation only; no third-party code copying |
-| 14 | Creative funny poster | Partial | Nineteen original templates including bilingual Friday Feeling; collection and workflows can expand |
+| 14 | Creative funny poster | Partial | Twenty original templates including bilingual Friday Feeling and Saturday Chill; collection and workflows can expand |
 | 15 | Reproduce a shown design exactly | Pending | Requires a supplied reference and asset/license review |
 | 16 | Red gradient, large yellow/white text, laughing cut-out style | Partial | Gradient/text/emoji foundation exists; real cut-outs are pending |
-| 17 | Creative design collection | Done | Nineteen original templates included |
+| 17 | Creative design collection | Done | Twenty original templates included |
 | 18 | GitHub open-source library | Partial | Public source exists; explicit project license is still needed |
 | 19 | Admin-managed offers section | Pending | No offers module |
 | 20 | Free and premium tiers, watermark, and HD | Partial | Labels and export exist; entitlement, watermark, and HD rules are pending |
@@ -31,7 +31,7 @@ Status reflects the live `master` branch only; draft PRs are not counted. `Done`
 | 25 | AI chat assistant | Pending | No chat assistant on master |
 | 26 | Video and animated posters | Partial | Meme maker exports a local 1.6-second silent 1080×1080 WebM with a looping emoji bounce and verified download/playback; timelines, other poster animations and additional video formats remain pending |
 | 27 | QR maker | Done | Local MIT-licensed QR generation with text, size, margin, error correction and PNG download tests |
-| 28 | SEO | Partial | Public-only sitemap, robots rules, safe WebApplication JSON-LD, shared APP_URL/Vercel production-origin fallback and tested self-referencing canonical links for all registered public static pages, all 31 public tool pages and all 19 template editors; URL-based language alternates remain pending |
+| 28 | SEO | Partial | Public-only sitemap, robots rules, safe WebApplication JSON-LD, shared APP_URL/Vercel production-origin fallback and tested self-referencing canonical links for all registered public static pages, all 31 public tool pages and all 20 template editors; URL-based language alternates remain pending |
 | 29 | Analytics | Pending | No analytics module |
 | 30 | Multi-admin roles | Partial | Role enum exists; no role management or admin UI |
 | 31 | BrowseryTools-style tools without copying AGPL code | Pending | Original tools only; no AGPL code copied |

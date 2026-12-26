@@ -8,8 +8,8 @@ describe("template catalog", () => {
     expect(template.title.en.length).toBeGreaterThan(0);
     expect(template.title.bn.length).toBeGreaterThan(0);
   });
-  it("has exactly 19 templates and 19 filters", () => {
-    expect(templates).toHaveLength(19);
+  it("has exactly 20 templates and 19 filters", () => {
+    expect(templates).toHaveLength(20);
     expect(categories).toHaveLength(19);
   });
   it("uses unique template and category ids", () => {
