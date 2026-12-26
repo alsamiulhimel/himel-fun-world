@@ -104,7 +104,7 @@ export const tutorials = [
     id: "infographic-csv-charts",
     href: "/tools/infographic",
     title: { en: "Turn three rows into an infographic", bn: "তিনটি সারি দিয়ে ইনফোগ্রাফিক বানান" },
-    description: { en: "A four-minute guide to paste-only CSV, seven chart types and local PNG/PDF export.", bn: "পেস্ট-করা CSV, সাত ধরনের চার্ট ও স্থানীয় PNG/PDF এক্সপোর্টের চার মিনিটের গাইড।" },
+    description: { en: "A four-minute guide to paste-only CSV, seven chart types and local PNG/JPG/WebM/PDF export.", bn: "পেস্ট-করা CSV, সাত ধরনের চার্ট ও স্থানীয় PNG/JPG/WebM/PDF এক্সপোর্টের চার মিনিটের গাইড।" },
     minutes: 4,
     steps: [
       {
@@ -117,7 +117,7 @@ export const tutorials = [
       },
       {
         title: { en: "Create, download or print the infographic", bn: "ইনফোগ্রাফিক তৈরি, ডাউনলোড বা প্রিন্ট করুন" },
-        body: { en: "Choose Create design to update the preview, then Download PNG or Print / Save PDF. The 1080×1920 export and custom-size print page run locally and need no file upload.", bn: "প্রিভিউ আপডেট করতে ডিজাইন তৈরি করুন, তারপর PNG ডাউনলোড বা প্রিন্ট / PDF সংরক্ষণ বেছে নিন। 1080×1920 এক্সপোর্ট ও কাস্টম আকারের প্রিন্ট পৃষ্ঠা স্থানীয়ভাবে তৈরি হয়, তাই ফাইল আপলোডের প্রয়োজন নেই।" },
+        body: { en: "Choose Create design to update the preview, then download PNG or JPG, choose the silent animated WebM with a bouncing emoji, or choose Print / Save PDF. The 1080×1920 export and custom-size print page run locally and need no file upload; WebM export requires MediaRecorder support.", bn: "প্রিভিউ আপডেট করতে ডিজাইন তৈরি করুন, তারপর PNG বা JPG ডাউনলোড করুন, লাফানো ইমোজিসহ নীরব অ্যানিমেটেড WebM বেছে নিন অথবা প্রিন্ট / PDF সংরক্ষণ বেছে নিন। 1080×1920 এক্সপোর্ট ও কাস্টম আকারের প্রিন্ট পৃষ্ঠা স্থানীয়ভাবে তৈরি হয়, তাই ফাইল আপলোডের প্রয়োজন নেই; WebM এক্সপোর্টের জন্য MediaRecorder সমর্থন লাগবে।" },
       },
     ],
   },

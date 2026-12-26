@@ -3,7 +3,7 @@ import { SocialCardMaker } from "@/components/social-card-maker";
 
 export const metadata: Metadata = {
   title: "Infographic maker · Himel Fun World",
-  description: "Design a 1080×1920 infographic with a validated three-point vertical bar, horizontal bar, line, lollipop, dot plot, step or combo chart, paste-only CSV import and PNG, JPG or native Print / Save PDF export.",
+  description: "Design a 1080×1920 infographic with a validated three-point vertical bar, horizontal bar, line, lollipop, dot plot, step or combo chart, paste-only CSV import and PNG, JPG, silent animated WebM or native Print / Save PDF export.",
   alternates: { canonical: "/tools/infographic" },
 };
 

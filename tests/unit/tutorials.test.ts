@@ -66,6 +66,7 @@ describe("original tutorials", () => {
       expect(value.en.trim()).toBeTruthy();
       expect(value.bn.trim()).toBeTruthy();
     }
+    expect(tutorial.steps[2].body.en).toContain("silent animated WebM");
   });
 
   it("contains a three-step bilingual slide snapshot and backup tutorial", () => {

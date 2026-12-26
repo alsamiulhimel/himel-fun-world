@@ -84,6 +84,7 @@ test("opens, closes and translates current-product FAQ answers", async ({ page }
   await expect(twelfth.locator(".faq-answer")).toContainText("১.৬ সেকেন্ডের নীরব 1200×1600 WebM");
   await expect(twelfth.locator(".faq-answer")).toContainText("ঈদের কার্ড মেকার স্থানীয় ১.৬ সেকেন্ডের নীরব 1080×1350 WebM");
   await expect(twelfth.locator(".faq-answer")).toContainText("রমজানের কার্ড মেকার স্থানীয় ১.৬ সেকেন্ডের নীরব 1080×1350 WebM");
+  await expect(twelfth.locator(".faq-answer")).toContainText("ইনফোগ্রাফিক মেকার স্থানীয় ১.৬ সেকেন্ডের নীরব 1080×1920 WebM");
   await expect(twelfth.locator(".faq-answer")).toContainText("১.৬ সেকেন্ডের নীরব 1920×1080 WebM");
   await expect(twelfth.locator(".faq-answer")).toContainText("পুরো ডেকের ভিডিও এক্সপোর্ট নেই");
   await expect(twelfth.locator(".faq-answer")).toContainText("MediaRecorder সমর্থন");
@@ -180,6 +181,7 @@ test("opens, closes and translates current-product FAQ answers", async ({ page }
   await expect(twelfth.locator(".faq-answer")).toContainText("1.6-second silent 1200×1600 WebM");
   await expect(twelfth.locator(".faq-answer")).toContainText("the Eid card maker exports a local 1.6-second silent 1080×1350 WebM");
   await expect(twelfth.locator(".faq-answer")).toContainText("the Ramadan card maker exports a local 1.6-second silent 1080×1350 WebM");
+  await expect(twelfth.locator(".faq-answer")).toContainText("the infographic maker exports a local 1.6-second silent 1080×1920 WebM");
   await expect(twelfth.locator(".faq-answer")).toContainText("1.6-second silent 1920×1080 WebM");
   await expect(twelfth.locator(".faq-answer")).toContainText("whole-deck video export is not included");
   await expect(twelfth.locator(".faq-answer")).toContainText("All 12 stickers");
