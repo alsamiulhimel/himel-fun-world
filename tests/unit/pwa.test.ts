@@ -41,10 +41,11 @@ describe("PWA manifest", () => {
     }
   });
 
-  it("ships a local wide install screenshot", () => {
+  it("ships local wide and narrow install screenshots", () => {
     const manifest = createPwaManifest();
     expect(manifest.screenshots).toEqual([
       { src: "/screenshots/home-desktop.png", sizes: "1280x720", type: "image/png", form_factor: "wide", label: "Himel Fun World homepage · হোমপেজ" },
+      { src: "/screenshots/home-mobile.png", sizes: "390x844", type: "image/png", form_factor: "narrow", label: "Himel Fun World mobile homepage · মোবাইল হোমপেজ" },
     ]);
   });
 
