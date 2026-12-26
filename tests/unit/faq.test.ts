@@ -116,6 +116,8 @@ describe("frequently asked questions", () => {
     expect(entry?.answer.en).toContain("1.6-second silent 1080×1080 WebM");
     expect(entry?.answer.en).toContain("1.6-second silent 1280×720 WebM");
     expect(entry?.answer.en).toContain("1.6-second silent 1080×1350 WebM");
+    expect(entry?.answer.en).toContain("1.6-second silent 1920×1080 WebM");
+    expect(entry?.answer.en).toContain("whole-deck video export is not included");
     expect(entry?.answer.en).toContain("WebM export requires MediaRecorder support");
     expect(entry?.answer.en).toContain("All 12 stickers");
     expect(entry?.answer.en).toContain("looping four-frame 256×256 transparent GIFs");
@@ -124,6 +126,8 @@ describe("frequently asked questions", () => {
     expect(entry?.answer.bn).toContain("১.৬ সেকেন্ডের নীরব 1080×1080 WebM");
     expect(entry?.answer.bn).toContain("১.৬ সেকেন্ডের নীরব 1280×720 WebM");
     expect(entry?.answer.bn).toContain("১.৬ সেকেন্ডের নীরব 1080×1350 WebM");
+    expect(entry?.answer.bn).toContain("১.৬ সেকেন্ডের নীরব 1920×1080 WebM");
+    expect(entry?.answer.bn).toContain("পুরো ডেকের ভিডিও এক্সপোর্ট নেই");
     expect(entry?.answer.bn).toContain("MediaRecorder সমর্থন");
     expect(entry?.answer.bn).toContain("১২টি স্টিকারই");
     expect(entry?.answer.bn).toContain("চার ফ্রেমের 256×256 স্বচ্ছ GIF");

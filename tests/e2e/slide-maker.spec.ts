@@ -308,6 +308,61 @@ test("saves persistent local snapshots and restores a complete deck after confir
   await expect(page.getByRole("button", { name: "Save snapshot", exact: true })).toBeVisible();
 });
 
+test("downloads only the selected slide as a local silent WebM", async ({ page }) => {
+  await page.route("**/api/auth/me", (route) => route.fulfill({ contentType: "application/json", body: JSON.stringify({ user: null }) }));
+  await page.goto("/tools/slide-maker");
+  const titleInput = page.getByLabel("নাম বা শিরোনাম", { exact: true });
+  const createButton = page.getByRole("button", { name: "ডিজাইন তৈরি করুন", exact: true });
+  await titleInput.fill("FIRST SLIDE");
+  await createButton.click();
+  await page.getByRole("button", { name: "স্লাইড ডুপ্লিকেট করুন", exact: true }).click();
+  await titleInput.fill("SELECTED SLIDE");
+  await createButton.click();
+  await expect(page.getByRole("button", { name: "স্লাইড 2", exact: true })).toHaveAttribute("aria-pressed", "true");
+  await expect(page.locator(".tool-note")).toContainText("শুধু নির্বাচিত স্লাইড");
+  await expect(page.locator(".tool-note")).toContainText("পুরো ডেকের ভিডিও এক্সপোর্ট নেই");
+  const webmButton = page.getByRole("button", { name: "নির্বাচিত স্লাইডের WebM ডাউনলোড", exact: true });
+  await expect(webmButton).toBeEnabled();
+  const downloadPromise = page.waitForEvent("download");
+  await webmButton.click();
+  const download = await downloadPromise;
+  expect(download.suggestedFilename()).toBe("himel-slide.webm");
+  const path = await download.path();
+  expect(path).not.toBeNull();
+  const webm = readFileSync(path!);
+  expect(webm.readUInt32BE(0)).toBe(0x1a45dfa3);
+  expect(webm.length).toBeGreaterThan(1000);
+  const playback = await page.evaluate(async (base64) => {
+    const video = document.createElement("video");
+    video.muted = true;
+    const metadata = new Promise<void>((resolve, reject) => {
+      video.addEventListener("loadedmetadata", () => resolve(), { once: true });
+      video.addEventListener("error", () => reject(new Error("video_decode_failed")), { once: true });
+    });
+    video.src = `data:video/webm;base64,${base64}`;
+    await metadata;
+    await video.play();
+    await new Promise((resolve) => setTimeout(resolve, 300));
+    const result = { width: video.videoWidth, height: video.videoHeight, currentTime: video.currentTime, paused: video.paused };
+    video.pause();
+    return result;
+  }, webm.toString("base64"));
+  expect(playback.width).toBe(1920);
+  expect(playback.height).toBe(1080);
+  expect(playback.currentTime).toBeGreaterThan(0);
+  expect(playback.paused).toBe(false);
+  await expect(page.locator(".meme-message[role='status']")).toHaveText("অ্যানিমেটেড WebM ডাউনলোড হয়েছে");
+
+  const deckPromise = page.waitForEvent("download");
+  await page.getByRole("button", { name: "ডেক JSON ডাউনলোড", exact: true }).click();
+  const deckDownload = await deckPromise;
+  const deckPath = await deckDownload.path();
+  expect(deckPath).not.toBeNull();
+  const deck = JSON.parse(readFileSync(deckPath!, "utf8"));
+  expect(deck.slides).toHaveLength(2);
+  expect(deck.slides.map((slide: { elements: { id: string; text?: string }[] }) => slide.elements.find((element) => element.id === "social-title")?.text)).toEqual(["FIRST SLIDE", "SELECTED SLIDE"]);
+});
+
 test("prints only the selected slide as one custom-size PDF", async ({ page }) => {
   await page.route("**/api/auth/me", (route) => route.fulfill({ contentType: "application/json", body: JSON.stringify({ user: null }) }));
   await page.goto("/tools/slide-maker");

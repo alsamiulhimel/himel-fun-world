@@ -389,7 +389,7 @@ export function SocialCardMaker({ initialPreset, variant = "profile" }: SocialCa
           </form>
           {error && <p className="form-error" role="alert">{error}</p>}
           {message && <p className="meme-message" role="status">{message}</p>}
-          <p className="tool-note">{t(supportsAnimation ? "socialCardAnimationNote" : "socialCardLocalNote")}</p>
+          <p className="tool-note">{t(variant === "slide" ? "slideAnimationNote" : supportsAnimation ? "socialCardAnimationNote" : "socialCardLocalNote")}</p>
         </section>
         <section className="tool-card meme-preview-card social-preview" aria-label={t("socialCardPreview")}>
           <h2>{t("socialCardPreview")}</h2>
@@ -402,6 +402,7 @@ export function SocialCardMaker({ initialPreset, variant = "profile" }: SocialCa
             <button className="button" type="button" disabled={dirty || pending} onClick={() => download("png")}>{t("downloadPng")}</button>
             {variant !== "stream" && <button className="button button-secondary" type="button" disabled={dirty || pending} onClick={() => download("jpg")}>{t("downloadJpg")}</button>}
             {supportsAnimation && <button className="button button-secondary" type="button" disabled={dirty || pending} onClick={() => download("webm")}>{t("downloadWebm")}</button>}
+            {variant === "slide" && <button className="button button-secondary" type="button" disabled={dirty || pending} onClick={() => download("webm")}>{t("downloadSlideWebm")}</button>}
             {variant === "slide" && <button className="button button-secondary" type="button" disabled={dirty || pending} onClick={downloadDeck}>{t("downloadSlideDeck")}</button>}
             {variant === "slide" && <button className="button button-secondary" type="button" disabled={dirty || pending} onClick={() => window.print()}>{t("printSlide")}</button>}
             {variant === "certificate" && <button className="button button-secondary" type="button" disabled={dirty || pending} onClick={() => window.print()}>{t("printCertificate")}</button>}
