@@ -4,7 +4,7 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { collectCssBytes, evaluatePerformanceBudget, PERFORMANCE_BUDGET } from "../../scripts/check-performance-budget.mjs";
 
-const stats = (bytes = 560_629, toolsBytes = 572_845, qrMakerBytes = 580_000, memeMakerBytes = 576_000, faqBytes = 587_257, invoiceMakerBytes = 579_911, brandKitBytes = 579_220, stickerPackBytes = 575_224, eventRemindersBytes = 572_226, quizGameBytes = 572_212, captionGeneratorBytes = 571_951, imageCompressorBytes = 570_328, currencyConverterBytes = 570_242, fontPairingBytes = 570_224, jokesQuotesBytes = 570_146, textToSpeechBytes = 570_028, ageBmiCalculatorBytes = 569_886, colorPaletteBytes = 569_635, passwordGeneratorBytes = 569_066, emiCalculatorBytes = 568_399, zikirCounterBytes = 568_358, ticTacToeBytes = 570_544, achievementsBytes = 569_726, inspirationBytes = 576_863, templatesBytes = 577_490, gamesBytes = 567_294, offlineBytes = 566_261, notFoundBytes = 565_630, loginBytes = 567_532, registerBytes = 567_532, developersBytes = 568_511) => [
+const stats = (bytes = 560_629, toolsBytes = 572_845, qrMakerBytes = 580_000, memeMakerBytes = 576_000, faqBytes = 587_257, invoiceMakerBytes = 579_911, brandKitBytes = 579_220, stickerPackBytes = 575_224, eventRemindersBytes = 572_226, quizGameBytes = 572_212, captionGeneratorBytes = 571_951, imageCompressorBytes = 570_328, currencyConverterBytes = 570_242, fontPairingBytes = 570_224, jokesQuotesBytes = 570_146, textToSpeechBytes = 570_028, ageBmiCalculatorBytes = 569_886, colorPaletteBytes = 569_635, passwordGeneratorBytes = 569_066, emiCalculatorBytes = 568_399, zikirCounterBytes = 568_358, ticTacToeBytes = 570_544, achievementsBytes = 569_726, inspirationBytes = 576_863, templatesBytes = 577_490, gamesBytes = 567_294, offlineBytes = 566_261, notFoundBytes = 565_630, loginBytes = 567_532, registerBytes = 567_532, developersBytes = 568_511, editorBytes = 579_897) => [
   { route: "/", firstLoadUncompressedJsBytes: bytes },
   { route: "/tools", firstLoadUncompressedJsBytes: toolsBytes },
   { route: "/tools/qr-maker", firstLoadUncompressedJsBytes: qrMakerBytes },
@@ -36,10 +36,11 @@ const stats = (bytes = 560_629, toolsBytes = 572_845, qrMakerBytes = 580_000, me
   { route: "/login", firstLoadUncompressedJsBytes: loginBytes },
   { route: "/register", firstLoadUncompressedJsBytes: registerBytes },
   { route: "/developers", firstLoadUncompressedJsBytes: developersBytes },
+  { route: "/editor/[templateId]", firstLoadUncompressedJsBytes: editorBytes },
 ];
 
 describe("performance budget", () => {
-  it("accepts measurements exactly at all thirty-two limits", () => {
+  it("accepts measurements exactly at all thirty-three limits", () => {
     const result = evaluatePerformanceBudget(
       stats(
         PERFORMANCE_BUDGET.homeInitialJsBytes,
@@ -73,6 +74,7 @@ describe("performance budget", () => {
         PERFORMANCE_BUDGET.loginInitialJsBytes,
         PERFORMANCE_BUDGET.registerInitialJsBytes,
         PERFORMANCE_BUDGET.developersInitialJsBytes,
+        PERFORMANCE_BUDGET.editorInitialJsBytes,
       ),
       PERFORMANCE_BUDGET.totalCssBytes,
     );
@@ -108,6 +110,7 @@ describe("performance budget", () => {
     expect(result.loginInitialJsBytes).toBe(PERFORMANCE_BUDGET.loginInitialJsBytes);
     expect(result.registerInitialJsBytes).toBe(PERFORMANCE_BUDGET.registerInitialJsBytes);
     expect(result.developersInitialJsBytes).toBe(PERFORMANCE_BUDGET.developersInitialJsBytes);
+    expect(result.editorInitialJsBytes).toBe(PERFORMANCE_BUDGET.editorInitialJsBytes);
     expect(result.totalCssBytes).toBe(PERFORMANCE_BUDGET.totalCssBytes);
   });
 
@@ -307,6 +310,14 @@ describe("performance budget", () => {
     expect(result.failures[0]).toContain("Developers initial JavaScript");
   });
 
+  it("reports excessive editor JavaScript", () => {
+    const routeStats = stats();
+    routeStats[31] = { route: "/editor/[templateId]", firstLoadUncompressedJsBytes: PERFORMANCE_BUDGET.editorInitialJsBytes + 1 };
+    const result = evaluatePerformanceBudget(routeStats, 1);
+    expect(result.failures).toHaveLength(1);
+    expect(result.failures[0]).toContain("Editor initial JavaScript");
+  });
+
   it("reports excessive CSS", () => {
     const result = evaluatePerformanceBudget(stats(1), PERFORMANCE_BUDGET.totalCssBytes + 1);
     expect(result.failures).toHaveLength(1);
@@ -347,10 +358,11 @@ describe("performance budget", () => {
         PERFORMANCE_BUDGET.loginInitialJsBytes + 1,
         PERFORMANCE_BUDGET.registerInitialJsBytes + 1,
         PERFORMANCE_BUDGET.developersInitialJsBytes + 1,
+        PERFORMANCE_BUDGET.editorInitialJsBytes + 1,
       ),
       PERFORMANCE_BUDGET.totalCssBytes + 1,
     );
-    expect(result.failures).toHaveLength(32);
+    expect(result.failures).toHaveLength(33);
     expect(result.failures.join("\n")).toContain("Home initial JavaScript");
     expect(result.failures.join("\n")).toContain("Tools index initial JavaScript");
     expect(result.failures.join("\n")).toContain("QR maker initial JavaScript");
@@ -382,6 +394,7 @@ describe("performance budget", () => {
     expect(result.failures.join("\n")).toContain("Login initial JavaScript");
     expect(result.failures.join("\n")).toContain("Register initial JavaScript");
     expect(result.failures.join("\n")).toContain("Developers initial JavaScript");
+    expect(result.failures.join("\n")).toContain("Editor initial JavaScript");
     expect(result.failures.join("\n")).toContain("Total CSS");
   });
 
@@ -458,6 +471,10 @@ describe("performance budget", () => {
     const invalidDevelopersStats = stats();
     invalidDevelopersStats[30] = { route: "/developers", firstLoadUncompressedJsBytes: Number.NaN };
     expect(() => evaluatePerformanceBudget(invalidDevelopersStats, 0)).toThrow("Developers route first-load JavaScript statistics are missing or invalid");
+    expect(() => evaluatePerformanceBudget(stats().slice(0, 31), 0)).toThrow("Editor route first-load JavaScript statistics are missing or invalid");
+    const invalidEditorStats = stats();
+    invalidEditorStats[31] = { route: "/editor/[templateId]", firstLoadUncompressedJsBytes: Number.NaN };
+    expect(() => evaluatePerformanceBudget(invalidEditorStats, 0)).toThrow("Editor route first-load JavaScript statistics are missing or invalid");
   });
 
   it("rejects invalid CSS measurements", () => {
