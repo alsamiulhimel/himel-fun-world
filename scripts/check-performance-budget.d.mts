@@ -28,6 +28,7 @@ export type PerformanceBudget = {
   ticTacToeInitialJsBytes: number;
   achievementsInitialJsBytes: number;
   inspirationInitialJsBytes: number;
+  templatesInitialJsBytes: number;
   totalCssBytes: number;
 };
 
@@ -56,6 +57,7 @@ export type PerformanceBudgetResult = {
   ticTacToeInitialJsBytes: number;
   achievementsInitialJsBytes: number;
   inspirationInitialJsBytes: number;
+  templatesInitialJsBytes: number;
   totalCssBytes: number;
   failures: string[];
 };
