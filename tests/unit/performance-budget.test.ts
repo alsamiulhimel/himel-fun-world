@@ -4,7 +4,7 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { collectCssBytes, evaluatePerformanceBudget, PERFORMANCE_BUDGET } from "../../scripts/check-performance-budget.mjs";
 
-const stats = (bytes = 560_629, toolsBytes = 572_845, qrMakerBytes = 580_000, memeMakerBytes = 576_000, faqBytes = 587_257, invoiceMakerBytes = 579_911, brandKitBytes = 579_220, stickerPackBytes = 575_224, eventRemindersBytes = 572_226, quizGameBytes = 572_212, captionGeneratorBytes = 571_951, imageCompressorBytes = 570_328, currencyConverterBytes = 570_242, fontPairingBytes = 570_224, jokesQuotesBytes = 570_146, textToSpeechBytes = 570_028, ageBmiCalculatorBytes = 569_886, colorPaletteBytes = 569_635, passwordGeneratorBytes = 569_066, emiCalculatorBytes = 568_399, zikirCounterBytes = 568_358, ticTacToeBytes = 570_544, achievementsBytes = 569_726, inspirationBytes = 576_863, templatesBytes = 577_490) => [
+const stats = (bytes = 560_629, toolsBytes = 572_845, qrMakerBytes = 580_000, memeMakerBytes = 576_000, faqBytes = 587_257, invoiceMakerBytes = 579_911, brandKitBytes = 579_220, stickerPackBytes = 575_224, eventRemindersBytes = 572_226, quizGameBytes = 572_212, captionGeneratorBytes = 571_951, imageCompressorBytes = 570_328, currencyConverterBytes = 570_242, fontPairingBytes = 570_224, jokesQuotesBytes = 570_146, textToSpeechBytes = 570_028, ageBmiCalculatorBytes = 569_886, colorPaletteBytes = 569_635, passwordGeneratorBytes = 569_066, emiCalculatorBytes = 568_399, zikirCounterBytes = 568_358, ticTacToeBytes = 570_544, achievementsBytes = 569_726, inspirationBytes = 576_863, templatesBytes = 577_490, gamesBytes = 567_294) => [
   { route: "/", firstLoadUncompressedJsBytes: bytes },
   { route: "/tools", firstLoadUncompressedJsBytes: toolsBytes },
   { route: "/tools/qr-maker", firstLoadUncompressedJsBytes: qrMakerBytes },
@@ -30,10 +30,11 @@ const stats = (bytes = 560_629, toolsBytes = 572_845, qrMakerBytes = 580_000, me
   { route: "/achievements", firstLoadUncompressedJsBytes: achievementsBytes },
   { route: "/inspiration", firstLoadUncompressedJsBytes: inspirationBytes },
   { route: "/templates", firstLoadUncompressedJsBytes: templatesBytes },
+  { route: "/games", firstLoadUncompressedJsBytes: gamesBytes },
 ];
 
 describe("performance budget", () => {
-  it("accepts measurements exactly at all twenty-six limits", () => {
+  it("accepts measurements exactly at all twenty-seven limits", () => {
     const result = evaluatePerformanceBudget(
       stats(
         PERFORMANCE_BUDGET.homeInitialJsBytes,
@@ -61,6 +62,7 @@ describe("performance budget", () => {
         PERFORMANCE_BUDGET.achievementsInitialJsBytes,
         PERFORMANCE_BUDGET.inspirationInitialJsBytes,
         PERFORMANCE_BUDGET.templatesInitialJsBytes,
+        PERFORMANCE_BUDGET.gamesInitialJsBytes,
       ),
       PERFORMANCE_BUDGET.totalCssBytes,
     );
@@ -90,6 +92,7 @@ describe("performance budget", () => {
     expect(result.achievementsInitialJsBytes).toBe(PERFORMANCE_BUDGET.achievementsInitialJsBytes);
     expect(result.inspirationInitialJsBytes).toBe(PERFORMANCE_BUDGET.inspirationInitialJsBytes);
     expect(result.templatesInitialJsBytes).toBe(PERFORMANCE_BUDGET.templatesInitialJsBytes);
+    expect(result.gamesInitialJsBytes).toBe(PERFORMANCE_BUDGET.gamesInitialJsBytes);
     expect(result.totalCssBytes).toBe(PERFORMANCE_BUDGET.totalCssBytes);
   });
 
@@ -243,6 +246,12 @@ describe("performance budget", () => {
     expect(result.failures[0]).toContain("Templates initial JavaScript");
   });
 
+  it("reports excessive games JavaScript", () => {
+    const result = evaluatePerformanceBudget(stats(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, PERFORMANCE_BUDGET.gamesInitialJsBytes + 1), 1);
+    expect(result.failures).toHaveLength(1);
+    expect(result.failures[0]).toContain("Games initial JavaScript");
+  });
+
   it("reports excessive CSS", () => {
     const result = evaluatePerformanceBudget(stats(1), PERFORMANCE_BUDGET.totalCssBytes + 1);
     expect(result.failures).toHaveLength(1);
@@ -277,10 +286,11 @@ describe("performance budget", () => {
         PERFORMANCE_BUDGET.achievementsInitialJsBytes + 1,
         PERFORMANCE_BUDGET.inspirationInitialJsBytes + 1,
         PERFORMANCE_BUDGET.templatesInitialJsBytes + 1,
+        PERFORMANCE_BUDGET.gamesInitialJsBytes + 1,
       ),
       PERFORMANCE_BUDGET.totalCssBytes + 1,
     );
-    expect(result.failures).toHaveLength(26);
+    expect(result.failures).toHaveLength(27);
     expect(result.failures.join("\n")).toContain("Home initial JavaScript");
     expect(result.failures.join("\n")).toContain("Tools index initial JavaScript");
     expect(result.failures.join("\n")).toContain("QR maker initial JavaScript");
@@ -306,6 +316,7 @@ describe("performance budget", () => {
     expect(result.failures.join("\n")).toContain("Achievements initial JavaScript");
     expect(result.failures.join("\n")).toContain("Inspiration initial JavaScript");
     expect(result.failures.join("\n")).toContain("Templates initial JavaScript");
+    expect(result.failures.join("\n")).toContain("Games initial JavaScript");
     expect(result.failures.join("\n")).toContain("Total CSS");
   });
 
@@ -360,6 +371,8 @@ describe("performance budget", () => {
     expect(() => evaluatePerformanceBudget(stats(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, Number.NaN), 0)).toThrow("Inspiration route first-load JavaScript statistics are missing or invalid");
     expect(() => evaluatePerformanceBudget(stats(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1).slice(0, 24), 0)).toThrow("Templates route first-load JavaScript statistics are missing or invalid");
     expect(() => evaluatePerformanceBudget(stats(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, Number.NaN), 0)).toThrow("Templates route first-load JavaScript statistics are missing or invalid");
+    expect(() => evaluatePerformanceBudget(stats(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1).slice(0, 25), 0)).toThrow("Games route first-load JavaScript statistics are missing or invalid");
+    expect(() => evaluatePerformanceBudget(stats(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, Number.NaN), 0)).toThrow("Games route first-load JavaScript statistics are missing or invalid");
   });
 
   it("rejects invalid CSS measurements", () => {
